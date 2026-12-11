@@ -1,0 +1,16 @@
+[
+  {
+    "type": "construction",
+    "id": "constr_door_peep",
+    "copy-from": "constr_door_peep",
+    "group": "o6_add_peephole",
+    "//": "Outpost 6: in CBN the peephole is step 3 of Build Door, so building a door asked for one. Here a door is done when it hangs; a peephole is added on its own (Add Peephole)."
+  },
+  {
+    "type": "construction",
+    "id": "constr_door_metal_peep",
+    "copy-from": "constr_door_metal_peep",
+    "group": "o6_add_peephole",
+    "//": "Outpost 6: the same for Build Metal Door."
+  }
+]

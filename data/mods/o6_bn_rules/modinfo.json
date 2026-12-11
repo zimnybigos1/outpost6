@@ -1,0 +1,18 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "o6_bn_rules",
+    "name": "CBN compatibility patch",
+    "authors": [
+      "Outpost 6"
+    ],
+    "description": "Overwrites some of the CBN JSON definitions. Requires imported content.",
+    "//description": "Each file names Bright Nights objects by id and sets Outpost 6's own values on them, with a \"//\" note saying why. Loaded by itself whenever Bright Nights' content is, after it and Outpost 6 (o6_auto: on when all its dependencies are).",
+    "category": "content",
+    "o6_auto": true,
+    "dependencies": [
+      "bn",
+      "outpost6"
+    ]
+  }
+]

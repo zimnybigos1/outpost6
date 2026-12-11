@@ -1,0 +1,47 @@
+MIT License
+
+Copyright (c) 2026 Somewhat Decent Software
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+
+This licence covers all of Outpost 6: the scripts, scenes, tests and tools in
+this project (scripts/, tests/, main.tscn, project.godot, .github/), the artwork
+in art/ and the icon (icon.svg, icon.png), the game's own tilesets
+(data/tilesets/Outpostx16/ and data/tilesets/Outpostx8/) and soundpack (data/soundpacks/OutpostBasic/), its text
+and translations (lang/), and its content mods: data/mods/outpost6/ (the
+game's own items, monsters, buildings and recipes, written for Outpost 6 in
+Cataclysm's JSON format, and its scenario and rules), data/mods/o6_bn_rules/ (the
+game's rules for Bright Nights' content, when a player adds it: Outpost 6's own
+values, set on that content's objects by id) and data/mods/example_mod/.
+
+It does not cover art/logo_itchio.png and art/logo_github.png: the itch.io and
+GitHub logos are trademarks of their owners, used only to link to the game's
+pages there (the shapes come from Simple Icons, https://simpleicons.org, CC0).
+
+Nothing from Cataclysm comes with the game. A player can add Cataclysm: Bright
+Nights' content (CC BY-SA 3.0) and the CC-Sounds soundpack (CC BY-SA 4.0) from
+the mod manager, which downloads them from their own GitHub repositories; they
+keep their own licences, and their licence files are installed with them. The
+full texts of those two Creative Commons licences are in LICENSES/.
+
+The Godot Engine the game runs on is under its own licence (MIT), with its
+third-party parts' licences; the game's Credits screen shows them all. See
+CREDITS.md for the authors of everything above.

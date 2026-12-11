@@ -1,0 +1,242 @@
+[
+ {
+  "type": "body_part",
+  "id": "torso",
+  "legacy_id": "TORSO",
+  "name": "torso",
+  "accusative": "torso",
+  "heading": "Torso",
+  "hp_bar_ui_text": "Torso",
+  "encumbrance_text": "",
+  "sort_order": 10,
+  "essential": true,
+  "hit_size": 45,
+  "hit_size_relative": [
+   45,
+   45,
+   45
+  ],
+  "hit_difficulty": 1.0,
+  "drench_capacity": 10
+ },
+ {
+  "type": "body_part",
+  "id": "head",
+  "legacy_id": "HEAD",
+  "name": "head",
+  "accusative": "head",
+  "heading": "Head",
+  "hp_bar_ui_text": "Head",
+  "encumbrance_text": "",
+  "sort_order": 1,
+  "essential": true,
+  "hit_size": 6,
+  "hit_size_relative": [
+   6,
+   6,
+   6
+  ],
+  "hit_difficulty": 1.0,
+  "drench_capacity": 10
+ },
+ {
+  "type": "body_part",
+  "id": "eyes",
+  "legacy_id": "EYES",
+  "name": "eyes",
+  "accusative": "eyes",
+  "heading": "Eyes",
+  "hp_bar_ui_text": "Eyes",
+  "encumbrance_text": "",
+  "sort_order": 2,
+  "essential": false,
+  "hit_size": 0.5,
+  "hit_size_relative": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "hit_difficulty": 1.3,
+  "drench_capacity": 10
+ },
+ {
+  "type": "body_part",
+  "id": "mouth",
+  "legacy_id": "MOUTH",
+  "name": "mouth",
+  "accusative": "mouth",
+  "heading": "Mouth",
+  "hp_bar_ui_text": "Mouth",
+  "encumbrance_text": "",
+  "sort_order": 3,
+  "essential": false,
+  "hit_size": 0.5,
+  "hit_size_relative": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "hit_difficulty": 1.3,
+  "drench_capacity": 10
+ },
+ {
+  "type": "body_part",
+  "id": "arm_l",
+  "legacy_id": "ARM_L",
+  "name": "left arm",
+  "accusative": "left arm",
+  "heading": "L. Arm",
+  "hp_bar_ui_text": "L. Arm",
+  "encumbrance_text": "",
+  "sort_order": 4,
+  "essential": false,
+  "hit_size": 9,
+  "hit_size_relative": [
+   9,
+   9,
+   9
+  ],
+  "hit_difficulty": 1.0,
+  "drench_capacity": 10
+ },
+ {
+  "type": "body_part",
+  "id": "arm_r",
+  "legacy_id": "ARM_R",
+  "name": "right arm",
+  "accusative": "right arm",
+  "heading": "R. Arm",
+  "hp_bar_ui_text": "R. Arm",
+  "encumbrance_text": "",
+  "sort_order": 5,
+  "essential": false,
+  "hit_size": 9,
+  "hit_size_relative": [
+   9,
+   9,
+   9
+  ],
+  "hit_difficulty": 1.0,
+  "drench_capacity": 10
+ },
+ {
+  "type": "body_part",
+  "id": "hand_l",
+  "legacy_id": "HAND_L",
+  "name": "left hand",
+  "accusative": "left hand",
+  "heading": "L. Hand",
+  "hp_bar_ui_text": "L. Hand",
+  "encumbrance_text": "",
+  "sort_order": 6,
+  "essential": false,
+  "hit_size": 2,
+  "hit_size_relative": [
+   2,
+   2,
+   2
+  ],
+  "hit_difficulty": 1.3,
+  "drench_capacity": 10
+ },
+ {
+  "type": "body_part",
+  "id": "hand_r",
+  "legacy_id": "HAND_R",
+  "name": "right hand",
+  "accusative": "right hand",
+  "heading": "R. Hand",
+  "hp_bar_ui_text": "R. Hand",
+  "encumbrance_text": "",
+  "sort_order": 7,
+  "essential": false,
+  "hit_size": 2,
+  "hit_size_relative": [
+   2,
+   2,
+   2
+  ],
+  "hit_difficulty": 1.3,
+  "drench_capacity": 10
+ },
+ {
+  "type": "body_part",
+  "id": "leg_l",
+  "legacy_id": "LEG_L",
+  "name": "left leg",
+  "accusative": "left leg",
+  "heading": "L. Leg",
+  "hp_bar_ui_text": "L. Leg",
+  "encumbrance_text": "",
+  "sort_order": 8,
+  "essential": false,
+  "hit_size": 12,
+  "hit_size_relative": [
+   12,
+   12,
+   12
+  ],
+  "hit_difficulty": 1.0,
+  "drench_capacity": 10
+ },
+ {
+  "type": "body_part",
+  "id": "leg_r",
+  "legacy_id": "LEG_R",
+  "name": "right leg",
+  "accusative": "right leg",
+  "heading": "R. Leg",
+  "hp_bar_ui_text": "R. Leg",
+  "encumbrance_text": "",
+  "sort_order": 9,
+  "essential": false,
+  "hit_size": 12,
+  "hit_size_relative": [
+   12,
+   12,
+   12
+  ],
+  "hit_difficulty": 1.0,
+  "drench_capacity": 10
+ },
+ {
+  "type": "body_part",
+  "id": "foot_l",
+  "legacy_id": "FOOT_L",
+  "name": "left foot",
+  "accusative": "left foot",
+  "heading": "L. Foot",
+  "hp_bar_ui_text": "L. Foot",
+  "encumbrance_text": "",
+  "sort_order": 11,
+  "essential": false,
+  "hit_size": 2,
+  "hit_size_relative": [
+   2,
+   2,
+   2
+  ],
+  "hit_difficulty": 1.3,
+  "drench_capacity": 10
+ },
+ {
+  "type": "body_part",
+  "id": "foot_r",
+  "legacy_id": "FOOT_R",
+  "name": "right foot",
+  "accusative": "right foot",
+  "heading": "R. Foot",
+  "hp_bar_ui_text": "R. Foot",
+  "encumbrance_text": "",
+  "sort_order": 12,
+  "essential": false,
+  "hit_size": 2,
+  "hit_size_relative": [
+   2,
+   2,
+   2
+  ],
+  "hit_difficulty": 1.3,
+  "drench_capacity": 10
+ }
+]

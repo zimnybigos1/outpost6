@@ -1,0 +1,52 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
+[application]
+
+config/name="Outpost 6"
+config/description="Outpost 6 is a base builder set in the world of Cataclysm. Take over an abandoned Old Guard outpost, set up defences, explore for loot, fend off attacks and find out what happened to the outpost's previous inhabitants. "
+config/version="0.1.0"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://icon.png"
+
+[autoload]
+
+Lang="*res://scripts/core/lang.gd"
+Settings="*res://scripts/core/settings.gd"
+Content="*res://scripts/core/content.gd"
+Game="*res://scripts/game/game_state.gd"
+Sound="*res://scripts/core/sound.gd"
+
+[debug]
+
+gdscript/warnings/shadowed_variable_base_class=0
+gdscript/warnings/shadowed_global_identifier=0
+gdscript/warnings/static_called_on_instance=0
+gdscript/warnings/integer_division=0
+gdscript/warnings/confusable_local_declaration=0
+
+[display]
+
+window/size/viewport_width=1600
+window/size/viewport_height=900
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+2d/shadow_atlas/size=4096
+limits/opengl/max_lights_per_object=16
+environment/defaults/default_clear_color=Color(0.05, 0.05, 0.06, 1)

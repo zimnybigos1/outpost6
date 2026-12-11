@@ -1,0 +1,146 @@
+[
+  {
+    "type": "TOOL",
+    "id": "jackhammer",
+    "copy-from": "jackhammer",
+    "extend": {
+      "qualities": [
+        [
+          "MINE",
+          4
+        ]
+      ]
+    },
+    "//": "Outpost 6: the mining quality (own/tool_qualities.json) on the tools that break rock: jackhammers 4, the pickaxe 3, sledgehammers and prospector's picks 2, an ice axe 1."
+  },
+  {
+    "type": "TOOL",
+    "id": "elec_jackhammer",
+    "copy-from": "elec_jackhammer",
+    "extend": {
+      "qualities": [
+        [
+          "MINE",
+          4
+        ]
+      ]
+    }
+  },
+  {
+    "type": "GENERIC",
+    "id": "pickaxe",
+    "copy-from": "pickaxe",
+    "extend": {
+      "qualities": [
+        [
+          "MINE",
+          3
+        ]
+      ]
+    }
+  },
+  {
+    "type": "GENERIC",
+    "id": "hammer_sledge",
+    "copy-from": "hammer_sledge",
+    "extend": {
+      "qualities": [
+        [
+          "MINE",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "GENERIC",
+    "id": "hammer_sledge_short",
+    "copy-from": "hammer_sledge_short",
+    "extend": {
+      "qualities": [
+        [
+          "MINE",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "GENERIC",
+    "id": "hammer_sledge_heavy",
+    "copy-from": "hammer_sledge_heavy",
+    "extend": {
+      "qualities": [
+        [
+          "MINE",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "GENERIC",
+    "id": "hammer_sledge_engineer",
+    "copy-from": "hammer_sledge_engineer",
+    "extend": {
+      "qualities": [
+        [
+          "MINE",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "GENERIC",
+    "id": "propick_alpha",
+    "copy-from": "propick_alpha",
+    "extend": {
+      "qualities": [
+        [
+          "MINE",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "GENERIC",
+    "id": "propick_beta",
+    "copy-from": "propick_beta",
+    "extend": {
+      "qualities": [
+        [
+          "MINE",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "GENERIC",
+    "id": "propick_charlie",
+    "copy-from": "propick_charlie",
+    "extend": {
+      "qualities": [
+        [
+          "MINE",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "GENERIC",
+    "id": "iceaxe",
+    "copy-from": "iceaxe",
+    "extend": {
+      "qualities": [
+        [
+          "MINE",
+          1
+        ]
+      ]
+    }
+  }
+]

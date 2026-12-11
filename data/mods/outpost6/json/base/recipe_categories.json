@@ -1,0 +1,127 @@
+[
+ {
+  "type": "recipe_category",
+  "id": "CC_WEAPON",
+  "recipe_subcategories": [
+   "CSC_ALL",
+   "CSC_WEAPON_BASHING",
+   "CSC_WEAPON_CUTTING",
+   "CSC_WEAPON_PIERCING",
+   "CSC_WEAPON_RANGED",
+   "CSC_WEAPON_EXPLOSIVE",
+   "CSC_WEAPON_MODS"
+  ]
+ },
+ {
+  "type": "recipe_category",
+  "id": "CC_AMMO",
+  "recipe_subcategories": [
+   "CSC_ALL",
+   "CSC_AMMO_ARROWS"
+  ]
+ },
+ {
+  "type": "recipe_category",
+  "id": "CC_FOOD",
+  "recipe_subcategories": [
+   "CSC_ALL",
+   "CSC_FOOD_MEAT",
+   "CSC_FOOD_VEGGI",
+   "CSC_FOOD_BREAD",
+   "CSC_FOOD_DRINKS"
+  ]
+ },
+ {
+  "type": "recipe_category",
+  "id": "CC_CHEM",
+  "recipe_subcategories": [
+   "CSC_ALL",
+   "CSC_CHEM_DRUGS",
+   "CSC_CHEM_CHEMICALS"
+  ]
+ },
+ {
+  "type": "recipe_category",
+  "id": "CC_ELECTRONIC",
+  "recipe_subcategories": [
+   "CSC_ALL",
+   "CSC_ELECTRONIC_TOOLS"
+  ]
+ },
+ {
+  "type": "recipe_category",
+  "id": "CC_ARMOR",
+  "recipe_subcategories": [
+   "CSC_ALL",
+   "CSC_ARMOR_TORSO",
+   "CSC_ARMOR_LEGS",
+   "CSC_ARMOR_FEET",
+   "CSC_ARMOR_HEAD",
+   "CSC_ARMOR_HANDS",
+   "CSC_ARMOR_STORAGE"
+  ]
+ },
+ {
+  "type": "recipe_category",
+  "id": "CC_OTHER",
+  "recipe_subcategories": [
+   "CSC_ALL",
+   "CSC_OTHER_TOOLS",
+   "CSC_OTHER_MEDICAL",
+   "CSC_OTHER_CONTAINERS",
+   "CSC_OTHER_MATERIALS",
+   "CSC_OTHER_PARTS",
+   "CSC_OTHER_TRAPS"
+  ]
+ },
+ {
+  "type": "construction_category",
+  "id": "CONSTRUCT",
+  "name": "Construct"
+ },
+ {
+  "type": "construction_category",
+  "id": "FURN",
+  "name": "Furn"
+ },
+ {
+  "type": "construction_category",
+  "id": "WORKSHOP",
+  "name": "Workshop"
+ },
+ {
+  "type": "construction_category",
+  "id": "FARM_WOOD",
+  "name": "Farm Wood"
+ },
+ {
+  "type": "construction_category",
+  "id": "DIG",
+  "name": "Dig"
+ },
+ {
+  "type": "construction_category",
+  "id": "REPAIR",
+  "name": "Repair"
+ },
+ {
+  "type": "construction_category",
+  "id": "REINFORCE",
+  "name": "Reinforce"
+ },
+ {
+  "type": "construction_category",
+  "id": "DECORATE",
+  "name": "Decorate"
+ },
+ {
+  "type": "construction_category",
+  "id": "OTHERS",
+  "name": "Others"
+ },
+ {
+  "type": "construction_category",
+  "id": "FILTER",
+  "name": "Filter"
+ }
+]

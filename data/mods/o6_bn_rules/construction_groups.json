@@ -1,0 +1,8 @@
+[
+  {
+    "type": "construction_group",
+    "id": "o6_add_peephole",
+    "name": "Add Peephole",
+    "//": "Outpost 6: the peephole steps taken out of Build Door and Build Metal Door (see construction.json)."
+  }
+]

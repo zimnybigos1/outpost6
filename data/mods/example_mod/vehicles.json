@@ -1,0 +1,126 @@
+[
+ {
+  "//": "A vehicle part: what it's made from (item), where it goes on a mount (location), how it's fitted and repaired.",
+  "type": "vehicle_part",
+  "id": "example_plating",
+  "name": {
+   "str": "example plating",
+   "str_pl": "example plating"
+  },
+  "description": "Armour plating that's light and tough.",
+  "item": "sheet_metal",
+  "symbol": ")",
+  "color": "light_green",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 500,
+  "damage_modifier": 60,
+  "location": "armor",
+  "damage_reduction": {
+   "all": 40
+  },
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     2,
+     5
+    ]
+   }
+  ],
+  "looks_like": "plating_steel",
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "30 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 1
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "15 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 1
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "15 m",
+    "qualities": [
+     {
+      "id": "HAMMER",
+      "level": 1
+     }
+    ],
+    "components": [
+     [
+      [
+       "scrap",
+       2
+      ]
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "//": "A vehicle: its parts, mount by mount (x forward, y to the right).",
+  "type": "vehicle",
+  "id": "example_cart",
+  "name": "Example Cart",
+  "parts": [
+   {
+    "x": 0,
+    "y": 0,
+    "parts": [
+     "frame",
+     "seat",
+     "controls",
+     "foot_pedals",
+     "wheel_bicycle",
+     "example_plating"
+    ]
+   },
+   {
+    "x": 1,
+    "y": 0,
+    "parts": [
+     "frame",
+     "trunk",
+     "wheel_bicycle",
+     "example_plating"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "x": 1,
+    "y": 0,
+    "chance": 100,
+    "item": "example_widget"
+   }
+  ]
+ }
+]

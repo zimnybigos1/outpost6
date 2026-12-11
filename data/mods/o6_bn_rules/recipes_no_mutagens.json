@@ -1,0 +1,293 @@
+[
+  {
+    "type": "recipe",
+    "result": "mutagen",
+    "obsolete": true,
+    "//": "Outpost 6: mutations aren't in the game (starting traits are; mutation categories and mutagens aren't), so mutagens, their IV forms and the purifiers that undo mutations do nothing. Their recipes are taken out so the crafting list doesn't offer things that can't be used."
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen",
+    "obsolete": true,
+    "id_suffix": "makeshift"
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen",
+    "obsolete": true,
+    "id_suffix": "from_serum"
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_jabberblood",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "iv_mutagen",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_plant",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "iv_mutagen_plant",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_insect",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "iv_mutagen_insect",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_spider",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "iv_mutagen_spider",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_slime",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "iv_mutagen_slime",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_fish",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "iv_mutagen_fish",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_rat",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "iv_mutagen_rat",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_beast",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "iv_mutagen_beast",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_ursine",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "iv_mutagen_ursine",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_mouse",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "iv_mutagen_mouse",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_feline",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "iv_mutagen_feline",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_lupine",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "iv_mutagen_lupine",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_cattle",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "iv_mutagen_cattle",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_cephalopod",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "iv_mutagen_cephalopod",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_bird",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "iv_mutagen_bird",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_lizard",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "iv_mutagen_lizard",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_serpent",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "iv_mutagen_serpent",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_troglobite",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "iv_mutagen_troglobite",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_medical",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_medical",
+    "obsolete": true,
+    "id_suffix": "from_sample"
+  },
+  {
+    "type": "recipe",
+    "result": "iv_mutagen_medical",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "purifier",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "iv_purifier",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_alpha",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_alpha",
+    "obsolete": true,
+    "id_suffix": "from_sample"
+  },
+  {
+    "type": "recipe",
+    "result": "iv_mutagen_alpha",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_elfa",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_elfa",
+    "obsolete": true,
+    "id_suffix": "from_sample"
+  },
+  {
+    "type": "recipe",
+    "result": "iv_mutagen_elfa",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_chimera",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "iv_mutagen_chimera",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_raptor",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "iv_mutagen_raptor",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "mutagen_rabbit",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "iv_mutagen_rabbit",
+    "obsolete": true
+  },
+  {
+    "type": "recipe",
+    "result": "purifier_smart_shot",
+    "obsolete": true
+  }
+]

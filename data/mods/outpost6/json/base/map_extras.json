@@ -1,0 +1,137 @@
+[
+ {
+  "type": "map_extra",
+  "id": "mx_supplydrop",
+  "name": {
+   "str": "supply drop"
+  },
+  "description": "Crates dropped from the air.",
+  "generator": {
+   "generator_method": "map_extra_function",
+   "generator_id": "mx_supplydrop"
+  },
+  "sym": "X",
+  "color": "green",
+  "autonote": true
+ },
+ {
+  "type": "map_extra",
+  "id": "mx_helicopter",
+  "name": {
+   "str": "helicopter crash"
+  },
+  "description": "A crashed army helicopter.",
+  "generator": {
+   "generator_method": "map_extra_function",
+   "generator_id": "mx_helicopter"
+  },
+  "sym": "X",
+  "color": "red",
+  "autonote": true
+ },
+ {
+  "type": "map_extra",
+  "id": "mx_aircraft",
+  "name": {
+   "str": "plane crash"
+  },
+  "description": "The wreck of a small plane.",
+  "generator": {
+   "generator_method": "map_extra_function",
+   "generator_id": "mx_aircraft"
+  },
+  "sym": "X",
+  "color": "red",
+  "autonote": true
+ },
+ {
+  "type": "map_extra",
+  "id": "mx_crater",
+  "name": {
+   "str": "crater"
+  },
+  "description": "A blast crater.",
+  "generator": {
+   "generator_method": "map_extra_function",
+   "generator_id": "mx_crater"
+  },
+  "sym": "X",
+  "color": "dark_gray",
+  "autonote": true
+ },
+ {
+  "type": "map_extra",
+  "id": "mx_roadblock",
+  "name": {
+   "str": "roadblock"
+  },
+  "description": "A barricade across the road.",
+  "generator": {
+   "generator_method": "map_extra_function",
+   "generator_id": "mx_roadblock"
+  },
+  "sym": "X",
+  "color": "light_blue",
+  "autonote": true
+ },
+ {
+  "type": "map_extra",
+  "id": "mx_bandits_block",
+  "name": {
+   "str": "bandit roadblock"
+  },
+  "description": "Bandits holding the road.",
+  "generator": {
+   "generator_method": "map_extra_function",
+   "generator_id": "mx_bandits_block"
+  },
+  "sym": "X",
+  "color": "magenta",
+  "autonote": true
+ },
+ {
+  "type": "map_extra",
+  "id": "mx_mayhem",
+  "name": {
+   "str": "pile-up"
+  },
+  "description": "Cars smashed together on the road, and the dead around them.",
+  "generator": {
+   "generator_method": "map_extra_function",
+   "generator_id": "mx_mayhem"
+  },
+  "sym": "X",
+  "color": "red",
+  "autonote": true
+ },
+ {
+  "type": "map_extra",
+  "id": "mx_roadworks",
+  "name": {
+   "str": "roadworks"
+  },
+  "description": "Abandoned roadworks.",
+  "generator": {
+   "generator_method": "map_extra_function",
+   "generator_id": "mx_roadworks"
+  },
+  "sym": "X",
+  "color": "yellow",
+  "autonote": true
+ },
+ {
+  "type": "map_extra",
+  "id": "mx_spider",
+  "name": {
+   "str": "spider nest"
+  },
+  "description": "Webs in the trees.",
+  "generator": {
+   "generator_method": "map_extra_function",
+   "generator_id": "mx_spider"
+  },
+  "sym": "X",
+  "color": "light_gray",
+  "autonote": true
+ }
+]

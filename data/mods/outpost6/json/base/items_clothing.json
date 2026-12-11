@@ -1,0 +1,1227 @@
+[
+ {
+  "type": "ARMOR",
+  "id": "tshirt",
+  "name": {
+   "str": "t-shirt"
+  },
+  "description": "A cotton t-shirt.",
+  "symbol": "[",
+  "color": "white",
+  "weight": "120 g",
+  "volume": "500 ml",
+  "material": [
+   "cotton"
+  ],
+  "category": "clothing",
+  "price": 240,
+  "price_postapoc": 80,
+  "warmth": 5,
+  "material_thickness": 1,
+  "flags": [],
+  "armor_portion_data": [
+   {
+    "covers": [
+     "torso"
+    ],
+    "coverage": 90,
+    "encumbrance": 3
+   },
+   {
+    "covers": [
+     "arms"
+    ],
+    "coverage": 25,
+    "encumbrance": 0
+   }
+  ]
+ },
+ {
+  "type": "ARMOR",
+  "id": "longshirt",
+  "name": {
+   "str": "long-sleeved shirt"
+  },
+  "description": "A cotton shirt with long sleeves.",
+  "symbol": "[",
+  "color": "blue",
+  "weight": "200 g",
+  "volume": "750 ml",
+  "material": [
+   "cotton"
+  ],
+  "category": "clothing",
+  "price": 900,
+  "price_postapoc": 300,
+  "warmth": 8,
+  "material_thickness": 1,
+  "flags": [
+   "POCKETS"
+  ],
+  "covers": [
+   "torso",
+   "arms"
+  ],
+  "coverage": 90,
+  "encumbrance": 4
+ },
+ {
+  "type": "ARMOR",
+  "id": "hoodie",
+  "name": {
+   "str": "hoodie"
+  },
+  "description": "A warm hooded sweatshirt with a front pocket.",
+  "symbol": "[",
+  "color": "dark_gray",
+  "weight": "500 g",
+  "volume": "1500 ml",
+  "material": [
+   "cotton"
+  ],
+  "category": "clothing",
+  "price": 900,
+  "price_postapoc": 300,
+  "warmth": 20,
+  "material_thickness": 2,
+  "flags": [
+   "POCKETS"
+  ],
+  "storage": "1 L",
+  "covers": [
+   "torso",
+   "arms"
+  ],
+  "coverage": 95,
+  "encumbrance": 8
+ },
+ {
+  "type": "ARMOR",
+  "id": "jacket_light",
+  "name": {
+   "str": "light jacket"
+  },
+  "description": "A thin windproof jacket.",
+  "symbol": "[",
+  "color": "light_blue",
+  "weight": "400 g",
+  "volume": "1500 ml",
+  "material": [
+   "cotton"
+  ],
+  "category": "clothing",
+  "price": 900,
+  "price_postapoc": 300,
+  "warmth": 15,
+  "material_thickness": 1,
+  "flags": [
+   "OUTER",
+   "POCKETS"
+  ],
+  "storage": "1 L",
+  "covers": [
+   "torso",
+   "arms"
+  ],
+  "coverage": 85,
+  "encumbrance": 6
+ },
+ {
+  "type": "ARMOR",
+  "id": "jacket_leather",
+  "name": {
+   "str": "leather jacket"
+  },
+  "description": "A heavy leather jacket. Teeth have a hard time with it.",
+  "symbol": "[",
+  "color": "brown",
+  "weight": "1800 g",
+  "volume": "3 L",
+  "material": [
+   "leather"
+  ],
+  "category": "clothing",
+  "price": 3600,
+  "price_postapoc": 1200,
+  "warmth": 20,
+  "material_thickness": 3,
+  "flags": [
+   "OUTER",
+   "POCKETS"
+  ],
+  "storage": "1 L",
+  "covers": [
+   "torso",
+   "arms"
+  ],
+  "coverage": 90,
+  "encumbrance": 12
+ },
+ {
+  "type": "ARMOR",
+  "id": "coat_winter",
+  "name": {
+   "str": "winter coat"
+  },
+  "description": "A thick padded coat with a fur-lined hood.",
+  "symbol": "[",
+  "color": "light_red",
+  "weight": "1600 g",
+  "volume": "5 L",
+  "material": [
+   "cotton"
+  ],
+  "category": "clothing",
+  "price": 2700,
+  "price_postapoc": 900,
+  "warmth": 60,
+  "material_thickness": 3,
+  "flags": [
+   "OUTER",
+   "POCKETS"
+  ],
+  "storage": "3 L",
+  "covers": [
+   "torso",
+   "arms"
+  ],
+  "coverage": 95,
+  "encumbrance": 18
+ },
+ {
+  "type": "ARMOR",
+  "id": "coat_lab",
+  "name": {
+   "str": "lab coat"
+  },
+  "description": "A white coat with big pockets.",
+  "symbol": "[",
+  "color": "white",
+  "weight": "500 g",
+  "volume": "2 L",
+  "material": [
+   "cotton"
+  ],
+  "category": "clothing",
+  "price": 900,
+  "price_postapoc": 300,
+  "warmth": 8,
+  "material_thickness": 1,
+  "flags": [
+   "OUTER",
+   "POCKETS"
+  ],
+  "storage": "2 L",
+  "armor_portion_data": [
+   {
+    "covers": [
+     "torso",
+     "arms"
+    ],
+    "coverage": 90,
+    "encumbrance": 5
+   },
+   {
+    "covers": [
+     "legs"
+    ],
+    "coverage": 40,
+    "encumbrance": 2
+   }
+  ]
+ },
+ {
+  "type": "ARMOR",
+  "id": "army_top",
+  "name": {
+   "str": "army jacket"
+  },
+  "description": "A camouflage combat jacket with lots of pockets.",
+  "symbol": "[",
+  "color": "green",
+  "weight": "900 g",
+  "volume": "2500 ml",
+  "material": [
+   "cotton"
+  ],
+  "category": "clothing",
+  "price": 1800,
+  "price_postapoc": 600,
+  "warmth": 20,
+  "material_thickness": 2,
+  "flags": [
+   "OUTER",
+   "POCKETS"
+  ],
+  "storage": "3 L",
+  "covers": [
+   "torso",
+   "arms"
+  ],
+  "coverage": 90,
+  "encumbrance": 8
+ },
+ {
+  "type": "ARMOR",
+  "id": "vest",
+  "name": {
+   "str": "utility vest"
+  },
+  "description": "A sleeveless vest covered in pockets.",
+  "symbol": "[",
+  "color": "brown",
+  "weight": "400 g",
+  "volume": "1 L",
+  "material": [
+   "cotton"
+  ],
+  "category": "clothing",
+  "price": 900,
+  "price_postapoc": 300,
+  "warmth": 5,
+  "material_thickness": 1,
+  "flags": [
+   "BELTED",
+   "POCKETS"
+  ],
+  "storage": "4 L",
+  "covers": [
+   "torso"
+  ],
+  "coverage": 70,
+  "encumbrance": 3
+ },
+ {
+  "type": "ARMOR",
+  "id": "kevlar",
+  "name": {
+   "str": "bulletproof vest"
+  },
+  "description": "Soft body armour that stops pistol rounds.",
+  "symbol": "[",
+  "color": "dark_gray",
+  "weight": "3 kg",
+  "volume": "4 L",
+  "material": [
+   "kevlar"
+  ],
+  "category": "clothing",
+  "price": 15000,
+  "price_postapoc": 5000,
+  "warmth": 10,
+  "material_thickness": 6,
+  "flags": [
+   "OUTER"
+  ],
+  "covers": [
+   "torso"
+  ],
+  "coverage": 85,
+  "encumbrance": 12
+ },
+ {
+  "type": "ARMOR",
+  "id": "pants",
+  "name": {
+   "str": "trousers",
+   "str_pl": "trousers"
+  },
+  "description": "Ordinary trousers.",
+  "symbol": "[",
+  "color": "brown",
+  "weight": "500 g",
+  "volume": "1500 ml",
+  "material": [
+   "cotton"
+  ],
+  "category": "clothing",
+  "price": 900,
+  "price_postapoc": 300,
+  "warmth": 10,
+  "material_thickness": 1,
+  "flags": [
+   "POCKETS"
+  ],
+  "storage": "500 ml",
+  "covers": [
+   "legs"
+  ],
+  "coverage": 95,
+  "encumbrance": 8
+ },
+ {
+  "type": "ARMOR",
+  "id": "jeans",
+  "name": {
+   "str": "jeans",
+   "str_pl": "jeans"
+  },
+  "description": "Tough denim trousers.",
+  "symbol": "[",
+  "color": "blue",
+  "weight": "600 g",
+  "volume": "1500 ml",
+  "material": [
+   "cotton"
+  ],
+  "category": "clothing",
+  "price": 900,
+  "price_postapoc": 300,
+  "warmth": 10,
+  "material_thickness": 2,
+  "flags": [
+   "POCKETS"
+  ],
+  "storage": "500 ml",
+  "looks_like": "pants",
+  "covers": [
+   "legs"
+  ],
+  "coverage": 95,
+  "encumbrance": 10
+ },
+ {
+  "type": "ARMOR",
+  "id": "pants_cargo",
+  "name": {
+   "str": "cargo trousers",
+   "str_pl": "cargo trousers"
+  },
+  "description": "Loose trousers with big side pockets.",
+  "symbol": "[",
+  "color": "brown",
+  "weight": "600 g",
+  "volume": "2 L",
+  "material": [
+   "cotton"
+  ],
+  "category": "clothing",
+  "price": 900,
+  "price_postapoc": 300,
+  "warmth": 10,
+  "material_thickness": 1,
+  "flags": [
+   "POCKETS"
+  ],
+  "storage": "3 L",
+  "looks_like": "pants",
+  "covers": [
+   "legs"
+  ],
+  "coverage": 95,
+  "encumbrance": 10
+ },
+ {
+  "type": "ARMOR",
+  "id": "pants_army",
+  "name": {
+   "str": "army trousers",
+   "str_pl": "army trousers"
+  },
+  "description": "Camouflage combat trousers.",
+  "symbol": "[",
+  "color": "green",
+  "weight": "700 g",
+  "volume": "2 L",
+  "material": [
+   "cotton"
+  ],
+  "category": "clothing",
+  "price": 1500,
+  "price_postapoc": 500,
+  "warmth": 15,
+  "material_thickness": 2,
+  "flags": [
+   "POCKETS"
+  ],
+  "storage": "3 L",
+  "looks_like": "pants",
+  "covers": [
+   "legs"
+  ],
+  "coverage": 95,
+  "encumbrance": 10
+ },
+ {
+  "type": "ARMOR",
+  "id": "shorts",
+  "name": {
+   "str": "shorts",
+   "str_pl": "shorts"
+  },
+  "description": "Short trousers.",
+  "symbol": "[",
+  "color": "light_blue",
+  "weight": "200 g",
+  "volume": "500 ml",
+  "material": [
+   "cotton"
+  ],
+  "category": "clothing",
+  "price": 900,
+  "price_postapoc": 300,
+  "warmth": 2,
+  "material_thickness": 1,
+  "flags": [
+   "POCKETS"
+  ],
+  "storage": "250 ml",
+  "covers": [
+   "legs"
+  ],
+  "coverage": 50,
+  "encumbrance": 2
+ },
+ {
+  "type": "ARMOR",
+  "id": "boots",
+  "name": {
+   "str": "boots",
+   "str_pl": "boots"
+  },
+  "description": "Leather work boots.",
+  "symbol": "[",
+  "color": "brown",
+  "weight": "1500 g",
+  "volume": "3 L",
+  "material": [
+   "leather"
+  ],
+  "category": "clothing",
+  "price": 1800,
+  "price_postapoc": 600,
+  "warmth": 20,
+  "material_thickness": 2,
+  "flags": [],
+  "covers": [
+   "feet"
+  ],
+  "coverage": 95,
+  "encumbrance": 12
+ },
+ {
+  "type": "ARMOR",
+  "id": "boots_combat",
+  "name": {
+   "str": "combat boots",
+   "str_pl": "combat boots"
+  },
+  "description": "Army boots with thick soles.",
+  "symbol": "[",
+  "color": "dark_gray",
+  "weight": "1800 g",
+  "volume": "3 L",
+  "material": [
+   "leather"
+  ],
+  "category": "clothing",
+  "price": 2700,
+  "price_postapoc": 900,
+  "warmth": 20,
+  "material_thickness": 3,
+  "flags": [],
+  "looks_like": "boots",
+  "covers": [
+   "feet"
+  ],
+  "coverage": 95,
+  "encumbrance": 12
+ },
+ {
+  "type": "ARMOR",
+  "id": "sneakers",
+  "name": {
+   "str": "sneakers",
+   "str_pl": "sneakers"
+  },
+  "description": "Comfortable trainers.",
+  "symbol": "[",
+  "color": "white",
+  "weight": "800 g",
+  "volume": "2 L",
+  "material": [
+   "cotton",
+   "rubber"
+  ],
+  "category": "clothing",
+  "price": 900,
+  "price_postapoc": 300,
+  "warmth": 10,
+  "material_thickness": 1,
+  "flags": [],
+  "covers": [
+   "feet"
+  ],
+  "coverage": 95,
+  "encumbrance": 6
+ },
+ {
+  "type": "ARMOR",
+  "id": "socks",
+  "name": {
+   "str": "socks",
+   "str_pl": "socks"
+  },
+  "description": "A pair of socks.",
+  "symbol": "[",
+  "color": "white",
+  "weight": "50 g",
+  "volume": "100 ml",
+  "material": [
+   "cotton"
+  ],
+  "category": "clothing",
+  "price": 150,
+  "price_postapoc": 50,
+  "warmth": 10,
+  "material_thickness": 1,
+  "flags": [
+   "SKINTIGHT"
+  ],
+  "covers": [
+   "feet"
+  ],
+  "coverage": 90,
+  "encumbrance": 0
+ },
+ {
+  "type": "ARMOR",
+  "id": "gloves_work",
+  "name": {
+   "str": "work gloves",
+   "str_pl": "work gloves"
+  },
+  "description": "Thick leather gloves.",
+  "symbol": "[",
+  "color": "brown",
+  "weight": "200 g",
+  "volume": "500 ml",
+  "material": [
+   "leather"
+  ],
+  "category": "clothing",
+  "price": 900,
+  "price_postapoc": 300,
+  "warmth": 10,
+  "material_thickness": 2,
+  "flags": [],
+  "covers": [
+   "hands"
+  ],
+  "coverage": 95,
+  "encumbrance": 8
+ },
+ {
+  "type": "ARMOR",
+  "id": "gloves_light",
+  "name": {
+   "str": "thin gloves",
+   "str_pl": "thin gloves"
+  },
+  "description": "Thin cotton gloves.",
+  "symbol": "[",
+  "color": "white",
+  "weight": "50 g",
+  "volume": "100 ml",
+  "material": [
+   "cotton"
+  ],
+  "category": "clothing",
+  "price": 900,
+  "price_postapoc": 300,
+  "warmth": 5,
+  "material_thickness": 1,
+  "flags": [],
+  "covers": [
+   "hands"
+  ],
+  "coverage": 90,
+  "encumbrance": 2
+ },
+ {
+  "type": "ARMOR",
+  "id": "hat_ball",
+  "name": {
+   "str": "baseball cap"
+  },
+  "description": "A cap with a peak to keep the sun off.",
+  "symbol": "[",
+  "color": "red",
+  "weight": "80 g",
+  "volume": "250 ml",
+  "material": [
+   "cotton"
+  ],
+  "category": "clothing",
+  "price": 180,
+  "price_postapoc": 60,
+  "warmth": 5,
+  "material_thickness": 1,
+  "flags": [],
+  "covers": [
+   "head"
+  ],
+  "coverage": 40,
+  "encumbrance": 0
+ },
+ {
+  "type": "ARMOR",
+  "id": "hat_hard",
+  "name": {
+   "str": "hard hat"
+  },
+  "description": "A plastic safety helmet.",
+  "symbol": "[",
+  "color": "yellow",
+  "weight": "400 g",
+  "volume": "2 L",
+  "material": [
+   "plastic"
+  ],
+  "category": "clothing",
+  "price": 900,
+  "price_postapoc": 300,
+  "warmth": 5,
+  "material_thickness": 3,
+  "flags": [],
+  "covers": [
+   "head"
+  ],
+  "coverage": 70,
+  "encumbrance": 6
+ },
+ {
+  "type": "ARMOR",
+  "id": "helmet_army",
+  "name": {
+   "str": "army helmet"
+  },
+  "description": "A ballistic combat helmet.",
+  "symbol": "[",
+  "color": "green",
+  "weight": "1300 g",
+  "volume": "2500 ml",
+  "material": [
+   "kevlar"
+  ],
+  "category": "clothing",
+  "price": 7500,
+  "price_postapoc": 2500,
+  "warmth": 10,
+  "material_thickness": 5,
+  "flags": [],
+  "covers": [
+   "head"
+  ],
+  "coverage": 85,
+  "encumbrance": 10
+ },
+ {
+  "type": "ARMOR",
+  "id": "knit_scarf",
+  "name": {
+   "str": "knitted scarf"
+  },
+  "description": "A long woollen scarf.",
+  "symbol": "[",
+  "color": "light_red",
+  "weight": "200 g",
+  "volume": "500 ml",
+  "material": [
+   "wool"
+  ],
+  "category": "clothing",
+  "price": 900,
+  "price_postapoc": 300,
+  "warmth": 30,
+  "material_thickness": 1,
+  "flags": [],
+  "covers": [
+   "mouth"
+  ],
+  "coverage": 85,
+  "encumbrance": 3
+ },
+ {
+  "type": "ARMOR",
+  "id": "bandana",
+  "name": {
+   "str": "bandana"
+  },
+  "description": "A cotton square tied over the face.",
+  "symbol": "[",
+  "color": "red",
+  "weight": "40 g",
+  "volume": "100 ml",
+  "material": [
+   "cotton"
+  ],
+  "category": "clothing",
+  "price": 120,
+  "price_postapoc": 40,
+  "warmth": 5,
+  "material_thickness": 1,
+  "flags": [],
+  "covers": [
+   "mouth"
+  ],
+  "coverage": 80,
+  "encumbrance": 0
+ },
+ {
+  "type": "ARMOR",
+  "id": "glasses_eye",
+  "name": {
+   "str": "glasses",
+   "str_pl": "pairs of glasses"
+  },
+  "description": "Prescription glasses for seeing far.",
+  "symbol": "[",
+  "color": "light_cyan",
+  "weight": "30 g",
+  "volume": "50 ml",
+  "material": [
+   "glass",
+   "plastic"
+  ],
+  "category": "clothing",
+  "price": 2400,
+  "price_postapoc": 800,
+  "warmth": 0,
+  "material_thickness": 1,
+  "flags": [
+   "FIX_NEARSIGHT"
+  ],
+  "covers": [
+   "eyes"
+  ],
+  "coverage": 90,
+  "encumbrance": 0
+ },
+ {
+  "type": "ARMOR",
+  "id": "glasses_reading",
+  "name": {
+   "str": "reading glasses",
+   "str_pl": "pairs of reading glasses"
+  },
+  "description": "Glasses for reading and close work.",
+  "symbol": "[",
+  "color": "light_cyan",
+  "weight": "30 g",
+  "volume": "50 ml",
+  "material": [
+   "glass",
+   "plastic"
+  ],
+  "category": "clothing",
+  "price": 1200,
+  "price_postapoc": 400,
+  "warmth": 0,
+  "material_thickness": 1,
+  "flags": [
+   "FIX_FARSIGHT"
+  ],
+  "looks_like": "glasses_eye",
+  "covers": [
+   "eyes"
+  ],
+  "coverage": 90,
+  "encumbrance": 0
+ },
+ {
+  "type": "ARMOR",
+  "id": "goggles_welding",
+  "name": {
+   "str": "welding goggles",
+   "str_pl": "pairs of welding goggles"
+  },
+  "description": "Dark goggles that protect your eyes from welding glare.",
+  "symbol": "[",
+  "color": "dark_gray",
+  "weight": "200 g",
+  "volume": "250 ml",
+  "material": [
+   "glass",
+   "plastic"
+  ],
+  "category": "clothing",
+  "price": 1200,
+  "price_postapoc": 400,
+  "warmth": 0,
+  "material_thickness": 1,
+  "flags": [],
+  "qualities": [
+   [
+    "GLARE",
+    2
+   ]
+  ],
+  "covers": [
+   "eyes"
+  ],
+  "coverage": 95,
+  "encumbrance": 30
+ },
+ {
+  "type": "ARMOR",
+  "id": "backpack",
+  "name": {
+   "str": "backpack"
+  },
+  "description": "A school backpack.",
+  "symbol": "[",
+  "color": "green",
+  "weight": "600 g",
+  "volume": "2 L",
+  "material": [
+   "cotton"
+  ],
+  "category": "clothing",
+  "price": 2100,
+  "price_postapoc": 700,
+  "warmth": 0,
+  "material_thickness": 1,
+  "flags": [
+   "BELTED"
+  ],
+  "storage": "15 L",
+  "max_encumbrance": 15,
+  "covers": [
+   "torso"
+  ],
+  "coverage": 15,
+  "encumbrance": 3
+ },
+ {
+  "type": "ARMOR",
+  "id": "rucksack",
+  "name": {
+   "str": "hiking pack"
+  },
+  "description": "A big framed pack for long trips.",
+  "symbol": "[",
+  "color": "green",
+  "weight": "1500 g",
+  "volume": "4 L",
+  "material": [
+   "cotton"
+  ],
+  "category": "clothing",
+  "price": 4500,
+  "price_postapoc": 1500,
+  "warmth": 0,
+  "material_thickness": 1,
+  "flags": [
+   "BELTED"
+  ],
+  "storage": "30 L",
+  "max_encumbrance": 25,
+  "looks_like": "backpack",
+  "covers": [
+   "torso"
+  ],
+  "coverage": 30,
+  "encumbrance": 6
+ },
+ {
+  "type": "ARMOR",
+  "id": "holster",
+  "name": {
+   "str": "holster"
+  },
+  "description": "A belt holster for a handgun.",
+  "symbol": "[",
+  "color": "brown",
+  "weight": "200 g",
+  "volume": "500 ml",
+  "material": [
+   "leather"
+  ],
+  "category": "clothing",
+  "price": 900,
+  "price_postapoc": 300,
+  "warmth": 0,
+  "material_thickness": 1,
+  "flags": [
+   "WAIST"
+  ],
+  "use_action": {
+   "type": "holster",
+   "max_volume": "750 ml",
+   "max_weight": "1500 g",
+   "draw_cost": 80,
+   "skills": [
+    "pistol"
+   ],
+   "holster_prompt": "Holster a pistol",
+   "holster_msg": "You holster your %s."
+  },
+  "covers": [
+   "leg_either"
+  ],
+  "coverage": 5,
+  "encumbrance": 1
+ },
+ {
+  "type": "ARMOR",
+  "id": "sheath",
+  "name": {
+   "str": "knife sheath"
+  },
+  "description": "A belt sheath for a knife.",
+  "symbol": "[",
+  "color": "brown",
+  "weight": "100 g",
+  "volume": "250 ml",
+  "material": [
+   "leather"
+  ],
+  "category": "clothing",
+  "price": 450,
+  "price_postapoc": 150,
+  "warmth": 0,
+  "material_thickness": 1,
+  "flags": [
+   "WAIST"
+  ],
+  "use_action": {
+   "type": "holster",
+   "max_volume": "500 ml",
+   "draw_cost": 60,
+   "flags": [
+    "SHEATH_KNIFE"
+   ],
+   "holster_prompt": "Sheathe a knife",
+   "holster_msg": "You sheathe your %s."
+  },
+  "covers": [
+   "leg_either"
+  ],
+  "coverage": 5,
+  "encumbrance": 0
+ },
+ {
+  "type": "ARMOR",
+  "id": "armor_lightplate",
+  "name": {
+   "str": "plate armour",
+   "str_pl": "plate armour"
+  },
+  "description": "Steel plates hammered to fit and strapped over torso, arms and legs. Heavy and hot, and very hard to get through.",
+  "symbol": "[",
+  "color": "light_gray",
+  "weight": "11 kg",
+  "volume": "17500 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "clothing",
+  "price": 27000,
+  "price_postapoc": 9000,
+  "warmth": 10,
+  "material_thickness": 4,
+  "flags": [
+   "OUTER",
+   "STURDY"
+  ],
+  "covers": [
+   "torso",
+   "arms",
+   "legs"
+  ],
+  "coverage": 95,
+  "encumbrance": 25
+ },
+ {
+  "type": "ARMOR",
+  "id": "helmet_plate",
+  "name": {
+   "str": "plate helmet"
+  },
+  "description": "A steel helmet that closes over the whole head, with slits to see through.",
+  "symbol": "[",
+  "color": "light_gray",
+  "weight": "2200 g",
+  "volume": "2750 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "clothing",
+  "price": 7500,
+  "price_postapoc": 2500,
+  "warmth": 10,
+  "material_thickness": 5,
+  "flags": [
+   "STURDY"
+  ],
+  "covers": [
+   "head",
+   "eyes",
+   "mouth"
+  ],
+  "coverage": 100,
+  "encumbrance": 35
+ },
+ {
+  "type": "ARMOR",
+  "id": "swat_armor",
+  "name": {
+   "str": "ballistic armour",
+   "str_pl": "ballistic armour"
+  },
+  "description": "A full suit of kevlar armour, torso, arms and legs, made for soldiers. It stops most rounds and nearly any bite.",
+  "symbol": "[",
+  "color": "dark_gray",
+  "weight": "7800 g",
+  "volume": "13 L",
+  "material": [
+   "kevlar"
+  ],
+  "category": "clothing",
+  "price": 36000,
+  "price_postapoc": 12000,
+  "warmth": 15,
+  "material_thickness": 6,
+  "flags": [
+   "OUTER",
+   "STURDY"
+  ],
+  "covers": [
+   "torso",
+   "arms",
+   "legs"
+  ],
+  "coverage": 90,
+  "encumbrance": 18
+ },
+ {
+  "type": "ARMOR",
+  "id": "mask_gas",
+  "name": {
+   "str": "gas mask"
+  },
+  "description": "A rubber mask with a filter over the mouth and a visor over the eyes. Smoke and poison gas don't get through.",
+  "symbol": "[",
+  "color": "dark_gray",
+  "weight": "900 g",
+  "volume": "1 L",
+  "material": [
+   "plastic"
+  ],
+  "category": "clothing",
+  "price": 9000,
+  "price_postapoc": 3000,
+  "warmth": 0,
+  "material_thickness": 2,
+  "flags": [
+   "GAS_PROOF"
+  ],
+  "covers": [
+   "mouth",
+   "eyes"
+  ],
+  "coverage": 100,
+  "encumbrance": 30
+ },
+ {
+  "type": "ARMOR",
+  "id": "armor_larmor",
+  "name": {
+   "str": "leather armour",
+   "str_pl": "leather armour"
+  },
+  "description": "Layers of thick leather sewn into a heavy coat.",
+  "symbol": "[",
+  "color": "brown",
+  "weight": "4 kg",
+  "volume": "6 L",
+  "material": [
+   "leather"
+  ],
+  "category": "clothing",
+  "price": 4500,
+  "price_postapoc": 1500,
+  "warmth": 25,
+  "material_thickness": 5,
+  "flags": [
+   "OUTER"
+  ],
+  "covers": [
+   "torso",
+   "arms"
+  ],
+  "coverage": 90,
+  "encumbrance": 18
+ },
+ {
+  "type": "ARMOR",
+  "id": "power_armor_plating_2",
+  "name": {
+   "str": "power armor",
+   "str_pl": "power armor"
+  },
+  "description": "A full suit of powered alloy plates, helmet aside, from the neck down to the toes. Its motors carry most of its weight; next to nothing gets through it.",
+  "//": "CBN's power armour: an exoskeleton plus plating (light, medium or heavy) running off a UPS. Here, one suit with no power to find: its medium plating's id, protection a little under it.",
+  "symbol": "[",
+  "color": "light_gray",
+  "weight": "18 kg",
+  "volume": "27 L",
+  "material": [
+   "superalloy",
+   "steel"
+  ],
+  "category": "clothing",
+  "price": 210000,
+  "price_postapoc": 70000,
+  "warmth": 25,
+  "material_thickness": 8,
+  "flags": [
+   "OUTER",
+   "STURDY",
+   "WATERPROOF"
+  ],
+  "covers": [
+   "torso",
+   "arms",
+   "hands",
+   "legs",
+   "feet"
+  ],
+  "coverage": 100,
+  "encumbrance": 15
+ },
+ {
+  "type": "ARMOR",
+  "id": "power_armor_helmet_basic",
+  "name": {
+   "str": "power armor helmet"
+  },
+  "description": "The power armor's sealed helmet, with cameras for eyes. It filters the air, too.",
+  "symbol": "[",
+  "color": "light_gray",
+  "weight": "4 kg",
+  "volume": "6 L",
+  "material": [
+   "superalloy",
+   "steel"
+  ],
+  "category": "clothing",
+  "price": 75000,
+  "price_postapoc": 25000,
+  "warmth": 20,
+  "material_thickness": 8,
+  "flags": [
+   "STURDY",
+   "WATERPROOF",
+   "GAS_PROOF"
+  ],
+  "covers": [
+   "head",
+   "eyes",
+   "mouth"
+  ],
+  "coverage": 100,
+  "encumbrance": 15
+ }
+]

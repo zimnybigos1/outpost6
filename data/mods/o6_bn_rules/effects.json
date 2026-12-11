@@ -1,0 +1,15 @@
+[
+  {
+    "type": "effect_type",
+    "id": "bite",
+    "copy-from": "bite",
+    "//": "Outpost 6: CBN's bite, renamed and described for Outpost 6's treatment (left untreated for bite_to_infection_hours, see own/scenario.json, it turns into an infection). The rest is CBN's.",
+    "name": [
+      "Deep bite",
+      "Deep bite"
+    ],
+    "desc": [
+      "A deep bite wound. Disinfect it to prevent infection."
+    ]
+  }
+]

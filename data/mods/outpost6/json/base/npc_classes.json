@@ -1,0 +1,1335 @@
+[
+ {
+  "type": "npc_class",
+  "id": "NC_BANDIT",
+  "name": {
+   "str": "Bandit"
+  },
+  "job_description": "I take what I want.",
+  "skills": [
+   {
+    "skill": "ALL",
+    "level": {
+     "rng": [
+      0,
+      1
+     ]
+    }
+   },
+   {
+    "skill": "gun",
+    "bonus": {
+     "rng": [
+      2,
+      4
+     ]
+    }
+   },
+   {
+    "skill": "pistol",
+    "bonus": {
+     "rng": [
+      1,
+      4
+     ]
+    }
+   },
+   {
+    "skill": "shotgun",
+    "bonus": {
+     "rng": [
+      1,
+      3
+     ]
+    }
+   }
+  ],
+  "bonus_dex": {
+   "rng": [
+    0,
+    2
+   ]
+  }
+ },
+ {
+  "type": "npc_class",
+  "id": "NC_THUG",
+  "name": {
+   "str": "Thug"
+  },
+  "job_description": "Stay out of my way.",
+  "skills": [
+   {
+    "skill": "ALL",
+    "level": {
+     "rng": [
+      0,
+      1
+     ]
+    }
+   },
+   {
+    "skill": "melee",
+    "bonus": {
+     "rng": [
+      2,
+      4
+     ]
+    }
+   },
+   {
+    "skill": "bashing",
+    "bonus": {
+     "rng": [
+      2,
+      4
+     ]
+    }
+   },
+   {
+    "skill": "cutting",
+    "bonus": {
+     "rng": [
+      1,
+      3
+     ]
+    }
+   }
+  ],
+  "bonus_str": {
+   "rng": [
+    1,
+    3
+   ]
+  }
+ },
+ {
+  "type": "npc_class",
+  "id": "NC_SCAVENGER",
+  "name": {
+   "str": "Scavenger"
+  },
+  "job_description": "I go through what's left.",
+  "skills": [
+   {
+    "skill": "ALL",
+    "level": {
+     "rng": [
+      0,
+      1
+     ]
+    }
+   },
+   {
+    "skill": "melee",
+    "bonus": {
+     "rng": [
+      1,
+      2
+     ]
+    }
+   },
+   {
+    "skill": "dodge",
+    "bonus": {
+     "rng": [
+      1,
+      2
+     ]
+    }
+   },
+   {
+    "skill": "pistol",
+    "bonus": {
+     "rng": [
+      0,
+      2
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "type": "npc_class",
+  "id": "NC_HUNTER",
+  "name": {
+   "str": "Hunter"
+  },
+  "job_description": "I hunt.",
+  "skills": [
+   {
+    "skill": "ALL",
+    "level": {
+     "rng": [
+      0,
+      1
+     ]
+    }
+   },
+   {
+    "skill": "rifle",
+    "bonus": {
+     "rng": [
+      2,
+      4
+     ]
+    }
+   },
+   {
+    "skill": "survival",
+    "bonus": {
+     "rng": [
+      2,
+      4
+     ]
+    }
+   },
+   {
+    "skill": "archery",
+    "bonus": {
+     "rng": [
+      1,
+      3
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "type": "npc_class",
+  "id": "NC_DOCTOR",
+  "name": {
+   "str": "Doctor"
+  },
+  "job_description": "I used to work at the hospital.",
+  "skills": [
+   {
+    "skill": "ALL",
+    "level": {
+     "rng": [
+      0,
+      1
+     ]
+    }
+   },
+   {
+    "skill": "firstaid",
+    "bonus": {
+     "rng": [
+      3,
+      5
+     ]
+    }
+   },
+   {
+    "skill": "pistol",
+    "bonus": {
+     "rng": [
+      0,
+      1
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "type": "npc_class",
+  "id": "NC_FARMER",
+  "name": {
+   "str": "Farmer"
+  },
+  "job_description": "I grow things.",
+  "skills": [
+   {
+    "skill": "ALL",
+    "level": {
+     "rng": [
+      0,
+      1
+     ]
+    }
+   },
+   {
+    "skill": "survival",
+    "bonus": {
+     "rng": [
+      2,
+      3
+     ]
+    }
+   },
+   {
+    "skill": "cooking",
+    "bonus": {
+     "rng": [
+      1,
+      3
+     ]
+    }
+   },
+   {
+    "skill": "shotgun",
+    "bonus": {
+     "rng": [
+      0,
+      2
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "type": "npc_class",
+  "id": "NC_SOLDIER",
+  "name": {
+   "str": "Soldier"
+  },
+  "job_description": "I was in the army.",
+  "skills": [
+   {
+    "skill": "ALL",
+    "level": {
+     "rng": [
+      0,
+      1
+     ]
+    }
+   },
+   {
+    "skill": "gun",
+    "bonus": {
+     "rng": [
+      2,
+      4
+     ]
+    }
+   },
+   {
+    "skill": "rifle",
+    "bonus": {
+     "rng": [
+      2,
+      4
+     ]
+    }
+   },
+   {
+    "skill": "pistol",
+    "bonus": {
+     "rng": [
+      1,
+      3
+     ]
+    }
+   },
+   {
+    "skill": "dodge",
+    "bonus": {
+     "rng": [
+      1,
+      2
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "type": "npc_class",
+  "id": "NC_COWBOY",
+  "name": {
+   "str": "Drifter"
+  },
+  "job_description": "I keep moving.",
+  "skills": [
+   {
+    "skill": "ALL",
+    "level": {
+     "rng": [
+      0,
+      1
+     ]
+    }
+   },
+   {
+    "skill": "pistol",
+    "bonus": {
+     "rng": [
+      1,
+      3
+     ]
+    }
+   },
+   {
+    "skill": "shotgun",
+    "bonus": {
+     "rng": [
+      1,
+      3
+     ]
+    }
+   },
+   {
+    "skill": "survival",
+    "bonus": {
+     "rng": [
+      1,
+      2
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_BANDIT_pistol",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "glock_19",
+    "prob": 200
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_BANDIT_shotgun",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "shotgun_s",
+    "prob": 100
+   },
+   {
+    "item": "shotgun_d",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_BANDIT_pants_male",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "jeans",
+    "prob": 100
+   },
+   {
+    "item": "pants_cargo",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_BANDIT_pants_female",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "jeans",
+    "prob": 100
+   },
+   {
+    "item": "pants_cargo",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_BANDIT_shirt_male",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "tshirt",
+    "prob": 100
+   },
+   {
+    "item": "hoodie",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_BANDIT_shirt_female",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "tshirt",
+    "prob": 100
+   },
+   {
+    "item": "hoodie",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_BANDIT_coat",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "jacket_leather",
+    "prob": 100
+   },
+   {
+    "item": "jacket_light",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_BANDIT_shoes_male",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "boots",
+    "prob": 100
+   },
+   {
+    "item": "sneakers",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_BANDIT_shoes_female",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "boots",
+    "prob": 100
+   },
+   {
+    "item": "sneakers",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_BANDIT_masks",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "bandana",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_BANDIT_extra",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "group": "NC_BANDIT_misc",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_THUG_bashing",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "bat",
+    "prob": 100
+   },
+   {
+    "item": "nailbat",
+    "prob": 100
+   },
+   {
+    "item": "pipe",
+    "prob": 100
+   },
+   {
+    "item": "hammer_sledge",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_THUG_cutting",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "machete",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_THUG_pants_male",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "jeans",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_THUG_pants_female",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "jeans",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_THUG_shirt_male",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "tshirt",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_THUG_shirt_female",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "tshirt",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_THUG_coat",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "jacket_leather",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_THUG_shoes_male",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "boots",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_THUG_shoes_female",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "boots",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_THUG_extra",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "group": "NC_BANDIT_misc",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_SCAVENGER_bashing",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "crowbar",
+    "prob": 100
+   },
+   {
+    "item": "pipe",
+    "prob": 100
+   },
+   {
+    "item": "bat",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_SCAVENGER_pistol",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "glock_19",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_SCAVENGER_pants_male",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "pants_cargo",
+    "prob": 100
+   },
+   {
+    "item": "jeans",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_SCAVENGER_pants_female",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "pants_cargo",
+    "prob": 100
+   },
+   {
+    "item": "jeans",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_SCAVENGER_shirt_male",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "hoodie",
+    "prob": 100
+   },
+   {
+    "item": "tshirt",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_SCAVENGER_shirt_female",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "hoodie",
+    "prob": 100
+   },
+   {
+    "item": "tshirt",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_SCAVENGER_shoes_male",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "sneakers",
+    "prob": 100
+   },
+   {
+    "item": "boots",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_SCAVENGER_shoes_female",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "sneakers",
+    "prob": 100
+   },
+   {
+    "item": "boots",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_SCAVENGER_extra",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "group": "snacks",
+    "prob": 100
+   },
+   {
+    "group": "trash",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_HUNTER_rifle",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "ar15",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_HUNTER_cutting",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "knife_hunting",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_HUNTER_pants_male",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "pants_cargo",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_HUNTER_pants_female",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "pants_cargo",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_HUNTER_shirt_male",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "longshirt",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_HUNTER_shirt_female",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "longshirt",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_HUNTER_coat",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "jacket_light",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_HUNTER_shoes_male",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "boots",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_HUNTER_shoes_female",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "boots",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_HUNTER_extra",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "group": "forest",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_DOCTOR_pistol",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "glock_19",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_DOCTOR_pants_male",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "pants",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_DOCTOR_pants_female",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "pants",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_DOCTOR_shirt_male",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "longshirt",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_DOCTOR_shirt_female",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "longshirt",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_DOCTOR_coat",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "coat_lab",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_DOCTOR_shoes_male",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "sneakers",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_DOCTOR_shoes_female",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "sneakers",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_DOCTOR_extra",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "group": "medicine",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_FARMER_shotgun",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "shotgun_s",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_FARMER_pants_male",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "jeans",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_FARMER_pants_female",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "jeans",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_FARMER_shirt_male",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "longshirt",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_FARMER_shirt_female",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "longshirt",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_FARMER_shoes_male",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "boots",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_FARMER_shoes_female",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "boots",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_FARMER_extra",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "group": "seeds",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_SOLDIER_rifle",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "ar15",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_SOLDIER_pistol",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "glock_19",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_SOLDIER_pants_male",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "pants_army",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_SOLDIER_pants_female",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "pants_army",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_SOLDIER_shirt_male",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "tshirt",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_SOLDIER_shirt_female",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "tshirt",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_SOLDIER_coat",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "army_top",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_SOLDIER_shoes_male",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "boots_combat",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_SOLDIER_shoes_female",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "boots_combat",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_SOLDIER_hat",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "helmet_army",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_SOLDIER_extra",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "mre_beef_box",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_COWBOY_shotgun",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "shotgun_d",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_COWBOY_pistol",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "glock_19",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_COWBOY_pants_male",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "jeans",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_COWBOY_pants_female",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "jeans",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_COWBOY_shirt_male",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "longshirt",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_COWBOY_shirt_female",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "longshirt",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_COWBOY_coat",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "jacket_leather",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_COWBOY_shoes_male",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "boots",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_COWBOY_shoes_female",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "boots",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_COWBOY_hat",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "hat_ball",
+    "prob": 100
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_COWBOY_extra",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "jerky",
+    "prob": 100
+   },
+   {
+    "item": "whiskey",
+    "prob": 100
+   }
+  ]
+ }
+]

@@ -1,0 +1,16 @@
+[
+ {
+  "type": "MOD_INFO",
+  "id": "example_mod",
+  "name": "Example mod",
+  "authors": [
+   "Outpost 6"
+  ],
+  "description": "Example content for modders: something from every category, each showing a few properties. Not balanced or meant for play.",
+  "category": "content",
+  "dependencies": [
+   "outpost6"
+  ],
+  "//": "A mod is a folder in mods/ with a modinfo.json and any number of JSON files (in any subfolders). See README.md here and docs/CONTENT.md."
+ }
+]

@@ -1,0 +1,46 @@
+name: Bug report
+description: Something in Outpost 6 doesn't work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! The quickest way to fill this in: in the game, open
+        **Settings > Game > Bug report > Copy report** and paste it into "Game and system" below.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start a new game with ...
+        2. ...
+  - type: textarea
+    id: report
+    attributes:
+      label: Game and system
+      description: Paste the report from Settings > Game > Bug report > Copy report.
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Log, save or screenshot
+      description: |
+        Drag files here. The full log of each run is in the logs folder (Settings > Game > Open logs folder).
+        A save that shows the bug helps a lot: saves are in the "saves" folder next to the "logs" folder.
+  - type: dropdown
+    id: often
+    attributes:
+      label: How often does it happen?
+      options:
+        - Every time
+        - Sometimes
+        - Once

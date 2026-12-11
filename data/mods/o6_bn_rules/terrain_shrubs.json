@@ -1,0 +1,245 @@
+[
+  {
+    "type": "terrain",
+    "id": "t_shrub",
+    "copy-from": "t_shrub",
+    "move_cost": 0,
+    "extend": {
+      "flags": [
+        "RAMMABLE"
+      ]
+    },
+    "//": "Outpost 6: bushes can't be walked through (people go round, or harvest from beside them) but a vehicle drives them flat. In CBN they're slow to walk through."
+  },
+  {
+    "type": "terrain",
+    "id": "t_shrub_peanut",
+    "copy-from": "t_shrub_peanut",
+    "move_cost": 0,
+    "extend": {
+      "flags": [
+        "RAMMABLE"
+      ]
+    }
+  },
+  {
+    "type": "terrain",
+    "id": "t_shrub_peanut_harvested",
+    "copy-from": "t_shrub_peanut_harvested",
+    "move_cost": 0,
+    "extend": {
+      "flags": [
+        "RAMMABLE"
+      ]
+    }
+  },
+  {
+    "type": "terrain",
+    "id": "t_shrub_blueberry",
+    "copy-from": "t_shrub_blueberry",
+    "move_cost": 0,
+    "extend": {
+      "flags": [
+        "RAMMABLE"
+      ]
+    }
+  },
+  {
+    "type": "terrain",
+    "id": "t_shrub_blueberry_harvested",
+    "copy-from": "t_shrub_blueberry_harvested",
+    "move_cost": 0,
+    "extend": {
+      "flags": [
+        "RAMMABLE"
+      ]
+    }
+  },
+  {
+    "type": "terrain",
+    "id": "t_shrub_strawberry",
+    "copy-from": "t_shrub_strawberry",
+    "move_cost": 0,
+    "extend": {
+      "flags": [
+        "RAMMABLE"
+      ]
+    }
+  },
+  {
+    "type": "terrain",
+    "id": "t_shrub_strawberry_harvested",
+    "copy-from": "t_shrub_strawberry_harvested",
+    "move_cost": 0,
+    "extend": {
+      "flags": [
+        "RAMMABLE"
+      ]
+    }
+  },
+  {
+    "type": "terrain",
+    "id": "t_shrub_blackberry",
+    "copy-from": "t_shrub_blackberry",
+    "move_cost": 0,
+    "extend": {
+      "flags": [
+        "RAMMABLE"
+      ]
+    }
+  },
+  {
+    "type": "terrain",
+    "id": "t_shrub_blackberry_harvested",
+    "copy-from": "t_shrub_blackberry_harvested",
+    "move_cost": 0,
+    "extend": {
+      "flags": [
+        "RAMMABLE"
+      ]
+    }
+  },
+  {
+    "type": "terrain",
+    "id": "t_shrub_huckleberry",
+    "copy-from": "t_shrub_huckleberry",
+    "move_cost": 0,
+    "extend": {
+      "flags": [
+        "RAMMABLE"
+      ]
+    }
+  },
+  {
+    "type": "terrain",
+    "id": "t_shrub_huckleberry_harvested",
+    "copy-from": "t_shrub_huckleberry_harvested",
+    "move_cost": 0,
+    "extend": {
+      "flags": [
+        "RAMMABLE"
+      ]
+    }
+  },
+  {
+    "type": "terrain",
+    "id": "t_shrub_raspberry",
+    "copy-from": "t_shrub_raspberry",
+    "move_cost": 0,
+    "extend": {
+      "flags": [
+        "RAMMABLE"
+      ]
+    }
+  },
+  {
+    "type": "terrain",
+    "id": "t_shrub_raspberry_harvested",
+    "copy-from": "t_shrub_raspberry_harvested",
+    "move_cost": 0,
+    "extend": {
+      "flags": [
+        "RAMMABLE"
+      ]
+    }
+  },
+  {
+    "type": "terrain",
+    "id": "t_shrub_grape",
+    "copy-from": "t_shrub_grape",
+    "move_cost": 0,
+    "extend": {
+      "flags": [
+        "RAMMABLE"
+      ]
+    }
+  },
+  {
+    "type": "terrain",
+    "id": "t_shrub_grape_harvested",
+    "copy-from": "t_shrub_grape_harvested",
+    "move_cost": 0,
+    "extend": {
+      "flags": [
+        "RAMMABLE"
+      ]
+    }
+  },
+  {
+    "type": "terrain",
+    "id": "t_shrub_rose",
+    "copy-from": "t_shrub_rose",
+    "move_cost": 0,
+    "extend": {
+      "flags": [
+        "RAMMABLE"
+      ]
+    }
+  },
+  {
+    "type": "terrain",
+    "id": "t_shrub_rose_harvested",
+    "copy-from": "t_shrub_rose_harvested",
+    "move_cost": 0,
+    "extend": {
+      "flags": [
+        "RAMMABLE"
+      ]
+    }
+  },
+  {
+    "type": "terrain",
+    "id": "t_shrub_hydrangea",
+    "copy-from": "t_shrub_hydrangea",
+    "move_cost": 0,
+    "extend": {
+      "flags": [
+        "RAMMABLE"
+      ]
+    }
+  },
+  {
+    "type": "terrain",
+    "id": "t_shrub_hydrangea_harvested",
+    "copy-from": "t_shrub_hydrangea_harvested",
+    "move_cost": 0,
+    "extend": {
+      "flags": [
+        "RAMMABLE"
+      ]
+    }
+  },
+  {
+    "type": "terrain",
+    "id": "t_shrub_lilac",
+    "copy-from": "t_shrub_lilac",
+    "move_cost": 0,
+    "extend": {
+      "flags": [
+        "RAMMABLE"
+      ]
+    }
+  },
+  {
+    "type": "terrain",
+    "id": "t_shrub_lilac_harvested",
+    "copy-from": "t_shrub_lilac_harvested",
+    "move_cost": 0,
+    "extend": {
+      "flags": [
+        "RAMMABLE"
+      ]
+    }
+  },
+  {
+    "type": "terrain",
+    "id": "t_shrub_fungal",
+    "copy-from": "t_shrub_fungal",
+    "move_cost": 0,
+    "extend": {
+      "flags": [
+        "RAMMABLE"
+      ]
+    }
+  }
+]

@@ -1,0 +1,1107 @@
+[
+ {
+  "type": "GENERIC",
+  "id": "2x4",
+  "name": {
+   "str": "plank"
+  },
+  "description": "A length of sawn timber, good for building.",
+  "symbol": "/",
+  "color": "brown",
+  "weight": "2 kg",
+  "volume": "4 L",
+  "material": [
+   "wood"
+  ],
+  "category": "spare_parts",
+  "price": 180,
+  "price_postapoc": 60,
+  "bashing": 8,
+  "to_hit": 1,
+  "flags": [
+   "FIREWOOD"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "log",
+  "name": {
+   "str": "log"
+  },
+  "description": "A section of tree trunk. Heavy. Burns for hours, or cut it into planks.",
+  "symbol": "/",
+  "color": "brown",
+  "weight": "28 kg",
+  "volume": "48 L",
+  "material": [
+   "wood"
+  ],
+  "category": "spare_parts",
+  "price": 120,
+  "price_postapoc": 40,
+  "bashing": 10,
+  "to_hit": -8,
+  "flags": [
+   "FIREWOOD"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "stick",
+  "name": {
+   "str": "stick"
+  },
+  "description": "A dry, straight branch: a handle, a haft, a pole, or firewood.",
+  "symbol": "/",
+  "color": "brown",
+  "weight": "900 g",
+  "volume": "1500 ml",
+  "material": [
+   "wood"
+  ],
+  "category": "spare_parts",
+  "price": 6,
+  "price_postapoc": 2,
+  "bashing": 5,
+  "to_hit": 1,
+  "flags": [
+   "FIREWOOD"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "splinter",
+  "name": {
+   "str": "splintered wood",
+   "str_pl": "splintered wood"
+  },
+  "description": "Broken bits of wood, good for kindling.",
+  "symbol": "/",
+  "color": "yellow",
+  "weight": "300 g",
+  "volume": "500 ml",
+  "material": [
+   "wood"
+  ],
+  "category": "spare_parts",
+  "price": 3,
+  "price_postapoc": 1,
+  "flags": [
+   "FIREWOOD"
+  ]
+ },
+ {
+  "type": "AMMO",
+  "id": "nail",
+  "name": {
+   "str": "nail"
+  },
+  "description": "A steel nail.",
+  "symbol": "=",
+  "color": "light_gray",
+  "weight": "4 g",
+  "volume": "5 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "spare_parts",
+  "price": 900,
+  "price_postapoc": 300,
+  "ammo_type": "nail",
+  "count": 50,
+  "stack_size": 100
+ },
+ {
+  "type": "AMMO",
+  "id": "rock",
+  "name": {
+   "str": "rock"
+  },
+  "description": "A fist-sized stone. Throw it, or knock things with it.",
+  "symbol": "*",
+  "color": "light_gray",
+  "weight": "600 g",
+  "volume": "250 ml",
+  "material": [
+   "stone"
+  ],
+  "category": "spare_parts",
+  "price": 3,
+  "price_postapoc": 1,
+  "ammo_type": "rock",
+  "count": 1,
+  "stack_size": 1,
+  "bashing": 6,
+  "qualities": [
+   [
+    "HAMMER",
+    1
+   ]
+  ],
+  "damage": {
+   "damage_type": "bash",
+   "amount": 6
+  },
+  "range": 8
+ },
+ {
+  "type": "GENERIC",
+  "id": "sharp_rock",
+  "name": {
+   "str": "sharp rock"
+  },
+  "description": "A stone chipped to a rough edge. Cuts, badly.",
+  "symbol": "*",
+  "color": "light_gray",
+  "weight": "450 g",
+  "volume": "250 ml",
+  "material": [
+   "stone"
+  ],
+  "category": "spare_parts",
+  "price": 60,
+  "price_postapoc": 20,
+  "bashing": 4,
+  "cutting": 4,
+  "qualities": [
+   [
+    "CUT",
+    1
+   ],
+   [
+    "HAMMER",
+    1
+   ],
+   [
+    "BUTCHER",
+    8
+   ]
+  ]
+ },
+ {
+  "type": "AMMO",
+  "id": "pebble",
+  "name": {
+   "str": "pebble"
+  },
+  "description": "A smooth little stone. Sling ammunition.",
+  "symbol": "*",
+  "color": "light_gray",
+  "weight": "30 g",
+  "volume": "10 ml",
+  "material": [
+   "stone"
+  ],
+  "category": "spare_parts",
+  "price": 60,
+  "price_postapoc": 20,
+  "ammo_type": "pebble",
+  "count": 1,
+  "stack_size": 40,
+  "damage": {
+   "damage_type": "bash",
+   "amount": 3
+  }
+ },
+ {
+  "type": "GENERIC",
+  "id": "scrap",
+  "name": {
+   "str": "scrap metal",
+   "str_pl": "scrap metal"
+  },
+  "description": "Bent and broken bits of metal.",
+  "symbol": ",",
+  "color": "light_gray",
+  "weight": "250 g",
+  "volume": "100 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "spare_parts",
+  "price": 30,
+  "price_postapoc": 10
+ },
+ {
+  "type": "GENERIC",
+  "id": "steel_chunk",
+  "name": {
+   "str": "chunk of steel",
+   "str_pl": "chunks of steel"
+  },
+  "description": "A lump of steel.",
+  "symbol": ",",
+  "color": "light_gray",
+  "weight": "1 kg",
+  "volume": "250 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "spare_parts",
+  "price": 240,
+  "price_postapoc": 80,
+  "bashing": 6
+ },
+ {
+  "type": "GENERIC",
+  "id": "sheet_metal_small",
+  "name": {
+   "str": "small metal sheet"
+  },
+  "description": "A small square of sheet steel.",
+  "symbol": "]",
+  "color": "light_gray",
+  "weight": "1 kg",
+  "volume": "250 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "spare_parts",
+  "price": 180,
+  "price_postapoc": 60
+ },
+ {
+  "type": "GENERIC",
+  "id": "sheet_metal",
+  "name": {
+   "str": "metal sheet"
+  },
+  "description": "A large sheet of steel.",
+  "symbol": "]",
+  "color": "light_gray",
+  "weight": "10 kg",
+  "volume": "2500 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "spare_parts",
+  "price": 900,
+  "price_postapoc": 300
+ },
+ {
+  "type": "GENERIC",
+  "id": "pipe",
+  "name": {
+   "str": "pipe"
+  },
+  "description": "A steel pipe as long as your arm. It hits hard.",
+  "symbol": "/",
+  "color": "dark_gray",
+  "weight": "1500 g",
+  "volume": "750 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "weapons",
+  "price": 450,
+  "price_postapoc": 150,
+  "bashing": 10,
+  "to_hit": 1
+ },
+ {
+  "type": "GENERIC",
+  "id": "wire",
+  "name": {
+   "str": "piece of wire",
+   "str_pl": "pieces of wire"
+  },
+  "description": "A length of thin steel wire.",
+  "symbol": ",",
+  "color": "light_gray",
+  "weight": "20 g",
+  "volume": "10 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "spare_parts",
+  "price": 30,
+  "price_postapoc": 10
+ },
+ {
+  "type": "GENERIC",
+  "id": "cable",
+  "name": {
+   "str": "copper cable"
+  },
+  "description": "Insulated copper cable.",
+  "symbol": ",",
+  "color": "yellow",
+  "weight": "50 g",
+  "volume": "50 ml",
+  "material": [
+   "copper",
+   "plastic"
+  ],
+  "category": "electronics",
+  "price": 120,
+  "price_postapoc": 40
+ },
+ {
+  "type": "GENERIC",
+  "id": "rag",
+  "name": {
+   "str": "rag"
+  },
+  "description": "A scrap of cloth.",
+  "symbol": ",",
+  "color": "white",
+  "weight": "80 g",
+  "volume": "250 ml",
+  "material": [
+   "cotton"
+  ],
+  "category": "spare_parts",
+  "price": 30,
+  "price_postapoc": 10,
+  "flags": [
+   "FIREWOOD"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "leather",
+  "name": {
+   "str": "piece of leather",
+   "str_pl": "pieces of leather"
+  },
+  "description": "A scrap of leather.",
+  "symbol": ",",
+  "color": "brown",
+  "weight": "120 g",
+  "volume": "250 ml",
+  "material": [
+   "leather"
+  ],
+  "category": "spare_parts",
+  "price": 180,
+  "price_postapoc": 60
+ },
+ {
+  "type": "GENERIC",
+  "id": "plastic_chunk",
+  "name": {
+   "str": "chunk of plastic",
+   "str_pl": "chunks of plastic"
+  },
+  "description": "Broken plastic.",
+  "symbol": ",",
+  "color": "white",
+  "weight": "60 g",
+  "volume": "100 ml",
+  "material": [
+   "plastic"
+  ],
+  "category": "spare_parts",
+  "price": 6,
+  "price_postapoc": 2
+ },
+ {
+  "type": "AMMO",
+  "id": "glass_shard",
+  "name": {
+   "str": "glass shard"
+  },
+  "description": "A jagged piece of glass.",
+  "symbol": "*",
+  "color": "light_cyan",
+  "weight": "20 g",
+  "volume": "10 ml",
+  "material": [
+   "glass"
+  ],
+  "category": "spare_parts",
+  "price": 0,
+  "price_postapoc": 0,
+  "ammo_type": "glass_shard",
+  "count": 1,
+  "stack_size": 1,
+  "cutting": 3
+ },
+ {
+  "type": "GENERIC",
+  "id": "ceramic_shard",
+  "name": {
+   "str": "ceramic shard"
+  },
+  "description": "A broken piece of porcelain.",
+  "symbol": "*",
+  "color": "white",
+  "weight": "20 g",
+  "volume": "10 ml",
+  "material": [
+   "ceramic"
+  ],
+  "category": "spare_parts",
+  "price": 60,
+  "price_postapoc": 20
+ },
+ {
+  "type": "GENERIC",
+  "id": "bone",
+  "name": {
+   "str": "bone"
+  },
+  "description": "A bone, picked clean.",
+  "symbol": ",",
+  "color": "white",
+  "weight": "200 g",
+  "volume": "250 ml",
+  "material": [
+   "bone"
+  ],
+  "category": "spare_parts",
+  "price": 60,
+  "price_postapoc": 20,
+  "bashing": 3
+ },
+ {
+  "type": "GENERIC",
+  "id": "plant_fibre",
+  "name": {
+   "str": "plant fibre",
+   "str_pl": "plant fibre"
+  },
+  "description": "Stringy fibres pulled from stems and bark.",
+  "symbol": ",",
+  "color": "green",
+  "weight": "20 g",
+  "volume": "50 ml",
+  "material": [
+   "dry_plant"
+  ],
+  "category": "spare_parts",
+  "price": 60,
+  "price_postapoc": 20,
+  "flags": [
+   "FIREWOOD"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "straw_pile",
+  "name": {
+   "str": "pile of straw",
+   "str_pl": "piles of straw"
+  },
+  "description": "A bundle of dry stalks. Makes decent bedding or kindling.",
+  "symbol": ",",
+  "color": "yellow",
+  "weight": "100 g",
+  "volume": "1 L",
+  "material": [
+   "dry_plant"
+  ],
+  "category": "spare_parts",
+  "price": 60,
+  "price_postapoc": 20,
+  "flags": [
+   "FIREWOOD"
+  ]
+ },
+ {
+  "type": "AMMO",
+  "id": "charcoal",
+  "name": {
+   "str": "charcoal",
+   "str_pl": "charcoal"
+  },
+  "description": "Black lumps of half-burnt wood. Burns hot and clean.",
+  "symbol": "=",
+  "color": "dark_gray",
+  "weight": "20 g",
+  "volume": "50 ml",
+  "material": [
+   "wood"
+  ],
+  "category": "fuel",
+  "price": 1200,
+  "price_postapoc": 400,
+  "ammo_type": "charcoal",
+  "count": 10,
+  "stack_size": 10,
+  "flags": [
+   "FIREWOOD"
+  ]
+ },
+ {
+  "type": "AMMO",
+  "id": "coal_lump",
+  "name": {
+   "str": "lump of coal",
+   "str_pl": "lumps of coal"
+  },
+  "description": "A lump of coal.",
+  "symbol": "*",
+  "color": "dark_gray",
+  "weight": "100 g",
+  "volume": "100 ml",
+  "material": [
+   "stone"
+  ],
+  "category": "fuel",
+  "price": 1200,
+  "price_postapoc": 400,
+  "ammo_type": "coal",
+  "count": 1,
+  "stack_size": 1,
+  "flags": [
+   "FIREWOOD"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "paper",
+  "name": {
+   "str": "sheet of paper",
+   "str_pl": "sheets of paper"
+  },
+  "description": "A blank sheet of paper.",
+  "symbol": "=",
+  "color": "white",
+  "weight": "5 g",
+  "volume": "10 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "spare_parts",
+  "price": 3,
+  "price_postapoc": 1,
+  "flags": [
+   "FIREWOOD"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "cardboard",
+  "name": {
+   "str": "piece of cardboard",
+   "str_pl": "pieces of cardboard"
+  },
+  "description": "Flattened cardboard.",
+  "symbol": "=",
+  "color": "brown",
+  "weight": "50 g",
+  "volume": "250 ml",
+  "material": [
+   "cardboard"
+  ],
+  "category": "spare_parts",
+  "price": 6,
+  "price_postapoc": 2,
+  "flags": [
+   "FIREWOOD"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "rope_30",
+  "name": {
+   "str": "rope"
+  },
+  "description": "Ten metres of strong rope, store-bought or braided from fibre and rags.",
+  "symbol": "~",
+  "color": "yellow",
+  "weight": "800 g",
+  "volume": "1 L",
+  "material": [
+   "cotton"
+  ],
+  "category": "spare_parts",
+  "price": 1200,
+  "price_postapoc": 400
+ },
+ {
+  "type": "GENERIC",
+  "id": "vine_30",
+  "name": {
+   "str": "vine rope"
+  },
+  "description": "A long vine, tough enough to tie things with.",
+  "symbol": "~",
+  "color": "green",
+  "weight": "800 g",
+  "volume": "1250 ml",
+  "material": [
+   "veggy"
+  ],
+  "category": "spare_parts",
+  "price": 60,
+  "price_postapoc": 20
+ },
+ {
+  "type": "GENERIC",
+  "id": "chain",
+  "name": {
+   "str": "chain"
+  },
+  "description": "A heavy steel chain.",
+  "symbol": "~",
+  "color": "dark_gray",
+  "weight": "3 kg",
+  "volume": "750 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "spare_parts",
+  "price": 900,
+  "price_postapoc": 300,
+  "bashing": 8
+ },
+ {
+  "type": "GENERIC",
+  "id": "chain_link",
+  "name": {
+   "str": "chain link"
+  },
+  "description": "A single steel link.",
+  "symbol": ",",
+  "color": "dark_gray",
+  "weight": "30 g",
+  "volume": "10 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "spare_parts",
+  "price": 60,
+  "price_postapoc": 20
+ },
+ {
+  "type": "GENERIC",
+  "id": "duct_tape",
+  "name": {
+   "str": "roll of tape",
+   "str_pl": "rolls of tape"
+  },
+  "description": "Strong cloth tape. Fixes nearly anything for a while.",
+  "symbol": ",",
+  "color": "light_gray",
+  "weight": "200 g",
+  "volume": "250 ml",
+  "material": [
+   "plastic"
+  ],
+  "category": "spare_parts",
+  "price": 1200,
+  "price_postapoc": 400
+ },
+ {
+  "type": "GENERIC",
+  "id": "hinge",
+  "name": {
+   "str": "hinge"
+  },
+  "description": "A metal door hinge.",
+  "symbol": ",",
+  "color": "light_gray",
+  "weight": "200 g",
+  "volume": "50 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "spare_parts",
+  "price": 180,
+  "price_postapoc": 60
+ },
+ {
+  "type": "GENERIC",
+  "id": "wood_panel",
+  "name": {
+   "str": "wooden panel"
+  },
+  "description": "A big flat sheet of plywood.",
+  "symbol": "]",
+  "color": "brown",
+  "weight": "10 kg",
+  "volume": "10 L",
+  "material": [
+   "wood"
+  ],
+  "category": "spare_parts",
+  "price": 600,
+  "price_postapoc": 200,
+  "flags": [
+   "FIREWOOD"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "sandbag",
+  "name": {
+   "str": "sandbag"
+  },
+  "description": "A canvas bag filled with sand.",
+  "symbol": ")",
+  "color": "brown",
+  "weight": "25 kg",
+  "volume": "15 L",
+  "material": [
+   "cotton"
+  ],
+  "category": "spare_parts",
+  "price": 150,
+  "price_postapoc": 50,
+  "looks_like": "bag_canvas"
+ },
+ {
+  "type": "GENERIC",
+  "id": "bag_canvas",
+  "name": {
+   "str": "canvas bag"
+  },
+  "description": "An empty canvas sack.",
+  "symbol": ")",
+  "color": "brown",
+  "weight": "300 g",
+  "volume": "500 ml",
+  "material": [
+   "cotton"
+  ],
+  "category": "spare_parts",
+  "price": 60,
+  "price_postapoc": 20
+ },
+ {
+  "type": "GENERIC",
+  "id": "material_sand",
+  "name": {
+   "str": "handful of sand",
+   "str_pl": "handfuls of sand"
+  },
+  "description": "Sand.",
+  "symbol": "=",
+  "color": "yellow",
+  "weight": "1 kg",
+  "volume": "500 ml",
+  "material": [
+   "stone"
+  ],
+  "category": "spare_parts",
+  "price": 60,
+  "price_postapoc": 20
+ },
+ {
+  "type": "GENERIC",
+  "id": "clay_lump",
+  "name": {
+   "str": "lump of clay",
+   "str_pl": "lumps of clay"
+  },
+  "description": "Wet clay, ready to shape.",
+  "symbol": "*",
+  "color": "light_red",
+  "weight": "500 g",
+  "volume": "250 ml",
+  "material": [
+   "stone"
+  ],
+  "category": "spare_parts",
+  "price": 60,
+  "price_postapoc": 20
+ },
+ {
+  "type": "GENERIC",
+  "id": "spring",
+  "name": {
+   "str": "spring"
+  },
+  "description": "A coiled steel spring.",
+  "symbol": ",",
+  "color": "light_gray",
+  "weight": "100 g",
+  "volume": "50 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "spare_parts",
+  "price": 180,
+  "price_postapoc": 60
+ },
+ {
+  "type": "GENERIC",
+  "id": "pinecone",
+  "name": {
+   "str": "pine cone"
+  },
+  "description": "A dry pine cone. Good kindling.",
+  "symbol": ",",
+  "color": "brown",
+  "weight": "30 g",
+  "volume": "100 ml",
+  "material": [
+   "wood"
+  ],
+  "category": "spare_parts",
+  "price": 60,
+  "price_postapoc": 20,
+  "flags": [
+   "FIREWOOD"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "birchbark",
+  "name": {
+   "str": "strip of bark",
+   "str_pl": "strips of bark"
+  },
+  "description": "Papery bark that catches fire easily.",
+  "symbol": ",",
+  "color": "white",
+  "weight": "20 g",
+  "volume": "50 ml",
+  "material": [
+   "wood"
+  ],
+  "category": "spare_parts",
+  "price": 60,
+  "price_postapoc": 20,
+  "flags": [
+   "FIREWOOD"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "withered",
+  "name": {
+   "str": "withered plant"
+  },
+  "description": "A dead, dry plant.",
+  "symbol": ",",
+  "color": "brown",
+  "weight": "50 g",
+  "volume": "250 ml",
+  "material": [
+   "dry_plant"
+  ],
+  "category": "spare_parts",
+  "price": 60,
+  "price_postapoc": 20,
+  "flags": [
+   "FIREWOOD"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "cattail_stalk",
+  "name": {
+   "str": "reed stalk"
+  },
+  "description": "A long stalk from the marsh.",
+  "symbol": ",",
+  "color": "green",
+  "weight": "80 g",
+  "volume": "500 ml",
+  "material": [
+   "dry_plant"
+  ],
+  "category": "spare_parts",
+  "price": 60,
+  "price_postapoc": 20,
+  "flags": [
+   "FIREWOOD"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "brick",
+  "name": {
+   "str": "brick"
+  },
+  "description": "A fired clay brick.",
+  "symbol": "]",
+  "color": "red",
+  "weight": "2 kg",
+  "volume": "1 L",
+  "material": [
+   "stone"
+  ],
+  "category": "spare_parts",
+  "price": 60,
+  "price_postapoc": 20,
+  "bashing": 6
+ },
+ {
+  "type": "GENERIC",
+  "id": "e_scrap",
+  "name": {
+   "str": "electronic scrap",
+   "str_pl": "electronic scrap"
+  },
+  "description": "Bits of circuit board and wire.",
+  "symbol": ",",
+  "color": "light_green",
+  "weight": "50 g",
+  "volume": "100 ml",
+  "material": [
+   "plastic",
+   "copper"
+  ],
+  "category": "electronics",
+  "price": 180,
+  "price_postapoc": 60
+ },
+ {
+  "type": "GENERIC",
+  "id": "cu_pipe",
+  "name": {
+   "str": "copper pipe"
+  },
+  "description": "A short length of copper pipe.",
+  "symbol": "/",
+  "color": "yellow",
+  "weight": "300 g",
+  "volume": "250 ml",
+  "material": [
+   "copper"
+  ],
+  "category": "spare_parts",
+  "price": 60,
+  "price_postapoc": 20
+ },
+ {
+  "type": "GENERIC",
+  "id": "wheel",
+  "name": {
+   "str": "wheel"
+  },
+  "description": "A car wheel.",
+  "symbol": "0",
+  "color": "dark_gray",
+  "weight": "12 kg",
+  "volume": "20 L",
+  "material": [
+   "rubber",
+   "steel"
+  ],
+  "category": "spare_parts",
+  "price": 3000,
+  "price_postapoc": 1000
+ },
+ {
+  "type": "GENERIC",
+  "id": "fire",
+  "name": {
+   "str": "nearby fire"
+  },
+  "description": "Something close at hand that can be used for the job.",
+  "symbol": "$",
+  "color": "red",
+  "price": 0,
+  "volume": "1 ml",
+  "weight": "1 g",
+  "flags": [
+   "PSEUDO"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "fake_oven",
+  "name": {
+   "str": "nearby stove"
+  },
+  "description": "Something close at hand that can be used for the job.",
+  "symbol": "$",
+  "color": "red",
+  "price": 0,
+  "volume": "1 ml",
+  "weight": "1 g",
+  "flags": [
+   "PSEUDO"
+  ],
+  "qualities": [
+   [
+    "COOK",
+    3
+   ],
+   [
+    "BOIL",
+    2
+   ]
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "char_kiln",
+  "name": {
+   "str": "nearby kiln"
+  },
+  "description": "Something close at hand that can be used for the job.",
+  "symbol": "$",
+  "color": "red",
+  "price": 0,
+  "volume": "1 ml",
+  "weight": "1 g",
+  "flags": [
+   "PSEUDO"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "forge",
+  "name": {
+   "str": "nearby forge"
+  },
+  "description": "Something close at hand that can be used for the job.",
+  "symbol": "$",
+  "color": "red",
+  "price": 0,
+  "volume": "1 ml",
+  "weight": "1 g",
+  "flags": [
+   "PSEUDO"
+  ],
+  "qualities": [
+   [
+    "HAMMER",
+    2
+   ]
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "craft",
+  "name": {
+   "str": "unfinished work"
+  },
+  "description": "Something half made.",
+  "symbol": "%",
+  "color": "white",
+  "price": 150,
+  "weight": "1 g",
+  "volume": "250 ml",
+  "use_action": "CRAFT",
+  "flags": [
+   "NO_SALVAGE",
+   "CAN_HAVE_CHARGES"
+  ],
+  "price_postapoc": 50
+ },
+ {
+  "type": "GENERIC",
+  "id": "corpse",
+  "name": {
+   "str": "body"
+  },
+  "description": "What is left of someone, or something.",
+  "symbol": "%",
+  "color": "white",
+  "price": 0,
+  "volume": "0 ml",
+  "category": "corpses",
+  "flags": [
+   "NO_PICKUP",
+   "NOCOLLIDE"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "corpse_generic_human",
+  "copy-from": "corpse",
+  "name": {
+   "str": "body"
+  },
+  "material": [
+   "hflesh"
+  ]
+ }
+]

@@ -1,0 +1,114 @@
+[
+ {
+  "type": "SPECIES",
+  "id": "ZOMBIE",
+  "name": {
+   "str": "zombie"
+  },
+  "description": "zombie"
+ },
+ {
+  "type": "SPECIES",
+  "id": "HUMAN",
+  "name": {
+   "str": "human"
+  },
+  "description": "human"
+ },
+ {
+  "type": "SPECIES",
+  "id": "MAMMAL",
+  "name": {
+   "str": "mammal"
+  },
+  "description": "mammal"
+ },
+ {
+  "type": "SPECIES",
+  "id": "BIRD",
+  "name": {
+   "str": "bird"
+  },
+  "description": "bird"
+ },
+ {
+  "type": "SPECIES",
+  "id": "INSECT",
+  "name": {
+   "str": "insect"
+  },
+  "description": "insect"
+ },
+ {
+  "type": "SPECIES",
+  "id": "SPIDER",
+  "name": {
+   "str": "spider"
+  },
+  "description": "spider"
+ },
+ {
+  "type": "SPECIES",
+  "id": "ROBOT",
+  "name": {
+   "str": "robot"
+  },
+  "description": "robot"
+ },
+ {
+  "type": "SPECIES",
+  "id": "ROBOT_FLYING",
+  "name": {
+   "str": "flying robot"
+  },
+  "description": "flying robot"
+ },
+ {
+  "type": "SPECIES",
+  "id": "PLANT",
+  "name": {
+   "str": "plant"
+  },
+  "description": "plant"
+ },
+ {
+  "type": "SPECIES",
+  "id": "FUNGUS",
+  "name": {
+   "str": "fungus"
+  },
+  "description": "fungus"
+ },
+ {
+  "type": "SPECIES",
+  "id": "MUTANT",
+  "name": {
+   "str": "mutant"
+  },
+  "description": "mutant"
+ },
+ {
+  "type": "SPECIES",
+  "id": "FISH",
+  "name": {
+   "str": "fish"
+  },
+  "description": "fish"
+ },
+ {
+  "type": "SPECIES",
+  "id": "HALLUCINATION",
+  "name": {
+   "str": "hallucination"
+  },
+  "description": "hallucination"
+ },
+ {
+  "type": "SPECIES",
+  "id": "ALL",
+  "name": {
+   "str": "all"
+  },
+  "description": "all"
+ }
+]

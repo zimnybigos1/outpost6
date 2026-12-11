@@ -1,0 +1,4021 @@
+[
+ {
+  "type": "vehicle_part",
+  "id": "frame",
+  "name": {
+   "str": "frame"
+  },
+  "description": "A steel frame. Everything else on a vehicle is bolted to one.",
+  "item": "frame",
+  "symbol": "H",
+  "color": "light_gray",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 400,
+  "damage_modifier": 80,
+  "flags": [
+   "MOUNTABLE"
+  ],
+  "breaks_into": [
+   {
+    "item": "steel_chunk",
+    "count": [
+     1,
+     3
+    ]
+   },
+   {
+    "item": "scrap",
+    "count": [
+     2,
+     5
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "20 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "SAW_M",
+      "level": 1
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ],
+    "components": [
+     [
+      [
+       "steel_chunk",
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "structure",
+  "damage_reduction": {
+   "all": 45
+  },
+  "shapes": [
+   {
+    "direction": "cover",
+    "symbol": "^"
+   },
+   {
+    "direction": "horizontal",
+    "symbol": "h"
+   },
+   {
+    "direction": "horizontal_2",
+    "symbol": "="
+   },
+   {
+    "direction": "ne",
+    "symbol": "u"
+   },
+   {
+    "direction": "nw",
+    "symbol": "y"
+   },
+   {
+    "direction": "se",
+    "symbol": "n"
+   },
+   {
+    "direction": "sw",
+    "symbol": "b"
+   },
+   {
+    "direction": "vertical",
+    "symbol": "j"
+   },
+   {
+    "direction": "vertical_2",
+    "symbol": "H"
+   },
+   {
+    "direction": "cross",
+    "symbol": "c"
+   }
+  ]
+ },
+ {
+  "type": "vehicle_part",
+  "id": "xlframe",
+  "name": {
+   "str": "light frame"
+  },
+  "description": "A frame of light tubing, for carts and bicycles.",
+  "item": "xlframe",
+  "symbol": "H",
+  "color": "light_gray",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 80,
+  "damage_modifier": 50,
+  "flags": [],
+  "breaks_into": [
+   {
+    "item": "pipe",
+    "count": [
+     0,
+     1
+    ]
+   },
+   {
+    "item": "scrap",
+    "count": [
+     1,
+     3
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "5 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "5 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ],
+    "components": [
+     [
+      [
+       "pipe",
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "structure",
+  "damage_reduction": {
+   "all": 10
+  },
+  "shapes": [
+   {
+    "direction": "cover",
+    "symbol": "^"
+   },
+   {
+    "direction": "horizontal",
+    "symbol": "h"
+   },
+   {
+    "direction": "horizontal_2",
+    "symbol": "="
+   },
+   {
+    "direction": "ne",
+    "symbol": "u"
+   },
+   {
+    "direction": "nw",
+    "symbol": "y"
+   },
+   {
+    "direction": "se",
+    "symbol": "n"
+   },
+   {
+    "direction": "sw",
+    "symbol": "b"
+   },
+   {
+    "direction": "vertical",
+    "symbol": "j"
+   },
+   {
+    "direction": "vertical_2",
+    "symbol": "H"
+   },
+   {
+    "direction": "cross",
+    "symbol": "c"
+   }
+  ]
+ },
+ {
+  "type": "vehicle_part",
+  "id": "halfboard",
+  "name": {
+   "str": "body panel"
+  },
+  "description": "A steel body panel.",
+  "item": "sheet_metal",
+  "symbol": "|",
+  "color": "light_gray",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 200,
+  "damage_modifier": 50,
+  "flags": [
+   "OBSTACLE"
+  ],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     1,
+     4
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "20 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "SAW_M",
+      "level": 1
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ],
+    "components": [
+     [
+      [
+       "steel_chunk",
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "center",
+  "damage_reduction": {
+   "all": 30
+  },
+  "shapes": [
+   {
+    "direction": "horizontal",
+    "symbol": "-"
+   },
+   {
+    "direction": "horizontal_front",
+    "symbol": "-"
+   },
+   {
+    "direction": "vertical",
+    "symbol": "|"
+   },
+   {
+    "direction": "vertical_left",
+    "symbol": "|"
+   },
+   {
+    "direction": "vertical_right",
+    "symbol": "|"
+   },
+   {
+    "direction": "nw",
+    "symbol": "y"
+   },
+   {
+    "direction": "ne",
+    "symbol": "u"
+   },
+   {
+    "direction": "sw",
+    "symbol": "b"
+   },
+   {
+    "direction": "se",
+    "symbol": "n"
+   }
+  ]
+ },
+ {
+  "type": "vehicle_part",
+  "id": "seat",
+  "name": {
+   "str": "seat"
+  },
+  "description": "A padded seat.",
+  "item": "seat",
+  "symbol": "#",
+  "color": "red",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 80,
+  "damage_modifier": 50,
+  "flags": [
+   "SEAT",
+   "BOARDABLE",
+   "CARGO",
+   "BELTABLE"
+  ],
+  "breaks_into": [
+   {
+    "item": "rag",
+    "count": [
+     1,
+     5
+    ]
+   },
+   {
+    "item": "scrap",
+    "count": [
+     0,
+     2
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "15 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ],
+    "components": [
+     [
+      [
+       "rag",
+       3
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "center",
+  "size": "25 L",
+  "comfort": 2,
+  "floor_bedding_warmth": 200
+ },
+ {
+  "type": "vehicle_part",
+  "id": "seatbelt",
+  "name": {
+   "str": "seatbelt"
+  },
+  "description": "A seatbelt.",
+  "item": "seatbelt",
+  "symbol": ",",
+  "color": "light_gray",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 30,
+  "damage_modifier": 50,
+  "flags": [
+   "SEATBELT"
+  ],
+  "breaks_into": [
+   {
+    "item": "rag",
+    "count": [
+     0,
+     2
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "5 m",
+    "qualities": [
+     {
+      "id": "SCREW",
+      "level": 1
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "5 m",
+    "qualities": [
+     {
+      "id": "SCREW",
+      "level": 1
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "5 m",
+    "qualities": [
+     {
+      "id": "SCREW",
+      "level": 1
+     }
+    ],
+    "components": [
+     [
+      [
+       "rag",
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "on_seat",
+  "bonus": 25
+ },
+ {
+  "type": "vehicle_part",
+  "id": "controls",
+  "name": {
+   "str": "controls"
+  },
+  "description": "A steering wheel and pedals.",
+  "item": "vehicle_controls",
+  "symbol": "$",
+  "color": "light_gray",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 200,
+  "damage_modifier": 50,
+  "flags": [
+   "CONTROLS"
+  ],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     1,
+     3
+    ]
+   },
+   {
+    "item": "cable",
+    "count": [
+     0,
+     3
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "40 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "20 m",
+    "qualities": [
+     {
+      "id": "SAW_M",
+      "level": 1
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      3
+     ]
+    ],
+    "time": "20 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ],
+    "components": [
+     [
+      [
+       "scrap",
+       2
+      ]
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "type": "vehicle_part",
+  "id": "dashboard",
+  "name": {
+   "str": "dashboard"
+  },
+  "description": "Gauges and switches.",
+  "item": "e_scrap",
+  "symbol": "$",
+  "color": "light_cyan",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 100,
+  "damage_modifier": 50,
+  "flags": [
+   "CTRL_ELECTRONIC",
+   "DOME_LIGHT"
+  ],
+  "breaks_into": [
+   {
+    "item": "e_scrap",
+    "count": [
+     1,
+     2
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "SCREW",
+      "level": 1
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "SCREW",
+      "level": 1
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "SCREW",
+      "level": 1
+     }
+    ],
+    "components": [
+     [
+      [
+       "e_scrap",
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  "epower": -20
+ },
+ {
+  "type": "vehicle_part",
+  "id": "roof",
+  "name": {
+   "str": "roof"
+  },
+  "description": "A steel roof.",
+  "item": "sheet_metal",
+  "symbol": "#",
+  "color": "light_gray",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 220,
+  "damage_modifier": 50,
+  "flags": [
+   "ROOF"
+  ],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     1,
+     4
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "20 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "SAW_M",
+      "level": 1
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ],
+    "components": [
+     [
+      [
+       "steel_chunk",
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "roof",
+  "damage_reduction": {
+   "all": 25
+  }
+ },
+ {
+  "type": "vehicle_part",
+  "id": "door",
+  "name": {
+   "str": "door"
+  },
+  "description": "A car door.",
+  "item": "frame",
+  "symbol": "+",
+  "color": "light_gray",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 150,
+  "damage_modifier": 80,
+  "flags": [
+   "OBSTACLE",
+   "OPENABLE",
+   "BOARDABLE",
+   "WINDOW"
+  ],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     1,
+     4
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "20 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "SAW_M",
+      "level": 1
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ],
+    "components": [
+     [
+      [
+       "steel_chunk",
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "center",
+  "damage_reduction": {
+   "all": 15
+  },
+  "shapes": [
+   {
+    "direction": "front_left",
+    "symbol": "y"
+   },
+   {
+    "direction": "front_right",
+    "symbol": "u"
+   },
+   {
+    "direction": "rear_left",
+    "symbol": "b"
+   },
+   {
+    "direction": "rear_right",
+    "symbol": "n"
+   },
+   {
+    "direction": "vertical_left",
+    "symbol": "L"
+   },
+   {
+    "direction": "vertical_right",
+    "symbol": "R"
+   }
+  ]
+ },
+ {
+  "type": "vehicle_part",
+  "id": "door_trunk",
+  "name": {
+   "str": "tailgate"
+  },
+  "description": "The door at the back.",
+  "item": "frame",
+  "symbol": "+",
+  "color": "light_gray",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 150,
+  "damage_modifier": 50,
+  "flags": [
+   "OBSTACLE",
+   "OPENABLE",
+   "BOARDABLE",
+   "NO_ROOF_NEEDED"
+  ],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     1,
+     4
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "20 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "SAW_M",
+      "level": 1
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ],
+    "components": [
+     [
+      [
+       "steel_chunk",
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "center",
+  "damage_reduction": {
+   "all": 25
+  }
+ },
+ {
+  "type": "vehicle_part",
+  "id": "windshield",
+  "name": {
+   "str": "windscreen"
+  },
+  "description": "A pane of laminated glass.",
+  "item": "glass_sheet",
+  "symbol": "\"",
+  "color": "light_cyan",
+  "broken_symbol": "0",
+  "broken_color": "dark_gray",
+  "durability": 40,
+  "damage_modifier": 20,
+  "flags": [
+   "OBSTACLE",
+   "WINDOW",
+   "WINDSHIELD"
+  ],
+  "breaks_into": [
+   {
+    "item": "glass_shard",
+    "count": [
+     10,
+     25
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "30 m",
+    "qualities": [
+     {
+      "id": "SCREW",
+      "level": 1
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "15 m",
+    "qualities": [
+     {
+      "id": "SCREW",
+      "level": 1
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "15 m",
+    "qualities": [
+     {
+      "id": "SCREW",
+      "level": 1
+     }
+    ],
+    "components": [
+     [
+      [
+       "glass_sheet",
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "center",
+  "shapes": [
+   {
+    "direction": "horizontal_front",
+    "symbol": "T"
+   },
+   {
+    "direction": "nw",
+    "symbol": "y"
+   },
+   {
+    "direction": "ne",
+    "symbol": "u"
+   },
+   {
+    "direction": "vertical_left",
+    "symbol": "j"
+   },
+   {
+    "direction": "vertical_right",
+    "symbol": "H"
+   },
+   {
+    "direction": "horizontal_rear",
+    "symbol": "B"
+   }
+  ]
+ },
+ {
+  "type": "vehicle_part",
+  "id": "trunk",
+  "name": {
+   "str": "boot"
+  },
+  "description": "A covered storage space.",
+  "item": "box",
+  "symbol": "=",
+  "color": "light_gray",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 150,
+  "damage_modifier": 50,
+  "flags": [
+   "CARGO",
+   "LOCKABLE_CARGO",
+   "COVERED",
+   "BOARDABLE"
+  ],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     1,
+     4
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "20 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "SAW_M",
+      "level": 1
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ],
+    "components": [
+     [
+      [
+       "steel_chunk",
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "center",
+  "size": "200 L"
+ },
+ {
+  "type": "vehicle_part",
+  "id": "cargo_space",
+  "name": {
+   "str": "cargo bed"
+  },
+  "description": "An open load bed.",
+  "item": "cargo_rack",
+  "symbol": "=",
+  "color": "light_gray",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 200,
+  "damage_modifier": 50,
+  "flags": [
+   "CARGO",
+   "BOARDABLE"
+  ],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     1,
+     4
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "20 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "SAW_M",
+      "level": 1
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ],
+    "components": [
+     [
+      [
+       "steel_chunk",
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "center",
+  "size": "500 L",
+  "looks_like": "trunk"
+ },
+ {
+  "type": "vehicle_part",
+  "id": "basketlg_cart",
+  "name": {
+   "str": "cart basket"
+  },
+  "description": "A big wire basket.",
+  "item": "basket",
+  "symbol": "o",
+  "color": "light_gray",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 50,
+  "damage_modifier": 50,
+  "flags": [
+   "CARGO",
+   "BOARDABLE"
+  ],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     1,
+     4
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "5 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "5 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ],
+    "components": [
+     [
+      [
+       "wire",
+       4
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "center",
+  "size": "120 L"
+ },
+ {
+  "type": "vehicle_part",
+  "id": "wheel_mount_medium",
+  "name": {
+   "str": "wheel hub"
+  },
+  "description": "Where a car wheel goes.",
+  "item": "wheel_mount_medium",
+  "symbol": "-",
+  "color": "light_gray",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 120,
+  "damage_modifier": 50,
+  "flags": [
+   "WHEEL_MOUNT_MEDIUM",
+   "NEEDS_JACKING"
+  ],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     1,
+     4
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      3
+     ]
+    ],
+    "time": "40 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "15 m",
+    "qualities": [
+     {
+      "id": "SAW_M",
+      "level": 1
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      4
+     ]
+    ],
+    "time": "15 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ],
+    "components": [
+     [
+      [
+       "steel_chunk",
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "axle"
+ },
+ {
+  "type": "vehicle_part",
+  "id": "wheel_mount_medium_steerable",
+  "name": {
+   "str": "steerable wheel hub"
+  },
+  "description": "A mount for a front wheel that can steer.",
+  "item": "wheel_mount_medium",
+  "symbol": "-",
+  "color": "light_gray",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 120,
+  "damage_modifier": 50,
+  "flags": [
+   "WHEEL_MOUNT_MEDIUM",
+   "NEEDS_JACKING",
+   "STEERABLE"
+  ],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     1,
+     4
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      3
+     ]
+    ],
+    "time": "40 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "15 m",
+    "qualities": [
+     {
+      "id": "SAW_M",
+      "level": 1
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      4
+     ]
+    ],
+    "time": "15 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ],
+    "components": [
+     [
+      [
+       "steel_chunk",
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "axle"
+ },
+ {
+  "type": "vehicle_part",
+  "id": "wheel",
+  "name": {
+   "str": "wheel"
+  },
+  "description": "A car wheel and tyre.",
+  "item": "wheel",
+  "symbol": "0",
+  "color": "dark_gray",
+  "broken_symbol": "x",
+  "broken_color": "dark_gray",
+  "durability": 200,
+  "damage_modifier": 50,
+  "flags": [
+   "WHEEL",
+   "NEEDS_JACKING",
+   "NEEDS_WHEEL_MOUNT_MEDIUM"
+  ],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     1,
+     3
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "15 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     },
+     {
+      "id": "JACK",
+      "level": 1
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "15 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     },
+     {
+      "id": "JACK",
+      "level": 1
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      3
+     ]
+    ],
+    "time": "15 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     },
+     {
+      "id": "JACK",
+      "level": 1
+     }
+    ],
+    "components": [
+     [
+      [
+       "duct_tape",
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "under",
+  "rolling_resistance": 1,
+  "wheel_type": "standard",
+  "contact_area": 150,
+  "damage_reduction": {
+   "bash": 20
+  }
+ },
+ {
+  "type": "vehicle_part",
+  "id": "wheel_mount_light",
+  "name": {
+   "str": "light wheel hub"
+  },
+  "description": "Where a small wheel goes.",
+  "item": "wheel_mount_light",
+  "symbol": "-",
+  "color": "light_gray",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 120,
+  "damage_modifier": 50,
+  "flags": [
+   "WHEEL_MOUNT_LIGHT",
+   "NEEDS_JACKING"
+  ],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     1,
+     4
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "30 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "15 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      3
+     ]
+    ],
+    "time": "15 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ],
+    "components": [
+     [
+      [
+       "scrap",
+       2
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "axle",
+  "damage_reduction": {
+   "all": 10
+  }
+ },
+ {
+  "type": "vehicle_part",
+  "id": "wheel_mount_light_steerable",
+  "name": {
+   "str": "steerable light wheel hub"
+  },
+  "description": "A mount for a small front wheel that can steer.",
+  "item": "wheel_mount_light",
+  "symbol": "-",
+  "color": "light_gray",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 120,
+  "damage_modifier": 50,
+  "flags": [
+   "WHEEL_MOUNT_LIGHT",
+   "NEEDS_JACKING",
+   "STEERABLE"
+  ],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     1,
+     4
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "30 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "15 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      3
+     ]
+    ],
+    "time": "15 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ],
+    "components": [
+     [
+      [
+       "scrap",
+       2
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "axle",
+  "damage_reduction": {
+   "all": 10
+  }
+ },
+ {
+  "type": "vehicle_part",
+  "id": "wheel_small",
+  "name": {
+   "str": "small wheel"
+  },
+  "description": "A small wheel and tyre, for a golf cart or a scooter.",
+  "item": "wheel_small",
+  "symbol": "o",
+  "color": "dark_gray",
+  "broken_symbol": "x",
+  "broken_color": "dark_gray",
+  "durability": 70,
+  "damage_modifier": 50,
+  "flags": [
+   "WHEEL",
+   "NEEDS_WHEEL_MOUNT_LIGHT"
+  ],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     1,
+     2
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ],
+    "components": [
+     [
+      [
+       "duct_tape",
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "under",
+  "rolling_resistance": 1.5,
+  "wheel_type": "racing",
+  "contact_area": 30
+ },
+ {
+  "type": "vehicle_part",
+  "id": "wheel_caster",
+  "name": {
+   "str": "casters"
+  },
+  "description": "Little swivelling wheels.",
+  "item": "wheel_caster",
+  "symbol": "o",
+  "color": "dark_gray",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 60,
+  "damage_modifier": 50,
+  "flags": [
+   "WHEEL",
+   "STABLE",
+   "STEERABLE"
+  ],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     1,
+     4
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ],
+    "components": [
+     [
+      [
+       "scrap",
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "under",
+  "rolling_resistance": 25,
+  "wheel_type": "rigid",
+  "contact_area": 4
+ },
+ {
+  "type": "vehicle_part",
+  "id": "wheel_bicycle",
+  "name": {
+   "str": "bicycle wheel"
+  },
+  "description": "A thin spoked wheel.",
+  "item": "wheel_bicycle",
+  "symbol": "|",
+  "color": "dark_gray",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 60,
+  "damage_modifier": 50,
+  "flags": [
+   "WHEEL",
+   "STEERABLE"
+  ],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     1,
+     4
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ],
+    "components": [
+     [
+      [
+       "duct_tape",
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "under",
+  "rolling_resistance": 2,
+  "wheel_type": "standard",
+  "contact_area": 20
+ },
+ {
+  "type": "vehicle_part",
+  "id": "foot_pedals",
+  "name": {
+   "str": "pedals"
+  },
+  "description": "Pedals and a chain, with your legs for an engine.",
+  "item": "foot_crank",
+  "symbol": "*",
+  "color": "light_gray",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 50,
+  "damage_modifier": 50,
+  "flags": [
+   "ENGINE",
+   "E_STARTS_INSTANTLY",
+   "MUSCLE_LEGS"
+  ],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     1,
+     4
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ],
+    "components": [
+     [
+      [
+       "scrap",
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "engine_block",
+  "fuel_type": "muscle",
+  "power": 350
+ },
+ {
+  "type": "vehicle_part",
+  "id": "engine_inline4",
+  "name": {
+   "str": "four-cylinder engine"
+  },
+  "description": "A small petrol engine.",
+  "item": "i4_combustion",
+  "symbol": "*",
+  "color": "light_red",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 300,
+  "damage_modifier": 50,
+  "flags": [
+   "ENGINE",
+   "E_COLD_START",
+   "E_ALTERNATOR"
+  ],
+  "breaks_into": [
+   {
+    "item": "steel_chunk",
+    "count": [
+     2,
+     6
+    ]
+   },
+   {
+    "item": "scrap",
+    "count": [
+     3,
+     8
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "1 h",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "30 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      3
+     ]
+    ],
+    "time": "30 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ],
+    "components": [
+     [
+      [
+       "steel_chunk",
+       2
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "engine_block",
+  "fuel_type": "gasoline",
+  "power": 90000,
+  "energy_consumption": 300000,
+  "epower": -150,
+  "m2c": 65,
+  "damage_reduction": {
+   "all": 45
+  }
+ },
+ {
+  "type": "vehicle_part",
+  "id": "engine_v6",
+  "name": {
+   "str": "six-cylinder engine"
+  },
+  "description": "A bigger petrol engine. More power, but thirstier.",
+  "item": "v6_combustion",
+  "symbol": "*",
+  "color": "light_red",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 350,
+  "damage_modifier": 50,
+  "flags": [
+   "ENGINE",
+   "E_COLD_START",
+   "E_ALTERNATOR"
+  ],
+  "breaks_into": [
+   {
+    "item": "steel_chunk",
+    "count": [
+     3,
+     8
+    ]
+   },
+   {
+    "item": "scrap",
+    "count": [
+     4,
+     10
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      3
+     ]
+    ],
+    "time": "1 h",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "30 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      4
+     ]
+    ],
+    "time": "30 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ],
+    "components": [
+     [
+      [
+       "steel_chunk",
+       3
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "engine_block",
+  "fuel_type": "gasoline",
+  "power": 150000,
+  "energy_consumption": 480000,
+  "epower": -150,
+  "m2c": 65,
+  "damage_reduction": {
+   "all": 50
+  }
+ },
+ {
+  "type": "vehicle_part",
+  "id": "engine_electric",
+  "name": {
+   "str": "electric motor"
+  },
+  "description": "A small electric motor. Quiet, needs no fuel, runs off the vehicle's batteries.",
+  "item": "motor",
+  "symbol": "*",
+  "color": "yellow",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 200,
+  "damage_modifier": 80,
+  "flags": [
+   "ENGINE",
+   "E_STARTS_INSTANTLY"
+  ],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     2,
+     5
+    ]
+   },
+   {
+    "item": "cable",
+    "count": [
+     1,
+     6
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      3
+     ]
+    ],
+    "time": "1 h",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "30 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      4
+     ]
+    ],
+    "time": "30 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ],
+    "components": [
+     [
+      [
+       "cable",
+       4
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "engine_block",
+  "fuel_type": "battery",
+  "power": 36000,
+  "energy_consumption": 40000,
+  "m2c": 90,
+  "damage_reduction": {
+   "all": 32
+  }
+ },
+ {
+  "type": "vehicle_part",
+  "id": "engine_electric_large",
+  "name": {
+   "str": "large electric motor"
+  },
+  "description": "A car's electric motor. Quiet, needs no fuel, runs off the vehicle's batteries.",
+  "item": "motor_large",
+  "symbol": "*",
+  "color": "yellow",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 400,
+  "damage_modifier": 80,
+  "flags": [
+   "ENGINE",
+   "E_STARTS_INSTANTLY"
+  ],
+  "breaks_into": [
+   {
+    "item": "steel_chunk",
+    "count": [
+     1,
+     4
+    ]
+   },
+   {
+    "item": "cable",
+    "count": [
+     2,
+     10
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      4
+     ]
+    ],
+    "time": "1 h 30 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      3
+     ]
+    ],
+    "time": "40 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      5
+     ]
+    ],
+    "time": "40 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ],
+    "components": [
+     [
+      [
+       "cable",
+       8
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "engine_block",
+  "fuel_type": "battery",
+  "power": 150000,
+  "energy_consumption": 163000,
+  "m2c": 90,
+  "damage_reduction": {
+   "all": 43
+  }
+ },
+ {
+  "type": "vehicle_part",
+  "id": "alternator_car",
+  "name": {
+   "str": "alternator"
+  },
+  "description": "Charges the battery while the engine runs.",
+  "item": "alternator_car",
+  "symbol": "*",
+  "color": "yellow",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 250,
+  "damage_modifier": 50,
+  "flags": [
+   "ALTERNATOR"
+  ],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     1,
+     4
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "40 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "20 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      3
+     ]
+    ],
+    "time": "20 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ],
+    "components": [
+     [
+      [
+       "cable",
+       4
+      ]
+     ]
+    ]
+   }
+  },
+  "power": -1500,
+  "epower": 750
+ },
+ {
+  "type": "vehicle_part",
+  "id": "battery_car",
+  "name": {
+   "str": "car battery"
+  },
+  "description": "A heavy lead battery.",
+  "item": "battery_car",
+  "symbol": "o",
+  "color": "yellow",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 120,
+  "damage_modifier": 50,
+  "flags": [],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     3,
+     6
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "2 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 1
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "2 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 1
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      3
+     ]
+    ],
+    "time": "2 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 1
+     }
+    ],
+    "components": [
+     [
+      [
+       "scrap",
+       2
+      ]
+     ]
+    ]
+   }
+  },
+  "fuel_type": "battery"
+ },
+ {
+  "type": "vehicle_part",
+  "id": "tank",
+  "name": {
+   "str": "fuel tank"
+  },
+  "description": "A 60-litre fuel tank.",
+  "item": "metal_tank",
+  "symbol": "O",
+  "color": "light_gray",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 150,
+  "damage_modifier": 50,
+  "flags": [
+   "FLUIDTANK"
+  ],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     1,
+     4
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "1 h",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "40 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "40 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ],
+    "components": [
+     [
+      [
+       "steel_chunk",
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "fuel_source",
+  "size": "15000 L",
+  "damage_reduction": {
+   "all": 25
+  }
+ },
+ {
+  "type": "vehicle_part",
+  "id": "headlight",
+  "name": {
+   "str": "headlight"
+  },
+  "description": "A bright lamp facing forwards.",
+  "item": "car_headlight",
+  "symbol": "*",
+  "color": "white",
+  "broken_symbol": "*",
+  "broken_color": "dark_gray",
+  "durability": 20,
+  "damage_modifier": 50,
+  "flags": [
+   "CONE_LIGHT"
+  ],
+  "breaks_into": [
+   {
+    "item": "glass_shard",
+    "count": [
+     0,
+     3
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "5 m",
+    "qualities": [
+     {
+      "id": "SCREW",
+      "level": 1
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "5 m",
+    "qualities": [
+     {
+      "id": "SCREW",
+      "level": 1
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "5 m",
+    "qualities": [
+     {
+      "id": "SCREW",
+      "level": 1
+     }
+    ],
+    "components": [
+     [
+      [
+       "e_scrap",
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  "epower": -100,
+  "bonus": 8000
+ },
+ {
+  "type": "vehicle_part",
+  "id": "horn_car",
+  "name": {
+   "str": "horn"
+  },
+  "description": "Loud.",
+  "item": "horn_car",
+  "symbol": "*",
+  "color": "light_gray",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 100,
+  "damage_modifier": 50,
+  "flags": [
+   "HORN"
+  ],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     1,
+     4
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "5 m",
+    "qualities": [
+     {
+      "id": "SCREW",
+      "level": 1
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      0
+     ]
+    ],
+    "time": "5 m",
+    "qualities": [
+     {
+      "id": "SCREW",
+      "level": 1
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "5 m",
+    "qualities": [
+     {
+      "id": "SCREW",
+      "level": 1
+     }
+    ],
+    "components": [
+     [
+      [
+       "e_scrap",
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  "bonus": 100
+ },
+ {
+  "type": "vehicle_part",
+  "id": "m249",
+  "name": {
+   "str": "mounted light machine gun"
+  },
+  "description": "A light machine gun on a swivel mount. Someone at it fires it, or a turret control unit beside it does.",
+  "item": "m249",
+  "symbol": "t",
+  "color": "cyan",
+  "broken_symbol": "#",
+  "broken_color": "cyan",
+  "durability": 400,
+  "damage_modifier": 80,
+  "flags": [
+   "TURRET",
+   "FOLDABLE",
+   "SHOCK_RESISTANT"
+  ],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     6,
+     12
+    ]
+   },
+   {
+    "item": "steel_chunk",
+    "count": [
+     1,
+     3
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      3
+     ]
+    ],
+    "time": "1 h",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "30 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      4
+     ]
+    ],
+    "time": "30 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ],
+    "components": [
+     [
+      [
+       "steel_chunk",
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "on_roof"
+ },
+ {
+  "type": "vehicle_part",
+  "id": "mounted_ar15",
+  "name": {
+   "str": "mounted rifle"
+  },
+  "description": "A semi-automatic rifle on a swivel mount, for picking off what comes close.",
+  "item": "ar15",
+  "symbol": "t",
+  "color": "dark_gray",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 300,
+  "damage_modifier": 80,
+  "flags": [
+   "TURRET",
+   "FOLDABLE",
+   "SHOCK_RESISTANT"
+  ],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     3,
+     6
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "40 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "20 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      3
+     ]
+    ],
+    "time": "20 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ],
+    "components": [
+     [
+      [
+       "scrap",
+       2
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "on_roof"
+ },
+ {
+  "type": "vehicle_part",
+  "id": "mounted_remington_870",
+  "name": {
+   "str": "mounted shotgun"
+  },
+  "description": "A pump shotgun on a swivel mount. Short range, but it hits hard.",
+  "item": "remington_870",
+  "symbol": "t",
+  "color": "brown",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 300,
+  "damage_modifier": 80,
+  "flags": [
+   "TURRET",
+   "FOLDABLE",
+   "SHOCK_RESISTANT"
+  ],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     3,
+     6
+    ]
+   },
+   {
+    "item": "splinter",
+    "count": [
+     1,
+     3
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "40 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "20 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      3
+     ]
+    ],
+    "time": "20 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ],
+    "components": [
+     [
+      [
+       "scrap",
+       2
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "on_roof"
+ },
+ {
+  "type": "vehicle_part",
+  "id": "mounted_huge_crossbow",
+  "name": {
+   "str": "mounted heavy crossbow"
+  },
+  "description": "A heavy crossbow on a swivel mount. Slow and quiet.",
+  "item": "huge_crossbow",
+  "symbol": "t",
+  "color": "green",
+  "broken_symbol": "#",
+  "broken_color": "green",
+  "durability": 250,
+  "damage_modifier": 80,
+  "flags": [
+   "TURRET",
+   "FOLDABLE",
+   "SHOCK_RESISTANT"
+  ],
+  "breaks_into": [
+   {
+    "item": "splinter",
+    "count": [
+     4,
+     8
+    ]
+   },
+   {
+    "item": "scrap",
+    "count": [
+     1,
+     3
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "40 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "20 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      3
+     ]
+    ],
+    "time": "20 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ],
+    "components": [
+     [
+      [
+       "2x4",
+       1
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "on_roof"
+ },
+ {
+  "type": "vehicle_part",
+  "id": "controls_turret",
+  "name": {
+   "str": "turret control unit"
+  },
+  "description": "A motor, a camera and a small computer that aim and fire the turret on the same spot by themselves, at what's hostile. Needs power.",
+  "item": "turret_controls",
+  "symbol": "$",
+  "color": "yellow",
+  "broken_symbol": "$",
+  "broken_color": "red",
+  "durability": 50,
+  "damage_modifier": 10,
+  "flags": [
+   "ENABLED_DRAINS_EPOWER",
+   "TURRET_CONTROLS",
+   "UNMOUNT_ON_DAMAGE",
+   "SHOCK_RESISTANT"
+  ],
+  "breaks_into": [
+   {
+    "item": "e_scrap",
+    "count": [
+     1,
+     3
+    ]
+   },
+   {
+    "item": "cable",
+    "count": [
+     1,
+     4
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      3
+     ],
+     [
+      "electronics",
+      3
+     ]
+    ],
+    "time": "40 m",
+    "qualities": [
+     {
+      "id": "SCREW",
+      "level": 1
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "20 m",
+    "qualities": [
+     {
+      "id": "SCREW",
+      "level": 1
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "electronics",
+      4
+     ]
+    ],
+    "time": "20 m",
+    "qualities": [
+     {
+      "id": "SCREW",
+      "level": 1
+     }
+    ],
+    "components": [
+     [
+      [
+       "e_scrap",
+       2
+      ]
+     ]
+    ]
+   }
+  },
+  "epower": -250
+ },
+ {
+  "type": "vehicle_part",
+  "id": "solar_panel",
+  "name": {
+   "str": "solar panel"
+  },
+  "description": "A solar panel for the roof. In daylight it charges the vehicle's batteries.",
+  "item": "solar_panel",
+  "symbol": "#",
+  "color": "yellow",
+  "broken_symbol": "x",
+  "broken_color": "yellow",
+  "durability": 20,
+  "damage_modifier": 10,
+  "flags": [
+   "SOLAR_PANEL",
+   "SHOCK_RESISTANT"
+  ],
+  "breaks_into": [
+   {
+    "item": "glass_shard",
+    "count": [
+     2,
+     6
+    ]
+   },
+   {
+    "item": "scrap",
+    "count": [
+     1,
+     3
+    ]
+   },
+   {
+    "item": "cable",
+    "count": [
+     0,
+     3
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      3
+     ]
+    ],
+    "time": "1 h",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "30 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      4
+     ]
+    ],
+    "time": "30 m",
+    "qualities": [
+     {
+      "id": "WRENCH",
+      "level": 2
+     }
+    ],
+    "components": [
+     [
+      [
+       "cable",
+       4
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "on_roof",
+  "epower": 80
+ },
+ {
+  "type": "vehicle_part",
+  "id": "medium_storage_battery",
+  "name": {
+   "str": "storage battery",
+   "str_pl": "storage batteries"
+  },
+  "description": "A big rechargeable battery that holds far more than a car battery.",
+  "item": "medium_storage_battery",
+  "symbol": "O",
+  "color": "yellow",
+  "broken_symbol": "#",
+  "broken_color": "red",
+  "durability": 200,
+  "damage_modifier": 80,
+  "flags": [],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     3,
+     8
+    ]
+   },
+   {
+    "item": "cable",
+    "count": [
+     1,
+     4
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "20 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "SAW_M",
+      "level": 1
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      3
+     ]
+    ],
+    "time": "10 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ],
+    "components": [
+     [
+      [
+       "cable",
+       4
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "fuel_source",
+  "fuel_type": "battery"
+ },
+ {
+  "type": "vehicle_part",
+  "id": "plating_steel",
+  "name": {
+   "str": "steel plating",
+   "str_pl": "steel plating"
+  },
+  "description": "Heavy steel plates welded over the body. Much harder to break through.",
+  "item": "steel_plate",
+  "symbol": ")",
+  "color": "light_cyan",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 660,
+  "damage_modifier": 50,
+  "flags": [],
+  "breaks_into": [
+   {
+    "item": "steel_chunk",
+    "count": [
+     2,
+     5
+    ]
+   },
+   {
+    "item": "scrap",
+    "count": [
+     3,
+     8
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "1 h",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "30 m",
+    "qualities": [
+     {
+      "id": "SAW_M",
+      "level": 1
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      3
+     ]
+    ],
+    "time": "30 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ],
+    "components": [
+     [
+      [
+       "steel_chunk",
+       2
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "armor",
+  "damage_reduction": {
+   "all": 60
+  }
+ },
+ {
+  "type": "vehicle_part",
+  "id": "ram_steel",
+  "name": {
+   "str": "steel ram"
+  },
+  "description": "A reinforced steel ram on the front. It takes the blows when you plough through something, and hands them out too.",
+  "item": "steel_plate",
+  "symbol": "X",
+  "color": "light_cyan",
+  "broken_symbol": "*",
+  "broken_color": "dark_gray",
+  "durability": 650,
+  "damage_modifier": 150,
+  "flags": [
+   "PROTRUSION",
+   "OBSTACLE"
+  ],
+  "breaks_into": [
+   {
+    "item": "steel_chunk",
+    "count": [
+     2,
+     5
+    ]
+   },
+   {
+    "item": "scrap",
+    "count": [
+     3,
+     8
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "1 h",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "30 m",
+    "qualities": [
+     {
+      "id": "SAW_M",
+      "level": 1
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      3
+     ]
+    ],
+    "time": "30 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ],
+    "components": [
+     [
+      [
+       "steel_chunk",
+       2
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "structure",
+  "damage_reduction": {
+   "all": 150
+  }
+ },
+ {
+  "type": "vehicle_part",
+  "id": "spike",
+  "name": {
+   "str": "spike"
+  },
+  "description": "A steel spike welded on the edge, to hurt what you run into.",
+  "item": "spike",
+  "symbol": ".",
+  "color": "white",
+  "broken_symbol": "x",
+  "broken_color": "dark_gray",
+  "durability": 250,
+  "damage_modifier": 300,
+  "flags": [
+   "SHARP",
+   "PROTRUSION",
+   "FOLDABLE"
+  ],
+  "breaks_into": [
+   {
+    "item": "steel_chunk",
+    "count": [
+     0,
+     1
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "30 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "20 m",
+    "qualities": [
+     {
+      "id": "SAW_M",
+      "level": 1
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      3
+     ]
+    ],
+    "time": "20 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ],
+    "components": [
+     [
+      [
+       "scrap",
+       2
+      ]
+     ]
+    ]
+   }
+  },
+  "location": "structure",
+  "damage_reduction": {
+   "all": 12
+  }
+ },
+ {
+  "type": "vehicle_part",
+  "id": "muffler",
+  "name": {
+   "str": "silencer"
+  },
+  "description": "An exhaust silencer.",
+  "item": "muffler",
+  "symbol": "/",
+  "color": "light_gray",
+  "broken_symbol": "#",
+  "broken_color": "dark_gray",
+  "durability": 50,
+  "damage_modifier": 50,
+  "flags": [
+   "MUFFLER"
+  ],
+  "breaks_into": [
+   {
+    "item": "scrap",
+    "count": [
+     1,
+     4
+    ]
+   }
+  ],
+  "requirements": {
+   "install": {
+    "skills": [
+     [
+      "mechanics",
+      2
+     ]
+    ],
+    "time": "30 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ]
+   },
+   "removal": {
+    "skills": [
+     [
+      "mechanics",
+      1
+     ]
+    ],
+    "time": "20 m",
+    "qualities": [
+     {
+      "id": "SAW_M",
+      "level": 1
+     }
+    ]
+   },
+   "repair": {
+    "skills": [
+     [
+      "mechanics",
+      3
+     ]
+    ],
+    "time": "20 m",
+    "qualities": [
+     {
+      "id": "WELD",
+      "level": 1
+     }
+    ],
+    "components": [
+     [
+      [
+       "scrap",
+       3
+      ]
+     ]
+    ]
+   }
+  },
+  "bonus": 40
+ }
+]

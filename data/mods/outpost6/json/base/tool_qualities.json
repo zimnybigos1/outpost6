@@ -1,0 +1,212 @@
+[
+ {
+  "type": "tool_quality",
+  "id": "CUT",
+  "name": {
+   "str": "cutting"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "CUT_FINE",
+  "name": {
+   "str": "fine cutting"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "HAMMER",
+  "name": {
+   "str": "hammering"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "HAMMER_FINE",
+  "name": {
+   "str": "fine hammering"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "SAW_W",
+  "name": {
+   "str": "wood sawing"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "SAW_M",
+  "name": {
+   "str": "metal sawing"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "SAW_M_FINE",
+  "name": {
+   "str": "fine metal sawing"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "SCREW",
+  "name": {
+   "str": "screw driving"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "SCREW_FINE",
+  "name": {
+   "str": "fine screw driving"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "WRENCH",
+  "name": {
+   "str": "bolt turning"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "WRENCH_FINE",
+  "name": {
+   "str": "fine bolt turning"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "PRY",
+  "name": {
+   "str": "prying"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "DIG",
+  "name": {
+   "str": "digging"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "AXE",
+  "name": {
+   "str": "tree cutting"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "BUTCHER",
+  "name": {
+   "str": "butchering"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "WELD",
+  "name": {
+   "str": "welding"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "GLARE",
+  "name": {
+   "str": "glare protection"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "JACK",
+  "name": {
+   "str": "jacking"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "LIFT",
+  "name": {
+   "str": "lifting"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "LOCKPICK",
+  "name": {
+   "str": "lockpicking"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "BOIL",
+  "name": {
+   "str": "boiling"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "COOK",
+  "name": {
+   "str": "cooking"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "CONTAIN",
+  "name": {
+   "str": "containment"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "CHISEL",
+  "name": {
+   "str": "chiselling"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "DRILL",
+  "name": {
+   "str": "drilling"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "SEW",
+  "name": {
+   "str": "sewing"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "FABRIC_CUT",
+  "name": {
+   "str": "fabric cutting"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "CHEM",
+  "name": {
+   "str": "chemistry"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "SMOOTH",
+  "name": {
+   "str": "smoothing"
+  }
+ },
+ {
+  "type": "tool_quality",
+  "id": "FIRESTARTER",
+  "name": {
+   "str": "fire starting"
+  }
+ }
+]

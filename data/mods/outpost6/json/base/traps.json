@@ -1,0 +1,57 @@
+[
+ {
+  "type": "trap",
+  "id": "tr_beartrap",
+  "trigger_weight": "200 g",
+  "name": "bear trap",
+  "color": "blue",
+  "symbol": "^",
+  "visibility": 2,
+  "avoidance": 7,
+  "difficulty": 0,
+  "action": "beartrap",
+  "remove_on_trigger": true,
+  "drops": [
+   "beartrap"
+  ]
+ },
+ {
+  "type": "trap",
+  "id": "tr_nailboard",
+  "name": "spiked board",
+  "color": "light_gray",
+  "symbol": "_",
+  "visibility": 1,
+  "avoidance": 6,
+  "difficulty": 0,
+  "action": "board",
+  "drops": [
+   "board_trap"
+  ]
+ },
+ {
+  "type": "trap",
+  "id": "tr_caltrops",
+  "name": "caltrops",
+  "color": "dark_gray",
+  "symbol": "_",
+  "visibility": 4,
+  "avoidance": 6,
+  "difficulty": 0,
+  "action": "caltrops",
+  "drops": [
+   "caltrops"
+  ]
+ },
+ {
+  "type": "trap",
+  "id": "tr_spike_pit",
+  "name": "spiked pit",
+  "color": "blue",
+  "symbol": "0",
+  "visibility": 0,
+  "avoidance": 8,
+  "difficulty": 99,
+  "action": "pit_spikes"
+ }
+]

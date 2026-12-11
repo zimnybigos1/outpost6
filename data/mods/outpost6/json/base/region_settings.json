@@ -1,0 +1,166 @@
+[
+ {
+  "type": "region_settings",
+  "id": "default",
+  "default_oter": "field",
+  "default_groundcover": [
+   [
+    "t_grass",
+    30
+   ],
+   [
+    "t_dirt",
+    1
+   ]
+  ],
+  "region_terrain_and_furniture": {
+   "terrain": {
+    "t_region_groundcover": {
+     "t_grass": 30,
+     "t_dirt": 1
+    },
+    "t_region_groundcover_forest": {
+     "t_grass": 5,
+     "t_dirt": 3
+    },
+    "t_region_groundcover_barren": {
+     "t_dirt": 1
+    },
+    "t_region_tree": {
+     "t_tree": 1
+    },
+    "t_region_shrub": {
+     "t_shrub": 6,
+     "t_shrub_blueberry": 1
+    },
+    "t_region_soil": {
+     "t_dirt": 1
+    }
+   },
+   "furniture": {
+    "f_region_water_plant": {
+     "f_null": 1
+    }
+   }
+  },
+  "field_coverage": {
+   "percent_coverage": 0.6,
+   "default_ter": "t_shrub",
+   "other": {
+    "t_shrub": 6,
+    "t_shrub_blueberry": 1,
+    "t_tree": 1
+   }
+  },
+  "forest_mapgen_settings": {
+   "forest": {
+    "sparseness_adjacency_factor": 3,
+    "item_group": "forest",
+    "item_group_chance": 60,
+    "item_spawn_iterations": 1,
+    "groundcover": {
+     "t_region_groundcover_forest": 1
+    },
+    "components": {
+     "trees": {
+      "sequence": 0,
+      "chance": 4,
+      "types": {
+       "t_tree": 1
+      }
+     },
+     "shrubs": {
+      "sequence": 1,
+      "chance": 12,
+      "types": {
+       "t_shrub": 5,
+       "t_shrub_blueberry": 1
+      }
+     },
+     "boulders": {
+      "sequence": 2,
+      "chance": 300,
+      "types": {
+       "f_boulder_small": 3,
+       "f_boulder_medium": 1
+      }
+     }
+    }
+   },
+   "forest_thick": {
+    "sparseness_adjacency_factor": 2,
+    "item_group": "forest",
+    "item_group_chance": 60,
+    "item_spawn_iterations": 1,
+    "groundcover": {
+     "t_region_groundcover_forest": 1
+    },
+    "components": {
+     "trees": {
+      "sequence": 0,
+      "chance": 2,
+      "types": {
+       "t_tree": 1
+      }
+     },
+     "shrubs": {
+      "sequence": 1,
+      "chance": 8,
+      "types": {
+       "t_shrub": 1
+      }
+     }
+    }
+   },
+   "forest_water": {
+    "sparseness_adjacency_factor": 2,
+    "item_group": "forest",
+    "item_group_chance": 60,
+    "item_spawn_iterations": 1,
+    "groundcover": {
+     "t_region_groundcover_forest": 3,
+     "t_water_sh": 1
+    },
+    "components": {
+     "trees": {
+      "sequence": 0,
+      "chance": 6,
+      "types": {
+       "t_tree": 1
+      }
+     },
+     "shrubs": {
+      "sequence": 1,
+      "chance": 6,
+      "types": {
+       "t_shrub": 1
+      }
+     }
+    }
+   }
+  },
+  "city": {
+   "houses": {
+    "house_01": 100,
+    "house_02": 100,
+    "house_03": 100,
+    "house_04": 100
+   },
+   "shops": {
+    "s_grocery": 150,
+    "s_hardware": 80,
+    "s_pharm": 60,
+    "s_gun": 40,
+    "s_clothes": 60,
+    "s_gas": 100,
+    "police": 40,
+    "fire_station": 30,
+    "s_library": 40
+   },
+   "parks": {
+    "park": 60,
+    "church": 40
+   }
+  }
+ }
+]

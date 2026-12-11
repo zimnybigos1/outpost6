@@ -1,0 +1,2245 @@
+[
+ {
+  "type": "furniture",
+  "id": "f_solar_unit",
+  "name": "mounted solar panel",
+  "description": "A solar panel on a stand, wired into the building's power. In daylight it charges the batteries.",
+  "symbol": "#",
+  "color": "yellow",
+  "move_cost_mod": 2,
+  "required_str": -1,
+  "flags": [
+   "TRANSPARENT"
+  ],
+  "active": [
+   "solar",
+   {
+    "power": 80
+   }
+  ],
+  "bash": {
+   "str_min": 10,
+   "str_max": 20,
+   "sound": "whack!",
+   "sound_fail": "clang!",
+   "items": [
+    {
+     "item": "scrap",
+     "count": [
+      3,
+      6
+     ]
+    },
+    {
+     "item": "cable",
+     "count": [
+      2,
+      6
+     ]
+    },
+    {
+     "item": "glass_shard",
+     "count": [
+      2,
+      5
+     ]
+    }
+   ]
+  },
+  "deconstruct": {
+   "items": [
+    {
+     "item": "solar_panel",
+     "count": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "pipe",
+     "count": [
+      4,
+      4
+     ]
+    },
+    {
+     "item": "cable",
+     "count": [
+      2,
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_battery",
+  "name": "mounted storage battery",
+  "description": "A storage battery wired into the building. It stores what the solar panels make.",
+  "symbol": ":",
+  "color": "light_blue",
+  "move_cost_mod": -1,
+  "required_str": -1,
+  "flags": [
+   "TRANSPARENT"
+  ],
+  "coverage": 60,
+  "active": [
+   "battery",
+   {
+    "max_stored": 10000
+   }
+  ],
+  "bash": {
+   "str_min": 16,
+   "str_max": 40,
+   "sound": "metal screeching!",
+   "sound_fail": "clang!",
+   "items": [
+    {
+     "item": "scrap",
+     "count": [
+      4,
+      8
+     ]
+    },
+    {
+     "item": "cable",
+     "count": [
+      2,
+      6
+     ]
+    },
+    {
+     "item": "e_scrap",
+     "count": [
+      1,
+      3
+     ]
+    }
+   ]
+  },
+  "deconstruct": {
+   "items": [
+    {
+     "item": "medium_storage_battery",
+     "count": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "sheet_metal_small",
+     "count": [
+      4,
+      4
+     ]
+    },
+    {
+     "item": "cable",
+     "count": [
+      4,
+      4
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_floor_lamp_off",
+  "name": "floor lamp (off)",
+  "description": "A standing lamp wired into the building's power. Switched off.",
+  "symbol": "T",
+  "color": "light_gray",
+  "move_cost_mod": 2,
+  "required_str": 1,
+  "flags": [
+   "TRANSPARENT",
+   "PLACE_ITEM",
+   "EASY_DECONSTRUCT"
+  ],
+  "looks_like": "f_floor_lamp",
+  "examine_action": "transform",
+  "transforms_into": "f_floor_lamp",
+  "prompt": "Switch on the floor lamp.",
+  "message": "You switch on the floor lamp.",
+  "bash": {
+   "str_min": 12,
+   "str_max": 40,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "scrap",
+     "count": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "cable",
+     "count": [
+      0,
+      1
+     ]
+    },
+    {
+     "item": "glass_shard",
+     "count": [
+      0,
+      2
+     ]
+    },
+    {
+     "item": "pipe",
+     "count": [
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  "deconstruct": {
+   "items": [
+    {
+     "item": "pipe",
+     "count": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "cable",
+     "count": [
+      2,
+      2
+     ]
+    },
+    {
+     "item": "e_scrap",
+     "count": [
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_floor_lamp",
+  "name": "floor lamp (no power)",
+  "description": "A standing lamp wired into the building's power. There's no power for it now; it lights up when there is.",
+  "symbol": "T",
+  "color": "light_gray",
+  "move_cost_mod": 2,
+  "required_str": 1,
+  "flags": [
+   "TRANSPARENT",
+   "PLACE_ITEM",
+   "EASY_DECONSTRUCT"
+  ],
+  "examine_action": "transform",
+  "transforms_into": "f_floor_lamp_off",
+  "prompt": "Switch off the floor lamp.",
+  "message": "You switch off the floor lamp.",
+  "active": [
+   "charge_watcher",
+   {
+    "min_power": 5,
+    "transform": {
+     "id": "f_floor_lamp_on",
+     "msg": "The lamp lights up."
+    }
+   }
+  ],
+  "bash": {
+   "str_min": 12,
+   "str_max": 40,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "scrap",
+     "count": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "cable",
+     "count": [
+      0,
+      1
+     ]
+    },
+    {
+     "item": "glass_shard",
+     "count": [
+      0,
+      2
+     ]
+    },
+    {
+     "item": "pipe",
+     "count": [
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  "deconstruct": {
+   "items": [
+    {
+     "item": "pipe",
+     "count": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "cable",
+     "count": [
+      2,
+      2
+     ]
+    },
+    {
+     "item": "e_scrap",
+     "count": [
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_floor_lamp_on",
+  "name": "floor lamp (on)",
+  "description": "A standing lamp wired into the building's power, lighting the room.",
+  "symbol": "T",
+  "color": "yellow",
+  "move_cost_mod": 2,
+  "required_str": 1,
+  "flags": [
+   "TRANSPARENT",
+   "PLACE_ITEM",
+   "EASY_DECONSTRUCT"
+  ],
+  "looks_like": "f_floor_lamp",
+  "light_emitted": 160,
+  "examine_action": "transform",
+  "transforms_into": "f_floor_lamp_off",
+  "prompt": "Switch off the floor lamp.",
+  "message": "You switch off the floor lamp.",
+  "active": [
+   "steady_consumer",
+   {
+    "power": 3,
+    "consume_every": "300 s",
+    "transform": {
+     "id": "f_floor_lamp",
+     "msg": "The lamp flickers and dies."
+    }
+   }
+  ],
+  "bash": {
+   "str_min": 12,
+   "str_max": 40,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "scrap",
+     "count": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "cable",
+     "count": [
+      0,
+      1
+     ]
+    },
+    {
+     "item": "glass_shard",
+     "count": [
+      0,
+      2
+     ]
+    },
+    {
+     "item": "pipe",
+     "count": [
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  "deconstruct": {
+   "items": [
+    {
+     "item": "pipe",
+     "count": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "cable",
+     "count": [
+      2,
+      2
+     ]
+    },
+    {
+     "item": "e_scrap",
+     "count": [
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_bed",
+  "name": "bed",
+  "description": "A mattress on a frame.",
+  "symbol": "#",
+  "color": "magenta",
+  "move_cost_mod": 3,
+  "required_str": -1,
+  "flags": [
+   "TRANSPARENT",
+   "CAN_SIT",
+   "FLAMMABLE",
+   "PLACE_ITEM",
+   "BLOCKSDOOR",
+   "MOUNTABLE"
+  ],
+  "comfort": 4,
+  "floor_bedding_warmth": 1000,
+  "coverage": 40,
+  "bash": {
+   "str_min": 12,
+   "str_max": 40,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      2,
+      5
+     ]
+    },
+    {
+     "item": "rag",
+     "count": [
+      3,
+      8
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      4,
+      8
+     ]
+    }
+   ]
+  },
+  "deconstruct": {
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      6,
+      6
+     ]
+    },
+    {
+     "item": "rag",
+     "count": [
+      6,
+      10
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      8,
+      12
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_makeshift_bed",
+  "name": "makeshift bed",
+  "description": "Blankets and padding laid out on the floor.",
+  "symbol": "#",
+  "color": "magenta",
+  "move_cost_mod": 1,
+  "required_str": -1,
+  "flags": [
+   "TRANSPARENT",
+   "CAN_SIT",
+   "FLAMMABLE",
+   "PLACE_ITEM"
+  ],
+  "comfort": 2,
+  "floor_bedding_warmth": 600,
+  "looks_like": "f_bed",
+  "bash": {
+   "str_min": 1,
+   "str_max": 6,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "rag",
+     "count": [
+      2,
+      5
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_straw_bed",
+  "name": "straw bed",
+  "description": "A heap of straw to sleep on.",
+  "symbol": "#",
+  "color": "yellow",
+  "move_cost_mod": 1,
+  "required_str": -1,
+  "flags": [
+   "TRANSPARENT",
+   "CAN_SIT",
+   "FLAMMABLE_ASH",
+   "PLACE_ITEM"
+  ],
+  "comfort": 1,
+  "floor_bedding_warmth": 400,
+  "looks_like": "f_makeshift_bed",
+  "bash": {
+   "str_min": 1,
+   "str_max": 6,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "straw_pile",
+     "count": [
+      2,
+      4
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_chair",
+  "name": "chair",
+  "description": "A chair.",
+  "symbol": "#",
+  "color": "brown",
+  "move_cost_mod": 1,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "FLAMMABLE",
+   "CAN_SIT",
+   "MOUNTABLE"
+  ],
+  "comfort": 2,
+  "bash": {
+   "str_min": 6,
+   "str_max": 20,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      1,
+      4
+     ]
+    }
+   ]
+  },
+  "deconstruct": {
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      3,
+      3
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      4,
+      6
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_bench",
+  "name": "bench",
+  "description": "A long wooden bench.",
+  "symbol": "#",
+  "color": "brown",
+  "move_cost_mod": 1,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "FLAMMABLE",
+   "CAN_SIT",
+   "MOUNTABLE"
+  ],
+  "comfort": 1,
+  "looks_like": "f_chair",
+  "bash": {
+   "str_min": 12,
+   "str_max": 40,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      2,
+      4
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      2,
+      6
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_table",
+  "name": "table",
+  "description": "A table to eat or work at.",
+  "symbol": "#",
+  "color": "red",
+  "move_cost_mod": 2,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "FLAMMABLE",
+   "FLAT_SURF",
+   "MOUNTABLE"
+  ],
+  "coverage": 50,
+  "bash": {
+   "str_min": 12,
+   "str_max": 50,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      2,
+      5
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      4,
+      8
+     ]
+    }
+   ]
+  },
+  "deconstruct": {
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      5,
+      5
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      8,
+      12
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_desk",
+  "name": "desk",
+  "description": "A desk with drawers.",
+  "symbol": "#",
+  "color": "light_red",
+  "move_cost_mod": 2,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "FLAMMABLE",
+   "FLAT_SURF",
+   "CONTAINER",
+   "MOUNTABLE"
+  ],
+  "coverage": 60,
+  "looks_like": "f_table",
+  "bash": {
+   "str_min": 12,
+   "str_max": 50,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      2,
+      5
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      4,
+      8
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_counter",
+  "name": "counter",
+  "description": "A countertop.",
+  "symbol": "#",
+  "color": "blue",
+  "move_cost_mod": 2,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "FLAMMABLE",
+   "FLAT_SURF",
+   "MOUNTABLE"
+  ],
+  "coverage": 60,
+  "bash": {
+   "str_min": 12,
+   "str_max": 50,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      2,
+      5
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      4,
+      8
+     ]
+    }
+   ]
+  },
+  "deconstruct": {
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      6,
+      6
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      8,
+      12
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_locker",
+  "name": "locker",
+  "description": "A tall steel locker.",
+  "symbol": "{",
+  "color": "light_gray",
+  "move_cost_mod": 2,
+  "required_str": 8,
+  "flags": [
+   "PLACE_ITEM",
+   "BLOCKSDOOR"
+  ],
+  "coverage": 90,
+  "bash": {
+   "str_min": 8,
+   "str_max": 30,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "sheet_metal_small",
+     "count": [
+      2,
+      4
+     ]
+    },
+    {
+     "item": "scrap",
+     "count": [
+      2,
+      6
+     ]
+    }
+   ]
+  },
+  "deconstruct": {
+   "items": [
+    {
+     "item": "sheet_metal_small",
+     "count": [
+      6,
+      6
+     ]
+    },
+    {
+     "item": "pipe",
+     "count": [
+      2,
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_crate_c",
+  "name": "closed crate",
+  "description": "A wooden crate with the lid nailed down.",
+  "symbol": "X",
+  "color": "brown",
+  "move_cost_mod": -1,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "CONTAINER",
+   "SEALED",
+   "FLAMMABLE",
+   "MOUNTABLE"
+  ],
+  "open": "f_crate_o",
+  "coverage": 60,
+  "pry": {
+   "success_message": "You pop the lid off.",
+   "new_furn_type": "f_crate_o",
+   "noise": 8,
+   "difficulty": 4
+  },
+  "bash": {
+   "str_min": 5,
+   "str_max": 15,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      1,
+      4
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      2,
+      8
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_crate_o",
+  "name": "open crate",
+  "description": "A wooden crate, open.",
+  "symbol": "O",
+  "color": "brown",
+  "move_cost_mod": -1,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "CONTAINER",
+   "FLAMMABLE",
+   "PLACE_ITEM",
+   "MOUNTABLE"
+  ],
+  "coverage": 60,
+  "looks_like": "f_crate_c",
+  "bash": {
+   "str_min": 5,
+   "str_max": 15,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      1,
+      4
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      2,
+      8
+     ]
+    }
+   ]
+  },
+  "deconstruct": {
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      4,
+      4
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      6,
+      10
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_rack",
+  "name": "metal rack",
+  "description": "Shelves on a steel frame.",
+  "symbol": "{",
+  "color": "light_gray",
+  "move_cost_mod": -1,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "FLAT_SURF",
+   "PLACE_ITEM",
+   "BLOCKSDOOR"
+  ],
+  "coverage": 70,
+  "bash": {
+   "str_min": 6,
+   "str_max": 30,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "pipe",
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "sheet_metal_small",
+     "count": [
+      1,
+      4
+     ]
+    }
+   ]
+  },
+  "deconstruct": {
+   "items": [
+    {
+     "item": "pipe",
+     "count": [
+      4,
+      4
+     ]
+    },
+    {
+     "item": "sheet_metal_small",
+     "count": [
+      4,
+      4
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_rack_wood",
+  "name": "wooden rack",
+  "description": "Planks on a frame, for storing things.",
+  "symbol": "{",
+  "color": "brown",
+  "move_cost_mod": -1,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "FLAT_SURF",
+   "PLACE_ITEM",
+   "FLAMMABLE"
+  ],
+  "coverage": 70,
+  "looks_like": "f_rack",
+  "bash": {
+   "str_min": 6,
+   "str_max": 30,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      2,
+      4
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      2,
+      6
+     ]
+    }
+   ]
+  },
+  "deconstruct": {
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      5,
+      5
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      8,
+      10
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_utility_shelf",
+  "name": "utility shelf",
+  "description": "Plastic shelving.",
+  "symbol": "{",
+  "color": "light_gray",
+  "move_cost_mod": -1,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "FLAT_SURF",
+   "PLACE_ITEM"
+  ],
+  "coverage": 70,
+  "looks_like": "f_rack",
+  "bash": {
+   "str_min": 4,
+   "str_max": 20,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "plastic_chunk",
+     "count": [
+      2,
+      5
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_bookcase",
+  "name": "bookcase",
+  "description": "Tall shelves for books.",
+  "symbol": "{",
+  "color": "brown",
+  "move_cost_mod": -1,
+  "required_str": 8,
+  "flags": [
+   "PLACE_ITEM",
+   "FLAMMABLE",
+   "BLOCKSDOOR"
+  ],
+  "coverage": 80,
+  "looks_like": "f_rack_wood",
+  "bash": {
+   "str_min": 6,
+   "str_max": 30,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      2,
+      5
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      4,
+      8
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_dresser",
+  "name": "dresser",
+  "description": "A chest of drawers.",
+  "symbol": "{",
+  "color": "brown",
+  "move_cost_mod": -1,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "CONTAINER",
+   "FLAMMABLE",
+   "PLACE_ITEM",
+   "FLAT_SURF",
+   "BLOCKSDOOR"
+  ],
+  "coverage": 70,
+  "bash": {
+   "str_min": 12,
+   "str_max": 40,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      2,
+      5
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      4,
+      8
+     ]
+    }
+   ]
+  },
+  "deconstruct": {
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      6,
+      6
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      6,
+      10
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_trashcan",
+  "name": "trash can",
+  "description": "A plastic bin.",
+  "symbol": "&",
+  "color": "light_cyan",
+  "move_cost_mod": 1,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "CONTAINER",
+   "PLACE_ITEM",
+   "MOUNTABLE"
+  ],
+  "coverage": 30,
+  "bash": {
+   "str_min": 8,
+   "str_max": 30,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "plastic_chunk",
+     "count": [
+      2,
+      5
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_toilet",
+  "name": "toilet",
+  "description": "A porcelain toilet with some water still in the tank.",
+  "symbol": "&",
+  "color": "white",
+  "move_cost_mod": 2,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "FLAT_SURF",
+   "CAN_SIT"
+  ],
+  "coverage": 30,
+  "bash": {
+   "str_min": 8,
+   "str_max": 30,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "ceramic_shard",
+     "count": [
+      2,
+      6
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_sink",
+  "name": "sink",
+  "description": "A basin with taps that no longer run.",
+  "symbol": "&",
+  "color": "white",
+  "move_cost_mod": 2,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "FLAT_SURF",
+   "PLACE_ITEM"
+  ],
+  "coverage": 30,
+  "bash": {
+   "str_min": 8,
+   "str_max": 30,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "ceramic_shard",
+     "count": [
+      2,
+      6
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_workbench",
+  "name": "workbench",
+  "description": "A sturdy table for making things.",
+  "symbol": "#",
+  "color": "red",
+  "move_cost_mod": 2,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "FLAT_SURF",
+   "MOUNTABLE",
+   "FLAMMABLE"
+  ],
+  "workbench": {
+   "multiplier": 1.2,
+   "mass": 200000,
+   "volume": "75 L"
+  },
+  "coverage": 40,
+  "looks_like": "f_table",
+  "bash": {
+   "str_min": 12,
+   "str_max": 40,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      3,
+      6
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      4,
+      8
+     ]
+    }
+   ]
+  },
+  "deconstruct": {
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      8,
+      8
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      8,
+      12
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_fireplace",
+  "name": "fire pit",
+  "description": "A ring of stones to build a fire in.",
+  "symbol": "#",
+  "color": "white",
+  "move_cost_mod": 0,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "FIRE_CONTAINER",
+   "SUPPRESS_SMOKE",
+   "PLACE_ITEM"
+  ],
+  "bash": {
+   "str_min": 30,
+   "str_max": 210,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "rock",
+     "count": [
+      6,
+      12
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_brazier",
+  "name": "brazier",
+  "description": "A metal drum with holes cut in it for a fire.",
+  "symbol": "#",
+  "color": "red",
+  "move_cost_mod": 1,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "FIRE_CONTAINER",
+   "PLACE_ITEM"
+  ],
+  "looks_like": "f_fireplace",
+  "bash": {
+   "str_min": 8,
+   "str_max": 30,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "scrap",
+     "count": [
+      2,
+      6
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_woodstove",
+  "name": "wood stove",
+  "description": "An iron stove with a chimney pipe.",
+  "symbol": "#",
+  "color": "red",
+  "move_cost_mod": 2,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "FIRE_CONTAINER",
+   "SUPPRESS_SMOKE",
+   "CONTAINER",
+   "PLACE_ITEM"
+  ],
+  "crafting_pseudo_item": "fake_oven",
+  "bash": {
+   "str_min": 15,
+   "str_max": 60,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "scrap",
+     "count": [
+      4,
+      10
+     ]
+    },
+    {
+     "item": "pipe",
+     "count": [
+      1,
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_standing_tank",
+  "name": "water tank",
+  "description": "A big tank for water.",
+  "symbol": "O",
+  "color": "light_blue",
+  "move_cost_mod": -1,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "LIQUIDCONT",
+   "SEALED",
+   "NOITEM"
+  ],
+  "keg_capacity": 1200,
+  "bash": {
+   "str_min": 10,
+   "str_max": 30,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "sheet_metal_small",
+     "count": [
+      4,
+      8
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_fvat_empty",
+  "name": "fermenting vat",
+  "description": "A wooden vat for brewing.",
+  "symbol": "O",
+  "color": "brown",
+  "move_cost_mod": -1,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "SEALED",
+   "NOITEM",
+   "FLAMMABLE"
+  ],
+  "bash": {
+   "str_min": 8,
+   "str_max": 30,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      2,
+      5
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_fvat_full",
+  "name": "full fermenting vat",
+  "description": "A vat with something brewing in it.",
+  "symbol": "O",
+  "color": "light_green",
+  "move_cost_mod": -1,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "SEALED",
+   "NOITEM",
+   "FLAMMABLE"
+  ],
+  "looks_like": "f_fvat_empty",
+  "bash": {
+   "str_min": 8,
+   "str_max": 30,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      2,
+      5
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_kiln_empty",
+  "name": "charcoal kiln",
+  "description": "A stone kiln for making charcoal.",
+  "symbol": "U",
+  "color": "brown",
+  "move_cost_mod": -1,
+  "required_str": 8,
+  "flags": [
+   "NOITEM",
+   "CONTAINER"
+  ],
+  "crafting_pseudo_item": "char_kiln",
+  "bash": {
+   "str_min": 25,
+   "str_max": 180,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "rock",
+     "count": [
+      10,
+      20
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_forge",
+  "name": "forge",
+  "description": "A stone forge with bellows.",
+  "symbol": "&",
+  "color": "red",
+  "move_cost_mod": -1,
+  "required_str": 8,
+  "flags": [
+   "NOITEM",
+   "FIRE_CONTAINER"
+  ],
+  "crafting_pseudo_item": "forge",
+  "bash": {
+   "str_min": 25,
+   "str_max": 180,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "rock",
+     "count": [
+      10,
+      20
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_sandbag_half",
+  "name": "sandbag barrier",
+  "description": "Sandbags stacked waist high.",
+  "symbol": "=",
+  "color": "brown",
+  "move_cost_mod": 2,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "NOITEM",
+   "MOUNTABLE",
+   "THIN_OBSTACLE"
+  ],
+  "coverage": 60,
+  "bash": {
+   "str_min": 12,
+   "str_max": 70,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "bag_canvas",
+     "count": [
+      2,
+      4
+     ]
+    },
+    {
+     "item": "material_sand",
+     "count": [
+      10,
+      30
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_sandbag_wall",
+  "name": "sandbag wall",
+  "description": "Sandbags stacked above head height.",
+  "symbol": "=",
+  "color": "brown",
+  "move_cost_mod": -1,
+  "required_str": 8,
+  "flags": [
+   "NOITEM",
+   "BLOCKSDOOR"
+  ],
+  "coverage": 100,
+  "looks_like": "f_sandbag_half",
+  "bash": {
+   "str_min": 30,
+   "str_max": 130,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "furn_set": "f_sandbag_half",
+   "items": [
+    {
+     "item": "bag_canvas",
+     "count": [
+      2,
+      4
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_barricade_road",
+  "name": "road barricade",
+  "description": "A striped barrier across the road.",
+  "symbol": "#",
+  "color": "white",
+  "move_cost_mod": 3,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "MOUNTABLE",
+   "THIN_OBSTACLE"
+  ],
+  "coverage": 40,
+  "bash": {
+   "str_min": 5,
+   "str_max": 40,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "scrap",
+     "count": [
+      1,
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_rubble",
+  "name": "rubble",
+  "description": "A heap of broken stone and concrete.",
+  "symbol": "^",
+  "color": "light_gray",
+  "move_cost_mod": 6,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "UNSTABLE",
+   "MOUNTABLE",
+   "SHORT"
+  ],
+  "coverage": 30,
+  "bash": {
+   "str_min": 32,
+   "str_max": 80,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "rock",
+     "count": [
+      1,
+      4
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_wreckage",
+  "name": "wreckage",
+  "description": "Twisted metal.",
+  "symbol": "#",
+  "color": "light_gray",
+  "move_cost_mod": 6,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "UNSTABLE",
+   "MOUNTABLE",
+   "SHORT"
+  ],
+  "looks_like": "f_rubble",
+  "bash": {
+   "str_min": 40,
+   "str_max": 120,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "scrap",
+     "count": [
+      4,
+      10
+     ]
+    },
+    {
+     "item": "steel_chunk",
+     "count": [
+      0,
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_boulder_small",
+  "name": "small boulder",
+  "description": "A rock about knee high.",
+  "symbol": "o",
+  "color": "dark_gray",
+  "move_cost_mod": 3,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "MOUNTABLE",
+   "MINEABLE"
+  ],
+  "coverage": 30,
+  "bash": {
+   "str_min": 16,
+   "str_max": 40,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "rock",
+     "count": [
+      11,
+      16
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_boulder_medium",
+  "name": "boulder",
+  "description": "A rock about waist high.",
+  "symbol": "0",
+  "color": "dark_gray",
+  "move_cost_mod": -1,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "NOITEM",
+   "MINEABLE"
+  ],
+  "coverage": 60,
+  "looks_like": "f_boulder_small",
+  "bash": {
+   "str_min": 32,
+   "str_max": 80,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "rock",
+     "count": [
+      14,
+      24
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_boulder_large",
+  "name": "big boulder",
+  "description": "A rock taller than you.",
+  "symbol": "O",
+  "color": "dark_gray",
+  "move_cost_mod": -1,
+  "required_str": 8,
+  "flags": [
+   "NOITEM",
+   "MINEABLE"
+  ],
+  "coverage": 100,
+  "looks_like": "f_boulder_small",
+  "bash": {
+   "str_min": 64,
+   "str_max": 160,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "rock",
+     "count": [
+      24,
+      40
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_ash",
+  "name": "ashes",
+  "description": "What's left of a fire.",
+  "symbol": "#",
+  "color": "dark_gray",
+  "move_cost_mod": 0,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "CONTAINER",
+   "PLACE_ITEM"
+  ]
+ },
+ {
+  "type": "furniture",
+  "id": "f_sign",
+  "name": "sign",
+  "description": "A sign with something written on it.",
+  "symbol": "P",
+  "color": "brown",
+  "move_cost_mod": 1,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "FLAMMABLE"
+  ],
+  "bash": {
+   "str_min": 6,
+   "str_max": 30,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "splinter",
+     "count": [
+      1,
+      3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_safe_c",
+  "name": "safe",
+  "description": "A heavy steel safe, locked.",
+  "symbol": "X",
+  "color": "light_gray",
+  "move_cost_mod": -1,
+  "required_str": 8,
+  "flags": [
+   "CONTAINER",
+   "SEALED",
+   "LOCKED"
+  ],
+  "coverage": 40,
+  "looks_like": "f_locker",
+  "bash": {
+   "str_min": 80,
+   "str_max": 300,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "steel_chunk",
+     "count": [
+      2,
+      4
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_safe_o",
+  "name": "open safe",
+  "description": "A heavy steel safe, open.",
+  "symbol": "O",
+  "color": "light_gray",
+  "move_cost_mod": -1,
+  "required_str": 8,
+  "flags": [
+   "CONTAINER",
+   "PLACE_ITEM"
+  ],
+  "coverage": 40,
+  "looks_like": "f_safe_c"
+ },
+ {
+  "type": "furniture",
+  "id": "f_gunsafe_ml",
+  "name": "gun safe",
+  "description": "A tall gun safe with a key lock.",
+  "symbol": "X",
+  "color": "light_gray",
+  "move_cost_mod": -1,
+  "required_str": 8,
+  "flags": [
+   "CONTAINER",
+   "SEALED",
+   "LOCKED"
+  ],
+  "coverage": 90,
+  "looks_like": "f_locker",
+  "bash": {
+   "str_min": 40,
+   "str_max": 200,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "steel_chunk",
+     "count": [
+      2,
+      6
+     ]
+    }
+   ]
+  },
+  "lockpick_result": "f_gunsafe_o",
+  "lockpick_message": "With a satisfying click, the lock on the gun safe door opens.",
+  "pry": {
+   "success_message": "You pry open the safe.",
+   "fail_message": "You pry, but cannot pry open the safe.",
+   "break_message": "Your clumsy attempt jams the safe!",
+   "pry_quality": 3,
+   "noise": 24,
+   "break_noise": 28,
+   "sound": "metal screeching!",
+   "difficulty": 12,
+   "breakable": false,
+   "new_furn_type": "f_gunsafe_o"
+  },
+  "//": "CBN needs PRY 4 (a halligan bar) and can jam it; the base game opens it with a crowbar (PRY 3), and it doesn't jam."
+ },
+ {
+  "type": "furniture",
+  "id": "f_gunsafe_o",
+  "name": "open gun safe",
+  "description": "A tall gun safe, open.",
+  "symbol": "O",
+  "color": "light_gray",
+  "move_cost_mod": -1,
+  "required_str": 8,
+  "flags": [
+   "CONTAINER",
+   "PLACE_ITEM"
+  ],
+  "coverage": 90,
+  "looks_like": "f_gunsafe_ml"
+ },
+ {
+  "type": "furniture",
+  "id": "f_vending_c",
+  "name": "vending machine",
+  "description": "A vending machine, its glass still in one piece.",
+  "symbol": "{",
+  "color": "light_cyan",
+  "move_cost_mod": -1,
+  "required_str": 8,
+  "flags": [
+   "SEALED",
+   "CONTAINER",
+   "PLACE_ITEM"
+  ],
+  "coverage": 90,
+  "bash": {
+   "str_min": 20,
+   "str_max": 80,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "glass_shard",
+     "count": [
+      4,
+      8
+     ]
+    },
+    {
+     "item": "scrap",
+     "count": [
+      2,
+      6
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_fridge",
+  "name": "refrigerator",
+  "description": "A fridge, long since dead.",
+  "symbol": "{",
+  "color": "light_cyan",
+  "move_cost_mod": -1,
+  "required_str": 8,
+  "flags": [
+   "CONTAINER",
+   "PLACE_ITEM",
+   "BLOCKSDOOR"
+  ],
+  "coverage": 90,
+  "bash": {
+   "str_min": 18,
+   "str_max": 50,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "scrap",
+     "count": [
+      4,
+      8
+     ]
+    },
+    {
+     "item": "sheet_metal_small",
+     "count": [
+      2,
+      4
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_oven",
+  "name": "oven",
+  "description": "A kitchen oven.",
+  "symbol": "#",
+  "color": "dark_gray",
+  "move_cost_mod": 2,
+  "required_str": 8,
+  "flags": [
+   "TRANSPARENT",
+   "CONTAINER",
+   "PLACE_ITEM",
+   "FLAT_SURF"
+  ],
+  "coverage": 60,
+  "bash": {
+   "str_min": 8,
+   "str_max": 30,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "scrap",
+     "count": [
+      3,
+      6
+     ]
+    },
+    {
+     "item": "sheet_metal_small",
+     "count": [
+      2,
+      4
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_plant_seed",
+  "name": "seed",
+  "description": "A seed in the ground.",
+  "symbol": "^",
+  "color": "green",
+  "move_cost_mod": 0,
+  "required_str": -1,
+  "flags": [
+   "TRANSPARENT",
+   "PLANT",
+   "SEALED",
+   "NOITEM",
+   "TINY"
+  ]
+ },
+ {
+  "type": "furniture",
+  "id": "f_plant_seedling",
+  "name": "seedling",
+  "description": "A young plant.",
+  "symbol": "^",
+  "color": "green",
+  "move_cost_mod": 0,
+  "required_str": -1,
+  "flags": [
+   "TRANSPARENT",
+   "PLANT",
+   "SEALED",
+   "NOITEM",
+   "TINY"
+  ]
+ },
+ {
+  "type": "furniture",
+  "id": "f_plant_mature",
+  "name": "mature plant",
+  "description": "A plant, nearly ready.",
+  "symbol": "#",
+  "color": "green",
+  "move_cost_mod": 0,
+  "required_str": -1,
+  "flags": [
+   "TRANSPARENT",
+   "PLANT",
+   "SEALED",
+   "NOITEM"
+  ]
+ },
+ {
+  "type": "furniture",
+  "id": "f_plant_harvest",
+  "name": "harvestable plant",
+  "description": "A plant ready to harvest.",
+  "symbol": "#",
+  "color": "light_green",
+  "move_cost_mod": 0,
+  "required_str": -1,
+  "flags": [
+   "TRANSPARENT",
+   "PLANT",
+   "SEALED",
+   "NOITEM"
+  ]
+ }
+]

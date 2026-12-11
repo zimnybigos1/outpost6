@@ -1,0 +1,385 @@
+[
+ {
+  "type": "COMESTIBLE",
+  "id": "bandages",
+  "name": {
+   "str": "bandage"
+  },
+  "description": "A clean roll of cloth bandage.",
+  "symbol": "!",
+  "color": "white",
+  "weight": "60 g",
+  "volume": "250 ml",
+  "material": [
+   "cotton"
+  ],
+  "category": "drugs",
+  "price": 1200,
+  "price_postapoc": 400,
+  "comestible_type": "MED",
+  "charges": 3,
+  "use_action": {
+   "type": "heal",
+   "bandages_power": 4,
+   "bleed": 0.8,
+   "move_cost": 300
+  },
+  "flags": [
+   "NO_INGEST"
+  ],
+  "stack_size": 9
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "medical_gauze",
+  "name": {
+   "str": "gauze pad"
+  },
+  "description": "A sterile gauze dressing.",
+  "symbol": "!",
+  "color": "white",
+  "weight": "10 g",
+  "volume": "50 ml",
+  "material": [
+   "cotton"
+  ],
+  "category": "drugs",
+  "price": 450,
+  "price_postapoc": 150,
+  "comestible_type": "MED",
+  "charges": 1,
+  "use_action": {
+   "type": "heal",
+   "bandages_power": 3,
+   "bleed": 0.6,
+   "move_cost": 200
+  },
+  "flags": [
+   "NO_INGEST"
+  ],
+  "stack_size": 10
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "disinfectant",
+  "name": {
+   "str": "antiseptic",
+   "str_pl": "antiseptic"
+  },
+  "description": "A bottle of wound antiseptic.",
+  "symbol": "~",
+  "color": "light_cyan",
+  "weight": "30 g",
+  "volume": "250 ml",
+  "material": [
+   "plastic"
+  ],
+  "category": "drugs",
+  "price": 2400,
+  "price_postapoc": 800,
+  "comestible_type": "MED",
+  "charges": 10,
+  "use_action": {
+   "type": "heal",
+   "disinfectant_power": 4,
+   "bite": 0.9,
+   "move_cost": 100
+  },
+  "phase": "liquid",
+  "container": "bottle_plastic_small",
+  "flags": [
+   "NO_INGEST"
+  ]
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "quikclot",
+  "name": {
+   "str": "clotting powder",
+   "str_pl": "clotting powder"
+  },
+  "description": "A pouch of powder that stops heavy bleeding fast.",
+  "symbol": "!",
+  "color": "red",
+  "weight": "50 g",
+  "volume": "100 ml",
+  "material": [
+   "plastic"
+  ],
+  "category": "drugs",
+  "price": 4500,
+  "price_postapoc": 1500,
+  "comestible_type": "MED",
+  "charges": 3,
+  "use_action": {
+   "type": "heal",
+   "bleed": 1.0,
+   "move_cost": 100
+  },
+  "flags": [
+   "NO_INGEST"
+  ]
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "antibiotics",
+  "name": {
+   "str": "antibiotics",
+   "str_pl": "antibiotics"
+  },
+  "description": "A strip of antibiotic pills. A full course clears up an infection.",
+  "symbol": "!",
+  "color": "white",
+  "weight": "1 g",
+  "volume": "100 ml",
+  "material": [
+   "plastic"
+  ],
+  "category": "drugs",
+  "price": 18000,
+  "price_postapoc": 6000,
+  "comestible_type": "MED",
+  "charges": 10,
+  "use_action": "ANTIBIOTIC",
+  "stack_size": 100
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "weak_antibiotic",
+  "name": {
+   "str": "herbal antiseptic tea",
+   "str_pl": "herbal antiseptic tea"
+  },
+  "description": "A bitter brew that helps the body fight infection, a little.",
+  "symbol": "!",
+  "color": "green",
+  "weight": "10 g",
+  "volume": "100 ml",
+  "material": [
+   "veggy"
+  ],
+  "category": "drugs",
+  "price": 1500,
+  "price_postapoc": 500,
+  "comestible_type": "MED",
+  "charges": 3,
+  "use_action": "WEAK_ANTIBIOTIC"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "aspirin",
+  "name": {
+   "str": "aspirin",
+   "str_pl": "aspirin"
+  },
+  "description": "Pain relief pills.",
+  "symbol": "!",
+  "color": "white",
+  "weight": "1 g",
+  "volume": "50 ml",
+  "material": [
+   "plastic"
+  ],
+  "category": "drugs",
+  "price": 1200,
+  "price_postapoc": 400,
+  "comestible_type": "MED",
+  "charges": 20,
+  "use_action": "PKILL",
+  "stack_size": 100
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "codeine",
+  "name": {
+   "str": "strong painkillers",
+   "str_pl": "strong painkillers"
+  },
+  "description": "Prescription painkillers.",
+  "symbol": "!",
+  "color": "white",
+  "weight": "1 g",
+  "volume": "50 ml",
+  "material": [
+   "plastic"
+  ],
+  "category": "drugs",
+  "price": 4500,
+  "price_postapoc": 1500,
+  "comestible_type": "MED",
+  "charges": 10,
+  "use_action": "PKILL",
+  "stack_size": 100
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "vitamins",
+  "name": {
+   "str": "multivitamin"
+  },
+  "description": "A daily vitamin tablet.",
+  "symbol": "!",
+  "color": "magenta",
+  "weight": "1 g",
+  "volume": "50 ml",
+  "material": [
+   "plastic"
+  ],
+  "category": "drugs",
+  "price": 1800,
+  "price_postapoc": 600,
+  "comestible_type": "MED",
+  "charges": 20,
+  "use_action": {
+   "type": "consume_drug",
+   "activation_message": "You take the %s.",
+   "vitamins": [
+    [
+     "calcium",
+     24,
+     48
+    ],
+    [
+     "iron",
+     24,
+     48
+    ],
+    [
+     "vitA",
+     24,
+     48
+    ],
+    [
+     "vitB",
+     24,
+     48
+    ],
+    [
+     "vitC",
+     24,
+     48
+    ]
+   ]
+  }
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "adrenaline_injector",
+  "name": {
+   "str": "adrenaline shot"
+  },
+  "description": "An auto-injector of adrenaline.",
+  "symbol": "!",
+  "color": "red",
+  "weight": "50 g",
+  "volume": "50 ml",
+  "material": [
+   "plastic"
+  ],
+  "category": "drugs",
+  "price": 7500,
+  "price_postapoc": 2500,
+  "comestible_type": "MED",
+  "charges": 1,
+  "use_action": "ADRENALINE_INJECTOR"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "caffeine",
+  "name": {
+   "str": "caffeine pill"
+  },
+  "description": "Keeps you awake.",
+  "symbol": "!",
+  "color": "white",
+  "weight": "1 g",
+  "volume": "50 ml",
+  "material": [
+   "plastic"
+  ],
+  "category": "drugs",
+  "price": 900,
+  "price_postapoc": 300,
+  "comestible_type": "MED",
+  "charges": 10,
+  "use_action": "CAFF"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "dayquil",
+  "name": {
+   "str": "flu medicine",
+   "str_pl": "flu medicine"
+  },
+  "description": "Cold and flu tablets.",
+  "symbol": "!",
+  "color": "light_blue",
+  "weight": "1 g",
+  "volume": "50 ml",
+  "material": [
+   "plastic"
+  ],
+  "category": "drugs",
+  "price": 1800,
+  "price_postapoc": 600,
+  "comestible_type": "MED",
+  "charges": 10,
+  "use_action": "FLUMED"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "cig",
+  "name": {
+   "str": "cigarette"
+  },
+  "description": "A cigarette.",
+  "symbol": "!",
+  "color": "white",
+  "weight": "1 g",
+  "volume": "10 ml",
+  "material": [
+   "dry_plant"
+  ],
+  "category": "drugs",
+  "price": 150,
+  "price_postapoc": 50,
+  "comestible_type": "MED",
+  "charges": 1,
+  "use_action": {
+   "type": "consume_drug",
+   "effects": [
+    {
+     "id": "cig",
+     "duration": 200
+    }
+   ],
+   "tools_needed": {
+    "fire": 1
+   }
+  },
+  "fun": 5
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "syringe",
+  "name": {
+   "str": "syringe"
+  },
+  "description": "A medical syringe.",
+  "symbol": "!",
+  "color": "light_gray",
+  "weight": "10 g",
+  "volume": "10 ml",
+  "material": [
+   "plastic"
+  ],
+  "category": "drugs",
+  "price": 300,
+  "price_postapoc": 100,
+  "comestible_type": "MED",
+  "charges": 1,
+  "flags": [
+   "NO_INGEST"
+  ]
+ }
+]

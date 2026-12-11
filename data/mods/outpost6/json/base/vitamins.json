@@ -1,0 +1,46 @@
+[
+ {
+  "type": "vitamin",
+  "id": "vitA",
+  "vit_type": "vitamin",
+  "name": "Vitamin A",
+  "min": -12000,
+  "rate": "15 m",
+  "deficiency": "hypovitA"
+ },
+ {
+  "type": "vitamin",
+  "id": "vitB",
+  "vit_type": "vitamin",
+  "name": "Vitamin B12",
+  "min": -12000,
+  "rate": "15 m",
+  "deficiency": "hypovitB"
+ },
+ {
+  "type": "vitamin",
+  "id": "vitC",
+  "vit_type": "vitamin",
+  "name": "Vitamin C",
+  "min": -12000,
+  "rate": "15 m",
+  "deficiency": "scurvy"
+ },
+ {
+  "type": "vitamin",
+  "id": "iron",
+  "vit_type": "vitamin",
+  "name": "Iron",
+  "min": -12000,
+  "rate": "15 m",
+  "deficiency": "anemia"
+ },
+ {
+  "type": "vitamin",
+  "id": "calcium",
+  "vit_type": "vitamin",
+  "name": "Calcium",
+  "min": -12000,
+  "rate": "15 m"
+ }
+]

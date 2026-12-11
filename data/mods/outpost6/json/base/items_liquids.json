@@ -1,0 +1,635 @@
+[
+ {
+  "type": "COMESTIBLE",
+  "id": "water",
+  "name": {
+   "str": "water",
+   "str_pl": "water"
+  },
+  "description": "Water from a stream, a pump or a puddle. Boil it first.",
+  "symbol": "~",
+  "color": "light_blue",
+  "weight": "250 g",
+  "volume": "250 ml",
+  "material": [
+   "water"
+  ],
+  "category": "food",
+  "price": 30,
+  "price_postapoc": 10,
+  "comestible_type": "DRINK",
+  "calories": 0,
+  "quench": 50,
+  "fun": 0,
+  "phase": "liquid",
+  "container": "bottle_plastic",
+  "flags": [
+   "EATEN_COLD",
+   "UNSAFE_CONSUME"
+  ],
+  "use_action": "BLECH_BECAUSE_UNCLEAN",
+  "ammo_data": {
+   "ammo_type": "water"
+  }
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "water_clean",
+  "name": {
+   "str": "clean water",
+   "str_pl": "clean water"
+  },
+  "description": "Water that's safe to drink.",
+  "symbol": "~",
+  "color": "light_cyan",
+  "weight": "250 g",
+  "volume": "250 ml",
+  "material": [
+   "water"
+  ],
+  "category": "food",
+  "price": 180,
+  "price_postapoc": 60,
+  "comestible_type": "DRINK",
+  "calories": 0,
+  "quench": 50,
+  "fun": 0,
+  "phase": "liquid",
+  "container": "bottle_plastic",
+  "flags": [
+   "EATEN_COLD"
+  ],
+  "ammo_data": {
+   "ammo_type": "water"
+  }
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "water_sewage",
+  "name": {
+   "str": "sewage",
+   "str_pl": "sewage"
+  },
+  "description": "Filthy water. Don't.",
+  "symbol": "~",
+  "color": "light_green",
+  "weight": "250 g",
+  "volume": "250 ml",
+  "material": [
+   "water"
+  ],
+  "category": "food",
+  "price": 450,
+  "price_postapoc": 150,
+  "comestible_type": "DRINK",
+  "calories": 0,
+  "quench": 5,
+  "fun": 0,
+  "phase": "liquid",
+  "container": "bottle_plastic",
+  "flags": [
+   "UNSAFE_CONSUME"
+  ],
+  "use_action": "BLECH"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "salt_water",
+  "name": {
+   "str": "salt water",
+   "str_pl": "salt water"
+  },
+  "description": "Water too salty to drink.",
+  "symbol": "~",
+  "color": "light_blue",
+  "weight": "250 g",
+  "volume": "250 ml",
+  "material": [
+   "water"
+  ],
+  "category": "food",
+  "price": 450,
+  "price_postapoc": 150,
+  "comestible_type": "DRINK",
+  "calories": 0,
+  "quench": -20,
+  "fun": 0,
+  "phase": "liquid",
+  "container": "bottle_plastic",
+  "flags": [
+   "UNSAFE_CONSUME"
+  ],
+  "use_action": "BLECH"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "juice",
+  "name": {
+   "str": "fruit juice",
+   "str_pl": "fruit juice"
+  },
+  "description": "Sweet juice in a carton.",
+  "symbol": "~",
+  "color": "magenta",
+  "weight": "250 g",
+  "volume": "250 ml",
+  "material": [
+   "water"
+  ],
+  "category": "food",
+  "price": 300,
+  "price_postapoc": 100,
+  "comestible_type": "DRINK",
+  "calories": 55,
+  "quench": 40,
+  "fun": 3,
+  "phase": "liquid",
+  "container": "bottle_plastic",
+  "spoils_in": "6 days"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "cola",
+  "name": {
+   "str": "soda",
+   "str_pl": "soda"
+  },
+  "description": "Sugary fizz.",
+  "symbol": "~",
+  "color": "brown",
+  "weight": "250 g",
+  "volume": "250 ml",
+  "material": [
+   "water"
+  ],
+  "category": "food",
+  "price": 300,
+  "price_postapoc": 100,
+  "comestible_type": "DRINK",
+  "calories": 90,
+  "quench": 30,
+  "fun": 4,
+  "phase": "liquid",
+  "container": "can_drink",
+  "flags": [
+   "EATEN_COLD"
+  ]
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "coffee",
+  "name": {
+   "str": "coffee",
+   "str_pl": "coffee"
+  },
+  "description": "Hot and bitter. Wakes you up.",
+  "symbol": "~",
+  "color": "brown",
+  "weight": "250 g",
+  "volume": "250 ml",
+  "material": [
+   "water"
+  ],
+  "category": "food",
+  "price": 300,
+  "price_postapoc": 100,
+  "comestible_type": "DRINK",
+  "calories": 2,
+  "quench": 35,
+  "fun": 2,
+  "phase": "liquid",
+  "container": "bottle_plastic",
+  "use_action": "CAFF",
+  "flags": [
+   "EATEN_HOT"
+  ]
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "beer",
+  "name": {
+   "str": "beer",
+   "str_pl": "beer"
+  },
+  "description": "A bottle of beer.",
+  "symbol": "~",
+  "color": "yellow",
+  "weight": "250 g",
+  "volume": "250 ml",
+  "material": [
+   "water"
+  ],
+  "category": "food",
+  "price": 600,
+  "price_postapoc": 200,
+  "comestible_type": "DRINK",
+  "calories": 80,
+  "quench": 20,
+  "fun": 6,
+  "phase": "liquid",
+  "container": "bottle_glass",
+  "use_action": "ALCOHOL_WEAK"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "whiskey",
+  "name": {
+   "str": "whiskey",
+   "str_pl": "whiskey"
+  },
+  "description": "Strong spirits in a glass bottle.",
+  "symbol": "~",
+  "color": "brown",
+  "weight": "250 g",
+  "volume": "250 ml",
+  "material": [
+   "water"
+  ],
+  "category": "food",
+  "price": 2400,
+  "price_postapoc": 800,
+  "comestible_type": "DRINK",
+  "calories": 110,
+  "quench": -10,
+  "fun": 10,
+  "phase": "liquid",
+  "container": "bottle_glass",
+  "use_action": "ALCOHOL_STRONG"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "chem_ethanol",
+  "name": {
+   "str": "alcohol fuel",
+   "str_pl": "alcohol fuel"
+  },
+  "description": "Strong alcohol for burning (or cleaning wounds).",
+  "symbol": "~",
+  "color": "white",
+  "weight": "250 g",
+  "volume": "250 ml",
+  "material": [
+   "water"
+  ],
+  "category": "fuel",
+  "price": 1200,
+  "price_postapoc": 400,
+  "comestible_type": "DRINK",
+  "calories": 0,
+  "quench": -20,
+  "fun": 0,
+  "phase": "liquid",
+  "container": "bottle_glass",
+  "flags": [
+   "UNSAFE_CONSUME"
+  ],
+  "use_action": "BLECH"
+ },
+ {
+  "type": "AMMO",
+  "id": "gasoline",
+  "name": {
+   "str": "gasoline"
+  },
+  "description": "Petrol for engines and fire bombs.",
+  "symbol": "~",
+  "color": "yellow",
+  "category": "fuel",
+  "weight": "180 g",
+  "volume": "250 ml",
+  "material": [
+   "water"
+  ],
+  "phase": "liquid",
+  "container": "jerrycan",
+  "ammo_type": "gasoline",
+  "count": 250,
+  "stack_size": 250,
+  "price": 1800,
+  "price_postapoc": 600,
+  "flags": [
+   "FLAMMABLE"
+  ],
+  "fuel": {
+   "energy": 34
+  }
+ },
+ {
+  "type": "AMMO",
+  "id": "diesel",
+  "name": {
+   "str": "diesel"
+  },
+  "description": "Diesel fuel.",
+  "symbol": "~",
+  "color": "light_green",
+  "category": "fuel",
+  "weight": "180 g",
+  "volume": "250 ml",
+  "material": [
+   "water"
+  ],
+  "phase": "liquid",
+  "container": "jerrycan",
+  "ammo_type": "diesel",
+  "count": 250,
+  "stack_size": 250,
+  "price": 1500,
+  "price_postapoc": 500,
+  "flags": [
+   "FLAMMABLE"
+  ],
+  "fuel": {
+   "energy": 37
+  }
+ },
+ {
+  "type": "AMMO",
+  "id": "lamp_oil",
+  "name": {
+   "str": "lamp oil"
+  },
+  "description": "Oil for lamps.",
+  "symbol": "~",
+  "color": "yellow",
+  "category": "fuel",
+  "weight": "180 g",
+  "volume": "250 ml",
+  "material": [
+   "water"
+  ],
+  "phase": "liquid",
+  "container": "jerrycan",
+  "ammo_type": "lamp_oil",
+  "count": 250,
+  "stack_size": 250,
+  "price": 900,
+  "price_postapoc": 300,
+  "flags": [
+   "FLAMMABLE"
+  ],
+  "fuel": {
+   "energy": 30
+  }
+ },
+ {
+  "type": "AMMO",
+  "id": "motor_oil",
+  "name": {
+   "str": "motor oil"
+  },
+  "description": "Engine oil.",
+  "symbol": "~",
+  "color": "brown",
+  "category": "fuel",
+  "weight": "180 g",
+  "volume": "250 ml",
+  "material": [
+   "water"
+  ],
+  "phase": "liquid",
+  "container": "jerrycan",
+  "ammo_type": "motor_oil",
+  "count": 250,
+  "stack_size": 250,
+  "price": 900,
+  "price_postapoc": 300,
+  "flags": [
+   "FLAMMABLE"
+  ],
+  "fuel": {
+   "energy": 30
+  }
+ },
+ {
+  "type": "CONTAINER",
+  "id": "bottle_plastic",
+  "name": {
+   "str": "plastic bottle"
+  },
+  "description": "A half-litre plastic bottle with a cap.",
+  "symbol": ")",
+  "color": "light_cyan",
+  "weight": "15 g",
+  "volume": "500 ml",
+  "material": [
+   "plastic"
+  ],
+  "category": "container",
+  "price": 120,
+  "price_postapoc": 40,
+  "contains": "500 ml",
+  "seals": true,
+  "watertight": true
+ },
+ {
+  "type": "CONTAINER",
+  "id": "bottle_plastic_small",
+  "name": {
+   "str": "small plastic bottle"
+  },
+  "description": "A little bottle with a cap.",
+  "symbol": ")",
+  "color": "light_cyan",
+  "weight": "8 g",
+  "volume": "250 ml",
+  "material": [
+   "plastic"
+  ],
+  "category": "container",
+  "price": 120,
+  "price_postapoc": 40,
+  "contains": "250 ml",
+  "seals": true,
+  "watertight": true
+ },
+ {
+  "type": "CONTAINER",
+  "id": "bottle_glass",
+  "name": {
+   "str": "glass bottle"
+  },
+  "description": "A glass bottle with a stopper.",
+  "symbol": ")",
+  "color": "cyan",
+  "weight": "250 g",
+  "volume": "750 ml",
+  "material": [
+   "glass"
+  ],
+  "category": "container",
+  "price": 120,
+  "price_postapoc": 40,
+  "contains": "750 ml",
+  "seals": true,
+  "watertight": true
+ },
+ {
+  "type": "CONTAINER",
+  "id": "jar_glass",
+  "name": {
+   "str": "glass jar"
+  },
+  "description": "A glass jar with a screw lid.",
+  "symbol": ")",
+  "color": "cyan",
+  "weight": "200 g",
+  "volume": "500 ml",
+  "material": [
+   "glass"
+  ],
+  "category": "container",
+  "price": 120,
+  "price_postapoc": 40,
+  "contains": "500 ml",
+  "seals": true,
+  "watertight": true
+ },
+ {
+  "type": "CONTAINER",
+  "id": "can_medium",
+  "name": {
+   "str": "tin can"
+  },
+  "description": "An empty tin can.",
+  "symbol": ")",
+  "color": "light_gray",
+  "weight": "50 g",
+  "volume": "500 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "container",
+  "price": 120,
+  "price_postapoc": 40,
+  "contains": "500 ml",
+  "seals": false,
+  "watertight": true
+ },
+ {
+  "type": "CONTAINER",
+  "id": "can_drink",
+  "name": {
+   "str": "drink can"
+  },
+  "description": "An empty aluminium can.",
+  "symbol": ")",
+  "color": "light_gray",
+  "weight": "15 g",
+  "volume": "350 ml",
+  "material": [
+   "aluminum"
+  ],
+  "category": "container",
+  "price": 120,
+  "price_postapoc": 40,
+  "contains": "350 ml",
+  "seals": false,
+  "watertight": true
+ },
+ {
+  "type": "CONTAINER",
+  "id": "canteen",
+  "name": {
+   "str": "canteen"
+  },
+  "description": "A metal water flask.",
+  "symbol": ")",
+  "color": "green",
+  "weight": "200 g",
+  "volume": "1500 ml",
+  "material": [
+   "aluminum"
+  ],
+  "category": "container",
+  "price": 120,
+  "price_postapoc": 40,
+  "contains": "1500 ml",
+  "seals": true,
+  "watertight": true
+ },
+ {
+  "type": "CONTAINER",
+  "id": "jerrycan",
+  "name": {
+   "str": "jerrycan"
+  },
+  "description": "A ten-litre can for fuel or water.",
+  "symbol": ")",
+  "color": "green",
+  "weight": "1200 g",
+  "volume": "10 L",
+  "material": [
+   "plastic"
+  ],
+  "category": "container",
+  "price": 120,
+  "price_postapoc": 40,
+  "contains": "10 L",
+  "seals": true,
+  "watertight": true
+ },
+ {
+  "type": "CONTAINER",
+  "id": "jug_plastic",
+  "name": {
+   "str": "plastic jug"
+  },
+  "description": "A four-litre jug.",
+  "symbol": ")",
+  "color": "white",
+  "weight": "200 g",
+  "volume": "4 L",
+  "material": [
+   "plastic"
+  ],
+  "category": "container",
+  "price": 120,
+  "price_postapoc": 40,
+  "contains": "4 L",
+  "seals": true,
+  "watertight": true
+ },
+ {
+  "type": "CONTAINER",
+  "id": "bag_plastic",
+  "name": {
+   "str": "plastic bag"
+  },
+  "description": "A carrier bag.",
+  "symbol": ")",
+  "color": "white",
+  "weight": "5 g",
+  "volume": "3 L",
+  "material": [
+   "plastic"
+  ],
+  "category": "container",
+  "price": 120,
+  "price_postapoc": 40,
+  "contains": "3 L",
+  "seals": false,
+  "watertight": false
+ },
+ {
+  "type": "CONTAINER",
+  "id": "box_small",
+  "name": {
+   "str": "small box"
+  },
+  "description": "A little cardboard box.",
+  "symbol": ")",
+  "color": "brown",
+  "weight": "50 g",
+  "volume": "1 L",
+  "material": [
+   "cardboard"
+  ],
+  "category": "container",
+  "price": 120,
+  "price_postapoc": 40,
+  "contains": "1 L",
+  "seals": false,
+  "watertight": false
+ }
+]

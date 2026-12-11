@@ -1,0 +1,600 @@
+[
+ {
+  "type": "sound_effect",
+  "id": "menu_move",
+  "volume": 45,
+  "files": [
+   "ui/move.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "menu_error",
+  "volume": 70,
+  "files": [
+   "ui/error.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "outpost6",
+  "volume": 80,
+  "files": [
+   "ui/alert.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "plmove",
+  "volume": 35,
+  "files": [
+   "move/step0.wav",
+   "move/step1.wav",
+   "move/step2.wav",
+   "move/step3.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "plmove",
+  "volume": 55,
+  "files": [
+   "move/water0.wav",
+   "move/water1.wav"
+  ],
+  "variant": "walk_water"
+ },
+ {
+  "type": "sound_effect",
+  "id": "plmove",
+  "volume": 60,
+  "files": [
+   "move/climb.wav"
+  ],
+  "variant": "clear_obstacle"
+ },
+ {
+  "type": "sound_effect",
+  "id": "melee_swing",
+  "volume": 60,
+  "files": [
+   "combat/swing0.wav",
+   "combat/swing1.wav",
+   "combat/swing2.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "melee_hit_flesh",
+  "volume": 90,
+  "files": [
+   "combat/hit_flesh0.wav",
+   "combat/hit_flesh1.wav",
+   "combat/hit_flesh2.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "melee_hit_metal",
+  "volume": 80,
+  "files": [
+   "combat/hit_metal0.wav",
+   "combat/hit_metal1.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "melee_attack",
+  "volume": 90,
+  "files": [
+   "combat/monster_hit0.wav",
+   "combat/monster_hit1.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "fire_gun",
+  "volume": 100,
+  "files": [
+   "guns/shot0.wav",
+   "guns/shot1.wav",
+   "guns/shot2.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "fire_gun_distant",
+  "volume": 70,
+  "files": [
+   "guns/distant0.wav",
+   "guns/distant1.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "reload",
+  "volume": 60,
+  "files": [
+   "guns/reload.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "bullet_hit",
+  "volume": 60,
+  "files": [
+   "guns/hit0.wav",
+   "guns/hit1.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "bullet_hit",
+  "volume": 70,
+  "files": [
+   "guns/hit_metal.wav"
+  ],
+  "variant": "hit_metal"
+ },
+ {
+  "type": "sound_effect",
+  "id": "bullet_hit",
+  "volume": 70,
+  "files": [
+   "guns/hit_glass.wav"
+  ],
+  "variant": "hit_glass"
+ },
+ {
+  "type": "sound_effect",
+  "id": "explosion",
+  "volume": 100,
+  "files": [
+   "boom/explosion0.wav",
+   "boom/explosion1.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "smash_success",
+  "volume": 90,
+  "files": [
+   "smash/crash0.wav",
+   "smash/crash1.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "smash_success",
+  "volume": 90,
+  "files": [
+   "smash/glass0.wav",
+   "smash/glass1.wav"
+  ],
+  "variant": "glass"
+ },
+ {
+  "type": "sound_effect",
+  "id": "smash_success",
+  "volume": 90,
+  "files": [
+   "smash/metal.wav"
+  ],
+  "variant": "metal"
+ },
+ {
+  "type": "sound_effect",
+  "id": "smash_success",
+  "volume": 90,
+  "files": [
+   "smash/hit_vehicle0.wav",
+   "smash/hit_vehicle1.wav"
+  ],
+  "variant": "hit_vehicle"
+ },
+ {
+  "type": "sound_effect",
+  "id": "smash_fail",
+  "volume": 55,
+  "files": [
+   "smash/knock0.wav",
+   "smash/knock1.wav",
+   "smash/knock2.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "smash_fail",
+  "volume": 55,
+  "files": [
+   "smash/knock_metal.wav"
+  ],
+  "variant": "metal"
+ },
+ {
+  "type": "sound_effect",
+  "id": "smash",
+  "volume": 80,
+  "files": [
+   "smash/glass_small.wav"
+  ],
+  "variant": "glass"
+ },
+ {
+  "type": "sound_effect",
+  "id": "open_door",
+  "volume": 42,
+  "files": [
+   "doors/open0.wav",
+   "doors/open1.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "close_door",
+  "volume": 48,
+  "files": [
+   "doors/close.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "vehicle_open",
+  "volume": 45,
+  "files": [
+   "vehicle/door_open.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "vehicle_close",
+  "volume": 50,
+  "files": [
+   "vehicle/door_close.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "engine_start",
+  "volume": 80,
+  "files": [
+   "vehicle/start.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "engine_stop",
+  "volume": 80,
+  "files": [
+   "vehicle/stop.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "engine_working_external",
+  "volume": 70,
+  "files": [
+   "vehicle/running.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "engine_working_internal",
+  "volume": 60,
+  "files": [
+   "vehicle/running_inside.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "vehicle",
+  "volume": 90,
+  "files": [
+   "vehicle/horn.wav"
+  ],
+  "variant": "horn_loud"
+ },
+ {
+  "type": "sound_effect",
+  "id": "vehicle",
+  "volume": 40,
+  "files": [
+   "vehicle/gear.wav"
+  ],
+  "variant": "gear_shift"
+ },
+ {
+  "type": "sound_effect",
+  "id": "mon_death",
+  "volume": 70,
+  "files": [
+   "monsters/death0.wav",
+   "monsters/death1.wav",
+   "monsters/death2.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "mon_bite",
+  "volume": 65,
+  "files": [
+   "monsters/bite0.wav",
+   "monsters/bite1.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "mon_gibbed",
+  "volume": 90,
+  "files": [
+   "monsters/gibbed.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "shout",
+  "volume": 58,
+  "files": [
+   "monsters/groan0.wav",
+   "monsters/groan1.wav",
+   "monsters/groan2.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "deal_damage",
+  "volume": 58,
+  "files": [
+   "people/hurt0.wav",
+   "people/hurt1.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "clean_up_at_end",
+  "volume": 80,
+  "files": [
+   "people/fall.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "clean_up_at_end",
+  "volume": 90,
+  "files": [
+   "people/game_over.wav"
+  ],
+  "variant": "game_over"
+ },
+ {
+  "type": "sound_effect",
+  "id": "outpost6",
+  "volume": 50,
+  "files": [
+   "people/eat0.wav",
+   "people/eat1.wav",
+   "people/eat2.wav"
+  ],
+  "variant": "eat"
+ },
+ {
+  "type": "sound_effect",
+  "id": "outpost6",
+  "volume": 50,
+  "files": [
+   "people/drink0.wav",
+   "people/drink1.wav"
+  ],
+  "variant": "drink"
+ },
+ {
+  "type": "sound_effect",
+  "id": "tool",
+  "volume": 55,
+  "files": [
+   "misc/dig0.wav",
+   "misc/dig1.wav",
+   "misc/dig2.wav"
+  ],
+  "variant": "shovel"
+ },
+ {
+  "type": "sound_effect",
+  "id": "outpost6",
+  "volume": 50,
+  "files": [
+   "misc/plant0.wav",
+   "misc/plant1.wav"
+  ],
+  "variant": "plant"
+ },
+ {
+  "type": "sound_effect",
+  "id": "outpost6",
+  "volume": 50,
+  "files": [
+   "misc/harvest0.wav",
+   "misc/harvest1.wav"
+  ],
+  "variant": "harvest"
+ },
+ {
+  "type": "sound_effect",
+  "id": "trap",
+  "volume": 80,
+  "files": [
+   "misc/trap.wav"
+  ]
+ },
+ {
+  "type": "sound_effect",
+  "id": "misc",
+  "volume": 60,
+  "files": [
+   "misc/fuse.wav"
+  ],
+  "variant": "lit_fuse"
+ },
+ {
+  "type": "sound_effect",
+  "id": "misc",
+  "volume": 90,
+  "files": [
+   "misc/timber.wav"
+  ],
+  "variant": "timber"
+ },
+ {
+  "type": "sound_effect",
+  "id": "environment",
+  "volume": 100,
+  "files": [
+   "weather/thunder_near.wav"
+  ],
+  "variant": "thunder_near"
+ },
+ {
+  "type": "sound_effect",
+  "id": "environment",
+  "volume": 80,
+  "files": [
+   "weather/thunder_far.wav"
+  ],
+  "variant": "thunder_far"
+ },
+ {
+  "type": "sound_effect",
+  "id": "environment",
+  "volume": 50,
+  "files": [
+   "weather/rain.wav"
+  ],
+  "variant": "WEATHER_DRIZZLE"
+ },
+ {
+  "type": "sound_effect",
+  "id": "environment",
+  "volume": 50,
+  "files": [
+   "weather/rain.wav"
+  ],
+  "variant": "WEATHER_RAINY"
+ },
+ {
+  "type": "sound_effect",
+  "id": "environment",
+  "volume": 50,
+  "files": [
+   "weather/rain.wav"
+  ],
+  "variant": "WEATHER_ACID_DRIZZLE"
+ },
+ {
+  "type": "sound_effect",
+  "id": "environment",
+  "volume": 50,
+  "files": [
+   "weather/rain.wav"
+  ],
+  "variant": "WEATHER_ACID_RAIN"
+ },
+ {
+  "type": "sound_effect",
+  "id": "environment",
+  "volume": 60,
+  "files": [
+   "weather/rain_heavy.wav"
+  ],
+  "variant": "WEATHER_THUNDER"
+ },
+ {
+  "type": "sound_effect",
+  "id": "environment",
+  "volume": 60,
+  "files": [
+   "weather/rain_heavy.wav"
+  ],
+  "variant": "WEATHER_LIGHTNING"
+ },
+ {
+  "type": "sound_effect",
+  "id": "environment",
+  "volume": 60,
+  "files": [
+   "weather/rain_heavy.wav"
+  ],
+  "variant": "WEATHER_RAINSTORM"
+ },
+ {
+  "type": "sound_effect",
+  "id": "environment",
+  "volume": 30,
+  "files": [
+   "weather/wind.wav"
+  ],
+  "variant": "WEATHER_CLEAR"
+ },
+ {
+  "type": "sound_effect",
+  "id": "environment",
+  "volume": 30,
+  "files": [
+   "weather/wind.wav"
+  ],
+  "variant": "WEATHER_SUNNY"
+ },
+ {
+  "type": "sound_effect",
+  "id": "environment",
+  "volume": 30,
+  "files": [
+   "weather/wind.wav"
+  ],
+  "variant": "WEATHER_CLOUDY"
+ },
+ {
+  "type": "sound_effect",
+  "id": "environment",
+  "volume": 45,
+  "files": [
+   "weather/wind.wav"
+  ],
+  "variant": "WEATHER_SNOW"
+ },
+ {
+  "type": "sound_effect",
+  "id": "environment",
+  "volume": 30,
+  "files": [
+   "weather/wind.wav"
+  ],
+  "variant": "WEATHER_FLURRIES"
+ },
+ {
+  "type": "sound_effect",
+  "id": "environment",
+  "volume": 45,
+  "files": [
+   "weather/wind.wav"
+  ],
+  "variant": "WEATHER_SNOWSTORM"
+ },
+ {
+  "type": "sound_effect",
+  "id": "environment",
+  "volume": 30,
+  "files": [
+   "weather/wind.wav"
+  ],
+  "variant": "WEATHER_PORTAL_STORM"
+ },
+ {
+  "type": "sound_effect",
+  "id": "environment",
+  "volume": 35,
+  "files": [
+   "weather/night.wav"
+  ],
+  "variant": "nighttime"
+ }
+]

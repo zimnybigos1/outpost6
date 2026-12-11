@@ -1,0 +1,686 @@
+[
+  {
+    "type": "o6_scenario",
+    "id": "default",
+    "name": "Outpost 6",
+    "//": "Start of the game: one month after the Cataclysm, at a ruined Old Guard outpost.",
+    "intro": "A month after the Cataclysm your group made radio contact with Outpost 6, an Old Guard post that promised shelter. When you arrive the fences are down, the doors are broken and nobody is here. There is no trace of the people you spoke to on the radio. With nowhere else to go, you make camp in the ruins.",
+    "start_day": 31,
+    "start_hour": 8,
+    "survivors_min": 1,
+    "survivors_max": 5,
+    "survivors_default": 3,
+    "//points_pool": "Character creation points for the whole group, whatever its size (quality or quantity).",
+    "points_pool": 32,
+    "stat_min": 4,
+    "stat_max": 14,
+    "skill_max": 6,
+    "creation_skills": [
+      "fabrication",
+      "gun",
+      "pistol",
+      "rifle",
+      "shotgun",
+      "melee",
+      "bashing",
+      "cutting",
+      "dodge",
+      "firstaid",
+      "survival"
+    ],
+    "base_map": {
+      "z_levels": [
+        -3,
+        3
+      ],
+      "size": [
+        120,
+        110
+      ],
+      "outpost_mapgen": "o6_outpost",
+      "outpost_offset_north": 6,
+      "forest_frequency": 0.035,
+      "forest_threshold": 0.18,
+      "tree_density": 0.6,
+      "shrub_density": 0.03,
+      "clearing_margin": 4
+    },
+    "//fallback_weapons": "Survivors whose BN profession has no weapon start with one of these (picked at random).",
+    "fallback_weapons": ["bat", "crowbar", "machete", "knife_hunting", "pipe", "hammer_sledge", "hatchet"],
+    "//default_professions": "BN profession ids for the default party (new game). Random rerolls pick any profession worth 3 points or less.",
+    "default_professions": ["soldier", "construction_worker", "medic", "cop", "lumberjack"],
+    "archetypes": [
+      {
+        "id": "soldier",
+        "name": "Ex-soldier",
+        "stats": {
+          "str": 9,
+          "dex": 9,
+          "int": 7,
+          "per": 9
+        },
+        "skills": {
+          "gun": 2,
+          "pistol": 2,
+          "melee": 1,
+          "dodge": 1
+        },
+        "kit": [
+          {
+            "item": "glock_19",
+            "loaded": true
+          },
+          {
+            "item": "9mm",
+            "charges": 30
+          },
+          {
+            "item": "knife_hunting"
+          }
+        ],
+        "tasks": {
+          "combat": 1,
+          "patrol": 3,
+          "haul": 3,
+          "build": 4,
+          "craft": 0
+        },
+        "worn": [
+          "pants_army",
+          "army_top",
+          "boots_combat",
+          "helmet_army"
+        ]
+      },
+      {
+        "id": "carpenter",
+        "name": "Carpenter",
+        "stats": {
+          "str": 10,
+          "dex": 8,
+          "int": 8,
+          "per": 7
+        },
+        "skills": {
+          "fabrication": 3,
+          "bashing": 1,
+          "melee": 1
+        },
+        "kit": [
+          {
+            "item": "hammer"
+          },
+          {
+            "item": "saw"
+          },
+          {
+            "item": "bat"
+          }
+        ],
+        "tasks": {
+          "combat": 0,
+          "patrol": 0,
+          "haul": 2,
+          "build": 1,
+          "craft": 2
+        },
+        "worn": [
+          "jeans",
+          "tshirt",
+          "boots",
+          "gloves_work",
+          "hat_ball"
+        ]
+      },
+      {
+        "id": "scavenger",
+        "name": "Scavenger",
+        "stats": {
+          "str": 8,
+          "dex": 9,
+          "int": 8,
+          "per": 8
+        },
+        "skills": {
+          "fabrication": 1,
+          "melee": 1,
+          "bashing": 1,
+          "dodge": 2,
+          "pistol": 1
+        },
+        "kit": [
+          {
+            "item": "crowbar"
+          },
+          {
+            "item": "screwdriver"
+          }
+        ],
+        "tasks": {
+          "combat": 2,
+          "patrol": 0,
+          "haul": 1,
+          "build": 2,
+          "craft": 3
+        },
+        "worn": [
+          "pants_cargo",
+          "hoodie",
+          "sneakers",
+          "backpack",
+          "bandana"
+        ]
+      },
+      {
+        "id": "survivalist",
+        "name": "Survivalist",
+        "stats": {
+          "str": 9,
+          "dex": 8,
+          "int": 8,
+          "per": 9
+        },
+        "skills": {
+          "survival": 2,
+          "fabrication": 2,
+          "cutting": 1,
+          "gun": 1,
+          "rifle": 0
+        },
+        "kit": [
+          {
+            "item": "hatchet"
+          },
+          {
+            "item": "knife_hunting"
+          }
+        ],
+        "tasks": {
+          "combat": 2,
+          "patrol": 0,
+          "haul": 3,
+          "build": 2,
+          "craft": 1
+        },
+        "worn": [
+          "pants_army",
+          "jacket_light",
+          "boots",
+          "knit_scarf",
+          "rucksack"
+        ]
+      },
+      {
+        "id": "medic",
+        "name": "Field medic",
+        "stats": {
+          "str": 7,
+          "dex": 9,
+          "int": 10,
+          "per": 8
+        },
+        "skills": {
+          "firstaid": 3,
+          "dodge": 1,
+          "pistol": 1
+        },
+        "kit": [
+          {
+            "item": "glock_19",
+            "loaded": true
+          },
+          {
+            "item": "9mm",
+            "charges": 15
+          },
+          {
+            "item": "bandages",
+            "count": 4
+          },
+          {
+            "item": "disinfectant",
+            "charges": 5
+          }
+        ],
+        "tasks": {
+          "combat": 3,
+          "patrol": 0,
+          "haul": 1,
+          "build": 0,
+          "craft": 2
+        },
+        "worn": [
+          "pants",
+          "coat_lab",
+          "sneakers",
+          "gloves_light"
+        ]
+      }
+    ],
+    "//worn": "Worn clothing is drawn with the tileset's overlay_worn_* sprites. Armour values (coverage, encumbrance) come with the body-part update."
+  },
+  {
+    "type": "o6_balance",
+    "id": "default",
+    "//": "Tunable numbers. clock_scale: game seconds per real second at 1x (RimWorld pace, 1 game hour = 41.7 s). move_scale: CBN speed 100 moves move_scale tiles per real second (CBN itself is 1 tile/s, too slow for twin-stick).",
+    "clock_scale": 86.4,
+    "move_scale": 4.0,
+    "speeds": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "//cover_chance": "The chance that something blocking movement but not sight (a fence, a railing, a window frame) stops a bullet passing over it, unless the shooter is right next to it (scripts/game/combat.gd).",
+    "cover_chance": 0.5,
+    "survivor_base_hp": 100,
+    "hp_per_str": 6,
+    "carry_base_kg": 6,
+    "carry_per_str_kg": 4,
+    "workbench_radius": 3,
+    "ground_craft_multiplier": 0.7,
+    "door_close_delay": 1.2,
+    "corpse_seconds": 40,
+    "mine": {
+      "//": "Time with a pickaxe at strength 8; hammers take twice as long, a rock four times.",
+      "default_time": "90 m",
+      "time": {"f_boulder_small": "30 m", "f_boulder_medium": "60 m", "f_boulder_large": "2 h"}
+    },
+    "lumber": {
+      "//": "Taking a log apart cuts it into planks (CBN's log 'cut into planks' action with a wood axe or wood saw, not salvage into splinters): planks = normal roll around base + fabrication (sd 1), at least 1, at most max; the wasted ones are wasted..wasted x3 splinters.",
+      "log": {"into": "2x4", "scrap": "splinter", "base": 2, "max": 10, "time": "20 m",
+        "qualities": [[{"id": "AXE", "level": 2}, {"id": "SAW_W", "level": 1}]]}
+    },
+    "chop_young_tree": {
+      "//": "A young tree (CBN YOUNG): quicker to chop, sticks instead of logs.",
+      "quality": "AXE",
+      "level": 1,
+      "time": "10 m",
+      "result_ter": "t_dirt",
+      "items": [{"item": "stick", "count": [2, 4]}]
+    },
+    "chop_tree": {
+      "quality": "AXE",
+      "level": 1,
+      "time": "45 m",
+      "result_ter": "t_stump",
+      "items": [
+        {
+          "item": "log",
+          "count": [
+            2,
+            4
+          ]
+        },
+        {
+          "item": "splinter",
+          "count": [
+            4,
+            10
+          ]
+        }
+      ]
+    },
+    "horde": {
+      "//climb": "Zombies climb a wall to the floor above when this many zombies or corpses (counting themselves) are within 1 tile: a pile of bodies. That many stay at the bottom; every zombie on the pile beyond them climbs, all together, at climb_speed x walking speed, after the pile has held for climb_gather_seconds.",
+      "climb_pile": 5,
+      "climb_speed": 0.125,
+      "climb_gather_seconds": 1.0,
+      "//": "Hordes come from noise (attention), evolution (time) and a little chance. See scripts/game/horde.gd. Attention += (volume / noise_ref)^noise_exponent per sound (x muffled_mult indoors and on raids), halves every decay_half_life_days, is ignored during a horde and resets when one is beaten. Chance per day = base_chance_per_day + chance_per_attention x attention (0 for grace_days at the start; the base part is 0 for lull_days after a horde). A horde that can't get at anyone gives up after give_up_hours. Budget = budget_base + budget_per_sqrt_attention x sqrt(attention) [+ budget_per_day x days], x size_random. levels: chance per day thresholds for Low / Noticed / High / Very high.",
+      "group": "GROUP_ZOMBIE",
+      "grace_days": 2.0,
+      "//trip_attention": "Attention each time a party sets out to scout or raid (trip_attention + per member). Noise made on raids doesn't reach the base.",
+      "trip_attention": 10.0,
+      "trip_attention_per_member": 3.0,
+      "warning_hours": 1.0,
+      "noise_ref": 50.0,
+      "noise_exponent": 1.5,
+      "muffled_mult": 0.25,
+      "decay_half_life_days": 3.0,
+      "//events": "Attention drives every base event: the chance per day is of AN event, picked by these weights (difficulty settings can change them). One event at a time. sizes: horde budget multiplier per size.",
+      "events": {"horde_small": 1, "horde_medium": 1, "horde_big": 1, "bandits": 1, "stranger": 1, "animals": 1, "location_spotted": 1},
+      "event_min_days": {"bandits": 7, "horde_big": 5},
+      "sizes": {"small": 0.45, "medium": 1.0, "big": 1.9},
+      "base_chance_per_day": 0.35,
+      "lull_days": 3.0,
+      "give_up_hours": 12.0,
+      "chance_per_attention": 0.0016,
+      "max_chance_per_day": 0.9,
+      "levels": [0.45, 0.6, 0.75],
+      "//budget": "The budget is a number of monsters (zombie-sized slots: a tougher kind takes sqrt(its CBN difficulty / a zombie's), 1 to 4), not CBN difficulty points, which would make late hordes a handful of brutes. Medium horde ~ 4 + 0.65 x sqrt(attention) + 0.38 per day: about 8 on day 3 (a small one about 4), 32 by day 60, 56 by day 120 (small x0.45, big x1.9). No cap on the size (budget_max, max_zombies: 0 = none); horde compression in the settings is the way to keep big ones fast.",
+      "budget_base": 4,
+      "budget_per_sqrt_attention": 0.65,
+      "budget_per_day": 0.38,
+      "budget_max": 0,
+      "size_random": [0.8, 1.25],
+      "max_single_fraction": 0.45,
+      "max_zombies": 0,
+      "//compression": "Horde compression (settings): every k monsters become one with their HP together and their damage together times k^-compression_damage_exp (fewer of them crowd round the survivors at once). 0.4: about as hard as the horde uncompressed (tests/bench/horde_comp_bench.gd).",
+      "compression_damage_exp": 0.4,
+      "max_difficulty_base": 5.5,
+      "max_difficulty_per_day": 2.2,
+      "min_hp": 10,
+      "noise": {
+        "//": "CBN volumes for things whose noise CBN sets in its code rather than its data.",
+        "melee_hit": 8, "smash": 12, "chop": 15, "mine_pickaxe": 30, "mine_jackhammer": 60, "pry": 12,
+        "throw": 3, "explosion_default": 150, "work_every_min": 5
+      }
+    },
+    "skills": {
+      "//": "Skills improve with use (shooting, melee, dodging, building, crafting, first aid, reloading, scouting). practice_rate scales all gains; morale_per_double: learning speed is 1 + morale / this (0.15x to 2x).",
+      "practice_rate": 1.0,
+      "morale_per_double": 50
+    },
+    "//monster_upgrade_factor": "CBN zombie evolution: half_life (days) x this. BN's default is 4. Counted from the Cataclysm as the rules count it: exploration.cataclysm_days_before_start (0: the month in the story isn't counted) plus the days played.",
+    "monster_upgrade_factor": 4,
+    "fire": {
+      "//": "Hearths (FIRE_CONTAINER furniture) burn fuel items on their tile; open fires spread to flammable tiles. Haulers keep marked hearths stocked with keep_fuel_s game seconds of fuel.",
+      "fuel_items": ["log", "firewood", "2x4", "stick_long", "stick", "splinter", "charcoal", "coal_lump", "paper", "cardboard"],
+      "keep_fuel_s": 7200,
+      "light_fuel_s": 3600,
+      "spread_chance": 0.06,
+      "burn_down_s": 40,
+      "max_heat": 20
+    },
+    "supplies": {
+      "//": "Untreated water (pumps, rivers, the CBN 'water' item) has dirty_water_sick_chance of food poisoning per drink. Outdoor tanks and kegs collect rain_l_per_hour of clean water while it rains.",
+      "dirty_water_sick_chance": 0.15,
+      "rain_l_per_hour": 4
+    },
+    "medicine": {
+      "//": "CBN drug effect durations x drug_time_scale (the clock runs at colony-sim pace), clamped to min/max hours. Painkillers dull the hurt morale penalty and wear off at painkiller_decay_per_hour.",
+      "drug_time_scale": 10,
+      "min_hours": 0.5,
+      "max_hours": 24,
+      "painkiller_decay_per_hour": 5
+    },
+    "//survivor_armor": "Flat damage taken off zombie hits after clothing (BN materials) has absorbed its share. 0 = pure BN.",
+    "survivor_armor": 2,
+    "//horde": "Hordes pick monsters from the CBN monstergroup, as many as the budget (see //budget). Monsters above max_difficulty_base + max_difficulty_per_day * days are left out, so armoured zombies (cops, soldiers) appear later.",
+    "needs": {
+      "//": "Hunger is a calorie deficit (CBN item calories), thirst a quench deficit (CBN quench; 250 ml water = 50), fatigue +12 per waking hour. Thresholds are hungry / very hungry / starving etc.",
+      "kcal_per_day": 2500,
+      "hungry": 700,
+      "very_hungry": 1800,
+      "starving": 4000,
+      "quench_per_day": 500,
+      "thirsty": 100,
+      "very_thirsty": 300,
+      "dehydrated": 500,
+      "fatigue_per_hour": 12,
+      "tired": 150,
+      "very_tired": 250,
+      "exhausted": 350,
+      "sleep_recovery_bed": 50,
+      "sleep_recovery_floor": 30,
+      "regen_awake_per_hour": 1.0,
+      "regen_sleep_per_hour": 3.0,
+      "starving_hp_per_hour": 2.0,
+      "dehydrated_hp_per_hour": 4.0,
+      "bleed_hp_per_hour": 4.0,
+      "bleed_chance_per_10_damage": 0.25,
+      "deep_bite_one_in": 14,
+      "//deep_bite": "BN: a zombie bite that deals d damage (after armor) gives a deep bite one time in (14 - d).",
+      "bite_to_infection_hours": 6,
+      "infection_stage_hours": 24,
+      "infection_hp_per_hour": [
+        1,
+        2,
+        4
+      ],
+      "antibiotic_cure_hours": 12,
+      "flu_contagion_per_hour": 0.04,
+      "flu_hours": [
+        36,
+        72
+      ],
+      "chilly": 12,
+      "cold": 6,
+      "freezing": -2,
+      "hot": 32,
+      "clothing_warmth_factor": 0.05,
+      "indoor_bonus": 5,
+      "wet_penalty": 4,
+      "morale_low": -20,
+      "morale_very_low": -50,
+      "default_schedule": "SSSSSSBWWWWWBWWWWWBWWWSS",
+      "bed_warmth_divisor": 300
+    },
+    "weather": {
+      "//": "Markov chain over CBN weather_type ids (rain; below snow_below_c it falls as CBN's flurries / snowing / snowstorm). Seasons are CBN's, season_length_days each (91; CBN's default is 14); season_temp is each season's temperature (Celsius) in its middle, blending into the next. Snow piles up at snow_cm_per_hour out in the open and melts by snow_melt_cm_per_degree_hour per degree above 0 (twice as fast in rain). CBN plant growth times scale with season length (x season_length_days / 91).",
+      "season_length_days": 91,
+      "season_temp": {
+        "spring": 12,
+        "summer": 24,
+        "autumn": 10,
+        "winter": -6
+      },
+      "snow_below_c": 0.5,
+      "snow_cm_per_hour": {"light_flurries": 0.2, "flurries": 0.5, "snowing": 1.2, "snowstorm": 3.0},
+      "snow_melt_cm_per_degree_hour": 0.25,
+      "snow_max_cm": 60.0,
+      "snow_slows_from_cm": 10.0,
+      "snow_slow_max": 0.35,
+      "day_swing": 5,
+      "weather_temp": {
+        "clear": 1,
+        "sunny": 2,
+        "cloudy": -1,
+        "light_drizzle": -2,
+        "drizzle": -3,
+        "rain": -4,
+        "heavy_rain": -5,
+        "thunder": -5
+      },
+      "transitions": {
+        "clear": {
+          "clear": 3,
+          "sunny": 3,
+          "cloudy": 2
+        },
+        "sunny": {
+          "sunny": 4,
+          "clear": 2,
+          "cloudy": 2
+        },
+        "cloudy": {
+          "cloudy": 3,
+          "sunny": 2,
+          "light_drizzle": 2,
+          "drizzle": 1
+        },
+        "light_drizzle": {
+          "light_drizzle": 2,
+          "drizzle": 2,
+          "cloudy": 3
+        },
+        "drizzle": {
+          "drizzle": 2,
+          "rain": 2,
+          "light_drizzle": 2,
+          "cloudy": 2
+        },
+        "rain": {
+          "rain": 2,
+          "heavy_rain": 1,
+          "drizzle": 3,
+          "thunder": 1
+        },
+        "heavy_rain": {
+          "rain": 3,
+          "thunder": 1,
+          "heavy_rain": 1
+        },
+        "thunder": {
+          "rain": 2,
+          "heavy_rain": 1,
+          "cloudy": 1
+        }
+      },
+      "change_hours": [
+        2,
+        6
+      ]
+    },
+    "exploration": {
+      "scout_trip": {
+        "//": "Scouting trips: the player picks the length (min_hours-max_hours). They search km_per_hour_near x hours to km_per_hour_far x hours + far_base_km (up to cap_km), one search per hours_per_search (+1 per extra scout). Each search finds something with chance 1 - (places already known in that ring) / (places_per_km2 x ring area), at least min_chance: short trips run out of nearby places fast, long ones hardly do. Injury chance: injury_base + injury_per_hour x hours, up to injury_max.",
+        "min_hours": 4, "max_hours": 48, "km_per_hour_near": 0.15, "km_per_hour_far": 0.45, "far_base_km": 1.0, "cap_km": 40.0,
+        "hours_per_search": 4.0, "places_per_km2": 0.3, "min_chance": 0.05,
+        "injury_base": 0.2, "injury_per_hour": 0.018, "injury_max": 0.6
+      },
+      "scout_distance": {
+        "//": "Each scouting find lands between min and max km; both grow by *_per_tier for every 3 locations already found (up to cap_km). near_chance: a find that's close by anyway. Specials are 3-4 km further.",
+        "min_km": 1.0, "min_per_tier": 0.8, "max_km": 6.0, "max_per_tier": 2.0, "cap_km": 40.0, "near_chance": 0.15
+      },
+      "wild": {
+        "//": "Generic locations: always offered by scouts unless one of that kind is already known (remove it to find another). Built from CBN regional forest/field settings, with few or no zombies.",
+        "size_omt": 3,
+        "zombies": [0, 3],
+        "forest": {"name": "Forest", "distance_km": [0.8, 3.0], "item_group": "forest", "group_rolls_per_omt": 3,
+          "extra_items": [["stick", 40], ["rock", 15], ["pinecone", 8], ["birchbark", 6], ["withered", 10]]},
+        "field": {"name": "Field", "distance_km": [0.5, 2.5], "item_group": "forest", "group_rolls_per_omt": 1,
+          "extra_items": [["rock", 20], ["stick", 10], ["straw_pile", 12], ["plant_fibre", 10], ["withered", 15]]},
+        "river": {"name": "River", "distance_km": [1.0, 4.0], "item_group": "forest", "group_rolls_per_omt": 1,
+          "extra_items": [["rock", 30], ["clay_lump", 20], ["sharp_rock", 10], ["pebble", 15], ["stick", 10]]},
+        "swamp": {"name": "Swamp", "distance_km": [2.0, 5.0], "item_group": "forest", "group_rolls_per_omt": 2,
+          "extra_items": [["cattail_stalk", 20], ["stick", 15], ["withered", 15], ["clay_lump", 8], ["mushroom", 4]]}
+      },
+      "//": "Scouting, travel and raids. Waves: reinforcements while a party stays on site.",
+      "walk_kmh": 4.0,
+      "//driving": "Driving between maps: driver_speed_per_level faster for each level of the (worst of the) drivers' Driving; they practise Driving trip_driving_xp_per_hour an hour at the wheel. Scouting by vehicle: scout_drive_mult times the ground covered in the same hours (reach and searches), scout_drive_km_per_hour of fuel's worth of driving.",
+      "driver_speed_per_level": 0.01,
+      "trip_driving_xp_per_hour": 40.0,
+      "scout_drive_mult": 2.0,
+      "scout_drive_km_per_hour": 8.0,
+      "//scout_food_mult": "Share of a day's food and water scouts need packed (the rest they forage). Later: by season.",
+      "scout_food_mult": 0.5,
+      "scout_hours": [
+        6,
+        10
+      ],
+      "scout_injury_chance": 0.35,
+      "scout_finds": [
+        2,
+        4
+      ],
+      "//raid_noise": "Raid waves come only from noise made on the raid (weighted like the base's attention, x noise_mult; separate from it). A wave's chance per game hour is 1 - exp(-attention x chance_per_attention_hour); attention halves every half_life_minutes, and a wave answers (1 - after_wave) of it. Size: size_base + size_per_sqrt_attention x sqrt(attention), more further out. levels: HUD noise words.",
+      "raid_noise": {"noise_mult": 0.6, "min_attention": 0.3, "chance_per_attention_hour": 0.08, "half_life_minutes": 60.0, "after_wave": 0.4, "size_base": 2.0, "size_per_sqrt_attention": 0.75, "max_wave": 24, "levels": [0.3, 4.0, 12.0]},
+      "//max_monsters": "Raid monster cap (performance guard; CBN has none): max_monsters + max_monsters_per_floor per extra floor, at most max_monsters_cap. Static spawns past it are dropped evenly.",
+      "max_monsters": 60,
+      "max_monsters_per_floor": 60,
+      "max_monsters_cap": 400,
+      "//neighbourhood": "CBN monster density (place_monsters without a density of their own, streets round town buildings) is the mondensity of the 7x7 overmap tiles round a place / 100. Our places stand alone: this is the share of the 48 tiles round one that are city blocks (mondensity 2), by kind of place, rolled once per location.",
+      "neighbourhood": {"houses": [0.15, 0.45], "urban_houses": [0.45, 0.85], "shops": [0.2, 0.5], "urban_shops": [0.45, 0.85], "parks": [0.1, 0.35], "finales": [0.5, 0.9], "special": [0.0, 0.08]},
+      "street_chance": 2,
+      "//item_spawn_rate": "CBN ITEM_SPAWNRATE on raids by distance: [km, rate] points, linear between. 1.0 = CBN's default (at about 10 km); close to home has been picked over, far out is untouched.",
+      "item_spawn_rate": [[0, 0.3], [10, 1.0], [30, 1.8], [60, 2.5]],
+      "cataclysm_days_before_start": 0,
+      "//spawn_density": "CBN SPAWN_DENSITY: mapgen place_monsters spawn density x 10-50 monsters; density -1 (unset) uses mapgen_density.",
+      "spawn_density": 1.0,
+      "mapgen_density": 0.12,
+      "danger_per_km": 0.06,
+      "difficulty_per_km": 0.6,
+      "base_volume_l": 3.0
+    },
+    "vehicles": {
+      "//": "Vehicles (CBN parts). speed_scale: real time runs this much slower for vehicles than for people walking (1 = same pace: a car would cross a map in seconds). drag_max_kg: heaviest thing on wheels someone can push or pull by hand (carts, bikes, a motorcycle with nobody driving it). crash_*: hit points per kJ of the vehicle's energy (0.5 m v²) a crash puts into its own part and into what it hits. hurt_dv_mps: a stop harder than this hurts passengers (4x without a seatbelt). Raids: travel_kmh caps cruising speed (roads are blocked), travel_factor what share of that the trip averages; fuel for the round trip is worked out at that speed. road_vehicle_chance: a vehicle parked or wrecked on a raid map's road; start_vehicle: what the base starts with; trip_fuel_mult: fuel on the road between places, against steady driving (stop and go, detours, idling); leave_timeout_s: setting out, a driver stuck this long (zombies in the way, say) and the expedition is called off. fuel_mult: fuel burnt (CBN energy_consumption x load, x (1 + 100 strain²) past the safe speed, idling at 1%) is scaled by this so a car on the road uses real amounts (6-8 L/100 km at 90 km/h). locked_chance: a vehicle found on a raid is locked (doors shut, needs hotwiring). push_bash_per_kn: leaning on something from a standstill, it's bashed every half second with this much per kN the wheels push. run_over_*: hitting someone - the collision's energy (half the reduced mass x speed², kJ) x dmg_per_kj to them and x part_per_kj to the part that hits (its damage reduction counted at dr_mult), and the vehicle keeps mass / (mass + their mass x drag) of its speed.",
+      "speed_scale": 0.4,
+      "drag_max_kg": 250.0,
+      "reverse_max_mps": 4.0,
+      "brake_kg_per_wheel": 2500.0,
+      "brake_fade_kg": 16000.0,
+      "skid_cooldown_s": 1.5,
+      "ram_max_str": 30,
+      "crash_part_per_kj": 2.0,
+      "crash_bash_per_kj": 3.0,
+      "run_over_dmg_per_kj": 25.0,
+      "run_over_part_per_kj": 9.0,
+      "run_over_dr_mult": 0.25,
+      "run_over_drag": 4.5,
+      "hurt_dv_mps": 7.0,
+      "ai_speed_mps": 6.0,
+      "travel_kmh": 50.0,
+      "travel_factor": 0.6,
+      "road_vehicle_chance": 0.5,
+      "start_vehicle": "shopping_cart",
+      "trip_fuel_mult": 1.4, "fuel_mult": 0.45, "locked_chance": 0.55, "push_bash_per_kn": 3.0,
+      "leave_timeout_s": 60.0,
+      "idle_power_share": 0.01
+    },
+    "farming": {
+      "//": "scripts/game/farming.gd. Plots: tilling takes till_time with a DIG 1 tool; planting needs plant_min_c (CBN: 10 C) and not winter; plants grow while above grow_min_c (CBN seed grow time x season_length_days / 91, in three stages) and die below frost_kill_c before they're ripe. Wild plants picked grow back after regrow_days, in a season they bear in (not in winter unless regrow_in_winter).",
+      "growth_speed": 1.0,
+      "//growth_speed": "Crops grow this many times as fast (difficulty option Crop growth speed).",
+      "till_time": "20 m",
+      "plant_time": "5 m",
+      "reap_time": "5 m",
+      "plant_min_c": 10.0,
+      "grow_min_c": 2.0,
+      "frost_kill_c": -2.0,
+      "regrow_days": {"tree": 6.0, "bush": 4.0, "underbrush": 3.0, "default": 5.0},
+      "regrow_in_winter": false
+    },
+    "npcs": {
+      "//": "NPCs (scripts/game/npc_ai.gd), geared from CBN npc classes. Bandits: bandits_base + per sqrt(attention) + per day (x0.8..1.25, at most bandits_max), seen bandit_warning_hours before they come; they fight anyone within bandit_sight_tiles or who shot them, smash the outpost's closed doors rather than open them (only ones they can break, like anyone: more bashing than the door's str_min; behind a door they can't break, you're safe), go for the priciest thing they can get at, wait around (looking again every bandit_look_again_seconds) when there's nothing they can get at and none of them has taken anything yet, run below bandit_flee_hp, and give up after bandit_max_hours. When they're gone base attention x bandits_attention_after. Strangers on raids: stranger_chance per first visit (half in labs); recruit chance = recruit_base + recruit_per_speech x speech + recruit_per_stat x (INT-8 + PER-8), within recruit_min..recruit_max, one try per survivor.",
+      "bandit_classes": ["NC_BANDIT", "NC_THUG"],
+      "bandit_vehicles": {"min_bandits": 3, "min_day": 21, "per_bandits": 2, "max": 3, "protos": ["pickup_technical", "pickup_technical_m1919", "pickup_technical_PKM", "surv_car", "4x4_car", "pickup", "tractor_bandit"],
+        "//": "Big raids late on come by road: from min_bandits bandits and min_day days in, one vehicle, plus one per per_bandits more (up to max). Bandits drive to a spot short of the camp's road side and pile out; turret gunners stay aboard and shoot."},
+      "//bandits_base": "Bandits in a raid: bandits_base + bandits_per_sqrt_attention x sqrt(attention) + bandits_per_day x days, at most bandits_max.",
+      "bandits_base": 1.0,
+      "bandits_per_sqrt_attention": 0.06,
+      "bandits_per_day": 0.04,
+      "bandits_max": 4,
+      "bandit_warning_hours": [0.5, 1.0],
+      "bandit_sight_tiles": 8.0,
+      "bandit_flee_hp": 0.35,
+      "stranger_flee_hp": 0.4,
+      "bandit_max_hours": 12.0,
+      "bandit_look_again_seconds": 60,
+      "bandits_attention_after": 0.0,
+      "stranger_classes": ["NC_SCAVENGER", "NC_HUNTER", "NC_DOCTOR", "NC_FARMER", "NC_SOLDIER", "NC_COWBOY"],
+      "stranger_chance": 0.12,
+      "recruit_base": 0.25,
+      "recruit_per_speech": 0.1,
+      "recruit_per_stat": 0.02,
+      "recruit_min": 0.05,
+      "recruit_max": 0.95
+    },
+    "wild_animals": {
+      "//": "The 'wild animals spotted' event at the base (rolled with the others from horde.events, by the same attention and noise rules): one pick from these CBN monster groups (only animals, as the group's time-of-day and season conditions allow) comes in at the map edge, stays stay_hours and goes back out.",
+      "stay_hours": [4.0, 10.0],
+      "groups": ["GROUP_FOREST"]
+    },
+    "corpse_rot": "24 h",
+    "power": {
+      "//": "Power (scripts/game/grid.gd, power.gd, after CBN's electric grid): each map is one grid. update_s: game seconds between grid updates (caught up in one go). found_tool_charged_chance / found_cell_min: battery tools found with a charged cell in them, and how flat a found cell can be. jumper_cable_tiles: a cable's reach when the item doesn't say. generator_efficiency: a generator running parked burns fuel for what it puts in at this efficiency. heater_c_per_level / max_heater_c: how much a running space heater (or AC, cooling) changes 'feels like' nearby. messages: report appliances switching on and off.",
+      "device_drain": 0.05,
+      "//device_drain": "Battery tools switched on (a torch, a radio) use their CBN power_draw / turns_per_charge times this: CBN counts one-second turns, and the clock here runs fast. 0.05: a torch on a small battery lasts about 11 hours.",
+      "update_s": 60.0,
+      "found_tool_charged_chance": 0.5,
+      "found_cell_min": 0.1,
+      "jumper_cable_tiles": 3,
+      "generator_efficiency": 0.3,
+      "heater_c_per_level": 5.0,
+      "max_heater_c": 18.0,
+      "messages": true
+    },
+    "butchery": {
+      "//": "Butchering corpses (scripts/game/butchery.gd, after CBN). min_quality: the least BUTCHER tool quality that will do. carry_mult: a corpse can be carried to a rack if it weighs up to this times what the butcher can carry (CBN lets you go overburdened). time_mult, practice_mult: scale CBN's times and the Survival practice.",
+      "min_quality": 1,
+      "carry_mult": 2.0,
+      "time_mult": 1.0,
+      "practice_mult": 1.0
+    },
+    "joiner": {
+      "//": "A stranger at the gate (an event: see horde.events). Joiners use CBN professions for skills and starting kit.",
+      "hostile_chance": 0.12,
+      "sick_chance": 0.15,
+      "betrayal_hours": [
+        10,
+        36
+      ],
+      "steal_items": 3
+    }
+  }
+]

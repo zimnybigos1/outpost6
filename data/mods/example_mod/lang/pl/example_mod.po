@@ -1,0 +1,25 @@
+# A mod's translation: any .po (or .mo) file in lang/<code>/ inside the mod.
+# Its entries are used with the game's own translation of the same language.
+msgid ""
+msgstr ""
+"Language: pl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#. Item name
+msgid "example widget"
+msgid_plural "example widgets"
+msgstr[0] "przykładowy gadżet"
+msgstr[1] "przykładowe gadżety"
+msgstr[2] "przykładowych gadżetów"
+
+#. Item description
+msgid "A plain item: it weighs something, takes up room and can be thrown."
+msgstr "Zwykły przedmiot: coś waży, zajmuje miejsce i można nim rzucić."
+
+#. Monster name
+msgid "example zombie"
+msgid_plural "example zombies"
+msgstr[0] "przykładowy zombie"
+msgstr[1] "przykładowe zombie"
+msgstr[2] "przykładowych zombie"

@@ -1,0 +1,147 @@
+[
+ {
+  "type": "morale_type",
+  "id": "morale_antifruit",
+  "text": "Ate fruit"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_antijunk",
+  "text": "Ate junk food"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_antiwheat",
+  "text": "Ate wheat"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_ate_with_table",
+  "text": "Ate at a table"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_book",
+  "text": "Good book"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_clutter_intolerant",
+  "text": "Clutter"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_cold",
+  "text": "Cold"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_feeling_good",
+  "text": "Feeling good"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_food_bad",
+  "text": "Bad food"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_food_good",
+  "text": "Good food"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_game",
+  "text": "Had some fun"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_high",
+  "text": "High"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_hot",
+  "text": "Hot"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_killed_monster",
+  "text": "Killed a monster"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_killer_has_killed",
+  "text": "Killed"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_lactose",
+  "text": "Lactose"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_meatarian",
+  "text": "No meat"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_moodswing",
+  "text": "Mood swing"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_music",
+  "text": "Music"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_perm_hoarder",
+  "text": "Few things"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_perm_masochist",
+  "text": "Pain"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_perm_nomad",
+  "text": "Restless"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_pyromania_nearfire",
+  "text": "Fire!"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_pyromania_nofire",
+  "text": "No fire"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_sweettooth",
+  "text": "Sweet"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_vegetarian",
+  "text": "Ate meat"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_wet",
+  "text": "Wet"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_pain",
+  "text": "Pain"
+ },
+ {
+  "type": "morale_type",
+  "id": "morale_comfy",
+  "text": "Comfortable"
+ }
+]

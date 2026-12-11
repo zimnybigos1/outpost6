@@ -1,0 +1,152 @@
+[
+ {
+  "type": "ITEM_CATEGORY",
+  "id": "guns",
+  "name": "GUNS",
+  "sort_rank": -21
+ },
+ {
+  "type": "ITEM_CATEGORY",
+  "id": "magazines",
+  "name": "MAGAZINES",
+  "sort_rank": -20
+ },
+ {
+  "type": "ITEM_CATEGORY",
+  "id": "ammo",
+  "name": "AMMO",
+  "sort_rank": -19
+ },
+ {
+  "type": "ITEM_CATEGORY",
+  "id": "weapons",
+  "name": "WEAPONS",
+  "sort_rank": -18
+ },
+ {
+  "type": "ITEM_CATEGORY",
+  "id": "tools",
+  "name": "TOOLS",
+  "sort_rank": -17
+ },
+ {
+  "type": "ITEM_CATEGORY",
+  "id": "tools_entry",
+  "name": "ENTRY TOOLS",
+  "sort_rank": -16
+ },
+ {
+  "type": "ITEM_CATEGORY",
+  "id": "tools_workshop",
+  "name": "WORKSHOP TOOLS",
+  "sort_rank": -15
+ },
+ {
+  "type": "ITEM_CATEGORY",
+  "id": "tools_cooking",
+  "name": "COOKING TOOLS",
+  "sort_rank": -14
+ },
+ {
+  "type": "ITEM_CATEGORY",
+  "id": "tools_farming",
+  "name": "FARMING TOOLS",
+  "sort_rank": -13
+ },
+ {
+  "type": "ITEM_CATEGORY",
+  "id": "tools_chemistry",
+  "name": "CHEMISTRY TOOLS",
+  "sort_rank": -12
+ },
+ {
+  "type": "ITEM_CATEGORY",
+  "id": "clothing",
+  "name": "CLOTHING",
+  "sort_rank": -11
+ },
+ {
+  "type": "ITEM_CATEGORY",
+  "id": "food",
+  "name": "FOOD",
+  "sort_rank": -10
+ },
+ {
+  "type": "ITEM_CATEGORY",
+  "id": "cooking_ingredients",
+  "name": "INGREDIENTS",
+  "sort_rank": -9
+ },
+ {
+  "type": "ITEM_CATEGORY",
+  "id": "drugs",
+  "name": "DRUGS",
+  "sort_rank": -8
+ },
+ {
+  "type": "ITEM_CATEGORY",
+  "id": "books",
+  "name": "BOOKS",
+  "sort_rank": -7
+ },
+ {
+  "type": "ITEM_CATEGORY",
+  "id": "mods",
+  "name": "MODS",
+  "sort_rank": -6
+ },
+ {
+  "type": "ITEM_CATEGORY",
+  "id": "bionics",
+  "name": "BIONICS",
+  "sort_rank": -5
+ },
+ {
+  "type": "ITEM_CATEGORY",
+  "id": "electronics",
+  "name": "ELECTRONICS",
+  "sort_rank": -4
+ },
+ {
+  "type": "ITEM_CATEGORY",
+  "id": "battery",
+  "name": "BATTERIES",
+  "sort_rank": -3
+ },
+ {
+  "type": "ITEM_CATEGORY",
+  "id": "fuel",
+  "name": "FUEL",
+  "sort_rank": -2
+ },
+ {
+  "type": "ITEM_CATEGORY",
+  "id": "container",
+  "name": "CONTAINERS",
+  "sort_rank": -1
+ },
+ {
+  "type": "ITEM_CATEGORY",
+  "id": "seeds",
+  "name": "SEEDS",
+  "sort_rank": 0
+ },
+ {
+  "type": "ITEM_CATEGORY",
+  "id": "spare_parts",
+  "name": "MATERIALS",
+  "sort_rank": 1
+ },
+ {
+  "type": "ITEM_CATEGORY",
+  "id": "corpses",
+  "name": "CORPSES",
+  "sort_rank": 2
+ },
+ {
+  "type": "ITEM_CATEGORY",
+  "id": "other",
+  "name": "OTHER",
+  "sort_rank": 10
+ }
+]

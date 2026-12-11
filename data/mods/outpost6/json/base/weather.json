@@ -1,0 +1,114 @@
+[
+ {
+  "type": "weather_type",
+  "id": "null",
+  "name": "nothing",
+  "color": "white",
+  "map_color": "white",
+  "glyph": "*"
+ },
+ {
+  "type": "weather_type",
+  "id": "clear",
+  "name": "Clear",
+  "color": "white",
+  "map_color": "white",
+  "glyph": "*"
+ },
+ {
+  "type": "weather_type",
+  "id": "sunny",
+  "name": "Sunny",
+  "color": "white",
+  "map_color": "white",
+  "glyph": "*"
+ },
+ {
+  "type": "weather_type",
+  "id": "cloudy",
+  "name": "Cloudy",
+  "color": "white",
+  "map_color": "white",
+  "glyph": "*"
+ },
+ {
+  "type": "weather_type",
+  "id": "light_drizzle",
+  "name": "Light drizzle",
+  "color": "white",
+  "map_color": "white",
+  "glyph": "*"
+ },
+ {
+  "type": "weather_type",
+  "id": "drizzle",
+  "name": "Drizzle",
+  "color": "white",
+  "map_color": "white",
+  "glyph": "*"
+ },
+ {
+  "type": "weather_type",
+  "id": "rain",
+  "name": "Rain",
+  "color": "white",
+  "map_color": "white",
+  "glyph": "*"
+ },
+ {
+  "type": "weather_type",
+  "id": "heavy_rain",
+  "name": "Heavy rain",
+  "color": "white",
+  "map_color": "white",
+  "glyph": "*"
+ },
+ {
+  "type": "weather_type",
+  "id": "thunder",
+  "name": "Thunderstorm",
+  "color": "white",
+  "map_color": "white",
+  "glyph": "*"
+ },
+ {
+  "type": "weather_type",
+  "id": "lightning",
+  "name": "Lightning storm",
+  "color": "white",
+  "map_color": "white",
+  "glyph": "*"
+ },
+ {
+  "type": "weather_type",
+  "id": "light_flurries",
+  "name": "Light snow",
+  "color": "white",
+  "map_color": "white",
+  "glyph": "*"
+ },
+ {
+  "type": "weather_type",
+  "id": "flurries",
+  "name": "Snow flurries",
+  "color": "white",
+  "map_color": "white",
+  "glyph": "*"
+ },
+ {
+  "type": "weather_type",
+  "id": "snowing",
+  "name": "Snowing",
+  "color": "white",
+  "map_color": "white",
+  "glyph": "*"
+ },
+ {
+  "type": "weather_type",
+  "id": "snowstorm",
+  "name": "Snowstorm",
+  "color": "white",
+  "map_color": "white",
+  "glyph": "*"
+ }
+]

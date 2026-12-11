@@ -1,0 +1,1706 @@
+[
+ {
+  "type": "item_group",
+  "id": "bed",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "rag",
+    "prob": 30
+   },
+   {
+    "item": "tshirt",
+    "prob": 10
+   },
+   {
+    "item": "socks",
+    "prob": 10
+   },
+   {
+    "item": "pants",
+    "prob": 6
+   },
+   {
+    "item": "jeans",
+    "prob": 6
+   },
+   {
+    "item": "hoodie",
+    "prob": 5
+   },
+   {
+    "item": "longshirt",
+    "prob": 6
+   },
+   {
+    "item": "candy",
+    "prob": 4
+   },
+   {
+    "item": "aspirin",
+    "prob": 4
+   },
+   {
+    "item": "glasses_reading",
+    "prob": 2
+   },
+   {
+    "item": "flashlight",
+    "prob": 3
+   },
+   {
+    "item": "knit_scarf",
+    "prob": 3
+   },
+   {
+    "item": "cig",
+    "prob": 4
+   },
+   {
+    "group": "books_home",
+    "prob": 6
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "office",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "paper",
+    "prob": 40,
+    "count": [
+     2,
+     8
+    ]
+   },
+   {
+    "item": "cardboard",
+    "prob": 10
+   },
+   {
+    "item": "scissors",
+    "prob": 8
+   },
+   {
+    "item": "bottle_plastic",
+    "prob": 6
+   },
+   {
+    "item": "candy",
+    "prob": 6
+   },
+   {
+    "item": "cola",
+    "prob": 6
+   },
+   {
+    "item": "aspirin",
+    "prob": 4
+   },
+   {
+    "item": "coffee",
+    "prob": 4
+   },
+   {
+    "item": "radio",
+    "prob": 2
+   },
+   {
+    "item": "light_battery_cell",
+    "prob": 4
+   },
+   {
+    "item": "duct_tape",
+    "prob": 3
+   },
+   {
+    "item": "e_scrap",
+    "prob": 6
+   },
+   {
+    "group": "books_home",
+    "prob": 10
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "trash",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "bottle_plastic",
+    "prob": 20
+   },
+   {
+    "item": "can_medium",
+    "prob": 20
+   },
+   {
+    "item": "can_drink",
+    "prob": 15
+   },
+   {
+    "item": "paper",
+    "prob": 20
+   },
+   {
+    "item": "cardboard",
+    "prob": 15
+   },
+   {
+    "item": "plastic_chunk",
+    "prob": 15
+   },
+   {
+    "item": "rag",
+    "prob": 10
+   },
+   {
+    "item": "bag_plastic",
+    "prob": 15
+   },
+   {
+    "item": "glass_shard",
+    "prob": 8
+   },
+   {
+    "item": "chips",
+    "prob": 4
+   },
+   {
+    "item": "box_small",
+    "prob": 6
+   },
+   {
+    "item": "bottle_plastic_small",
+    "prob": 6
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "building_rubble",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "rock",
+    "prob": 60,
+    "charges": [
+     1,
+     4
+    ]
+   },
+   {
+    "item": "scrap",
+    "prob": 25,
+    "count": [
+     1,
+     3
+    ]
+   },
+   {
+    "item": "splinter",
+    "prob": 25,
+    "count": [
+     1,
+     3
+    ]
+   },
+   {
+    "item": "2x4",
+    "prob": 10
+   },
+   {
+    "item": "nail",
+    "prob": 10,
+    "charges": [
+     5,
+     15
+    ]
+   },
+   {
+    "item": "pipe",
+    "prob": 5
+   },
+   {
+    "item": "glass_shard",
+    "prob": 10,
+    "charges": [
+     1,
+     3
+    ]
+   },
+   {
+    "item": "steel_chunk",
+    "prob": 4
+   },
+   {
+    "item": "wire",
+    "prob": 6
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "lab_dorm",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "group": "bed",
+    "prob": 60
+   },
+   {
+    "item": "coat_lab",
+    "prob": 10
+   },
+   {
+    "item": "id_science",
+    "prob": 3
+   },
+   {
+    "item": "vitamins",
+    "prob": 5
+   },
+   {
+    "item": "glasses_eye",
+    "prob": 3
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "science",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "id_science",
+    "prob": 10
+   },
+   {
+    "item": "coat_lab",
+    "prob": 10
+   },
+   {
+    "item": "e_scrap",
+    "prob": 20
+   },
+   {
+    "item": "cable",
+    "prob": 15
+   },
+   {
+    "item": "disinfectant",
+    "prob": 10
+   },
+   {
+    "item": "antibiotics",
+    "prob": 6
+   },
+   {
+    "item": "syringe",
+    "prob": 6
+   },
+   {
+    "item": "light_battery_cell",
+    "prob": 8
+   },
+   {
+    "item": "bottle_glass",
+    "prob": 10
+   },
+   {
+    "item": "jar_glass",
+    "prob": 10
+   },
+   {
+    "item": "goggles_welding",
+    "prob": 3
+   },
+   {
+    "item": "medium_battery_cell",
+    "prob": 2
+   },
+   {
+    "item": "mask_gas",
+    "prob": 2
+   },
+   {
+    "item": "textbook_electronics",
+    "prob": 3
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "kitchen",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "pot",
+    "prob": 10
+   },
+   {
+    "item": "pan",
+    "prob": 10
+   },
+   {
+    "item": "knife_butcher",
+    "prob": 8
+   },
+   {
+    "item": "can_beans",
+    "prob": 12
+   },
+   {
+    "item": "can_chicken",
+    "prob": 8
+   },
+   {
+    "item": "can_tuna",
+    "prob": 10
+   },
+   {
+    "item": "crackers",
+    "prob": 10
+   },
+   {
+    "item": "flour",
+    "prob": 6
+   },
+   {
+    "item": "matches",
+    "prob": 6
+   },
+   {
+    "item": "jar_glass",
+    "prob": 8
+   },
+   {
+    "item": "bottle_glass",
+    "prob": 6
+   },
+   {
+    "item": "jug_plastic",
+    "prob": 5
+   },
+   {
+    "item": "salt_water",
+    "prob": 0
+   },
+   {
+    "group": "books_kitchen",
+    "prob": 5
+   },
+   {
+    "item": "bottle_plastic_small",
+    "prob": 6
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "fridge",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "milk",
+    "prob": 15
+   },
+   {
+    "item": "juice",
+    "prob": 15
+   },
+   {
+    "item": "cola",
+    "prob": 15
+   },
+   {
+    "item": "beer",
+    "prob": 10
+   },
+   {
+    "item": "meat",
+    "prob": 5
+   },
+   {
+    "item": "tomato",
+    "prob": 10
+   },
+   {
+    "item": "carrot",
+    "prob": 10
+   },
+   {
+    "item": "cabbage",
+    "prob": 5
+   },
+   {
+    "item": "apple",
+    "prob": 10
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "tools_home",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "hammer",
+    "prob": 15
+   },
+   {
+    "item": "screwdriver",
+    "prob": 15
+   },
+   {
+    "item": "wrench",
+    "prob": 10
+   },
+   {
+    "item": "saw",
+    "prob": 8
+   },
+   {
+    "item": "nail",
+    "prob": 20,
+    "charges": [
+     10,
+     40
+    ]
+   },
+   {
+    "item": "duct_tape",
+    "prob": 10
+   },
+   {
+    "item": "pipe",
+    "prob": 5
+   },
+   {
+    "item": "crowbar",
+    "prob": 5
+   },
+   {
+    "item": "shovel",
+    "prob": 5
+   },
+   {
+    "item": "hoe",
+    "prob": 4
+   },
+   {
+    "item": "hacksaw",
+    "prob": 5
+   },
+   {
+    "item": "rope_30",
+    "prob": 5
+   },
+   {
+    "item": "flashlight",
+    "prob": 6
+   },
+   {
+    "item": "light_battery_cell",
+    "prob": 8
+   },
+   {
+    "item": "gloves_work",
+    "prob": 6
+   },
+   {
+    "item": "hatchet",
+    "prob": 4
+   },
+   {
+    "item": "lighter",
+    "prob": 6
+   },
+   {
+    "item": "lighter",
+    "prob": 3
+   },
+   {
+    "item": "pockknife",
+    "prob": 6
+   },
+   {
+    "item": "spray_can",
+    "prob": 6
+   },
+   {
+    "item": "whistle",
+    "prob": 3
+   },
+   {
+    "item": "welder",
+    "prob": 3
+   },
+   {
+    "item": "lamp_oil",
+    "prob": 3
+   },
+   {
+    "group": "books_work",
+    "prob": 6
+   },
+   {
+    "item": "caltrops",
+    "prob": 3
+   },
+   {
+    "item": "beartrap",
+    "prob": 2
+   },
+   {
+    "item": "jack",
+    "prob": 3
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "medicine",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "bandages",
+    "prob": 20
+   },
+   {
+    "item": "medical_gauze",
+    "prob": 15
+   },
+   {
+    "item": "disinfectant",
+    "prob": 15
+   },
+   {
+    "item": "aspirin",
+    "prob": 15
+   },
+   {
+    "item": "codeine",
+    "prob": 4
+   },
+   {
+    "item": "antibiotics",
+    "prob": 6
+   },
+   {
+    "item": "vitamins",
+    "prob": 10
+   },
+   {
+    "item": "quikclot",
+    "prob": 4
+   },
+   {
+    "item": "dayquil",
+    "prob": 8
+   },
+   {
+    "item": "inhaler",
+    "prob": 2
+   },
+   {
+    "item": "adrenaline_injector",
+    "prob": 2
+   },
+   {
+    "item": "caffeine",
+    "prob": 4
+   },
+   {
+    "group": "books_medical",
+    "prob": 5
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "guns_civilian",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "glock_19",
+    "prob": 10
+   },
+   {
+    "item": "shotgun_s",
+    "prob": 10
+   },
+   {
+    "item": "shotgun_d",
+    "prob": 6
+   },
+   {
+    "item": "remington_870",
+    "prob": 5
+   },
+   {
+    "item": "ar15",
+    "prob": 3
+   },
+   {
+    "item": "shortbow",
+    "prob": 3
+   },
+   {
+    "item": "crossbow",
+    "prob": 3
+   },
+   {
+    "item": "9mm",
+    "prob": 14,
+    "charges": [
+     10,
+     30
+    ]
+   },
+   {
+    "item": "shot_00",
+    "prob": 12,
+    "charges": [
+     4,
+     12
+    ]
+   },
+   {
+    "item": "shot_slug",
+    "prob": 6,
+    "charges": [
+     4,
+     10
+    ]
+   },
+   {
+    "item": "223",
+    "prob": 5,
+    "charges": [
+     10,
+     30
+    ]
+   },
+   {
+    "item": "glockmag",
+    "prob": 6
+   },
+   {
+    "item": "stanag30",
+    "prob": 3
+   },
+   {
+    "item": "arrow_wood",
+    "prob": 4,
+    "charges": [
+     5,
+     10
+    ]
+   },
+   {
+    "item": "bolt_wood",
+    "prob": 4,
+    "charges": [
+     5,
+     10
+    ]
+   },
+   {
+    "item": "holster",
+    "prob": 4
+   },
+   {
+    "group": "books_outdoors",
+    "prob": 5
+   },
+   {
+    "item": "red_dot_sight",
+    "prob": 4
+   },
+   {
+    "item": "rifle_scope",
+    "prob": 2
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "guns_military",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "glock_19",
+    "prob": 12
+   },
+   {
+    "item": "ar15",
+    "prob": 10
+   },
+   {
+    "item": "hk_mp5",
+    "prob": 4
+   },
+   {
+    "item": "glockmag",
+    "prob": 8
+   },
+   {
+    "item": "stanag30",
+    "prob": 10
+   },
+   {
+    "item": "mp5mag",
+    "prob": 4
+   },
+   {
+    "item": "9mm",
+    "prob": 15,
+    "charges": [
+     15,
+     45
+    ]
+   },
+   {
+    "item": "223",
+    "prob": 15,
+    "charges": [
+     20,
+     60
+    ]
+   },
+   {
+    "item": "m249",
+    "prob": 2
+   },
+   {
+    "item": "belt223",
+    "prob": 3
+   },
+   {
+    "item": "turret_controls",
+    "prob": 2
+   },
+   {
+    "item": "grenade",
+    "prob": 4
+   },
+   {
+    "item": "knife_hunting",
+    "prob": 6
+   },
+   {
+    "item": "kevlar",
+    "prob": 3
+   },
+   {
+    "item": "helmet_army",
+    "prob": 4
+   },
+   {
+    "group": "books_military",
+    "prob": 4
+   },
+   {
+    "item": "suppressor",
+    "prob": 3
+   },
+   {
+    "item": "red_dot_sight",
+    "prob": 4
+   },
+   {
+    "item": "rifle_scope",
+    "prob": 3
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "clothing",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "tshirt",
+    "prob": 15
+   },
+   {
+    "item": "longshirt",
+    "prob": 10
+   },
+   {
+    "item": "hoodie",
+    "prob": 8
+   },
+   {
+    "item": "jacket_light",
+    "prob": 6
+   },
+   {
+    "item": "jacket_leather",
+    "prob": 3
+   },
+   {
+    "item": "coat_winter",
+    "prob": 4
+   },
+   {
+    "item": "pants",
+    "prob": 10
+   },
+   {
+    "item": "jeans",
+    "prob": 10
+   },
+   {
+    "item": "pants_cargo",
+    "prob": 6
+   },
+   {
+    "item": "shorts",
+    "prob": 6
+   },
+   {
+    "item": "boots",
+    "prob": 6
+   },
+   {
+    "item": "sneakers",
+    "prob": 8
+   },
+   {
+    "item": "socks",
+    "prob": 12
+   },
+   {
+    "item": "gloves_work",
+    "prob": 4
+   },
+   {
+    "item": "gloves_light",
+    "prob": 4
+   },
+   {
+    "item": "hat_ball",
+    "prob": 6
+   },
+   {
+    "item": "knit_scarf",
+    "prob": 4
+   },
+   {
+    "item": "backpack",
+    "prob": 4
+   },
+   {
+    "item": "bandana",
+    "prob": 3
+   },
+   {
+    "item": "vest",
+    "prob": 3
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "snacks",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "chips",
+    "prob": 20
+   },
+   {
+    "item": "candy",
+    "prob": 20
+   },
+   {
+    "item": "granola",
+    "prob": 15
+   },
+   {
+    "item": "crackers",
+    "prob": 10
+   },
+   {
+    "item": "jerky",
+    "prob": 8
+   },
+   {
+    "item": "cola",
+    "prob": 15
+   },
+   {
+    "item": "juice",
+    "prob": 10
+   },
+   {
+    "item": "water_clean",
+    "prob": 10
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "canned_food",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "can_beans",
+    "prob": 20
+   },
+   {
+    "item": "can_chicken",
+    "prob": 12
+   },
+   {
+    "item": "can_tuna",
+    "prob": 15
+   },
+   {
+    "item": "pork_beans",
+    "prob": 12
+   },
+   {
+    "item": "crackers",
+    "prob": 10
+   },
+   {
+    "item": "water_clean",
+    "prob": 10
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "seeds",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "seed_tomato",
+    "prob": 10
+   },
+   {
+    "item": "seed_potato_raw",
+    "prob": 10
+   },
+   {
+    "item": "seed_carrot",
+    "prob": 10
+   },
+   {
+    "item": "seed_cabbage",
+    "prob": 8
+   },
+   {
+    "item": "seed_corn",
+    "prob": 8
+   },
+   {
+    "item": "seed_wheat",
+    "prob": 6
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "forest",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "stick",
+    "prob": 40
+   },
+   {
+    "item": "rock",
+    "prob": 20
+   },
+   {
+    "item": "pinecone",
+    "prob": 10
+   },
+   {
+    "item": "birchbark",
+    "prob": 8
+   },
+   {
+    "item": "mushroom",
+    "prob": 6
+   },
+   {
+    "item": "plant_fibre",
+    "prob": 8
+   },
+   {
+    "item": "withered",
+    "prob": 10
+   },
+   {
+    "item": "blueberries",
+    "prob": 3
+   },
+   {
+    "item": "bone",
+    "prob": 3
+   },
+   {
+    "item": "splinter",
+    "prob": 6
+   },
+   {
+    "item": "vine_30",
+    "prob": 3
+   },
+   {
+    "item": "primitive_knife",
+    "prob": 1
+   },
+   {
+    "item": "digging_stick",
+    "prob": 1
+   },
+   {
+    "item": "pointy_stick",
+    "prob": 1
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "field",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "rock",
+    "prob": 20
+   },
+   {
+    "item": "stick",
+    "prob": 10
+   },
+   {
+    "item": "straw_pile",
+    "prob": 10
+   },
+   {
+    "item": "plant_fibre",
+    "prob": 10
+   },
+   {
+    "item": "withered",
+    "prob": 10
+   },
+   {
+    "item": "seed_wheat",
+    "prob": 1
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "road",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "group": "trash",
+    "prob": 50
+   },
+   {
+    "item": "rag",
+    "prob": 5
+   },
+   {
+    "item": "scrap",
+    "prob": 10
+   },
+   {
+    "item": "glass_shard",
+    "prob": 10
+   },
+   {
+    "item": "wheel",
+    "prob": 1
+   },
+   {
+    "item": "jerrycan",
+    "prob": 2
+   },
+   {
+    "item": "bottle_plastic",
+    "prob": 8
+   },
+   {
+    "item": "makeshift_crowbar",
+    "prob": 1
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "trash_forest",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "bottle_plastic",
+    "prob": 20
+   },
+   {
+    "item": "can_drink",
+    "prob": 20
+   },
+   {
+    "item": "rag",
+    "prob": 15
+   },
+   {
+    "item": "bag_plastic",
+    "prob": 15
+   },
+   {
+    "item": "plastic_chunk",
+    "prob": 10
+   },
+   {
+    "item": "withered",
+    "prob": 20
+   },
+   {
+    "item": "cordage_6",
+    "prob": 4
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "forage_spring",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "mushroom",
+    "prob": 30
+   },
+   {
+    "item": "cattail_rhizome",
+    "prob": 10
+   },
+   {
+    "item": "plant_fibre",
+    "prob": 30
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "forage_summer",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "blueberries",
+    "prob": 40
+   },
+   {
+    "item": "mushroom",
+    "prob": 20
+   },
+   {
+    "item": "plant_fibre",
+    "prob": 20
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "forage_autumn",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "mushroom",
+    "prob": 30
+   },
+   {
+    "item": "apple",
+    "prob": 20
+   },
+   {
+    "item": "blueberries",
+    "prob": 20
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "forage_winter",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "plant_fibre",
+    "prob": 20
+   },
+   {
+    "item": "stick",
+    "prob": 20
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "digging_soil_loam_200L",
+  "subtype": "collection",
+  "entries": [
+   {
+    "item": "rock",
+    "prob": 30,
+    "charges": [
+     0,
+     3
+    ]
+   },
+   {
+    "item": "clay_lump",
+    "prob": 10
+   },
+   {
+    "item": "pebble",
+    "prob": 30,
+    "charges": [
+     1,
+     5
+    ]
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "default_zombie_items",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "group": "clothing",
+    "prob": 60
+   },
+   {
+    "group": "snacks",
+    "prob": 6
+   },
+   {
+    "item": "lighter",
+    "prob": 4
+   },
+   {
+    "item": "cig",
+    "prob": 4
+   },
+   {
+    "item": "aspirin",
+    "prob": 3
+   },
+   {
+    "item": "bandages",
+    "prob": 3
+   },
+   {
+    "item": "light_battery_cell",
+    "prob": 2
+   },
+   {
+    "item": "knife_butcher",
+    "prob": 1
+   },
+   {
+    "item": "glock_19",
+    "prob": 1
+   },
+   {
+    "item": "9mm",
+    "prob": 1,
+    "charges": [
+     5,
+     15
+    ]
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "mon_zombie_soldier_death_drops",
+  "subtype": "collection",
+  "entries": [
+   {
+    "group": "military_uniform",
+    "prob": 100
+   },
+   {
+    "group": "guns_military",
+    "prob": 30
+   },
+   {
+    "item": "mre_beef_box",
+    "prob": 10
+   },
+   {
+    "item": "bandages",
+    "prob": 10
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "military_uniform",
+  "subtype": "collection",
+  "entries": [
+   {
+    "item": "army_top",
+    "prob": 90
+   },
+   {
+    "item": "pants_army",
+    "prob": 90
+   },
+   {
+    "item": "boots_combat",
+    "prob": 80
+   },
+   {
+    "item": "helmet_army",
+    "prob": 40
+   },
+   {
+    "item": "kevlar",
+    "prob": 15
+   },
+   {
+    "item": "canteen",
+    "prob": 20
+   },
+   {
+    "item": "swat_armor",
+    "prob": 3
+   },
+   {
+    "item": "mask_gas",
+    "prob": 5
+   },
+   {
+    "item": "power_armor_plating_2",
+    "prob": 1
+   },
+   {
+    "item": "power_armor_helmet_basic",
+    "prob": 1
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "robots",
+  "subtype": "collection",
+  "entries": [
+   {
+    "item": "scrap",
+    "prob": 40,
+    "count": [
+     2,
+     6
+    ]
+   },
+   {
+    "item": "e_scrap",
+    "prob": 30,
+    "count": [
+     1,
+     3
+    ]
+   },
+   {
+    "item": "cable",
+    "prob": 20,
+    "count": [
+     1,
+     3
+    ]
+   },
+   {
+    "item": "steel_chunk",
+    "prob": 10
+   },
+   {
+    "item": "light_battery_cell",
+    "prob": 5
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "map_extra_supplydrop",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "mre_beef_box",
+    "prob": 20,
+    "count": [
+     1,
+     3
+    ]
+   },
+   {
+    "item": "mre_beef_box",
+    "prob": 20,
+    "count": [
+     1,
+     3
+    ]
+   },
+   {
+    "item": "water_clean",
+    "prob": 20,
+    "count": [
+     2,
+     6
+    ]
+   },
+   {
+    "item": "bandages",
+    "prob": 10,
+    "count": [
+     1,
+     3
+    ]
+   },
+   {
+    "item": "antibiotics",
+    "prob": 5
+   },
+   {
+    "group": "guns_military",
+    "prob": 10
+   },
+   {
+    "item": "light_battery_cell",
+    "prob": 5
+   },
+   {
+    "item": "flashlight",
+    "prob": 5
+   },
+   {
+    "item": "canteen",
+    "prob": 5
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "map_extra_military",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "group": "guns_military",
+    "prob": 40
+   },
+   {
+    "group": "military_uniform",
+    "prob": 30
+   },
+   {
+    "item": "mre_beef_box",
+    "prob": 10
+   },
+   {
+    "item": "grenade",
+    "prob": 3
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "map_extra_corpse",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "group": "default_zombie_items",
+    "prob": 80
+   },
+   {
+    "group": "medicine",
+    "prob": 10
+   },
+   {
+    "group": "guns_civilian",
+    "prob": 10
+   },
+   {
+    "item": "makeshift_knife",
+    "prob": 4
+   },
+   {
+    "item": "makeshift_crowbar",
+    "prob": 3
+   },
+   {
+    "item": "spear_stone",
+    "prob": 2
+   },
+   {
+    "item": "makeshift_machete",
+    "prob": 2
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "NC_BANDIT_misc",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "cig",
+    "prob": 15
+   },
+   {
+    "item": "whiskey",
+    "prob": 10
+   },
+   {
+    "item": "9mm",
+    "prob": 10,
+    "charges": [
+     5,
+     15
+    ]
+   },
+   {
+    "item": "shot_00",
+    "prob": 8,
+    "charges": [
+     3,
+     8
+    ]
+   },
+   {
+    "item": "jerky",
+    "prob": 10
+   },
+   {
+    "item": "lighter",
+    "prob": 10
+   },
+   {
+    "item": "bandages",
+    "prob": 6
+   },
+   {
+    "item": "knife_hunting",
+    "prob": 4
+   },
+   {
+    "item": "crowbar",
+    "prob": 4
+   },
+   {
+    "item": "picklocks",
+    "prob": 3
+   },
+   {
+    "item": "makeshift_machete",
+    "prob": 4
+   },
+   {
+    "item": "makeshift_knife",
+    "prob": 5
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "mx_roadworks",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "shovel",
+    "prob": 15
+   },
+   {
+    "item": "pickaxe",
+    "prob": 8
+   },
+   {
+    "item": "hat_hard",
+    "prob": 15
+   },
+   {
+    "item": "gloves_work",
+    "prob": 15
+   },
+   {
+    "item": "hammer_sledge",
+    "prob": 6
+   },
+   {
+    "item": "wrench",
+    "prob": 10
+   },
+   {
+    "item": "pipe",
+    "prob": 10
+   },
+   {
+    "item": "rope_30",
+    "prob": 6
+   },
+   {
+    "item": "jerrycan",
+    "prob": 6
+   },
+   {
+    "item": "diesel",
+    "prob": 5,
+    "charges": [
+     500,
+     2000
+    ]
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "spider",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "group": "default_zombie_items",
+    "prob": 40
+   },
+   {
+    "item": "rag",
+    "prob": 20
+   },
+   {
+    "item": "bone",
+    "prob": 30
+   }
+  ]
+ },
+ {
+  "type": "item_group",
+  "id": "construction_worker",
+  "subtype": "collection",
+  "entries": [
+   {
+    "item": "hat_hard",
+    "prob": 100
+   },
+   {
+    "item": "gloves_work",
+    "prob": 100
+   },
+   {
+    "item": "boots",
+    "prob": 100
+   }
+  ]
+ }
+]

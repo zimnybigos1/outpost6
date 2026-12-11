@@ -1,0 +1,281 @@
+[
+ {
+  "type": "skill",
+  "id": "melee",
+  "name": {
+   "str": "Melee"
+  },
+  "description": "Fighting up close with whatever is at hand. Footwork, timing, and not getting hit back.",
+  "display_category": "display_category_combat",
+  "tags": [
+   "combat_skill"
+  ]
+ },
+ {
+  "type": "skill",
+  "id": "bashing",
+  "name": {
+   "str": "Bashing Weapons"
+  },
+  "description": "Clubs, bats, hammers and pipes. Putting your weight behind every swing.",
+  "display_category": "display_category_combat",
+  "tags": [
+   "combat_skill"
+  ]
+ },
+ {
+  "type": "skill",
+  "id": "cutting",
+  "name": {
+   "str": "Cutting Weapons"
+  },
+  "description": "Fighting with edged blades like machetes, axes and swords.",
+  "display_category": "display_category_combat",
+  "tags": [
+   "combat_skill"
+  ]
+ },
+ {
+  "type": "skill",
+  "id": "stabbing",
+  "name": {
+   "str": "Piercing Weapons"
+  },
+  "description": "Knives and spears. Getting the point in where it counts.",
+  "display_category": "display_category_combat",
+  "tags": [
+   "combat_skill"
+  ]
+ },
+ {
+  "type": "skill",
+  "id": "unarmed",
+  "name": {
+   "str": "Unarmed Combat"
+  },
+  "description": "Fists, elbows and knees when there's nothing else to hand.",
+  "display_category": "display_category_combat",
+  "tags": [
+   "combat_skill"
+  ]
+ },
+ {
+  "type": "skill",
+  "id": "dodge",
+  "name": {
+   "str": "Dodging"
+  },
+  "description": "Getting out of the way of claws, teeth and falling debris.",
+  "display_category": "display_category_combat",
+  "tags": [
+   "combat_skill"
+  ]
+ },
+ {
+  "type": "skill",
+  "id": "gun",
+  "name": {
+   "str": "Marksmanship"
+  },
+  "description": "Aiming and firing any gun, and keeping it working.",
+  "display_category": "display_category_combat",
+  "tags": [
+   "combat_skill"
+  ]
+ },
+ {
+  "type": "skill",
+  "id": "pistol",
+  "name": {
+   "str": "Handguns"
+  },
+  "description": "Pistols and revolvers.",
+  "display_category": "display_category_combat",
+  "tags": [
+   "combat_skill"
+  ]
+ },
+ {
+  "type": "skill",
+  "id": "rifle",
+  "name": {
+   "str": "Rifles"
+  },
+  "description": "Long guns fired from the shoulder.",
+  "display_category": "display_category_combat",
+  "tags": [
+   "combat_skill"
+  ]
+ },
+ {
+  "type": "skill",
+  "id": "shotgun",
+  "name": {
+   "str": "Shotguns"
+  },
+  "description": "Shot and slugs at short range.",
+  "display_category": "display_category_combat",
+  "tags": [
+   "combat_skill"
+  ]
+ },
+ {
+  "type": "skill",
+  "id": "smg",
+  "name": {
+   "str": "Submachine Guns"
+  },
+  "description": "Small automatic guns.",
+  "display_category": "display_category_combat",
+  "tags": [
+   "combat_skill"
+  ]
+ },
+ {
+  "type": "skill",
+  "id": "archery",
+  "name": {
+   "str": "Archery"
+  },
+  "description": "Bows and crossbows. Quiet, and you can usually get your arrows back.",
+  "display_category": "display_category_combat",
+  "tags": [
+   "combat_skill"
+  ]
+ },
+ {
+  "type": "skill",
+  "id": "throw",
+  "name": {
+   "str": "Throwing"
+  },
+  "description": "Rocks, knives, spears and anything that burns or bangs.",
+  "display_category": "display_category_combat",
+  "tags": [
+   "combat_skill"
+  ]
+ },
+ {
+  "type": "skill",
+  "id": "launcher",
+  "name": {
+   "str": "Launchers"
+  },
+  "description": "Grenade launchers and the like.",
+  "display_category": "display_category_combat",
+  "tags": [
+   "combat_skill"
+  ]
+ },
+ {
+  "type": "skill",
+  "id": "fabrication",
+  "name": {
+   "str": "Fabrication"
+  },
+  "description": "Carpentry, metalwork, and building things that stay in one piece.",
+  "display_category": "display_category_crafting"
+ },
+ {
+  "type": "skill",
+  "id": "tailor",
+  "name": {
+   "str": "Tailoring"
+  },
+  "description": "Cutting, sewing and patching cloth and leather.",
+  "display_category": "display_category_crafting"
+ },
+ {
+  "type": "skill",
+  "id": "cooking",
+  "name": {
+   "str": "Cooking"
+  },
+  "description": "Turning what you find into something you want to eat, and not getting sick from it.",
+  "display_category": "display_category_crafting"
+ },
+ {
+  "type": "skill",
+  "id": "electronics",
+  "name": {
+   "str": "Electronics"
+  },
+  "description": "Wires, circuits and batteries.",
+  "display_category": "display_category_crafting"
+ },
+ {
+  "type": "skill",
+  "id": "mechanics",
+  "name": {
+   "str": "Mechanics"
+  },
+  "description": "Engines, vehicles and anything with moving parts.",
+  "display_category": "display_category_crafting"
+ },
+ {
+  "type": "skill",
+  "id": "firstaid",
+  "name": {
+   "str": "First Aid"
+  },
+  "description": "Cleaning and dressing wounds, setting bones, knowing which pills are which.",
+  "display_category": "display_category_survival"
+ },
+ {
+  "type": "skill",
+  "id": "survival",
+  "name": {
+   "str": "Survival"
+  },
+  "description": "Living off the land: foraging, butchering, building a shelter and making a fire.",
+  "display_category": "display_category_survival"
+ },
+ {
+  "type": "skill",
+  "id": "traps",
+  "name": {
+   "str": "Traps"
+  },
+  "description": "Setting traps, and spotting and taking apart other people's.",
+  "display_category": "display_category_survival"
+ },
+ {
+  "type": "skill",
+  "id": "driving",
+  "name": {
+   "str": "Driving"
+  },
+  "description": "Keeping a vehicle on the road and out of trees.",
+  "display_category": "display_category_social"
+ },
+ {
+  "type": "skill",
+  "id": "speech",
+  "name": {
+   "str": "Speech"
+  },
+  "description": "Talking people round, whether into joining you or out of shooting you.",
+  "display_category": "display_category_social"
+ },
+ {
+  "type": "skill",
+  "id": "computer",
+  "name": {
+   "str": "Computers"
+  },
+  "description": "Getting into machines that would rather you didn't.",
+  "display_category": "display_category_social"
+ },
+ {
+  "type": "skill",
+  "id": "weapon",
+  "name": {
+   "str": "Weapons"
+  },
+  "description": "Handling weapons in general.",
+  "display_category": "display_category_combat",
+  "tags": [
+   "combat_skill"
+  ]
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "//": "A profession a survivor can start with: skills, items, and a trait.",
+  "type": "profession",
+  "id": "example_tinkerer",
+  "name": "Example Tinkerer",
+  "description": "Starts with some fabrication, the example multitool and jacket.",
+  "points": 1,
+  "skills": [
+   {
+    "level": 2,
+    "name": "fabrication"
+   }
+  ],
+  "traits": [
+   "example_trait"
+  ],
+  "items": {
+   "both": {
+    "items": [
+     "tshirt",
+     "jeans",
+     "sneakers",
+     "socks",
+     "example_jacket",
+     "example_multitool"
+    ]
+   }
+  }
+ },
+ {
+  "//": "A trait. starting_trait makes it one survivors can be born with; o6 types say what it does (see the base game's mutations.json).",
+  "type": "mutation",
+  "id": "example_trait",
+  "name": {
+   "str": "Example Trait"
+  },
+  "description": "A trait that does what Tough as Nails does.",
+  "points": 2,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "o6_hp"
+  ]
+ }
+]

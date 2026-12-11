@@ -1,0 +1,125 @@
+[
+ {
+  "//": "Furniture that holds things (CONTAINER), can be smashed (bash) and taken apart (deconstruct).",
+  "type": "furniture",
+  "id": "f_example_crate",
+  "name": "example crate",
+  "description": "A crate that holds things, can be smashed and taken apart.",
+  "symbol": "X",
+  "color": "light_green",
+  "move_cost_mod": -1,
+  "required_str": 8,
+  "coverage": 60,
+  "flags": [
+   "TRANSPARENT",
+   "CONTAINER",
+   "FLAMMABLE",
+   "MOUNTABLE"
+  ],
+  "looks_like": "f_crate_o",
+  "deconstruct": {
+   "items": [
+    {
+     "item": "2x4",
+     "count": 3
+    },
+    {
+     "item": "nail",
+     "charges": [
+      4,
+      8
+     ]
+    }
+   ]
+  },
+  "bash": {
+   "str_min": 6,
+   "str_max": 20,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      0,
+      2
+     ]
+    },
+    {
+     "item": "splinter",
+     "count": [
+      2,
+      6
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "//": "A floor: how fast it is to walk on (move_cost) and whether it holds a roof.",
+  "type": "terrain",
+  "id": "t_example_floor",
+  "name": "example floor",
+  "description": "A floor you walk on a little faster than most.",
+  "symbol": ".",
+  "color": "light_green",
+  "move_cost": 1,
+  "flags": [
+   "TRANSPARENT",
+   "FLAT",
+   "INDOORS"
+  ],
+  "roof": "t_flat_roof",
+  "looks_like": "t_floor",
+  "bash": {
+   "str_min": 10,
+   "str_max": 40,
+   "sound": "crack!",
+   "sound_fail": "thud.",
+   "ter_set": "t_dirt"
+  }
+ },
+ {
+  "//": "Building the crate: a construction, in a construction group (what the Building menu lists).",
+  "type": "construction",
+  "id": "constr_example_crate",
+  "group": "build_example_crate",
+  "category": "FURN",
+  "required_skills": [
+   [
+    "fabrication",
+    0
+   ]
+  ],
+  "time": "30 m",
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 1
+    }
+   ]
+  ],
+  "components": [
+   [
+    [
+     "2x4",
+     4
+    ]
+   ],
+   [
+    [
+     "nail",
+     8
+    ]
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_terrain": "f_example_crate"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_example_crate",
+  "name": "Build Example Crate"
+ }
+]

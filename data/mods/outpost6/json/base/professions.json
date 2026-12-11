@@ -1,0 +1,440 @@
+[
+ {
+  "type": "profession",
+  "id": "unemployed",
+  "name": "Survivor",
+  "description": "Nobody special before all this. Still alive, which counts for a lot these days.",
+  "points": 0,
+  "skills": [],
+  "items": {
+   "both": {
+    "items": [
+     "tshirt",
+     "jeans",
+     "sneakers",
+     "socks"
+    ]
+   }
+  }
+ },
+ {
+  "type": "profession",
+  "id": "soldier",
+  "name": "Soldier",
+  "description": "Trained, armed and cut off from your unit.",
+  "points": 5,
+  "skills": [
+   {
+    "name": "gun",
+    "level": 3
+   },
+   {
+    "name": "rifle",
+    "level": 3
+   },
+   {
+    "name": "pistol",
+    "level": 2
+   },
+   {
+    "name": "melee",
+    "level": 1
+   },
+   {
+    "name": "dodge",
+    "level": 2
+   },
+   {
+    "name": "firstaid",
+    "level": 1
+   }
+  ],
+  "items": {
+   "both": {
+    "items": [
+     "army_top",
+     "pants_army",
+     "boots_combat",
+     "helmet_army",
+     "socks",
+     "knife_hunting",
+     "canteen",
+     "e_tool"
+    ]
+   }
+  }
+ },
+ {
+  "type": "profession",
+  "id": "cop",
+  "name": "Police Officer",
+  "description": "You kept the peace for years. Now there's none to keep.",
+  "points": 3,
+  "skills": [
+   {
+    "name": "pistol",
+    "level": 3
+   },
+   {
+    "name": "gun",
+    "level": 2
+   },
+   {
+    "name": "melee",
+    "level": 1
+   },
+   {
+    "name": "speech",
+    "level": 2
+   },
+   {
+    "name": "driving",
+    "level": 2
+   }
+  ],
+  "items": {
+   "both": {
+    "items": [
+     "longshirt",
+     "pants",
+     "boots",
+     "socks",
+     "holster",
+     "flashlight",
+     "two_way_radio"
+    ]
+   }
+  }
+ },
+ {
+  "type": "profession",
+  "id": "medic",
+  "name": "Paramedic",
+  "description": "You patched people up in the back of an ambulance. You still do.",
+  "points": 2,
+  "skills": [
+   {
+    "name": "firstaid",
+    "level": 4
+   },
+   {
+    "name": "driving",
+    "level": 2
+   }
+  ],
+  "items": {
+   "both": {
+    "items": [
+     "tshirt",
+     "pants",
+     "sneakers",
+     "socks",
+     "bandages",
+     "disinfectant",
+     "medical_gauze",
+     "scissors"
+    ]
+   }
+  }
+ },
+ {
+  "type": "profession",
+  "id": "construction_worker",
+  "name": "Builder",
+  "description": "You put up houses for a living. Walls are something you know.",
+  "points": 2,
+  "skills": [
+   {
+    "name": "fabrication",
+    "level": 3
+   },
+   {
+    "name": "bashing",
+    "level": 1
+   },
+   {
+    "name": "mechanics",
+    "level": 1
+   }
+  ],
+  "items": {
+   "both": {
+    "items": [
+     "tshirt",
+     "jeans",
+     "boots",
+     "socks",
+     "hat_hard",
+     "gloves_work",
+     "hammer",
+     "nail"
+    ]
+   }
+  }
+ },
+ {
+  "type": "profession",
+  "id": "lumberjack",
+  "name": "Forester",
+  "description": "Felling trees, hauling logs, sleeping rough in the woods.",
+  "points": 2,
+  "skills": [
+   {
+    "name": "survival",
+    "level": 2
+   },
+   {
+    "name": "cutting",
+    "level": 2
+   },
+   {
+    "name": "fabrication",
+    "level": 1
+   }
+  ],
+  "items": {
+   "both": {
+    "items": [
+     "longshirt",
+     "jeans",
+     "boots",
+     "socks",
+     "gloves_work",
+     "ax"
+    ]
+   }
+  }
+ },
+ {
+  "type": "profession",
+  "id": "survivalist",
+  "name": "Survivalist",
+  "description": "You prepared for the end of the world. You weren't quite ready for this one.",
+  "points": 4,
+  "skills": [
+   {
+    "name": "survival",
+    "level": 3
+   },
+   {
+    "name": "fabrication",
+    "level": 2
+   },
+   {
+    "name": "archery",
+    "level": 2
+   },
+   {
+    "name": "cutting",
+    "level": 1
+   },
+   {
+    "name": "firstaid",
+    "level": 1
+   }
+  ],
+  "items": {
+   "both": {
+    "items": [
+     "jacket_light",
+     "pants_cargo",
+     "boots",
+     "socks",
+     "knife_hunting",
+     "fire_drill",
+     "canteen",
+     "rucksack"
+    ]
+   }
+  }
+ },
+ {
+  "type": "profession",
+  "id": "mechanic",
+  "name": "Mechanic",
+  "description": "Engines, generators, anything with moving parts. If it's broken, you can probably fix it.",
+  "points": 2,
+  "skills": [
+   {
+    "name": "mechanics",
+    "level": 3
+   },
+   {
+    "name": "electronics",
+    "level": 1
+   },
+   {
+    "name": "fabrication",
+    "level": 1
+   }
+  ],
+  "items": {
+   "both": {
+    "items": [
+     "tshirt",
+     "jeans",
+     "boots",
+     "socks",
+     "wrench",
+     "screwdriver",
+     "duct_tape"
+    ]
+   }
+  }
+ },
+ {
+  "type": "profession",
+  "id": "tailor",
+  "name": "Tailor",
+  "description": "You made clothes for a living, and you still can, with less to work with.",
+  "points": 1,
+  "skills": [
+   {
+    "name": "tailor",
+    "level": 3
+   },
+   {
+    "name": "fabrication",
+    "level": 1
+   }
+  ],
+  "items": {
+   "both": {
+    "items": [
+     "longshirt",
+     "pants",
+     "sneakers",
+     "socks",
+     "sewing_kit",
+     "scissors"
+    ]
+   }
+  }
+ },
+ {
+  "type": "profession",
+  "id": "farmer",
+  "name": "Farmer",
+  "description": "You grew food for a living. Everyone needs that now.",
+  "points": 2,
+  "skills": [
+   {
+    "name": "survival",
+    "level": 2
+   },
+   {
+    "name": "cooking",
+    "level": 1
+   },
+   {
+    "name": "fabrication",
+    "level": 1
+   }
+  ],
+  "items": {
+   "both": {
+    "items": [
+     "longshirt",
+     "jeans",
+     "boots",
+     "socks",
+     "hoe",
+     "seed_potato_raw",
+     "seed_carrot"
+    ]
+   }
+  }
+ },
+ {
+  "type": "profession",
+  "id": "cook",
+  "name": "Cook",
+  "description": "You ran a busy kitchen. Feeding a camp is easier.",
+  "points": 1,
+  "skills": [
+   {
+    "name": "cooking",
+    "level": 4
+   }
+  ],
+  "items": {
+   "both": {
+    "items": [
+     "tshirt",
+     "pants",
+     "sneakers",
+     "socks",
+     "knife_butcher",
+     "pot"
+    ]
+   }
+  }
+ },
+ {
+  "type": "profession",
+  "id": "hunter",
+  "name": "Hunter",
+  "description": "You hunted deer every autumn. You still know how to track and shoot.",
+  "points": 3,
+  "skills": [
+   {
+    "name": "rifle",
+    "level": 2
+   },
+   {
+    "name": "gun",
+    "level": 2
+   },
+   {
+    "name": "survival",
+    "level": 2
+   },
+   {
+    "name": "archery",
+    "level": 1
+   }
+  ],
+  "items": {
+   "both": {
+    "items": [
+     "jacket_light",
+     "pants_cargo",
+     "boots",
+     "socks",
+     "knife_hunting",
+     "shortbow",
+     "arrow_wood"
+    ]
+   }
+  }
+ },
+ {
+  "type": "profession",
+  "id": "electrician",
+  "name": "Electrician",
+  "description": "Wiring, fuses, generators.",
+  "points": 2,
+  "skills": [
+   {
+    "name": "electronics",
+    "level": 3
+   },
+   {
+    "name": "fabrication",
+    "level": 1
+   }
+  ],
+  "items": {
+   "both": {
+    "items": [
+     "tshirt",
+     "jeans",
+     "boots",
+     "socks",
+     "screwdriver",
+     "cable"
+    ]
+   }
+  }
+ }
+]

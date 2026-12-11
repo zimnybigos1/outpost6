@@ -1,0 +1,16 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "outpost6",
+    "name": "Outpost 6",
+    "authors": ["Outpost 6"],
+    "description": "Outpost 6 core content. Change load order to overwrite or get overwritten by other core mods.",
+    "//description": "json/base/: the base content, a small survival game in CBN's JSON format with CBN's ids for the same things (o6_base_content: when a later mod defines the same id, or a map for the same place, that replaces this one's). json/own/: the scenario, the balance settings, the outpost's map, effects, moods and traits. Always loaded, first by default. Its rules for Cataclysm's content are the o6_bn_rules mod, loaded with Cataclysm.",
+    "category": "content",
+    "o6_required": true,
+    "path": "json",
+    "o6_base_content": "json/base",
+    "o6_names": "names/en.json",
+    "dependencies": []
+  }
+]

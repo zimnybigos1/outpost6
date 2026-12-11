@@ -1,0 +1,10 @@
+[
+  {
+    "type": "tool_quality",
+    "id": "MINE",
+    "name": {
+      "str": "mining"
+    },
+    "//": "Outpost 6: breaking rock (the Mine designation). How fast: 1 slow, 2 sledgehammer, 3 pickaxe, 4 jackhammer. CBN mines with a pickaxe or a jackhammer by their use action; Outpost 6 uses this quality instead (see the o6_cataclysm mod, changes/items_mining.json, for which of Cataclysm's tools have it)."
+  }
+]

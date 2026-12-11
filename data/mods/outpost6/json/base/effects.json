@@ -1,0 +1,673 @@
+[
+ {
+  "type": "effect_type",
+  "id": "bleed",
+  "name": [
+   "Bleeding",
+   "Bleeding",
+   "Heavy bleeding"
+  ],
+  "desc": [
+   "You are losing blood.",
+   "You are losing blood.",
+   "You are losing a lot of blood."
+  ],
+  "rating": "bad",
+  "max_intensity": 3,
+  "int_dur_factor": "5 m",
+  "base_mods": {
+   "hurt_amount": [
+    1
+   ],
+   "hurt_tick": [
+    300
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "bite",
+  "name": [
+   "Deep bite"
+  ],
+  "desc": [
+   "A bite wound that needs cleaning before it goes bad."
+  ],
+  "rating": "bad",
+  "max_intensity": 1,
+  "base_mods": {
+   "pain_amount": [
+    1
+   ],
+   "pain_tick": [
+    600
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "infected",
+  "name": [
+   "Infection",
+   "Infection",
+   "Bad infection"
+  ],
+  "desc": [
+   "The wound is infected.",
+   "The infection is spreading.",
+   "The infection is serious."
+  ],
+  "rating": "bad",
+  "max_intensity": 3,
+  "base_mods": {
+   "pain_amount": [
+    1
+   ],
+   "pain_tick": [
+    300
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "infection",
+  "name": [
+   "Infection"
+  ],
+  "desc": [
+   "An infection is setting in."
+  ],
+  "rating": "bad",
+  "max_intensity": 3
+ },
+ {
+  "type": "effect_type",
+  "id": "bandaged",
+  "name": [
+   "Bandaged"
+  ],
+  "desc": [
+   "A clean dressing on the wound."
+  ],
+  "rating": "good",
+  "max_intensity": 3
+ },
+ {
+  "type": "effect_type",
+  "id": "disinfected",
+  "name": [
+   "Disinfected"
+  ],
+  "desc": [
+   "The wound has been cleaned."
+  ],
+  "rating": "good",
+  "max_intensity": 3
+ },
+ {
+  "type": "effect_type",
+  "id": "antibiotic",
+  "name": [
+   "Antibiotics"
+  ],
+  "desc": [
+   "Antibiotics are fighting infection."
+  ],
+  "rating": "good",
+  "max_intensity": 1
+ },
+ {
+  "type": "effect_type",
+  "id": "weak_antibiotic",
+  "name": [
+   "Mild antibiotics"
+  ],
+  "desc": [
+   "A weak antibiotic is helping a little."
+  ],
+  "rating": "good",
+  "max_intensity": 1
+ },
+ {
+  "type": "effect_type",
+  "id": "adrenaline",
+  "name": [
+   "Adrenaline rush"
+  ],
+  "desc": [
+   "Heart pounding, ready for anything."
+  ],
+  "rating": "good",
+  "max_intensity": 1,
+  "base_mods": {
+   "speed_mod": [
+    20
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "asthma",
+  "name": [
+   "Asthma attack"
+  ],
+  "desc": [
+   "You can hardly breathe."
+  ],
+  "rating": "bad",
+  "max_intensity": 3
+ },
+ {
+  "type": "effect_type",
+  "id": "cold",
+  "name": [
+   "Chilly",
+   "Cold",
+   "Freezing"
+  ],
+  "desc": [
+   "You're getting cold.",
+   "You're cold.",
+   "You're freezing."
+  ],
+  "rating": "bad",
+  "max_intensity": 3
+ },
+ {
+  "type": "effect_type",
+  "id": "hot",
+  "name": [
+   "Warm",
+   "Hot",
+   "Overheating"
+  ],
+  "desc": [
+   "You're getting warm.",
+   "You're hot.",
+   "You're overheating."
+  ],
+  "rating": "bad",
+  "max_intensity": 3
+ },
+ {
+  "type": "effect_type",
+  "id": "flu",
+  "name": [
+   "Flu"
+  ],
+  "desc": [
+   "Aches, fever and a runny nose."
+  ],
+  "rating": "bad",
+  "max_intensity": 1,
+  "base_mods": {
+   "str_mod": [
+    -1
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "foodpoison",
+  "name": [
+   "Food poisoning"
+  ],
+  "desc": [
+   "Something you ate disagrees with you."
+  ],
+  "rating": "bad",
+  "max_intensity": 1,
+  "base_mods": {
+   "str_mod": [
+    -2
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "drunk",
+  "name": [
+   "Tipsy",
+   "Drunk",
+   "Wasted"
+  ],
+  "desc": [
+   "A pleasant buzz.",
+   "Unsteady on your feet.",
+   "Barely standing."
+  ],
+  "rating": "neutral",
+  "max_intensity": 3,
+  "base_mods": {
+   "dex_mod": [
+    -1
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "high",
+  "name": [
+   "High"
+  ],
+  "desc": [
+   "Everything is very interesting."
+  ],
+  "rating": "neutral",
+  "max_intensity": 1
+ },
+ {
+  "type": "effect_type",
+  "id": "stim",
+  "name": [
+   "Stimulated"
+  ],
+  "desc": [
+   "Wide awake and twitchy."
+  ],
+  "rating": "neutral",
+  "max_intensity": 3
+ },
+ {
+  "type": "effect_type",
+  "id": "depressants",
+  "name": [
+   "Depressants"
+  ],
+  "desc": [
+   "Slow and calm."
+  ],
+  "rating": "neutral",
+  "max_intensity": 1
+ },
+ {
+  "type": "effect_type",
+  "id": "cig",
+  "name": [
+   "Nicotine"
+  ],
+  "desc": [
+   "That's better."
+  ],
+  "rating": "good",
+  "max_intensity": 1
+ },
+ {
+  "type": "effect_type",
+  "id": "shakes",
+  "name": [
+   "Shakes"
+  ],
+  "desc": [
+   "Your hands won't stay still."
+  ],
+  "rating": "bad",
+  "max_intensity": 1,
+  "base_mods": {
+   "dex_mod": [
+    -2
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "pkill1",
+  "name": [
+   "Minor painkiller"
+  ],
+  "desc": [
+   "The pain dulls a little."
+  ],
+  "rating": "good",
+  "max_intensity": 1
+ },
+ {
+  "type": "effect_type",
+  "id": "pkill2",
+  "name": [
+   "Painkiller"
+  ],
+  "desc": [
+   "The pain fades."
+  ],
+  "rating": "good",
+  "max_intensity": 1
+ },
+ {
+  "type": "effect_type",
+  "id": "pkill3",
+  "name": [
+   "Strong painkiller"
+  ],
+  "desc": [
+   "You feel no pain at all."
+  ],
+  "rating": "good",
+  "max_intensity": 1
+ },
+ {
+  "type": "effect_type",
+  "id": "pkill_l",
+  "name": [
+   "Slow painkiller"
+  ],
+  "desc": [
+   "The pain eases slowly."
+  ],
+  "rating": "good",
+  "max_intensity": 1
+ },
+ {
+  "type": "effect_type",
+  "id": "took_xanax",
+  "name": [
+   "Tranquillised"
+  ],
+  "desc": [
+   "Calm."
+  ],
+  "rating": "good",
+  "max_intensity": 1
+ },
+ {
+  "type": "effect_type",
+  "id": "datura",
+  "name": [
+   "Hallucinating"
+  ],
+  "desc": [
+   "Things are not as they seem."
+  ],
+  "rating": "bad",
+  "max_intensity": 3
+ },
+ {
+  "type": "effect_type",
+  "id": "hypovitA",
+  "name": [
+   "Vitamin A deficiency"
+  ],
+  "desc": [
+   "Night vision fading, skin dry."
+  ],
+  "rating": "bad",
+  "max_intensity": 3
+ },
+ {
+  "type": "effect_type",
+  "id": "hypovitB",
+  "name": [
+   "Vitamin B12 deficiency"
+  ],
+  "desc": [
+   "Tired all the time."
+  ],
+  "rating": "bad",
+  "max_intensity": 3
+ },
+ {
+  "type": "effect_type",
+  "id": "scurvy",
+  "name": [
+   "Scurvy"
+  ],
+  "desc": [
+   "Bleeding gums, aching joints."
+  ],
+  "rating": "bad",
+  "max_intensity": 3
+ },
+ {
+  "type": "effect_type",
+  "id": "anemia",
+  "name": [
+   "Anaemia"
+  ],
+  "desc": [
+   "Pale and short of breath."
+  ],
+  "rating": "bad",
+  "max_intensity": 3
+ },
+ {
+  "type": "effect_type",
+  "id": "thirsty",
+  "name": [
+   "Thirsty"
+  ],
+  "desc": [
+   "You need water."
+  ],
+  "rating": "bad",
+  "max_intensity": 1
+ },
+ {
+  "type": "effect_type",
+  "id": "sleep",
+  "name": [
+   "Asleep"
+  ],
+  "desc": [
+   "Asleep."
+  ],
+  "rating": "neutral",
+  "max_intensity": 1
+ },
+ {
+  "type": "effect_type",
+  "id": "alarm_clock",
+  "name": [
+   "Alarm set"
+  ],
+  "desc": [
+   "An alarm will wake you."
+  ],
+  "rating": "neutral",
+  "max_intensity": 1
+ },
+ {
+  "type": "effect_type",
+  "id": "downed",
+  "name": [
+   "Knocked down"
+  ],
+  "desc": [
+   "On the ground."
+  ],
+  "rating": "bad",
+  "max_intensity": 1,
+  "base_mods": {
+   "speed_mod": [
+    -50
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "stunned",
+  "name": [
+   "Stunned"
+  ],
+  "desc": [
+   "Your head is spinning."
+  ],
+  "rating": "bad",
+  "max_intensity": 1,
+  "base_mods": {
+   "speed_mod": [
+    -30
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "dazed",
+  "name": [
+   "Dazed"
+  ],
+  "desc": [
+   "Hard to think straight."
+  ],
+  "rating": "bad",
+  "max_intensity": 1,
+  "base_mods": {
+   "speed_mod": [
+    -10
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "pushed",
+  "name": [
+   "Pushed"
+  ],
+  "desc": [
+   "Shoved off balance."
+  ],
+  "rating": "neutral",
+  "max_intensity": 1
+ },
+ {
+  "type": "effect_type",
+  "id": "dragging",
+  "name": [
+   "Dragged"
+  ],
+  "desc": [
+   "Something has hold of you."
+  ],
+  "rating": "bad",
+  "max_intensity": 1
+ },
+ {
+  "type": "effect_type",
+  "id": "beartrap",
+  "name": [
+   "Caught in a trap"
+  ],
+  "desc": [
+   "Your leg is caught."
+  ],
+  "rating": "bad",
+  "max_intensity": 1,
+  "base_mods": {
+   "speed_mod": [
+    -100
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "boomered",
+  "name": [
+   "Covered in bile"
+  ],
+  "desc": [
+   "You can hardly see."
+  ],
+  "rating": "bad",
+  "max_intensity": 1,
+  "base_mods": {
+   "per_mod": [
+    -5
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "countdown",
+  "name": [
+   "Countdown"
+  ],
+  "desc": [
+   "Ticking."
+  ],
+  "rating": "neutral",
+  "max_intensity": 1
+ },
+ {
+  "type": "effect_type",
+  "id": "disabled",
+  "name": [
+   "Disabled"
+  ],
+  "desc": [
+   "Can't use it."
+  ],
+  "rating": "bad",
+  "max_intensity": 1
+ },
+ {
+  "type": "effect_type",
+  "id": "recover",
+  "name": [
+   "Recovering"
+  ],
+  "desc": [
+   "Getting back on your feet."
+  ],
+  "rating": "neutral",
+  "max_intensity": 1
+ },
+ {
+  "type": "effect_type",
+  "id": "music",
+  "name": [
+   "Music"
+  ],
+  "desc": [
+   "Listening to music."
+  ],
+  "rating": "good",
+  "max_intensity": 1
+ },
+ {
+  "type": "effect_type",
+  "id": "attention",
+  "name": [
+   "Attention"
+  ],
+  "desc": [
+   "Something is watching."
+  ],
+  "rating": "neutral",
+  "max_intensity": 1
+ },
+ {
+  "type": "effect_type",
+  "id": "wet",
+  "name": [
+   "Wet"
+  ],
+  "desc": [
+   "Soaked through."
+  ],
+  "rating": "bad",
+  "max_intensity": 1
+ },
+ {
+  "type": "effect_type",
+  "id": "on_roof",
+  "name": [
+   "On a roof"
+  ],
+  "desc": [
+   "Up high."
+  ],
+  "rating": "neutral",
+  "max_intensity": 1
+ },
+ {
+  "type": "effect_type",
+  "id": "weed_high",
+  "name": [
+   "Stoned"
+  ],
+  "desc": [
+   "Relaxed."
+  ],
+  "rating": "neutral",
+  "max_intensity": 1
+ }
+]

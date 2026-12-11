@@ -1,0 +1,1068 @@
+[
+ {
+  "type": "BOOK",
+  "id": "mag_survival",
+  "name": {
+   "str": "Backwoods Monthly",
+   "str_pl": "issues of Backwoods Monthly"
+  },
+  "description": "An outdoors magazine with campfire tips, a page of knots and a feature on edible plants.",
+  "symbol": "?",
+  "color": "pink",
+  "weight": "60 g",
+  "volume": "100 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 300,
+  "price_postapoc": 30,
+  "skill": "survival",
+  "required_level": 0,
+  "max_level": 1,
+  "intelligence": 5,
+  "time": "8 m",
+  "fun": 2,
+  "chapters": 4
+ },
+ {
+  "type": "BOOK",
+  "id": "manual_survival",
+  "name": {
+   "str": "The Weekend Camper's Handbook",
+   "str_pl": "copies of The Weekend Camper's Handbook"
+  },
+  "description": "A practical guide to shelter, fire, water and finding your way home.",
+  "symbol": "?",
+  "color": "light_blue",
+  "weight": "400 g",
+  "volume": "500 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 1000,
+  "price_postapoc": 100,
+  "skill": "survival",
+  "required_level": 0,
+  "max_level": 3,
+  "intelligence": 4,
+  "time": "18 m",
+  "fun": 0,
+  "chapters": 12
+ },
+ {
+  "type": "BOOK",
+  "id": "textbook_survival",
+  "name": {
+   "str": "Wilderness Survival Field Guide",
+   "str_pl": "copies of Wilderness Survival Field Guide"
+  },
+  "description": "A thick, well-thumbed guide to living off the land for months at a time.",
+  "symbol": "?",
+  "color": "blue",
+  "weight": "1200 g",
+  "volume": "1250 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 2500,
+  "price_postapoc": 250,
+  "skill": "survival",
+  "required_level": 3,
+  "max_level": 6,
+  "intelligence": 8,
+  "time": "30 m",
+  "fun": 0,
+  "chapters": 20
+ },
+ {
+  "type": "BOOK",
+  "id": "mag_fabrication",
+  "name": {
+   "str": "Handy Homeowner",
+   "str_pl": "issues of Handy Homeowner"
+  },
+  "description": "A do-it-yourself magazine full of weekend projects and clever shortcuts.",
+  "symbol": "?",
+  "color": "pink",
+  "weight": "60 g",
+  "volume": "100 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 300,
+  "price_postapoc": 30,
+  "skill": "fabrication",
+  "required_level": 0,
+  "max_level": 1,
+  "intelligence": 5,
+  "time": "8 m",
+  "fun": 2,
+  "chapters": 4
+ },
+ {
+  "type": "BOOK",
+  "id": "manual_fabrication",
+  "name": {
+   "str": "Make It Yourself",
+   "str_pl": "copies of Make It Yourself"
+  },
+  "description": "A beginner's book of simple crafts and repairs, with plenty of diagrams.",
+  "symbol": "?",
+  "color": "light_blue",
+  "weight": "400 g",
+  "volume": "500 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 1000,
+  "price_postapoc": 100,
+  "skill": "fabrication",
+  "required_level": 0,
+  "max_level": 3,
+  "intelligence": 5,
+  "time": "16 m",
+  "fun": 1,
+  "chapters": 12
+ },
+ {
+  "type": "BOOK",
+  "id": "manual_carpentry",
+  "name": {
+   "str": "Woodworking Basics",
+   "str_pl": "copies of Woodworking Basics"
+  },
+  "description": "Joints, cuts, and how to build a shelf that doesn't wobble.",
+  "symbol": "?",
+  "color": "light_blue",
+  "weight": "400 g",
+  "volume": "500 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 1000,
+  "price_postapoc": 100,
+  "skill": "fabrication",
+  "required_level": 0,
+  "max_level": 3,
+  "intelligence": 5,
+  "time": "16 m",
+  "fun": 0,
+  "chapters": 12
+ },
+ {
+  "type": "BOOK",
+  "id": "textbook_fabrication",
+  "name": {
+   "str": "The Workshop Bible",
+   "str_pl": "copies of The Workshop Bible"
+  },
+  "description": "A heavy reference on metalwork, woodwork and everything in between.",
+  "symbol": "?",
+  "color": "blue",
+  "weight": "1200 g",
+  "volume": "1250 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 2500,
+  "price_postapoc": 250,
+  "skill": "fabrication",
+  "required_level": 3,
+  "max_level": 6,
+  "intelligence": 8,
+  "time": "30 m",
+  "fun": 0,
+  "chapters": 20
+ },
+ {
+  "type": "BOOK",
+  "id": "mag_cooking",
+  "name": {
+   "str": "Home Kitchen",
+   "str_pl": "issues of Home Kitchen"
+  },
+  "description": "A cooking magazine, mostly recipes you can't make any more. Some of the tips still hold.",
+  "symbol": "?",
+  "color": "pink",
+  "weight": "60 g",
+  "volume": "100 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 300,
+  "price_postapoc": 30,
+  "skill": "cooking",
+  "required_level": 0,
+  "max_level": 1,
+  "intelligence": 5,
+  "time": "8 m",
+  "fun": 1,
+  "chapters": 4
+ },
+ {
+  "type": "BOOK",
+  "id": "cookbook",
+  "name": {
+   "str": "Cooking on a Shoestring",
+   "str_pl": "copies of Cooking on a Shoestring"
+  },
+  "description": "Cheap, filling meals from whatever is left in the cupboard.",
+  "symbol": "?",
+  "color": "light_blue",
+  "weight": "400 g",
+  "volume": "500 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 1000,
+  "price_postapoc": 100,
+  "skill": "cooking",
+  "required_level": 0,
+  "max_level": 3,
+  "intelligence": 4,
+  "time": "10 m",
+  "fun": 0,
+  "chapters": 12
+ },
+ {
+  "type": "BOOK",
+  "id": "family_cookbook",
+  "name": {
+   "str": "Family Recipe Binder",
+   "str_pl": "copies of Family Recipe Binder"
+  },
+  "description": "Handwritten recipes collected over three generations, stained and annotated.",
+  "symbol": "?",
+  "color": "blue",
+  "weight": "1200 g",
+  "volume": "1250 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 2500,
+  "price_postapoc": 250,
+  "skill": "cooking",
+  "required_level": 1,
+  "max_level": 5,
+  "intelligence": 7,
+  "time": "30 m",
+  "fun": 1,
+  "chapters": 20
+ },
+ {
+  "type": "BOOK",
+  "id": "mag_firstaid",
+  "name": {
+   "str": "Rescue Today",
+   "str_pl": "issues of Rescue Today"
+  },
+  "description": "A magazine for paramedics, with case studies and practical tips.",
+  "symbol": "?",
+  "color": "pink",
+  "weight": "60 g",
+  "volume": "100 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 300,
+  "price_postapoc": 30,
+  "skill": "firstaid",
+  "required_level": 0,
+  "max_level": 1,
+  "intelligence": 1,
+  "time": "8 m",
+  "fun": 1,
+  "chapters": 4
+ },
+ {
+  "type": "BOOK",
+  "id": "manual_first_aid",
+  "name": {
+   "str": "The Home First Aid Book",
+   "str_pl": "copies of The Home First Aid Book"
+  },
+  "description": "Clear, illustrated steps for cuts, burns, breaks and bleeding.",
+  "symbol": "?",
+  "color": "light_blue",
+  "weight": "400 g",
+  "volume": "500 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 1000,
+  "price_postapoc": 100,
+  "skill": "firstaid",
+  "required_level": 0,
+  "max_level": 3,
+  "intelligence": 7,
+  "time": "20 m",
+  "fun": 0,
+  "chapters": 12
+ },
+ {
+  "type": "BOOK",
+  "id": "textbook_firstaid",
+  "name": {
+   "str": "Emergency Care Handbook",
+   "str_pl": "copies of Emergency Care Handbook"
+  },
+  "description": "A paramedic's textbook on trauma, shock and keeping someone alive until help comes.",
+  "symbol": "?",
+  "color": "blue",
+  "weight": "1200 g",
+  "volume": "1250 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 2500,
+  "price_postapoc": 250,
+  "skill": "firstaid",
+  "required_level": 3,
+  "max_level": 6,
+  "intelligence": 8,
+  "time": "30 m",
+  "fun": 0,
+  "chapters": 20
+ },
+ {
+  "type": "BOOK",
+  "id": "mag_mechanics",
+  "name": {
+   "str": "Garage and Engine",
+   "str_pl": "issues of Garage and Engine"
+  },
+  "description": "A car magazine with repair walkthroughs between the adverts.",
+  "symbol": "?",
+  "color": "pink",
+  "weight": "60 g",
+  "volume": "100 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 300,
+  "price_postapoc": 30,
+  "skill": "mechanics",
+  "required_level": 0,
+  "max_level": 1,
+  "intelligence": 5,
+  "time": "8 m",
+  "fun": 2,
+  "chapters": 4
+ },
+ {
+  "type": "BOOK",
+  "id": "manual_mechanics",
+  "name": {
+   "str": "Fix Your Own Car",
+   "str_pl": "copies of Fix Your Own Car"
+  },
+  "description": "A step-by-step repair manual for the most common breakdowns.",
+  "symbol": "?",
+  "color": "light_blue",
+  "weight": "400 g",
+  "volume": "500 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 1000,
+  "price_postapoc": 100,
+  "skill": "mechanics",
+  "required_level": 0,
+  "max_level": 3,
+  "intelligence": 5,
+  "time": "18 m",
+  "fun": 0,
+  "chapters": 12
+ },
+ {
+  "type": "BOOK",
+  "id": "textbook_mechanics",
+  "name": {
+   "str": "Principles of Mechanical Engineering",
+   "str_pl": "copies of Principles of Mechanical Engineering"
+  },
+  "description": "A dense textbook on engines, gears and how machines fail.",
+  "symbol": "?",
+  "color": "blue",
+  "weight": "1200 g",
+  "volume": "1250 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 2500,
+  "price_postapoc": 250,
+  "skill": "mechanics",
+  "required_level": 3,
+  "max_level": 6,
+  "intelligence": 6,
+  "time": "30 m",
+  "fun": -1,
+  "chapters": 20
+ },
+ {
+  "type": "BOOK",
+  "id": "mag_tailor",
+  "name": {
+   "str": "Stitch and Sew",
+   "str_pl": "issues of Stitch and Sew"
+  },
+  "description": "A sewing magazine with patterns and mending tips.",
+  "symbol": "?",
+  "color": "pink",
+  "weight": "60 g",
+  "volume": "100 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 300,
+  "price_postapoc": 30,
+  "skill": "tailor",
+  "required_level": 0,
+  "max_level": 1,
+  "intelligence": 5,
+  "time": "8 m",
+  "fun": 2,
+  "chapters": 4
+ },
+ {
+  "type": "BOOK",
+  "id": "manual_tailor",
+  "name": {
+   "str": "Sewing Made Simple",
+   "str_pl": "copies of Sewing Made Simple"
+  },
+  "description": "A friendly guide to stitches, patches and simple clothes.",
+  "symbol": "?",
+  "color": "light_blue",
+  "weight": "400 g",
+  "volume": "500 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 1000,
+  "price_postapoc": 100,
+  "skill": "tailor",
+  "required_level": 0,
+  "max_level": 3,
+  "intelligence": 4,
+  "time": "18 m",
+  "fun": 0,
+  "chapters": 12
+ },
+ {
+  "type": "BOOK",
+  "id": "textbook_tailor",
+  "name": {
+   "str": "Garment Construction",
+   "str_pl": "copies of Garment Construction"
+  },
+  "description": "A design-school textbook on patterns, fitting and tailoring.",
+  "symbol": "?",
+  "color": "blue",
+  "weight": "1200 g",
+  "volume": "1250 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 2500,
+  "price_postapoc": 250,
+  "skill": "tailor",
+  "required_level": 3,
+  "max_level": 6,
+  "intelligence": 8,
+  "time": "30 m",
+  "fun": 0,
+  "chapters": 20
+ },
+ {
+  "type": "BOOK",
+  "id": "mag_electronics",
+  "name": {
+   "str": "Circuit Hobbyist",
+   "str_pl": "issues of Circuit Hobbyist"
+  },
+  "description": "A magazine for tinkerers, with a small project in every issue.",
+  "symbol": "?",
+  "color": "pink",
+  "weight": "60 g",
+  "volume": "100 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 300,
+  "price_postapoc": 30,
+  "skill": "electronics",
+  "required_level": 0,
+  "max_level": 1,
+  "intelligence": 5,
+  "time": "8 m",
+  "fun": 1,
+  "chapters": 4
+ },
+ {
+  "type": "BOOK",
+  "id": "manual_electronics",
+  "name": {
+   "str": "Electronics for Beginners",
+   "str_pl": "copies of Electronics for Beginners"
+  },
+  "description": "Resistors, solder, and how not to burn your fingers.",
+  "symbol": "?",
+  "color": "light_blue",
+  "weight": "400 g",
+  "volume": "500 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 1000,
+  "price_postapoc": 100,
+  "skill": "electronics",
+  "required_level": 0,
+  "max_level": 3,
+  "intelligence": 7,
+  "time": "20 m",
+  "fun": 0,
+  "chapters": 12
+ },
+ {
+  "type": "BOOK",
+  "id": "textbook_electronics",
+  "name": {
+   "str": "Electronic Circuit Design",
+   "str_pl": "copies of Electronic Circuit Design"
+  },
+  "description": "A university textbook on circuits and components.",
+  "symbol": "?",
+  "color": "blue",
+  "weight": "1200 g",
+  "volume": "1250 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 2500,
+  "price_postapoc": 250,
+  "skill": "electronics",
+  "required_level": 3,
+  "max_level": 6,
+  "intelligence": 12,
+  "time": "35 m",
+  "fun": -1,
+  "chapters": 20
+ },
+ {
+  "type": "BOOK",
+  "id": "manual_melee",
+  "name": {
+   "str": "Close Combat Field Manual",
+   "str_pl": "copies of Close Combat Field Manual"
+  },
+  "description": "An army manual on fighting at arm's length.",
+  "symbol": "?",
+  "color": "light_blue",
+  "weight": "400 g",
+  "volume": "500 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 1000,
+  "price_postapoc": 100,
+  "skill": "melee",
+  "required_level": 0,
+  "max_level": 3,
+  "intelligence": 4,
+  "time": "18 m",
+  "fun": 0,
+  "chapters": 12
+ },
+ {
+  "type": "BOOK",
+  "id": "manual_bashing",
+  "name": {
+   "str": "Baton Techniques",
+   "str_pl": "copies of Baton Techniques"
+  },
+  "description": "A police training manual on using a baton, or anything like one.",
+  "symbol": "?",
+  "color": "light_blue",
+  "weight": "400 g",
+  "volume": "500 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 1000,
+  "price_postapoc": 100,
+  "skill": "bashing",
+  "required_level": 0,
+  "max_level": 3,
+  "intelligence": 3,
+  "time": "18 m",
+  "fun": 0,
+  "chapters": 12
+ },
+ {
+  "type": "BOOK",
+  "id": "manual_cutting",
+  "name": {
+   "str": "Fighting with Blades",
+   "str_pl": "copies of Fighting with Blades"
+  },
+  "description": "A training manual for knives, machetes and anything else with an edge.",
+  "symbol": "?",
+  "color": "light_blue",
+  "weight": "400 g",
+  "volume": "500 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 1000,
+  "price_postapoc": 100,
+  "skill": "cutting",
+  "required_level": 0,
+  "max_level": 3,
+  "intelligence": 4,
+  "time": "18 m",
+  "fun": 0,
+  "chapters": 12
+ },
+ {
+  "type": "BOOK",
+  "id": "manual_stabbing",
+  "name": {
+   "str": "Bayonet Drill",
+   "str_pl": "copies of Bayonet Drill"
+  },
+  "description": "An old army manual on bayonet and spear work.",
+  "symbol": "?",
+  "color": "light_blue",
+  "weight": "400 g",
+  "volume": "500 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 1000,
+  "price_postapoc": 100,
+  "skill": "stabbing",
+  "required_level": 0,
+  "max_level": 3,
+  "intelligence": 4,
+  "time": "18 m",
+  "fun": 0,
+  "chapters": 12
+ },
+ {
+  "type": "BOOK",
+  "id": "manual_brawl",
+  "name": {
+   "str": "Street Self-Defence",
+   "str_pl": "copies of Street Self-Defence"
+  },
+  "description": "Simple moves for when there's nothing in your hands.",
+  "symbol": "?",
+  "color": "light_blue",
+  "weight": "400 g",
+  "volume": "500 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 1000,
+  "price_postapoc": 100,
+  "skill": "unarmed",
+  "required_level": 0,
+  "max_level": 3,
+  "intelligence": 3,
+  "time": "15 m",
+  "fun": 0,
+  "chapters": 12
+ },
+ {
+  "type": "BOOK",
+  "id": "mag_dodge",
+  "name": {
+   "str": "Move!",
+   "str_pl": "issues of Move!"
+  },
+  "description": "A dance and fitness magazine. Footwork is footwork.",
+  "symbol": "?",
+  "color": "pink",
+  "weight": "60 g",
+  "volume": "100 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 300,
+  "price_postapoc": 30,
+  "skill": "dodge",
+  "required_level": 0,
+  "max_level": 2,
+  "intelligence": 2,
+  "time": "8 m",
+  "fun": 1,
+  "chapters": 4
+ },
+ {
+  "type": "BOOK",
+  "id": "manual_dodge",
+  "name": {
+   "str": "The Dancer's Book of Movement",
+   "str_pl": "copies of The Dancer's Book of Movement"
+  },
+  "description": "A serious guide to balance, timing and footwork.",
+  "symbol": "?",
+  "color": "blue",
+  "weight": "1200 g",
+  "volume": "1250 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 2500,
+  "price_postapoc": 250,
+  "skill": "dodge",
+  "required_level": 3,
+  "max_level": 5,
+  "intelligence": 7,
+  "time": "20 m",
+  "fun": 0,
+  "chapters": 20
+ },
+ {
+  "type": "BOOK",
+  "id": "mag_guns",
+  "name": {
+   "str": "Shooting Sports",
+   "str_pl": "issues of Shooting Sports"
+  },
+  "description": "A firearms magazine with reviews and tips from the range.",
+  "symbol": "?",
+  "color": "pink",
+  "weight": "60 g",
+  "volume": "100 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 300,
+  "price_postapoc": 30,
+  "skill": "gun",
+  "required_level": 0,
+  "max_level": 1,
+  "intelligence": 2,
+  "time": "7 m",
+  "fun": 1,
+  "chapters": 4
+ },
+ {
+  "type": "BOOK",
+  "id": "manual_gun",
+  "name": {
+   "str": "The Firearm Owner's Guide",
+   "str_pl": "copies of The Firearm Owner's Guide"
+  },
+  "description": "Safe handling, cleaning, and the basics of hitting what you aim at.",
+  "symbol": "?",
+  "color": "light_blue",
+  "weight": "400 g",
+  "volume": "500 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 1000,
+  "price_postapoc": 100,
+  "skill": "gun",
+  "required_level": 0,
+  "max_level": 3,
+  "intelligence": 3,
+  "time": "15 m",
+  "fun": 0,
+  "chapters": 12
+ },
+ {
+  "type": "BOOK",
+  "id": "manual_pistol",
+  "name": {
+   "str": "Handgun Fundamentals",
+   "str_pl": "copies of Handgun Fundamentals"
+  },
+  "description": "Grip, stance and trigger control, explained with photographs.",
+  "symbol": "?",
+  "color": "light_blue",
+  "weight": "400 g",
+  "volume": "500 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 1000,
+  "price_postapoc": 100,
+  "skill": "pistol",
+  "required_level": 0,
+  "max_level": 3,
+  "intelligence": 3,
+  "time": "15 m",
+  "fun": 0,
+  "chapters": 12
+ },
+ {
+  "type": "BOOK",
+  "id": "manual_rifle",
+  "name": {
+   "str": "Army Marksmanship Manual",
+   "str_pl": "copies of Army Marksmanship Manual"
+  },
+  "description": "A military manual on rifle shooting at range.",
+  "symbol": "?",
+  "color": "light_blue",
+  "weight": "400 g",
+  "volume": "500 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 1000,
+  "price_postapoc": 100,
+  "skill": "rifle",
+  "required_level": 0,
+  "max_level": 3,
+  "intelligence": 4,
+  "time": "18 m",
+  "fun": 0,
+  "chapters": 12
+ },
+ {
+  "type": "BOOK",
+  "id": "manual_shotgun",
+  "name": {
+   "str": "The Shotgun Book",
+   "str_pl": "copies of The Shotgun Book"
+  },
+  "description": "Everything about shotguns, from clay pigeons to home defence.",
+  "symbol": "?",
+  "color": "light_blue",
+  "weight": "400 g",
+  "volume": "500 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 1000,
+  "price_postapoc": 100,
+  "skill": "shotgun",
+  "required_level": 0,
+  "max_level": 3,
+  "intelligence": 3,
+  "time": "15 m",
+  "fun": 0,
+  "chapters": 12
+ },
+ {
+  "type": "BOOK",
+  "id": "mag_archery",
+  "name": {
+   "str": "Bowhunter",
+   "str_pl": "issues of Bowhunter"
+  },
+  "description": "A hunting magazine about bows and the game they bring down.",
+  "symbol": "?",
+  "color": "pink",
+  "weight": "60 g",
+  "volume": "100 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 300,
+  "price_postapoc": 30,
+  "skill": "archery",
+  "required_level": 0,
+  "max_level": 1,
+  "intelligence": 2,
+  "time": "7 m",
+  "fun": 1,
+  "chapters": 4
+ },
+ {
+  "type": "BOOK",
+  "id": "manual_archery",
+  "name": {
+   "str": "The Way of the Bow",
+   "str_pl": "copies of The Way of the Bow"
+  },
+  "description": "A patient guide to stance, draw and release.",
+  "symbol": "?",
+  "color": "light_blue",
+  "weight": "400 g",
+  "volume": "500 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 1000,
+  "price_postapoc": 100,
+  "skill": "archery",
+  "required_level": 0,
+  "max_level": 3,
+  "intelligence": 7,
+  "time": "20 m",
+  "fun": 0,
+  "chapters": 12
+ },
+ {
+  "type": "BOOK",
+  "id": "textbook_archery",
+  "name": {
+   "str": "Advanced Bowhunting",
+   "str_pl": "copies of Advanced Bowhunting"
+  },
+  "description": "A seasoned hunter's guide to making long shots count.",
+  "symbol": "?",
+  "color": "blue",
+  "weight": "1200 g",
+  "volume": "1250 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 2500,
+  "price_postapoc": 250,
+  "skill": "archery",
+  "required_level": 3,
+  "max_level": 6,
+  "intelligence": 9,
+  "time": "28 m",
+  "fun": 0,
+  "chapters": 20
+ },
+ {
+  "type": "BOOK",
+  "id": "manual_throw",
+  "name": {
+   "str": "Pitching Fundamentals",
+   "str_pl": "copies of Pitching Fundamentals"
+  },
+  "description": "A coaching guide to throwing hard and straight.",
+  "symbol": "?",
+  "color": "light_blue",
+  "weight": "400 g",
+  "volume": "500 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 1000,
+  "price_postapoc": 100,
+  "skill": "throw",
+  "required_level": 0,
+  "max_level": 3,
+  "intelligence": 3,
+  "time": "15 m",
+  "fun": 0,
+  "chapters": 12
+ },
+ {
+  "type": "BOOK",
+  "id": "manual_traps",
+  "name": {
+   "str": "The Trapper's Guide",
+   "str_pl": "copies of The Trapper's Guide"
+  },
+  "description": "Snares, deadfalls, and where to set them.",
+  "symbol": "?",
+  "color": "light_blue",
+  "weight": "400 g",
+  "volume": "500 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 1000,
+  "price_postapoc": 100,
+  "skill": "traps",
+  "required_level": 0,
+  "max_level": 3,
+  "intelligence": 4,
+  "time": "20 m",
+  "fun": 0,
+  "chapters": 12
+ },
+ {
+  "type": "BOOK",
+  "id": "manual_driving",
+  "name": {
+   "str": "The Driver's Handbook",
+   "str_pl": "copies of The Driver's Handbook"
+  },
+  "description": "The rules of the road, and how to handle a car when things go wrong.",
+  "symbol": "?",
+  "color": "light_blue",
+  "weight": "400 g",
+  "volume": "500 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 1000,
+  "price_postapoc": 100,
+  "skill": "driving",
+  "required_level": 0,
+  "max_level": 3,
+  "intelligence": 5,
+  "time": "16 m",
+  "fun": 0,
+  "chapters": 12
+ },
+ {
+  "type": "BOOK",
+  "id": "manual_speech",
+  "name": {
+   "str": "Winning People Over",
+   "str_pl": "copies of Winning People Over"
+  },
+  "description": "A self-help book on confidence, persuasion and listening.",
+  "symbol": "?",
+  "color": "light_blue",
+  "weight": "400 g",
+  "volume": "500 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 1000,
+  "price_postapoc": 100,
+  "skill": "speech",
+  "required_level": 0,
+  "max_level": 3,
+  "intelligence": 5,
+  "time": "20 m",
+  "fun": 0,
+  "chapters": 12
+ }
+]

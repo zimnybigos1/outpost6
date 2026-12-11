@@ -1,0 +1,575 @@
+[
+ {
+  "type": "GENERIC",
+  "id": "frame",
+  "name": {
+   "str": "steel frame"
+  },
+  "description": "A welded section of vehicle frame.",
+  "symbol": "]",
+  "color": "light_gray",
+  "weight": "25 kg",
+  "volume": "15 L",
+  "material": [
+   "steel"
+  ],
+  "category": "spare_parts",
+  "price": 1500,
+  "price_postapoc": 200
+ },
+ {
+  "type": "GENERIC",
+  "id": "xlframe",
+  "name": {
+   "str": "tube frame"
+  },
+  "description": "A section of light tubular frame.",
+  "symbol": "]",
+  "color": "light_gray",
+  "weight": "3 kg",
+  "volume": "5 L",
+  "material": [
+   "aluminum"
+  ],
+  "category": "spare_parts",
+  "price": 1500,
+  "price_postapoc": 100
+ },
+ {
+  "type": "GENERIC",
+  "id": "seat",
+  "name": {
+   "str": "car seat"
+  },
+  "description": "A padded vehicle seat.",
+  "symbol": "]",
+  "color": "red",
+  "weight": "12 kg",
+  "volume": "30 L",
+  "material": [
+   "cotton",
+   "steel"
+  ],
+  "category": "spare_parts",
+  "price": 1500,
+  "price_postapoc": 200
+ },
+ {
+  "type": "GENERIC",
+  "id": "seatbelt",
+  "name": {
+   "str": "seatbelt"
+  },
+  "description": "A belt and buckle.",
+  "symbol": "]",
+  "color": "light_gray",
+  "weight": "300 g",
+  "volume": "500 ml",
+  "material": [
+   "cotton"
+  ],
+  "category": "spare_parts",
+  "price": 1500,
+  "price_postapoc": 50
+ },
+ {
+  "type": "GENERIC",
+  "id": "vehicle_controls",
+  "name": {
+   "str": "steering column"
+  },
+  "description": "A steering wheel, column and pedals.",
+  "symbol": "]",
+  "color": "light_gray",
+  "weight": "10 kg",
+  "volume": "10 L",
+  "material": [
+   "steel",
+   "plastic"
+  ],
+  "category": "spare_parts",
+  "price": 1500,
+  "price_postapoc": 400
+ },
+ {
+  "type": "GENERIC",
+  "id": "glass_sheet",
+  "name": {
+   "str": "glass pane"
+  },
+  "description": "A large pane of glass.",
+  "symbol": "]",
+  "color": "light_cyan",
+  "weight": "10 kg",
+  "volume": "5 L",
+  "material": [
+   "glass"
+  ],
+  "category": "spare_parts",
+  "price": 1500,
+  "price_postapoc": 200
+ },
+ {
+  "type": "GENERIC",
+  "id": "box",
+  "name": {
+   "str": "storage box"
+  },
+  "description": "A steel box for a vehicle's boot.",
+  "symbol": "]",
+  "color": "light_gray",
+  "weight": "8 kg",
+  "volume": "60 L",
+  "material": [
+   "steel"
+  ],
+  "category": "spare_parts",
+  "price": 1500,
+  "price_postapoc": 150
+ },
+ {
+  "type": "GENERIC",
+  "id": "cargo_rack",
+  "name": {
+   "str": "load bed"
+  },
+  "description": "Steel floor panels for a load bed.",
+  "symbol": "]",
+  "color": "light_gray",
+  "weight": "20 kg",
+  "volume": "40 L",
+  "material": [
+   "steel"
+  ],
+  "category": "spare_parts",
+  "price": 1500,
+  "price_postapoc": 200
+ },
+ {
+  "type": "GENERIC",
+  "id": "basket",
+  "name": {
+   "str": "wire basket"
+  },
+  "description": "A big wire basket.",
+  "symbol": "]",
+  "color": "light_gray",
+  "weight": "3 kg",
+  "volume": "100 L",
+  "material": [
+   "steel"
+  ],
+  "category": "spare_parts",
+  "price": 1500,
+  "price_postapoc": 50
+ },
+ {
+  "type": "GENERIC",
+  "id": "wheel_mount_medium",
+  "name": {
+   "str": "wheel hub"
+  },
+  "description": "A hub, bearings and suspension for one wheel.",
+  "symbol": "]",
+  "color": "light_gray",
+  "weight": "15 kg",
+  "volume": "6 L",
+  "material": [
+   "steel"
+  ],
+  "category": "spare_parts",
+  "price": 1500,
+  "price_postapoc": 300
+ },
+ {
+  "type": "GENERIC",
+  "id": "wheel_caster",
+  "name": {
+   "str": "casters"
+  },
+  "description": "A set of small swivelling wheels.",
+  "symbol": "]",
+  "color": "light_gray",
+  "weight": "500 g",
+  "volume": "1 L",
+  "material": [
+   "steel",
+   "plastic"
+  ],
+  "category": "spare_parts",
+  "price": 1500,
+  "price_postapoc": 40
+ },
+ {
+  "type": "GENERIC",
+  "id": "wheel_bicycle",
+  "name": {
+   "str": "bicycle wheel"
+  },
+  "description": "A spoked wheel with a thin tyre.",
+  "symbol": "]",
+  "color": "light_gray",
+  "weight": "1500 g",
+  "volume": "8 L",
+  "material": [
+   "aluminum",
+   "rubber"
+  ],
+  "category": "spare_parts",
+  "price": 1500,
+  "price_postapoc": 200
+ },
+ {
+  "type": "GENERIC",
+  "id": "foot_crank",
+  "name": {
+   "str": "pedal crank"
+  },
+  "description": "Pedals, a crank and a chain.",
+  "symbol": "]",
+  "color": "light_gray",
+  "weight": "2 kg",
+  "volume": "1500 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "spare_parts",
+  "price": 1500,
+  "price_postapoc": 150
+ },
+ {
+  "type": "GENERIC",
+  "id": "i4_combustion",
+  "name": {
+   "str": "four-cylinder engine"
+  },
+  "description": "A small petrol engine, out of its car.",
+  "symbol": "]",
+  "color": "light_gray",
+  "weight": "120 kg",
+  "volume": "80 L",
+  "material": [
+   "iron",
+   "aluminum"
+  ],
+  "category": "spare_parts",
+  "price": 1500,
+  "price_postapoc": 3000
+ },
+ {
+  "type": "GENERIC",
+  "id": "v6_combustion",
+  "name": {
+   "str": "six-cylinder engine"
+  },
+  "description": "A petrol engine, out of its truck.",
+  "symbol": "]",
+  "color": "light_gray",
+  "weight": "180 kg",
+  "volume": "110 L",
+  "material": [
+   "iron",
+   "aluminum"
+  ],
+  "category": "spare_parts",
+  "price": 1500,
+  "price_postapoc": 4000
+ },
+ {
+  "type": "GENERIC",
+  "id": "motor",
+  "name": {
+   "str": "electric motor"
+  },
+  "description": "A small electric motor, out of its golf cart.",
+  "symbol": "]",
+  "color": "yellow",
+  "weight": "17 kg",
+  "volume": "3500 ml",
+  "material": [
+   "steel",
+   "copper"
+  ],
+  "category": "electronics",
+  "price": 1500,
+  "price_postapoc": 1500
+ },
+ {
+  "type": "GENERIC",
+  "id": "motor_large",
+  "name": {
+   "str": "large electric motor"
+  },
+  "description": "An electric car's motor.",
+  "symbol": "]",
+  "color": "yellow",
+  "weight": "80 kg",
+  "volume": "15 L",
+  "material": [
+   "steel",
+   "copper"
+  ],
+  "category": "electronics",
+  "price": 1500,
+  "price_postapoc": 3500
+ },
+ {
+  "type": "GENERIC",
+  "id": "wheel_mount_light",
+  "name": {
+   "str": "light wheel hub"
+  },
+  "description": "A hub and suspension for one small wheel.",
+  "symbol": "]",
+  "color": "light_gray",
+  "weight": "6 kg",
+  "volume": "3 L",
+  "material": [
+   "steel"
+  ],
+  "category": "spare_parts",
+  "price": 1500,
+  "price_postapoc": 150
+ },
+ {
+  "type": "GENERIC",
+  "id": "wheel_small",
+  "name": {
+   "str": "small wheel"
+  },
+  "description": "A small wheel with a tyre.",
+  "symbol": "]",
+  "color": "light_gray",
+  "weight": "6 kg",
+  "volume": "9 L",
+  "material": [
+   "steel",
+   "rubber"
+  ],
+  "category": "spare_parts",
+  "price": 1500,
+  "price_postapoc": 200
+ },
+ {
+  "type": "GENERIC",
+  "id": "alternator_car",
+  "name": {
+   "str": "alternator"
+  },
+  "description": "A car alternator.",
+  "symbol": "]",
+  "color": "light_gray",
+  "weight": "5 kg",
+  "volume": "2 L",
+  "material": [
+   "steel",
+   "copper"
+  ],
+  "category": "electronics",
+  "price": 1500,
+  "price_postapoc": 500
+ },
+ {
+  "type": "MAGAZINE",
+  "id": "battery_car",
+  "name": {
+   "str": "car battery"
+  },
+  "description": "A heavy lead battery. Charge it and it powers things.",
+  "symbol": "]",
+  "color": "yellow",
+  "weight": "18 kg",
+  "volume": "8 L",
+  "material": [
+   "lead",
+   "plastic"
+  ],
+  "category": "battery",
+  "price": 1500,
+  "price_postapoc": 1500,
+  "ammo_type": [
+   "battery"
+  ],
+  "capacity": 3000,
+  "flags": [
+   "RECHARGE",
+   "NO_UNLOAD"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "metal_tank",
+  "name": {
+   "str": "fuel tank"
+  },
+  "description": "A sixty-litre steel tank.",
+  "symbol": "]",
+  "color": "light_gray",
+  "weight": "12 kg",
+  "volume": "60 L",
+  "material": [
+   "steel"
+  ],
+  "category": "spare_parts",
+  "price": 1500,
+  "price_postapoc": 300
+ },
+ {
+  "type": "GENERIC",
+  "id": "car_headlight",
+  "name": {
+   "str": "headlight"
+  },
+  "description": "A car headlamp.",
+  "symbol": "]",
+  "color": "light_gray",
+  "weight": "1 kg",
+  "volume": "1 L",
+  "material": [
+   "glass",
+   "plastic"
+  ],
+  "category": "electronics",
+  "price": 1500,
+  "price_postapoc": 200
+ },
+ {
+  "type": "GENERIC",
+  "id": "horn_car",
+  "name": {
+   "str": "car horn"
+  },
+  "description": "A car horn.",
+  "symbol": "]",
+  "color": "light_gray",
+  "weight": "500 g",
+  "volume": "500 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "electronics",
+  "price": 1500,
+  "price_postapoc": 50
+ },
+ {
+  "type": "GENERIC",
+  "id": "muffler",
+  "name": {
+   "str": "exhaust silencer"
+  },
+  "description": "A car's silencer box and pipe.",
+  "symbol": "]",
+  "color": "light_gray",
+  "weight": "8 kg",
+  "volume": "8 L",
+  "material": [
+   "steel"
+  ],
+  "category": "spare_parts",
+  "price": 1500,
+  "price_postapoc": 100
+ },
+ {
+  "type": "GENERIC",
+  "id": "solar_panel",
+  "name": {
+   "str": "solar panel"
+  },
+  "description": "A glass-faced panel that turns sunlight into electricity. Mount it on a vehicle's roof, or on a stand wired into a building.",
+  "symbol": "]",
+  "color": "yellow",
+  "weight": "14 kg",
+  "volume": "3 L",
+  "material": [
+   "glass",
+   "aluminum"
+  ],
+  "category": "spare_parts",
+  "price": 1500,
+  "price_postapoc": 1000
+ },
+ {
+  "type": "MAGAZINE",
+  "id": "medium_storage_battery",
+  "name": {
+   "str": "storage battery",
+   "str_pl": "storage batteries"
+  },
+  "description": "A big rechargeable battery, for a vehicle or a building's power.",
+  "symbol": ":",
+  "color": "light_cyan",
+  "weight": "15 kg",
+  "volume": "12 L",
+  "material": [
+   "lead",
+   "plastic"
+  ],
+  "category": "battery",
+  "price": 1500,
+  "price_postapoc": 2000,
+  "ammo_type": [
+   "battery"
+  ],
+  "capacity": 10000,
+  "flags": [
+   "RECHARGE",
+   "NO_UNLOAD"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "turret_controls",
+  "name": {
+   "str": "turret control unit"
+  },
+  "description": "A motor, a camera and a small computer in one box. Mounted with a turret, it aims and fires on its own.",
+  "symbol": "&",
+  "color": "white",
+  "weight": "4 kg",
+  "volume": "9 L",
+  "material": [
+   "steel",
+   "plastic"
+  ],
+  "category": "electronics",
+  "price": 1500,
+  "price_postapoc": 3000
+ },
+ {
+  "type": "GENERIC",
+  "id": "steel_plate",
+  "name": {
+   "str": "steel plate",
+   "str_pl": "steel plates"
+  },
+  "description": "A heavy plate of armour steel, for a vehicle's sides or a ram.",
+  "symbol": "]",
+  "color": "light_cyan",
+  "weight": "12 kg",
+  "volume": "3 L",
+  "material": [
+   "steel"
+  ],
+  "category": "spare_parts",
+  "price": 1500,
+  "price_postapoc": 250
+ },
+ {
+  "type": "GENERIC",
+  "id": "spike",
+  "name": {
+   "str": "spike"
+  },
+  "description": "A big steel spike, meant to be welded to a vehicle.",
+  "symbol": "]",
+  "color": "light_gray",
+  "weight": "550 g",
+  "volume": "250 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "spare_parts",
+  "price": 1500,
+  "price_postapoc": 10
+ }
+]

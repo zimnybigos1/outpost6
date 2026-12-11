@@ -1,0 +1,1107 @@
+[
+ {
+  "type": "COMESTIBLE",
+  "id": "can_beans",
+  "name": {
+   "str": "tin of beans",
+   "str_pl": "tins of beans"
+  },
+  "description": "Beans in tomato sauce. Filling.",
+  "symbol": "%",
+  "color": "brown",
+  "weight": "450 g",
+  "volume": "500 ml",
+  "material": [
+   "veggy"
+  ],
+  "category": "food",
+  "price": 900,
+  "price_postapoc": 300,
+  "comestible_type": "FOOD",
+  "calories": 380,
+  "quench": -1,
+  "fun": 0,
+  "container": "can_medium",
+  "flags": [
+   "EATEN_HOT"
+  ]
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "can_chicken",
+  "name": {
+   "str": "tin of chicken",
+   "str_pl": "tins of chicken"
+  },
+  "description": "Chunks of chicken in brine.",
+  "symbol": "%",
+  "color": "white",
+  "weight": "350 g",
+  "volume": "500 ml",
+  "material": [
+   "flesh"
+  ],
+  "category": "food",
+  "price": 900,
+  "price_postapoc": 300,
+  "comestible_type": "FOOD",
+  "calories": 330,
+  "quench": 0,
+  "fun": 0,
+  "container": "can_medium",
+  "flags": [
+   "EATEN_HOT"
+  ]
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "can_tuna",
+  "name": {
+   "str": "tin of fish",
+   "str_pl": "tins of fish"
+  },
+  "description": "Fish in oil.",
+  "symbol": "%",
+  "color": "light_gray",
+  "weight": "200 g",
+  "volume": "250 ml",
+  "material": [
+   "flesh"
+  ],
+  "category": "food",
+  "price": 750,
+  "price_postapoc": 250,
+  "comestible_type": "FOOD",
+  "calories": 260,
+  "quench": 0,
+  "fun": 0,
+  "container": "can_medium"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "pork_beans",
+  "name": {
+   "str": "tin of beans and sausage",
+   "str_pl": "tins of beans and sausage"
+  },
+  "description": "Beans with little sausages in them.",
+  "symbol": "%",
+  "color": "brown",
+  "weight": "450 g",
+  "volume": "500 ml",
+  "material": [
+   "veggy",
+   "flesh"
+  ],
+  "category": "food",
+  "price": 1050,
+  "price_postapoc": 350,
+  "comestible_type": "FOOD",
+  "calories": 450,
+  "quench": 0,
+  "fun": 0,
+  "container": "can_medium",
+  "flags": [
+   "EATEN_HOT"
+  ]
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "crackers",
+  "name": {
+   "str": "pack of crackers",
+   "str_pl": "packs of crackers"
+  },
+  "description": "Dry salty crackers. They keep forever.",
+  "symbol": "%",
+  "color": "brown",
+  "weight": "200 g",
+  "volume": "500 ml",
+  "material": [
+   "wheat"
+  ],
+  "category": "food",
+  "price": 900,
+  "price_postapoc": 300,
+  "comestible_type": "FOOD",
+  "calories": 860,
+  "quench": -5,
+  "fun": 0
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "mre_beef_box",
+  "name": {
+   "str": "field ration"
+  },
+  "description": "A sealed army ration pack with a main meal, crackers, a sweet and a drink mix. Most of a day's food.",
+  "symbol": "%",
+  "color": "green",
+  "weight": "900 g",
+  "volume": "1 L",
+  "material": [
+   "flesh",
+   "wheat"
+  ],
+  "category": "food",
+  "price": 2400,
+  "price_postapoc": 800,
+  "comestible_type": "FOOD",
+  "calories": 1800,
+  "quench": -2,
+  "fun": 1
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "granola",
+  "name": {
+   "str": "cereal bar"
+  },
+  "description": "Oats, nuts and honey pressed into a bar.",
+  "symbol": "%",
+  "color": "brown",
+  "weight": "50 g",
+  "volume": "100 ml",
+  "material": [
+   "wheat"
+  ],
+  "category": "food",
+  "price": 450,
+  "price_postapoc": 150,
+  "comestible_type": "FOOD",
+  "calories": 210,
+  "quench": 0,
+  "fun": 2
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "chips",
+  "name": {
+   "str": "bag of chips",
+   "str_pl": "bags of chips"
+  },
+  "description": "Salty fried potato crisps.",
+  "symbol": "%",
+  "color": "yellow",
+  "weight": "100 g",
+  "volume": "750 ml",
+  "material": [
+   "veggy"
+  ],
+  "category": "food",
+  "price": 360,
+  "price_postapoc": 120,
+  "comestible_type": "FOOD",
+  "calories": 530,
+  "quench": -4,
+  "fun": 4,
+  "flags": [
+   "ALLERGEN_JUNK"
+  ]
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "candy",
+  "name": {
+   "str": "chocolate bar"
+  },
+  "description": "Sugar and chocolate. A treat.",
+  "symbol": "%",
+  "color": "brown",
+  "weight": "50 g",
+  "volume": "100 ml",
+  "material": [
+   "junk"
+  ],
+  "category": "food",
+  "price": 450,
+  "price_postapoc": 150,
+  "comestible_type": "FOOD",
+  "calories": 260,
+  "quench": 0,
+  "fun": 6,
+  "flags": [
+   "ALLERGEN_JUNK"
+  ]
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "jerky",
+  "name": {
+   "str": "strip of jerky",
+   "str_pl": "strips of jerky"
+  },
+  "description": "Dried salted meat. Lasts a long time.",
+  "symbol": "%",
+  "color": "brown",
+  "weight": "60 g",
+  "volume": "100 ml",
+  "material": [
+   "flesh"
+  ],
+  "category": "food",
+  "price": 600,
+  "price_postapoc": 200,
+  "comestible_type": "FOOD",
+  "calories": 200,
+  "quench": -3,
+  "fun": 2
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "meat",
+  "name": {
+   "str": "chunk of meat",
+   "str_pl": "chunks of meat"
+  },
+  "description": "Raw meat. Cook it before you eat it.",
+  "symbol": "%",
+  "color": "red",
+  "weight": "300 g",
+  "volume": "250 ml",
+  "material": [
+   "flesh"
+  ],
+  "category": "food",
+  "price": 300,
+  "price_postapoc": 100,
+  "comestible_type": "FOOD",
+  "calories": 400,
+  "quench": 0,
+  "fun": -8,
+  "flags": [
+   "RAW"
+  ],
+  "cooks_like": "meat_cooked",
+  "spoils_in": "1 day"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "meat_cooked",
+  "name": {
+   "str": "cooked meat",
+   "str_pl": "cooked meat"
+  },
+  "description": "Roasted meat.",
+  "symbol": "%",
+  "color": "brown",
+  "weight": "300 g",
+  "volume": "250 ml",
+  "material": [
+   "flesh"
+  ],
+  "category": "food",
+  "price": 450,
+  "price_postapoc": 150,
+  "comestible_type": "FOOD",
+  "calories": 400,
+  "quench": 0,
+  "fun": 3,
+  "flags": [
+   "EATEN_HOT"
+  ],
+  "spoils_in": "2 days"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "meat_smoked",
+  "name": {
+   "str": "smoked meat",
+   "str_pl": "smoked meat"
+  },
+  "description": "Meat dried over a smoky fire. It keeps for weeks.",
+  "symbol": "%",
+  "color": "brown",
+  "weight": "200 g",
+  "volume": "250 ml",
+  "material": [
+   "flesh"
+  ],
+  "category": "food",
+  "price": 750,
+  "price_postapoc": 250,
+  "comestible_type": "FOOD",
+  "calories": 400,
+  "quench": 0,
+  "fun": 2,
+  "spoils_in": "20 days"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "offal",
+  "name": {
+   "str": "offal",
+   "str_pl": "offal"
+  },
+  "description": "Guts. Edible, just about, once cooked.",
+  "symbol": "%",
+  "color": "red",
+  "weight": "250 g",
+  "volume": "250 ml",
+  "material": [
+   "flesh"
+  ],
+  "category": "food",
+  "price": 450,
+  "price_postapoc": 150,
+  "comestible_type": "FOOD",
+  "calories": 180,
+  "quench": 0,
+  "fun": -12,
+  "flags": [
+   "RAW"
+  ],
+  "spoils_in": "12 hours"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "blueberries",
+  "name": {
+   "str": "handful of berries",
+   "str_pl": "handfuls of berries"
+  },
+  "description": "Small dark berries from a wild bush.",
+  "symbol": "%",
+  "color": "blue",
+  "weight": "100 g",
+  "volume": "100 ml",
+  "material": [
+   "fruit"
+  ],
+  "category": "food",
+  "price": 450,
+  "price_postapoc": 150,
+  "comestible_type": "FOOD",
+  "calories": 55,
+  "quench": 2,
+  "fun": 2,
+  "spoils_in": "4 days"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "apple",
+  "name": {
+   "str": "apple"
+  },
+  "description": "A crisp apple.",
+  "symbol": "%",
+  "color": "red",
+  "weight": "180 g",
+  "volume": "250 ml",
+  "material": [
+   "fruit"
+  ],
+  "category": "food",
+  "price": 450,
+  "price_postapoc": 150,
+  "comestible_type": "FOOD",
+  "calories": 95,
+  "quench": 10,
+  "fun": 2,
+  "spoils_in": "20 days"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "tomato",
+  "name": {
+   "str": "tomato",
+   "str_pl": "tomatoes"
+  },
+  "description": "A ripe tomato.",
+  "symbol": "%",
+  "color": "red",
+  "weight": "200 g",
+  "volume": "250 ml",
+  "material": [
+   "veggy"
+  ],
+  "category": "food",
+  "price": 450,
+  "price_postapoc": 150,
+  "comestible_type": "FOOD",
+  "calories": 40,
+  "quench": 20,
+  "fun": 0,
+  "spoils_in": "5 days"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "potato",
+  "name": {
+   "str": "potato",
+   "str_pl": "potatoes"
+  },
+  "description": "A raw potato. Better cooked.",
+  "symbol": "%",
+  "color": "brown",
+  "weight": "250 g",
+  "volume": "250 ml",
+  "material": [
+   "veggy"
+  ],
+  "category": "food",
+  "price": 450,
+  "price_postapoc": 150,
+  "comestible_type": "FOOD",
+  "calories": 190,
+  "quench": 0,
+  "fun": -4,
+  "spoils_in": "40 days"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "potato_baked",
+  "name": {
+   "str": "baked potato",
+   "str_pl": "baked potatoes"
+  },
+  "description": "A potato roasted in the fire.",
+  "symbol": "%",
+  "color": "brown",
+  "weight": "250 g",
+  "volume": "250 ml",
+  "material": [
+   "veggy"
+  ],
+  "category": "food",
+  "price": 450,
+  "price_postapoc": 150,
+  "comestible_type": "FOOD",
+  "calories": 220,
+  "quench": 0,
+  "fun": 2,
+  "flags": [
+   "EATEN_HOT"
+  ],
+  "spoils_in": "3 days"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "carrot",
+  "name": {
+   "str": "carrot"
+  },
+  "description": "A crunchy orange root.",
+  "symbol": "%",
+  "color": "light_red",
+  "weight": "70 g",
+  "volume": "100 ml",
+  "material": [
+   "veggy"
+  ],
+  "category": "food",
+  "price": 450,
+  "price_postapoc": 150,
+  "comestible_type": "FOOD",
+  "calories": 30,
+  "quench": 6,
+  "fun": 0,
+  "spoils_in": "25 days"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "cabbage",
+  "name": {
+   "str": "cabbage"
+  },
+  "description": "A head of cabbage.",
+  "symbol": "%",
+  "color": "green",
+  "weight": "900 g",
+  "volume": "1500 ml",
+  "material": [
+   "veggy"
+  ],
+  "category": "food",
+  "price": 450,
+  "price_postapoc": 150,
+  "comestible_type": "FOOD",
+  "calories": 220,
+  "quench": 20,
+  "fun": 0,
+  "spoils_in": "30 days"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "corn",
+  "name": {
+   "str": "ear of corn",
+   "str_pl": "ears of corn"
+  },
+  "description": "Sweetcorn on the cob.",
+  "symbol": "%",
+  "color": "yellow",
+  "weight": "200 g",
+  "volume": "250 ml",
+  "material": [
+   "veggy"
+  ],
+  "category": "food",
+  "price": 450,
+  "price_postapoc": 150,
+  "comestible_type": "FOOD",
+  "calories": 120,
+  "quench": 4,
+  "fun": 0,
+  "spoils_in": "6 days"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "wheat",
+  "name": {
+   "str": "handful of grain",
+   "str_pl": "handfuls of grain"
+  },
+  "description": "Threshed grain. Grind it into flour.",
+  "symbol": "%",
+  "color": "yellow",
+  "weight": "100 g",
+  "volume": "100 ml",
+  "material": [
+   "wheat"
+  ],
+  "category": "food",
+  "price": 450,
+  "price_postapoc": 150,
+  "comestible_type": "FOOD",
+  "calories": 330,
+  "quench": 0,
+  "fun": -6
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "flour",
+  "name": {
+   "str": "flour",
+   "str_pl": "flour"
+  },
+  "description": "Ground grain.",
+  "symbol": "%",
+  "color": "white",
+  "weight": "100 g",
+  "volume": "100 ml",
+  "material": [
+   "wheat"
+  ],
+  "category": "cooking_ingredients",
+  "price": 180,
+  "price_postapoc": 60,
+  "comestible_type": "FOOD",
+  "calories": 340,
+  "quench": 0,
+  "fun": -10
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "bread",
+  "name": {
+   "str": "loaf of bread",
+   "str_pl": "loaves of bread"
+  },
+  "description": "Rough, heavy bread.",
+  "symbol": "%",
+  "color": "brown",
+  "weight": "400 g",
+  "volume": "1 L",
+  "material": [
+   "wheat"
+  ],
+  "category": "food",
+  "price": 900,
+  "price_postapoc": 300,
+  "comestible_type": "FOOD",
+  "calories": 1000,
+  "quench": -5,
+  "fun": 2,
+  "spoils_in": "5 days"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "soup_veggy",
+  "name": {
+   "str": "vegetable soup",
+   "str_pl": "vegetable soup"
+  },
+  "description": "A pot's worth of vegetable soup.",
+  "symbol": "%",
+  "color": "green",
+  "weight": "250 g",
+  "volume": "250 ml",
+  "material": [
+   "veggy"
+  ],
+  "category": "food",
+  "price": 450,
+  "price_postapoc": 150,
+  "comestible_type": "FOOD",
+  "calories": 150,
+  "quench": 40,
+  "fun": 3,
+  "flags": [
+   "EATEN_HOT"
+  ],
+  "spoils_in": "2 days"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "mushroom",
+  "name": {
+   "str": "mushroom"
+  },
+  "description": "A wild mushroom. Probably edible.",
+  "symbol": "%",
+  "color": "brown",
+  "weight": "30 g",
+  "volume": "50 ml",
+  "material": [
+   "mushroom"
+  ],
+  "category": "food",
+  "price": 450,
+  "price_postapoc": 150,
+  "comestible_type": "FOOD",
+  "calories": 10,
+  "quench": 0,
+  "fun": 0,
+  "spoils_in": "3 days"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "cattail_rhizome",
+  "name": {
+   "str": "reed root"
+  },
+  "description": "A starchy root from the marsh.",
+  "symbol": "%",
+  "color": "brown",
+  "weight": "100 g",
+  "volume": "100 ml",
+  "material": [
+   "veggy"
+  ],
+  "category": "food",
+  "price": 450,
+  "price_postapoc": 150,
+  "comestible_type": "FOOD",
+  "calories": 100,
+  "quench": 0,
+  "fun": -2,
+  "spoils_in": "10 days"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "milk",
+  "name": {
+   "str": "milk",
+   "str_pl": "milk"
+  },
+  "description": "Long-life milk in a carton.",
+  "symbol": "~",
+  "color": "white",
+  "weight": "250 g",
+  "volume": "250 ml",
+  "material": [
+   "milk"
+  ],
+  "category": "food",
+  "price": 240,
+  "price_postapoc": 80,
+  "comestible_type": "DRINK",
+  "calories": 150,
+  "quench": 30,
+  "fun": 0,
+  "phase": "liquid",
+  "container": "bottle_plastic",
+  "flags": [
+   "ALLERGEN_MILK"
+  ],
+  "spoils_in": "5 days"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "seed_tomato",
+  "name": {
+   "str_sp": "tomato seeds"
+  },
+  "description": "Seeds for planting. Plant them in tilled soil in spring or summer.",
+  "symbol": ".",
+  "color": "brown",
+  "weight": "10 g",
+  "volume": "10 ml",
+  "material": [
+   "veggy"
+  ],
+  "category": "seeds",
+  "price": 900,
+  "price_postapoc": 300,
+  "comestible_type": "FOOD",
+  "calories": 5,
+  "charges": 2,
+  "stack_size": 20,
+  "fun": -5,
+  "seed_data": {
+   "plant_name": "tomato",
+   "fruit": "tomato",
+   "byproducts": [
+    "withered"
+   ],
+   "grow": "40 days"
+  }
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "seed_potato_raw",
+  "name": {
+   "str_sp": "seed potatoes"
+  },
+  "description": "Seeds for planting. Plant them in tilled soil in spring or summer.",
+  "symbol": ".",
+  "color": "brown",
+  "weight": "10 g",
+  "volume": "10 ml",
+  "material": [
+   "veggy"
+  ],
+  "category": "seeds",
+  "price": 900,
+  "price_postapoc": 300,
+  "comestible_type": "FOOD",
+  "calories": 5,
+  "charges": 2,
+  "stack_size": 20,
+  "fun": -5,
+  "seed_data": {
+   "plant_name": "potato",
+   "fruit": "potato",
+   "byproducts": [
+    "withered"
+   ],
+   "grow": "60 days"
+  }
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "seed_carrot",
+  "name": {
+   "str_sp": "carrot seeds"
+  },
+  "description": "Seeds for planting. Plant them in tilled soil in spring or summer.",
+  "symbol": ".",
+  "color": "brown",
+  "weight": "10 g",
+  "volume": "10 ml",
+  "material": [
+   "veggy"
+  ],
+  "category": "seeds",
+  "price": 900,
+  "price_postapoc": 300,
+  "comestible_type": "FOOD",
+  "calories": 5,
+  "charges": 2,
+  "stack_size": 20,
+  "fun": -5,
+  "seed_data": {
+   "plant_name": "carrot",
+   "fruit": "carrot",
+   "byproducts": [
+    "withered"
+   ],
+   "grow": "50 days"
+  }
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "seed_cabbage",
+  "name": {
+   "str_sp": "cabbage seeds"
+  },
+  "description": "Seeds for planting. Plant them in tilled soil in spring or summer.",
+  "symbol": ".",
+  "color": "brown",
+  "weight": "10 g",
+  "volume": "10 ml",
+  "material": [
+   "veggy"
+  ],
+  "category": "seeds",
+  "price": 900,
+  "price_postapoc": 300,
+  "comestible_type": "FOOD",
+  "calories": 5,
+  "charges": 2,
+  "stack_size": 20,
+  "fun": -5,
+  "seed_data": {
+   "plant_name": "cabbage",
+   "fruit": "cabbage",
+   "byproducts": [
+    "withered"
+   ],
+   "grow": "70 days"
+  }
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "seed_corn",
+  "name": {
+   "str_sp": "corn seeds"
+  },
+  "description": "Seeds for planting. Plant them in tilled soil in spring or summer.",
+  "symbol": ".",
+  "color": "brown",
+  "weight": "10 g",
+  "volume": "10 ml",
+  "material": [
+   "veggy"
+  ],
+  "category": "seeds",
+  "price": 900,
+  "price_postapoc": 300,
+  "comestible_type": "FOOD",
+  "calories": 5,
+  "charges": 2,
+  "stack_size": 20,
+  "fun": -5,
+  "seed_data": {
+   "plant_name": "corn",
+   "fruit": "corn",
+   "byproducts": [
+    "withered"
+   ],
+   "grow": "60 days"
+  }
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "seed_wheat",
+  "name": {
+   "str_sp": "grain seeds"
+  },
+  "description": "Seeds for planting. Plant them in tilled soil in spring or summer.",
+  "symbol": ".",
+  "color": "brown",
+  "weight": "10 g",
+  "volume": "10 ml",
+  "material": [
+   "veggy"
+  ],
+  "category": "seeds",
+  "price": 900,
+  "price_postapoc": 300,
+  "comestible_type": "FOOD",
+  "calories": 5,
+  "charges": 2,
+  "stack_size": 20,
+  "fun": -5,
+  "seed_data": {
+   "plant_name": "grain",
+   "fruit": "wheat",
+   "byproducts": [
+    "withered"
+   ],
+   "grow": "80 days"
+  }
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "soup_meat",
+  "name": {
+   "str": "meat soup",
+   "str_pl": "meat soup"
+  },
+  "description": "Meat boiled with whatever else was at hand. Filling and warm.",
+  "symbol": "%",
+  "color": "red",
+  "weight": "250 g",
+  "volume": "250 ml",
+  "material": [
+   "flesh"
+  ],
+  "category": "food",
+  "price": 300,
+  "price_postapoc": 100,
+  "comestible_type": "FOOD",
+  "calories": 220,
+  "quench": 40,
+  "fun": 4,
+  "spoils_in": "2 days",
+  "flags": [
+   "EATEN_HOT"
+  ]
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "mushroom_cooked",
+  "name": {
+   "str": "cooked mushroom"
+  },
+  "description": "Mushrooms fried until they're safe and brown.",
+  "symbol": "%",
+  "color": "brown",
+  "weight": "50 g",
+  "volume": "100 ml",
+  "material": [
+   "mushroom"
+  ],
+  "category": "food",
+  "price": 300,
+  "price_postapoc": 100,
+  "comestible_type": "FOOD",
+  "calories": 30,
+  "quench": 0,
+  "fun": 2,
+  "spoils_in": "3 days"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "hardtack",
+  "name": {
+   "str": "hardtack",
+   "str_pl": "hardtack"
+  },
+  "description": "Hard, dry biscuit baked from flour and water. Tasteless, and it keeps for months: food for the road.",
+  "symbol": "%",
+  "color": "brown",
+  "weight": "60 g",
+  "volume": "100 ml",
+  "material": [
+   "wheat"
+  ],
+  "category": "food",
+  "price": 300,
+  "price_postapoc": 100,
+  "comestible_type": "FOOD",
+  "calories": 230,
+  "quench": -5,
+  "fun": -2
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "pemmican",
+  "name": {
+   "str": "pemmican",
+   "str_pl": "pemmican"
+  },
+  "description": "Dried meat pounded with berries and fat. Keeps for months and packs a lot of food into a little space.",
+  "symbol": "%",
+  "color": "brown",
+  "weight": "60 g",
+  "volume": "100 ml",
+  "material": [
+   "flesh",
+   "fruit"
+  ],
+  "category": "food",
+  "price": 300,
+  "price_postapoc": 100,
+  "comestible_type": "FOOD",
+  "calories": 300,
+  "quench": -3,
+  "fun": 0
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "cornmeal",
+  "name": {
+   "str": "cornmeal",
+   "str_pl": "cornmeal"
+  },
+  "description": "Ground dried corn, for baking.",
+  "symbol": "%",
+  "color": "yellow",
+  "weight": "100 g",
+  "volume": "100 ml",
+  "material": [
+   "veggy"
+  ],
+  "category": "cooking_ingredients",
+  "price": 300,
+  "price_postapoc": 100,
+  "comestible_type": "FOOD",
+  "calories": 330,
+  "quench": 0,
+  "fun": -10
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "cornbread",
+  "name": {
+   "str": "piece of cornbread",
+   "str_pl": "pieces of cornbread"
+  },
+  "description": "Crumbly yellow bread baked from cornmeal.",
+  "symbol": "%",
+  "color": "yellow",
+  "weight": "120 g",
+  "volume": "250 ml",
+  "material": [
+   "veggy"
+  ],
+  "category": "food",
+  "price": 300,
+  "price_postapoc": 100,
+  "comestible_type": "FOOD",
+  "calories": 300,
+  "quench": -2,
+  "fun": 3,
+  "spoils_in": "5 days"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "pie",
+  "name": {
+   "str": "fruit pie"
+  },
+  "description": "A pie with a flaky crust and a sweet fruit filling.",
+  "symbol": "%",
+  "color": "light_red",
+  "weight": "300 g",
+  "volume": "500 ml",
+  "material": [
+   "wheat",
+   "fruit"
+  ],
+  "category": "food",
+  "price": 300,
+  "price_postapoc": 100,
+  "comestible_type": "FOOD",
+  "calories": 800,
+  "quench": 0,
+  "fun": 12,
+  "spoils_in": "4 days"
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "brew_hb_beer",
+  "name": {
+   "str": "beer wort",
+   "str_pl": "beer wort"
+  },
+  "description": "Malted grain boiled in water, ready to ferment. Pour it into a fermenting vat and in a few days it's beer.",
+  "symbol": "~",
+  "color": "brown",
+  "weight": "250 g",
+  "volume": "250 ml",
+  "material": [
+   "water",
+   "wheat"
+  ],
+  "category": "food",
+  "price": 100,
+  "price_postapoc": 30,
+  "comestible_type": "DRINK",
+  "phase": "liquid",
+  "calories": 30,
+  "quench": 10,
+  "fun": -5,
+  "container": "jar_glass",
+  "brewable": {
+   "time": "3 days",
+   "results": [
+    "beer"
+   ]
+  },
+  "//": "CBN's homebrew (it ferments into hb_beer); here, plain beer."
+ }
+]

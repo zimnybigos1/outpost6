@@ -1,0 +1,5 @@
+#Outpost 6's own tileset
+NAME: outpost6
+VIEW: Outpostx16
+JSON: tile_config.json
+TILESET: tiles.png

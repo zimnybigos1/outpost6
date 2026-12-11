@@ -1,0 +1,80 @@
+[
+  {
+    "type": "effect_type",
+    "id": "o6_flu",
+    "name": [
+      "Flu",
+      "Bad flu"
+    ],
+    "desc": [
+      "Fever, aches and a cough. It spreads to people nearby."
+    ],
+    "rating": "bad",
+    "//": "Outpost 6 stand-in for CBN's removed flu. Used by sick joiners; contagious."
+  },
+  {
+    "type": "morale_type",
+    "id": "o6_morale_slept_bed",
+    "text": "Slept in a bed"
+  },
+  {
+    "type": "morale_type",
+    "id": "o6_morale_slept_floor",
+    "text": "Slept on the floor"
+  },
+  {
+    "type": "morale_type",
+    "id": "o6_morale_friend_died",
+    "text": "Lost a friend"
+  },
+  {
+    "type": "morale_type",
+    "id": "o6_morale_hungry",
+    "text": "Hungry"
+  },
+  {
+    "type": "morale_type",
+    "id": "o6_morale_thirsty",
+    "text": "Thirsty"
+  },
+  {
+    "type": "morale_type",
+    "id": "o6_morale_tired",
+    "text": "Tired"
+  },
+  {
+    "type": "morale_type",
+    "id": "o6_morale_hurt",
+    "text": "In pain"
+  },
+  {
+    "type": "morale_type",
+    "id": "o6_morale_sick",
+    "text": "Feeling sick"
+  },
+  {
+    "type": "morale_type",
+    "id": "o6_morale_hallucination",
+    "text": "Seeing things"
+  },
+  {
+    "type": "morale_type",
+    "id": "o6_morale_sunburn",
+    "text": "Sunburn"
+  },
+  {
+    "type": "morale_type",
+    "id": "o6_morale_dark",
+    "text": "Afraid of the dark"
+  },
+  {
+    "type": "morale_type",
+    "id": "o6_morale_indoors",
+    "text": "Shut in"
+  },
+  {
+    "type": "morale_type",
+    "id": "o6_morale_outdoors",
+    "text": "Out in the open"
+  }
+]

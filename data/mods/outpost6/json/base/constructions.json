@@ -1,0 +1,2421 @@
+[
+ {
+  "type": "construction",
+  "id": "constr_deconstruct",
+  "group": "deconstruct_furniture",
+  "category": "OTHER",
+  "required_skills": [
+   [
+    "fabrication",
+    0
+   ]
+  ],
+  "time": "20 m",
+  "qualities": [
+   [
+    {
+     "id": "PRY",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_special": "check_deconstruct",
+  "deny_flags": [
+   "ADV_DECONSTRUCT"
+  ],
+  "post_flags": [
+   "keep_items"
+  ],
+  "post_special": "done_deconstruct"
+ },
+ {
+  "type": "construction",
+  "id": "constr_deconstruct_simple",
+  "group": "deconstruct_simple_furniture",
+  "category": "OTHER",
+  "required_skills": [
+   [
+    "fabrication",
+    0
+   ]
+  ],
+  "time": "10 s",
+  "pre_special": "check_deconstruct",
+  "pre_flags": "EASY_DECONSTRUCT",
+  "deny_flags": [
+   "ADV_DECONSTRUCT"
+  ],
+  "post_flags": [
+   "keep_items"
+  ],
+  "post_special": "done_deconstruct",
+  "dark_craftable": true
+ },
+ {
+  "type": "construction",
+  "id": "constr_pit_shallow",
+  "group": "dig_a_shallow_pit",
+  "category": "DIG",
+  "required_skills": [
+   [
+    "fabrication",
+    0
+   ]
+  ],
+  "time": "30 m",
+  "qualities": [
+   [
+    {
+     "id": "DIG",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_flags": [
+   "FLAT"
+  ],
+  "needs_diggable": true,
+  "post_terrain": "t_pit_shallow",
+  "byproducts": [
+   {
+    "group": "digging_soil_loam_200L"
+   }
+  ]
+ },
+ {
+  "type": "construction",
+  "id": "constr_pit",
+  "group": "dig_a_deep_pit",
+  "category": "DIG",
+  "required_skills": [
+   [
+    "fabrication",
+    0
+   ]
+  ],
+  "time": "2 h",
+  "qualities": [
+   [
+    {
+     "id": "DIG",
+     "level": 2
+    }
+   ]
+  ],
+  "pre_terrain": "t_pit_shallow",
+  "post_terrain": "t_pit"
+ },
+ {
+  "type": "construction",
+  "id": "constr_fill_pot",
+  "group": "fill_pit",
+  "category": "DIG",
+  "required_skills": [
+   [
+    "fabrication",
+    0
+   ]
+  ],
+  "time": "30 m",
+  "qualities": [
+   [
+    {
+     "id": "DIG",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_terrain": "t_pit",
+  "post_terrain": "t_pit_shallow"
+ },
+ {
+  "type": "construction",
+  "id": "constr_fill_pit_shallow",
+  "group": "fill_pit",
+  "category": "DIG",
+  "required_skills": [
+   [
+    "fabrication",
+    0
+   ]
+  ],
+  "time": "20 m",
+  "qualities": [
+   [
+    {
+     "id": "DIG",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_terrain": "t_pit_shallow",
+  "post_terrain": "t_dirt"
+ },
+ {
+  "type": "construction",
+  "id": "constr_wall_half",
+  "group": "build_wood_wall",
+  "category": "CONSTRUCT",
+  "required_skills": [
+   [
+    "fabrication",
+    1
+   ]
+  ],
+  "time": "40 m",
+  "components": [
+   [
+    [
+     "2x4",
+     8
+    ]
+   ],
+   [
+    [
+     "nail",
+     16
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_terrain": "t_wall_half"
+ },
+ {
+  "type": "construction",
+  "id": "constr_wall_wood",
+  "group": "build_wood_wall",
+  "category": "CONSTRUCT",
+  "required_skills": [
+   [
+    "fabrication",
+    2
+   ]
+  ],
+  "time": "30 m",
+  "components": [
+   [
+    [
+     "wood_panel",
+     1
+    ]
+   ],
+   [
+    [
+     "nail",
+     16
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ],
+   [
+    {
+     "id": "SAW_W",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_terrain": "t_wall_half",
+  "post_terrain": "t_wall_wood"
+ },
+ {
+  "type": "construction",
+  "id": "constr_wall_log",
+  "group": "build_log_wall",
+  "category": "CONSTRUCT",
+  "required_skills": [
+   [
+    "fabrication",
+    2
+   ]
+  ],
+  "time": "1 h",
+  "components": [
+   [
+    [
+     "log",
+     3
+    ]
+   ],
+   [
+    [
+     "stick",
+     6
+    ],
+    [
+     "2x4",
+     2
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "AXE",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_terrain": "t_wall_log"
+ },
+ {
+  "type": "construction",
+  "id": "constr_palisade",
+  "group": "build_palisade_wall",
+  "category": "CONSTRUCT",
+  "required_skills": [
+   [
+    "fabrication",
+    2
+   ]
+  ],
+  "time": "1 h 30 m",
+  "components": [
+   [
+    [
+     "log",
+     2
+    ]
+   ],
+   [
+    [
+     "rope_30",
+     1
+    ],
+    [
+     "wire",
+     6
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "DIG",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_terrain": "t_pit",
+  "post_terrain": "t_palisade"
+ },
+ {
+  "type": "construction",
+  "id": "constr_palisade_gate",
+  "group": "build_palisade_gate",
+  "category": "CONSTRUCT",
+  "required_skills": [
+   [
+    "fabrication",
+    3
+   ]
+  ],
+  "time": "2 h",
+  "components": [
+   [
+    [
+     "log",
+     2
+    ]
+   ],
+   [
+    [
+     "2x4",
+     3
+    ]
+   ],
+   [
+    [
+     "rope_30",
+     2
+    ]
+   ],
+   [
+    [
+     "nail",
+     10
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ],
+   [
+    {
+     "id": "DIG",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_terrain": "t_pit",
+  "post_terrain": "t_palisade_gate"
+ },
+ {
+  "type": "construction",
+  "id": "constr_concrete_wall",
+  "group": "build_concrete_wall",
+  "category": "CONSTRUCT",
+  "required_skills": [
+   [
+    "fabrication",
+    4
+   ]
+  ],
+  "time": "3 h",
+  "components": [
+   [
+    [
+     "brick",
+     30
+    ]
+   ],
+   [
+    [
+     "material_sand",
+     20
+    ]
+   ],
+   [
+    [
+     "water_clean",
+     4
+    ],
+    [
+     "water",
+     4
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_terrain": "t_concrete_wall"
+ },
+ {
+  "type": "construction",
+  "id": "constr_chainfence",
+  "group": "build_chainlink_fence",
+  "category": "CONSTRUCT",
+  "required_skills": [
+   [
+    "fabrication",
+    2
+   ]
+  ],
+  "time": "1 h",
+  "components": [
+   [
+    [
+     "pipe",
+     2
+    ]
+   ],
+   [
+    [
+     "wire",
+     20
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "DIG",
+     "level": 1
+    }
+   ],
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_terrain": "t_chainfence"
+ },
+ {
+  "type": "construction",
+  "id": "constr_chaingate",
+  "group": "build_chainlink_gate",
+  "category": "CONSTRUCT",
+  "required_skills": [
+   [
+    "fabrication",
+    3
+   ]
+  ],
+  "time": "1 h 30 m",
+  "components": [
+   [
+    [
+     "pipe",
+     3
+    ]
+   ],
+   [
+    [
+     "wire",
+     20
+    ]
+   ],
+   [
+    [
+     "hinge",
+     2
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "DIG",
+     "level": 1
+    }
+   ],
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_terrain": "t_chaingate_c"
+ },
+ {
+  "type": "construction",
+  "id": "constr_door_frame",
+  "group": "build_door_frame",
+  "category": "CONSTRUCT",
+  "required_skills": [
+   [
+    "fabrication",
+    1
+   ]
+  ],
+  "time": "30 m",
+  "components": [
+   [
+    [
+     "2x4",
+     8
+    ]
+   ],
+   [
+    [
+     "nail",
+     16
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_terrain": "t_door_frame"
+ },
+ {
+  "type": "construction",
+  "id": "constr_door",
+  "group": "build_door",
+  "category": "CONSTRUCT",
+  "required_skills": [
+   [
+    "fabrication",
+    2
+   ]
+  ],
+  "time": "30 m",
+  "components": [
+   [
+    [
+     "2x4",
+     2
+    ]
+   ],
+   [
+    [
+     "wood_panel",
+     1
+    ]
+   ],
+   [
+    [
+     "nail",
+     8
+    ]
+   ],
+   [
+    [
+     "hinge",
+     2
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ],
+   [
+    {
+     "id": "SAW_W",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_terrain": "t_door_frame",
+  "post_terrain": "t_door_c"
+ },
+ {
+  "type": "construction",
+  "id": "constr_door_metal",
+  "group": "build_metal_door",
+  "category": "CONSTRUCT",
+  "required_skills": [
+   [
+    "fabrication",
+    4
+   ]
+  ],
+  "time": "1 h",
+  "components": [
+   [
+    [
+     "sheet_metal",
+     2
+    ]
+   ],
+   [
+    [
+     "hinge",
+     3
+    ]
+   ],
+   [
+    [
+     "scrap",
+     10
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ],
+   [
+    {
+     "id": "WRENCH",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_terrain": "t_door_frame",
+  "post_terrain": "t_door_metal_c"
+ },
+ {
+  "type": "construction",
+  "id": "constr_repair_door",
+  "group": "repair_door",
+  "category": "REPAIR",
+  "required_skills": [
+   [
+    "fabrication",
+    1
+   ]
+  ],
+  "time": "20 m",
+  "components": [
+   [
+    [
+     "2x4",
+     3
+    ]
+   ],
+   [
+    [
+     "nail",
+     8
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ]
+  ],
+  "pre_terrain": "t_door_b",
+  "post_terrain": "t_door_c"
+ },
+ {
+  "type": "construction",
+  "id": "constr_window_empty",
+  "group": "build_window",
+  "category": "CONSTRUCT",
+  "required_skills": [
+   [
+    "fabrication",
+    1
+   ]
+  ],
+  "time": "30 m",
+  "components": [
+   [
+    [
+     "2x4",
+     8
+    ]
+   ],
+   [
+    [
+     "nail",
+     16
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_terrain": "t_window_frame"
+ },
+ {
+  "type": "construction",
+  "id": "constr_window_boarded",
+  "group": "board_up_window",
+  "category": "REINFORCE",
+  "required_skills": [
+   [
+    "fabrication",
+    0
+   ]
+  ],
+  "time": "15 m",
+  "components": [
+   [
+    [
+     "2x4",
+     3
+    ]
+   ],
+   [
+    [
+     "nail",
+     8
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ]
+  ],
+  "post_terrain": "t_window_boarded",
+  "pre_flags": "BARRICADABLE_WINDOW"
+ },
+ {
+  "type": "construction",
+  "id": "constr_window_boarded_frame",
+  "group": "board_up_window",
+  "category": "REINFORCE",
+  "required_skills": [
+   [
+    "fabrication",
+    0
+   ]
+  ],
+  "time": "15 m",
+  "components": [
+   [
+    [
+     "2x4",
+     3
+    ]
+   ],
+   [
+    [
+     "nail",
+     8
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ]
+  ],
+  "pre_terrain": "t_window_frame",
+  "post_terrain": "t_window_boarded"
+ },
+ {
+  "type": "construction",
+  "id": "constr_floor",
+  "group": "build_roof",
+  "category": "CONSTRUCT",
+  "required_skills": [
+   [
+    "fabrication",
+    2
+   ]
+  ],
+  "time": "1 h",
+  "components": [
+   [
+    [
+     "wood_panel",
+     2
+    ]
+   ],
+   [
+    [
+     "2x4",
+     4
+    ]
+   ],
+   [
+    [
+     "nail",
+     24
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ],
+   [
+    {
+     "id": "SAW_W",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_special": "check_support",
+  "post_terrain": "t_floor"
+ },
+ {
+  "type": "construction",
+  "id": "constr_dirtfloor",
+  "group": "build_dirt_floor",
+  "category": "CONSTRUCT",
+  "required_skills": [
+   [
+    "fabrication",
+    0
+   ]
+  ],
+  "time": "10 m",
+  "qualities": [
+   [
+    {
+     "id": "DIG",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_terrain": "t_dirt",
+  "post_terrain": "t_dirtfloor"
+ },
+ {
+  "type": "construction",
+  "id": "constr_wood_stairs_up",
+  "group": "build_wooden_staircase",
+  "category": "CONSTRUCT",
+  "//": "Stairs up to the floor above (its top end, stairs down, goes there): on a floor, with a floor above.",
+  "required_skills": [
+   [
+    "fabrication",
+    3
+   ]
+  ],
+  "time": "2 h",
+  "components": [
+   [
+    [
+     "2x4",
+     12
+    ]
+   ],
+   [
+    [
+     "nail",
+     30
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ],
+   [
+    {
+     "id": "SAW_W",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_flags": "FLAT",
+  "pre_special": "check_up_OK",
+  "post_terrain": "t_wood_stairs_up",
+  "post_special": "done_wood_stairs"
+ },
+ {
+  "type": "construction",
+  "id": "constr_mine_downstair",
+  "group": "mine_downstair",
+  "category": "DIG",
+  "//": "Stairs down into the rock or earth below, shored up with timber: stairs down here, stairs up below. Needs a pickaxe (or a jackhammer).",
+  "required_skills": [
+   [
+    "fabrication",
+    4
+   ]
+  ],
+  "time": "8 h",
+  "components": [
+   [
+    [
+     "2x4",
+     6
+    ],
+    [
+     "log",
+     2
+    ]
+   ],
+   [
+    [
+     "rope_30",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ]
+  ],
+  "tools": [
+   [
+    [
+     "pickaxe",
+     -1
+    ]
+   ]
+  ],
+  "pre_special": "check_down_OK",
+  "post_special": "done_mine_downstair"
+ },
+ {
+  "type": "construction",
+  "id": "constr_ladder_up_down",
+  "group": "build_ladder",
+  "category": "CONSTRUCT",
+  "required_skills": [
+   [
+    "fabrication",
+    1
+   ]
+  ],
+  "time": "40 m",
+  "components": [
+   [
+    [
+     "2x4",
+     6
+    ],
+    [
+     "stick",
+     6
+    ]
+   ],
+   [
+    [
+     "nail",
+     12
+    ],
+    [
+     "rope_30",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_terrain": "t_ladder_up_down"
+ },
+ {
+  "type": "construction",
+  "id": "constr_bed",
+  "group": "build_bed",
+  "category": "FURN",
+  "required_skills": [
+   [
+    "fabrication",
+    2
+   ]
+  ],
+  "time": "1 h",
+  "components": [
+   [
+    [
+     "2x4",
+     8
+    ]
+   ],
+   [
+    [
+     "nail",
+     10
+    ]
+   ],
+   [
+    [
+     "rag",
+     12
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ],
+   [
+    {
+     "id": "SAW_W",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_bed"
+ },
+ {
+  "type": "construction",
+  "id": "constr_makeshift_bed",
+  "group": "build_makeshift_bed",
+  "category": "FURN",
+  "required_skills": [
+   [
+    "fabrication",
+    0
+   ]
+  ],
+  "time": "20 m",
+  "components": [
+   [
+    [
+     "rag",
+     12
+    ],
+    [
+     "straw_pile",
+     10
+    ]
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_makeshift_bed"
+ },
+ {
+  "type": "construction",
+  "id": "constr_straw_bed",
+  "group": "build_straw_bed",
+  "category": "FURN",
+  "required_skills": [
+   [
+    "fabrication",
+    0
+   ]
+  ],
+  "time": "10 m",
+  "components": [
+   [
+    [
+     "straw_pile",
+     8
+    ]
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_straw_bed"
+ },
+ {
+  "type": "construction",
+  "id": "constr_chair",
+  "group": "build_chair",
+  "category": "FURN",
+  "required_skills": [
+   [
+    "fabrication",
+    1
+   ]
+  ],
+  "time": "20 m",
+  "components": [
+   [
+    [
+     "2x4",
+     3
+    ]
+   ],
+   [
+    [
+     "nail",
+     6
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ],
+   [
+    {
+     "id": "SAW_W",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_chair"
+ },
+ {
+  "type": "construction",
+  "id": "constr_bench",
+  "group": "build_bench",
+  "category": "FURN",
+  "required_skills": [
+   [
+    "fabrication",
+    1
+   ]
+  ],
+  "time": "30 m",
+  "components": [
+   [
+    [
+     "2x4",
+     4
+    ]
+   ],
+   [
+    [
+     "nail",
+     8
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ],
+   [
+    {
+     "id": "SAW_W",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_bench"
+ },
+ {
+  "type": "construction",
+  "id": "constr_table",
+  "group": "build_table",
+  "category": "FURN",
+  "required_skills": [
+   [
+    "fabrication",
+    1
+   ]
+  ],
+  "time": "30 m",
+  "components": [
+   [
+    [
+     "2x4",
+     5
+    ]
+   ],
+   [
+    [
+     "nail",
+     8
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ],
+   [
+    {
+     "id": "SAW_W",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_table"
+ },
+ {
+  "type": "construction",
+  "id": "constr_counter",
+  "group": "build_counter",
+  "category": "FURN",
+  "required_skills": [
+   [
+    "fabrication",
+    1
+   ]
+  ],
+  "time": "40 m",
+  "components": [
+   [
+    [
+     "2x4",
+     6
+    ]
+   ],
+   [
+    [
+     "nail",
+     10
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ],
+   [
+    {
+     "id": "SAW_W",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_counter"
+ },
+ {
+  "type": "construction",
+  "id": "constr_rack_wood",
+  "group": "build_wooden_rack",
+  "category": "FURN",
+  "required_skills": [
+   [
+    "fabrication",
+    1
+   ]
+  ],
+  "time": "40 m",
+  "components": [
+   [
+    [
+     "2x4",
+     5
+    ]
+   ],
+   [
+    [
+     "nail",
+     10
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ],
+   [
+    {
+     "id": "SAW_W",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_rack_wood"
+ },
+ {
+  "type": "construction",
+  "id": "constr_rack",
+  "group": "build_metal_rack",
+  "category": "FURN",
+  "required_skills": [
+   [
+    "fabrication",
+    2
+   ]
+  ],
+  "time": "1 h",
+  "components": [
+   [
+    [
+     "pipe",
+     4
+    ]
+   ],
+   [
+    [
+     "sheet_metal_small",
+     4
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ],
+   [
+    {
+     "id": "WRENCH",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_rack"
+ },
+ {
+  "type": "construction",
+  "id": "constr_locker",
+  "group": "build_locker",
+  "category": "FURN",
+  "required_skills": [
+   [
+    "fabrication",
+    3
+   ]
+  ],
+  "time": "1 h",
+  "components": [
+   [
+    [
+     "sheet_metal_small",
+     6
+    ]
+   ],
+   [
+    [
+     "pipe",
+     2
+    ]
+   ],
+   [
+    [
+     "scrap",
+     4
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ],
+   [
+    {
+     "id": "WRENCH",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_locker"
+ },
+ {
+  "type": "construction",
+  "id": "constr_crate_o",
+  "group": "build_crate",
+  "category": "FURN",
+  "required_skills": [
+   [
+    "fabrication",
+    1
+   ]
+  ],
+  "time": "30 m",
+  "components": [
+   [
+    [
+     "2x4",
+     4
+    ]
+   ],
+   [
+    [
+     "nail",
+     8
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ],
+   [
+    {
+     "id": "SAW_W",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_crate_o"
+ },
+ {
+  "type": "construction",
+  "id": "constr_workbench",
+  "group": "build_workbench",
+  "category": "WORKSHOP",
+  "required_skills": [
+   [
+    "fabrication",
+    2
+   ]
+  ],
+  "time": "1 h",
+  "components": [
+   [
+    [
+     "2x4",
+     8
+    ]
+   ],
+   [
+    [
+     "nail",
+     12
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ],
+   [
+    {
+     "id": "SAW_W",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_workbench"
+ },
+ {
+  "type": "construction",
+  "id": "constr_fireplace",
+  "group": "build_stone_fireplace",
+  "category": "WORKSHOP",
+  "required_skills": [
+   [
+    "fabrication",
+    0
+   ]
+  ],
+  "time": "1 h",
+  "components": [
+   [
+    [
+     "rock",
+     30
+    ]
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_fireplace"
+ },
+ {
+  "type": "construction",
+  "id": "constr_solar_unit",
+  "group": "install_solar_panel",
+  "category": "WORKSHOP",
+  "required_skills": [
+   [
+    "fabrication",
+    3
+   ],
+   [
+    "electronics",
+    1
+   ]
+  ],
+  "time": "30 m",
+  "components": [
+   [
+    [
+     "solar_panel",
+     1
+    ]
+   ],
+   [
+    [
+     "pipe",
+     4
+    ]
+   ],
+   [
+    [
+     "cable",
+     4
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "SCREW",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_solar_unit"
+ },
+ {
+  "type": "construction",
+  "id": "constr_battery",
+  "group": "install_battery",
+  "category": "WORKSHOP",
+  "required_skills": [
+   [
+    "fabrication",
+    2
+   ],
+   [
+    "electronics",
+    1
+   ]
+  ],
+  "time": "30 m",
+  "components": [
+   [
+    [
+     "medium_storage_battery",
+     1
+    ]
+   ],
+   [
+    [
+     "sheet_metal_small",
+     4
+    ]
+   ],
+   [
+    [
+     "cable",
+     10
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "SCREW",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_battery"
+ },
+ {
+  "type": "construction",
+  "id": "constr_floor_lamp",
+  "group": "build_floor_lamp",
+  "category": "FURN",
+  "required_skills": [
+   [
+    "fabrication",
+    1
+   ],
+   [
+    "electronics",
+    1
+   ]
+  ],
+  "time": "20 m",
+  "components": [
+   [
+    [
+     "pipe",
+     1
+    ]
+   ],
+   [
+    [
+     "cable",
+     4
+    ]
+   ],
+   [
+    [
+     "e_scrap",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "SCREW",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_floor_lamp"
+ },
+ {
+  "type": "construction",
+  "id": "constr_brazier",
+  "group": "build_brazier",
+  "category": "WORKSHOP",
+  "required_skills": [
+   [
+    "fabrication",
+    2
+   ]
+  ],
+  "time": "40 m",
+  "components": [
+   [
+    [
+     "sheet_metal",
+     1
+    ],
+    [
+     "sheet_metal_small",
+     4
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_brazier"
+ },
+ {
+  "type": "construction",
+  "id": "constr_woodstove",
+  "group": "build_woodstove",
+  "category": "WORKSHOP",
+  "required_skills": [
+   [
+    "fabrication",
+    3
+   ]
+  ],
+  "time": "2 h",
+  "components": [
+   [
+    [
+     "sheet_metal",
+     2
+    ]
+   ],
+   [
+    [
+     "pipe",
+     2
+    ]
+   ],
+   [
+    [
+     "scrap",
+     6
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ],
+   [
+    {
+     "id": "WRENCH",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_woodstove"
+ },
+ {
+  "type": "construction",
+  "id": "constr_kiln_empty",
+  "group": "build_charcoal_kiln",
+  "category": "WORKSHOP",
+  "required_skills": [
+   [
+    "fabrication",
+    2
+   ]
+  ],
+  "time": "2 h",
+  "components": [
+   [
+    [
+     "rock",
+     40
+    ],
+    [
+     "brick",
+     20
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "DIG",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_kiln_empty"
+ },
+ {
+  "type": "construction",
+  "id": "constr_forge",
+  "group": "build_forge",
+  "category": "WORKSHOP",
+  "required_skills": [
+   [
+    "fabrication",
+    3
+   ]
+  ],
+  "time": "3 h",
+  "components": [
+   [
+    [
+     "rock",
+     40
+    ],
+    [
+     "brick",
+     25
+    ]
+   ],
+   [
+    [
+     "pipe",
+     2
+    ]
+   ],
+   [
+    [
+     "leather",
+     4
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_forge"
+ },
+ {
+  "type": "construction",
+  "id": "constr_standing_tank",
+  "group": "build_standing_tank",
+  "category": "WORKSHOP",
+  "required_skills": [
+   [
+    "fabrication",
+    3
+   ]
+  ],
+  "time": "2 h",
+  "components": [
+   [
+    [
+     "sheet_metal",
+     4
+    ]
+   ],
+   [
+    [
+     "pipe",
+     2
+    ]
+   ],
+   [
+    [
+     "scrap",
+     6
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ],
+   [
+    {
+     "id": "WRENCH",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_standing_tank"
+ },
+ {
+  "type": "construction",
+  "id": "constr_fvat",
+  "group": "build_fermenting_vat",
+  "category": "WORKSHOP",
+  "required_skills": [
+   [
+    "fabrication",
+    3
+   ]
+  ],
+  "time": "2 h",
+  "components": [
+   [
+    [
+     "2x4",
+     12
+    ]
+   ],
+   [
+    [
+     "nail",
+     16
+    ]
+   ],
+   [
+    [
+     "rope_30",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ],
+   [
+    {
+     "id": "SAW_W",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_fvat_empty"
+ },
+ {
+  "type": "construction",
+  "id": "constr_sandbag_half",
+  "group": "build_sandbag_barricade",
+  "category": "REINFORCE",
+  "required_skills": [
+   [
+    "fabrication",
+    0
+   ]
+  ],
+  "time": "20 m",
+  "components": [
+   [
+    [
+     "sandbag",
+     6
+    ]
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_sandbag_half"
+ },
+ {
+  "type": "construction",
+  "id": "constr_sandbag_wall",
+  "group": "build_sandbag_wall",
+  "category": "REINFORCE",
+  "required_skills": [
+   [
+    "fabrication",
+    0
+   ]
+  ],
+  "time": "20 m",
+  "components": [
+   [
+    [
+     "sandbag",
+     6
+    ]
+   ]
+  ],
+  "pre_furniture": "f_sandbag_half",
+  "post_furniture": "f_sandbag_wall"
+ },
+ {
+  "type": "construction",
+  "id": "constr_barricade_road",
+  "group": "build_road_barricade",
+  "category": "REINFORCE",
+  "required_skills": [
+   [
+    "fabrication",
+    0
+   ]
+  ],
+  "time": "20 m",
+  "components": [
+   [
+    [
+     "2x4",
+     4
+    ],
+    [
+     "stick",
+     6
+    ]
+   ],
+   [
+    [
+     "nail",
+     8
+    ],
+    [
+     "rope_30",
+     1
+    ]
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_barricade_road"
+ },
+ {
+  "type": "construction",
+  "id": "constr_sign",
+  "group": "build_sign",
+  "category": "DECORATE",
+  "required_skills": [
+   [
+    "fabrication",
+    0
+   ]
+  ],
+  "time": "10 m",
+  "components": [
+   [
+    [
+     "2x4",
+     2
+    ]
+   ],
+   [
+    [
+     "nail",
+     4
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_sign"
+ },
+ {
+  "type": "construction",
+  "id": "constr_dirtmound",
+  "group": "till_soil",
+  "category": "FARM_WOOD",
+  "required_skills": [
+   [
+    "fabrication",
+    0
+   ]
+  ],
+  "time": "20 m",
+  "qualities": [
+   [
+    {
+     "id": "DIG",
+     "level": 1
+    }
+   ]
+  ],
+  "post_terrain": "t_dirtmound",
+  "pre_flags": [
+   "PLOWABLE"
+  ]
+ },
+ {
+  "type": "construction_group",
+  "id": "board_up_window",
+  "name": "Board Up Window"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_bed",
+  "name": "Build Bed"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_bench",
+  "name": "Build Bench"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_brazier",
+  "name": "Build Brazier"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_chainlink_fence",
+  "name": "Build Wire Fence"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_chainlink_gate",
+  "name": "Build Wire Gate"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_chair",
+  "name": "Build Chair"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_charcoal_kiln",
+  "name": "Build Charcoal Kiln"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_concrete_wall",
+  "name": "Build Brick Wall"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_counter",
+  "name": "Build Counter"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_crate",
+  "name": "Build Crate"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_dirt_floor",
+  "name": "Pack Dirt Floor"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_door",
+  "name": "Build Door"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_door_frame",
+  "name": "Build Door Frame"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_fermenting_vat",
+  "name": "Build Fermenting Vat"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_floor_lamp",
+  "name": "Build Floor Lamp"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_forge",
+  "name": "Build Forge"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_ladder",
+  "name": "Build Ladder"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_locker",
+  "name": "Build Locker"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_log_wall",
+  "name": "Build Log Wall"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_makeshift_bed",
+  "name": "Make a Bedroll"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_metal_door",
+  "name": "Build Metal Door"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_metal_rack",
+  "name": "Build Metal Rack"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_palisade_gate",
+  "name": "Build Palisade Gate"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_palisade_wall",
+  "name": "Build Palisade"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_road_barricade",
+  "name": "Build Barricade"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_roof",
+  "name": "Build Floor or Roof"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_sandbag_barricade",
+  "name": "Build Sandbag Barricade"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_sandbag_wall",
+  "name": "Build Sandbag Wall"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_sign",
+  "name": "Put Up a Sign"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_standing_tank",
+  "name": "Build Water Tank"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_stone_fireplace",
+  "name": "Build Fire Pit"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_straw_bed",
+  "name": "Make a Straw Bed"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_table",
+  "name": "Build Table"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_window",
+  "name": "Build Window Frame"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_wooden_staircase",
+  "name": "Build Wooden Staircase"
+ },
+ {
+  "type": "construction_group",
+  "id": "mine_downstair",
+  "name": "Mine Downstair"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_wood_wall",
+  "name": "Build Wooden Wall"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_wooden_rack",
+  "name": "Build Wooden Rack"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_woodstove",
+  "name": "Build Wood Stove"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_workbench",
+  "name": "Build Workbench"
+ },
+ {
+  "type": "construction_group",
+  "id": "deconstruct_furniture",
+  "name": "Deconstruct Furniture"
+ },
+ {
+  "type": "construction_group",
+  "id": "deconstruct_simple_furniture",
+  "name": "Deconstruct Simple Furniture"
+ },
+ {
+  "type": "construction_group",
+  "id": "dig_a_deep_pit",
+  "name": "Dig a Deep Pit"
+ },
+ {
+  "type": "construction_group",
+  "id": "dig_a_shallow_pit",
+  "name": "Dig a Shallow Pit"
+ },
+ {
+  "type": "construction_group",
+  "id": "fill_pit",
+  "name": "Fill a Pit"
+ },
+ {
+  "type": "construction_group",
+  "id": "install_battery",
+  "name": "Install Storage Battery"
+ },
+ {
+  "type": "construction_group",
+  "id": "install_solar_panel",
+  "name": "Install Solar Panel"
+ },
+ {
+  "type": "construction_group",
+  "id": "repair_door",
+  "name": "Repair Door"
+ },
+ {
+  "type": "construction_group",
+  "id": "till_soil",
+  "name": "Till Soil"
+ },
+ {
+  "type": "construction",
+  "id": "constr_pit_spiked",
+  "group": "spike_pit",
+  "category": "DIG",
+  "required_skills": [
+   [
+    "fabrication",
+    1
+   ],
+   [
+    "traps",
+    1
+   ]
+  ],
+  "time": "15 m",
+  "components": [
+   [
+    [
+     "spear_wood",
+     4
+    ],
+    [
+     "pointy_stick",
+     4
+    ]
+   ]
+  ],
+  "pre_terrain": "t_pit",
+  "post_terrain": "t_pit_spiked",
+  "//": "Stakes at the bottom of a deep pit (dig one first): whatever falls in is hurt badly."
+ },
+ {
+  "type": "construction_group",
+  "id": "spike_pit",
+  "name": "Build Spiked Pit"
+ },
+ {
+  "type": "construction",
+  "id": "constr_scrap_wall",
+  "group": "build_metal_wall",
+  "category": "CONSTRUCT",
+  "required_skills": [
+   [
+    "fabrication",
+    5
+   ]
+  ],
+  "time": "1 h 30 m",
+  "components": [
+   [
+    [
+     "steel_plate",
+     2
+    ],
+    [
+     "sheet_metal_small",
+     16
+    ]
+   ],
+   [
+    [
+     "nail",
+     30
+    ],
+    [
+     "scrap",
+     6
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ],
+   [
+    {
+     "id": "SAW_M",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_terrain": "t_scrap_wall",
+  "//": "CBN welds steel plates onto a half-built wall; here, plates or sheet metal riveted onto a frame. The strongest wall you can build."
+ },
+ {
+  "type": "construction_group",
+  "id": "build_metal_wall",
+  "name": "Build Metal Wall"
+ }
+]

@@ -1,0 +1,3626 @@
+[
+ {
+  "type": "recipe",
+  "result": "sharp_rock",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TOOLS",
+  "skill_used": "fabrication",
+  "difficulty": 0,
+  "time": "2 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "rock",
+     2
+    ]
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "fire_drill",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TOOLS",
+  "skill_used": "survival",
+  "difficulty": 1,
+  "time": "20 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "stick",
+     2
+    ]
+   ],
+   [
+    [
+     "plant_fibre",
+     4
+    ],
+    [
+     "rag",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "rope_30",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_MATERIALS",
+  "skill_used": "fabrication",
+  "difficulty": 1,
+  "time": "40 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "plant_fibre",
+     20
+    ],
+    [
+     "rag",
+     8
+    ],
+    [
+     "cattail_stalk",
+     6
+    ]
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "2x4",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_MATERIALS",
+  "skill_used": "fabrication",
+  "difficulty": 1,
+  "time": "30 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "log",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "SAW_W",
+    "level": 1
+   }
+  ],
+  "result_mult": 6,
+  "byproducts": [
+   [
+    "splinter",
+    4
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "wood_panel",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_MATERIALS",
+  "skill_used": "fabrication",
+  "difficulty": 2,
+  "time": "40 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "2x4",
+     3
+    ]
+   ],
+   [
+    [
+     "nail",
+     10
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 2
+   },
+   {
+    "id": "SAW_W",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "charcoal",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_MATERIALS",
+  "skill_used": "survival",
+  "difficulty": 1,
+  "time": "2 h",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "log",
+     1
+    ],
+    [
+     "2x4",
+     5
+    ]
+   ]
+  ],
+  "tools": [
+   [
+    [
+     "char_kiln",
+     -1
+    ]
+   ]
+  ],
+  "result_mult": 10
+ },
+ {
+  "type": "recipe",
+  "result": "nail",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_MATERIALS",
+  "skill_used": "fabrication",
+  "difficulty": 2,
+  "time": "15 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "scrap",
+     2
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 2
+   }
+  ],
+  "tools": [
+   [
+    [
+     "forge",
+     -1
+    ]
+   ]
+  ],
+  "result_mult": 20
+ },
+ {
+  "type": "recipe",
+  "result": "sheet_metal_small",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_MATERIALS",
+  "skill_used": "fabrication",
+  "difficulty": 2,
+  "time": "20 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "scrap",
+     4
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 2
+   }
+  ],
+  "tools": [
+   [
+    [
+     "forge",
+     -1
+    ]
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "pipe",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_MATERIALS",
+  "skill_used": "fabrication",
+  "difficulty": 3,
+  "time": "40 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "steel_chunk",
+     2
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 2
+   }
+  ],
+  "tools": [
+   [
+    [
+     "forge",
+     -1
+    ]
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "hinge",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_MATERIALS",
+  "skill_used": "fabrication",
+  "difficulty": 2,
+  "time": "20 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "scrap",
+     2
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 2
+   }
+  ],
+  "tools": [
+   [
+    [
+     "forge",
+     -1
+    ]
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "sandbag",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_MATERIALS",
+  "skill_used": "fabrication",
+  "difficulty": 0,
+  "time": "5 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "bag_canvas",
+     1
+    ]
+   ],
+   [
+    [
+     "material_sand",
+     20
+    ]
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "bag_canvas",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_MATERIALS",
+  "skill_used": "tailor",
+  "difficulty": 1,
+  "time": "20 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "rag",
+     6
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "SEW",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "rag",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_MATERIALS",
+  "skill_used": "tailor",
+  "difficulty": 0,
+  "time": "1 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "tshirt",
+     1
+    ],
+    [
+     "longshirt",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ],
+  "result_mult": 4
+ },
+ {
+  "type": "recipe",
+  "result": "needle_bone",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TOOLS",
+  "skill_used": "survival",
+  "difficulty": 1,
+  "time": "20 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "bone",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "brick",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_MATERIALS",
+  "skill_used": "fabrication",
+  "difficulty": 2,
+  "time": "1 h",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "clay_lump",
+     2
+    ]
+   ]
+  ],
+  "tools": [
+   [
+    [
+     "fire",
+     -1
+    ]
+   ]
+  ],
+  "result_mult": 2
+ },
+ {
+  "type": "recipe",
+  "result": "hammer",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TOOLS",
+  "skill_used": "fabrication",
+  "difficulty": 2,
+  "time": "30 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "stick",
+     1
+    ],
+    [
+     "2x4",
+     1
+    ]
+   ],
+   [
+    [
+     "steel_chunk",
+     1
+    ]
+   ],
+   [
+    [
+     "rope_30",
+     1
+    ],
+    [
+     "duct_tape",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "hatchet",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TOOLS",
+  "skill_used": "fabrication",
+  "difficulty": 3,
+  "time": "1 h",
+  "autolearn": [
+   [
+    "fabrication",
+    4
+   ]
+  ],
+  "components": [
+   [
+    [
+     "stick",
+     1
+    ],
+    [
+     "2x4",
+     1
+    ]
+   ],
+   [
+    [
+     "steel_chunk",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 2
+   }
+  ],
+  "tools": [
+   [
+    [
+     "forge",
+     -1
+    ]
+   ]
+  ],
+  "book_learn": [
+   [
+    "manual_carpentry",
+    2
+   ],
+   [
+    "textbook_fabrication",
+    2
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "shovel",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TOOLS",
+  "skill_used": "fabrication",
+  "difficulty": 2,
+  "time": "40 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "stick",
+     1
+    ]
+   ],
+   [
+    [
+     "sheet_metal_small",
+     2
+    ]
+   ],
+   [
+    [
+     "nail",
+     4
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 2
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "hoe",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TOOLS",
+  "skill_used": "fabrication",
+  "difficulty": 1,
+  "time": "30 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "stick",
+     1
+    ]
+   ],
+   [
+    [
+     "sheet_metal_small",
+     1
+    ],
+    [
+     "sharp_rock",
+     1
+    ]
+   ],
+   [
+    [
+     "rope_30",
+     1
+    ],
+    [
+     "nail",
+     4
+    ]
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "crowbar",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TOOLS",
+  "skill_used": "fabrication",
+  "difficulty": 3,
+  "time": "1 h",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "pipe",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 2
+   }
+  ],
+  "tools": [
+   [
+    [
+     "forge",
+     -1
+    ]
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "pot",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TOOLS",
+  "skill_used": "fabrication",
+  "difficulty": 3,
+  "time": "1 h",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "sheet_metal_small",
+     3
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 2
+   }
+  ],
+  "tools": [
+   [
+    [
+     "forge",
+     -1
+    ]
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "knife_hunting",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TOOLS",
+  "skill_used": "fabrication",
+  "difficulty": 4,
+  "time": "2 h",
+  "autolearn": [
+   [
+    "fabrication",
+    5
+   ]
+  ],
+  "components": [
+   [
+    [
+     "steel_chunk",
+     1
+    ]
+   ],
+   [
+    [
+     "2x4",
+     1
+    ],
+    [
+     "bone",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 2
+   }
+  ],
+  "tools": [
+   [
+    [
+     "forge",
+     -1
+    ]
+   ]
+  ],
+  "book_learn": [
+   [
+    "manual_fabrication",
+    3
+   ],
+   [
+    "textbook_fabrication",
+    3
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "pickaxe",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TOOLS",
+  "skill_used": "fabrication",
+  "difficulty": 4,
+  "time": "2 h",
+  "autolearn": [
+   [
+    "fabrication",
+    5
+   ]
+  ],
+  "components": [
+   [
+    [
+     "steel_chunk",
+     3
+    ]
+   ],
+   [
+    [
+     "stick",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 2
+   }
+  ],
+  "tools": [
+   [
+    [
+     "forge",
+     -1
+    ]
+   ]
+  ],
+  "book_learn": [
+   [
+    "manual_fabrication",
+    3
+   ],
+   [
+    "textbook_fabrication",
+    3
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "saw",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TOOLS",
+  "skill_used": "fabrication",
+  "difficulty": 3,
+  "time": "1 h",
+  "autolearn": [
+   [
+    "fabrication",
+    4
+   ]
+  ],
+  "components": [
+   [
+    [
+     "sheet_metal_small",
+     1
+    ]
+   ],
+   [
+    [
+     "2x4",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 2
+   },
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ],
+  "tools": [
+   [
+    [
+     "forge",
+     -1
+    ]
+   ]
+  ],
+  "book_learn": [
+   [
+    "manual_carpentry",
+    2
+   ],
+   [
+    "textbook_fabrication",
+    2
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "canteen",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_CONTAINERS",
+  "skill_used": "fabrication",
+  "difficulty": 2,
+  "time": "40 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "sheet_metal_small",
+     2
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 2
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "cudgel",
+  "category": "CC_WEAPON",
+  "subcategory": "CSC_WEAPON_BASHING",
+  "skill_used": "fabrication",
+  "difficulty": 0,
+  "time": "15 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "stick",
+     1
+    ],
+    [
+     "2x4",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "nailbat",
+  "category": "CC_WEAPON",
+  "subcategory": "CSC_WEAPON_BASHING",
+  "skill_used": "fabrication",
+  "difficulty": 0,
+  "time": "10 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "bat",
+     1
+    ],
+    [
+     "cudgel",
+     1
+    ]
+   ],
+   [
+    [
+     "nail",
+     6
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "spear_wood",
+  "category": "CC_WEAPON",
+  "subcategory": "CSC_WEAPON_PIERCING",
+  "skill_used": "fabrication",
+  "difficulty": 0,
+  "time": "20 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "stick",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ],
+  "tools": [
+   [
+    [
+     "fire",
+     -1
+    ]
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "spear_knife",
+  "category": "CC_WEAPON",
+  "subcategory": "CSC_WEAPON_PIERCING",
+  "skill_used": "fabrication",
+  "difficulty": 1,
+  "time": "20 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "stick",
+     1
+    ]
+   ],
+   [
+    [
+     "knife_butcher",
+     1
+    ],
+    [
+     "knife_hunting",
+     1
+    ],
+    [
+     "pockknife",
+     1
+    ]
+   ],
+   [
+    [
+     "rope_30",
+     1
+    ],
+    [
+     "duct_tape",
+     1
+    ]
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "machete",
+  "category": "CC_WEAPON",
+  "subcategory": "CSC_WEAPON_CUTTING",
+  "skill_used": "fabrication",
+  "difficulty": 4,
+  "time": "2 h",
+  "autolearn": [
+   [
+    "fabrication",
+    5
+   ]
+  ],
+  "components": [
+   [
+    [
+     "steel_chunk",
+     2
+    ]
+   ],
+   [
+    [
+     "2x4",
+     1
+    ],
+    [
+     "leather",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 2
+   }
+  ],
+  "tools": [
+   [
+    [
+     "forge",
+     -1
+    ]
+   ]
+  ],
+  "book_learn": [
+   [
+    "manual_fabrication",
+    3
+   ],
+   [
+    "textbook_fabrication",
+    3
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "javelin",
+  "category": "CC_WEAPON",
+  "subcategory": "CSC_WEAPON_PIERCING",
+  "skill_used": "fabrication",
+  "difficulty": 2,
+  "time": "30 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "stick",
+     1
+    ]
+   ],
+   [
+    [
+     "scrap",
+     1
+    ],
+    [
+     "sharp_rock",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "bolas",
+  "category": "CC_WEAPON",
+  "subcategory": "CSC_WEAPON_RANGED",
+  "skill_used": "fabrication",
+  "difficulty": 1,
+  "time": "20 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "rock",
+     3
+    ]
+   ],
+   [
+    [
+     "rope_30",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "shortbow",
+  "category": "CC_WEAPON",
+  "subcategory": "CSC_WEAPON_RANGED",
+  "skill_used": "fabrication",
+  "difficulty": 3,
+  "time": "3 h",
+  "autolearn": [
+   [
+    "fabrication",
+    4
+   ]
+  ],
+  "components": [
+   [
+    [
+     "stick",
+     1
+    ]
+   ],
+   [
+    [
+     "plant_fibre",
+     20
+    ],
+    [
+     "rope_30",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ],
+  "book_learn": [
+   [
+    "mag_archery",
+    2
+   ],
+   [
+    "manual_archery",
+    2
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "crossbow",
+  "category": "CC_WEAPON",
+  "subcategory": "CSC_WEAPON_RANGED",
+  "skill_used": "fabrication",
+  "difficulty": 4,
+  "time": "4 h",
+  "autolearn": [
+   [
+    "fabrication",
+    5
+   ]
+  ],
+  "components": [
+   [
+    [
+     "2x4",
+     2
+    ]
+   ],
+   [
+    [
+     "spring",
+     1
+    ]
+   ],
+   [
+    [
+     "rope_30",
+     1
+    ]
+   ],
+   [
+    [
+     "scrap",
+     4
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "CUT",
+    "level": 1
+   },
+   {
+    "id": "HAMMER",
+    "level": 2
+   },
+   {
+    "id": "SAW_W",
+    "level": 1
+   }
+  ],
+  "book_learn": [
+   [
+    "manual_archery",
+    3
+   ],
+   [
+    "textbook_fabrication",
+    3
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "huge_crossbow",
+  "category": "CC_WEAPON",
+  "subcategory": "CSC_WEAPON_RANGED",
+  "skill_used": "fabrication",
+  "difficulty": 5,
+  "time": "6 h",
+  "autolearn": [
+   [
+    "fabrication",
+    6
+   ]
+  ],
+  "components": [
+   [
+    [
+     "2x4",
+     4
+    ]
+   ],
+   [
+    [
+     "spring",
+     2
+    ]
+   ],
+   [
+    [
+     "rope_30",
+     1
+    ]
+   ],
+   [
+    [
+     "steel_chunk",
+     2
+    ]
+   ],
+   [
+    [
+     "scrap",
+     6
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "CUT",
+    "level": 1
+   },
+   {
+    "id": "HAMMER",
+    "level": 2
+   },
+   {
+    "id": "SAW_W",
+    "level": 1
+   }
+  ],
+  "book_learn": [
+   [
+    "textbook_fabrication",
+    4
+   ],
+   [
+    "textbook_archery",
+    4
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "motor",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_PARTS",
+  "skill_used": "electronics",
+  "difficulty": 5,
+  "time": "4 h",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "e_scrap",
+     8
+    ]
+   ],
+   [
+    [
+     "cable",
+     30
+    ]
+   ],
+   [
+    [
+     "steel_chunk",
+     2
+    ]
+   ],
+   [
+    [
+     "scrap",
+     4
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "SCREW",
+    "level": 1
+   },
+   {
+    "id": "WRENCH",
+    "level": 2
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "turret_controls",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_PARTS",
+  "skill_used": "electronics",
+  "difficulty": 4,
+  "time": "3 h",
+  "autolearn": [
+   [
+    "electronics",
+    6
+   ]
+  ],
+  "components": [
+   [
+    [
+     "e_scrap",
+     6
+    ]
+   ],
+   [
+    [
+     "cable",
+     10
+    ]
+   ],
+   [
+    [
+     "scrap",
+     4
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "SCREW",
+    "level": 1
+   }
+  ],
+  "book_learn": [
+   [
+    "textbook_electronics",
+    3
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "steel_plate",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_PARTS",
+  "skill_used": "fabrication",
+  "difficulty": 4,
+  "time": "2 h",
+  "autolearn": [
+   [
+    "fabrication",
+    6
+   ]
+  ],
+  "components": [
+   [
+    [
+     "sheet_metal",
+     3
+    ],
+    [
+     "steel_chunk",
+     8
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 2
+   }
+  ],
+  "tools": [
+   [
+    [
+     "forge",
+     -1
+    ]
+   ]
+  ],
+  "book_learn": [
+   [
+    "textbook_fabrication",
+    4
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "spike",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_PARTS",
+  "skill_used": "fabrication",
+  "difficulty": 2,
+  "time": "30 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "steel_chunk",
+     1
+    ],
+    [
+     "scrap",
+     3
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 2
+   }
+  ],
+  "tools": [
+   [
+    [
+     "forge",
+     -1
+    ]
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "sling",
+  "category": "CC_WEAPON",
+  "subcategory": "CSC_WEAPON_RANGED",
+  "skill_used": "fabrication",
+  "difficulty": 1,
+  "time": "20 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "leather",
+     1
+    ],
+    [
+     "rag",
+     2
+    ]
+   ],
+   [
+    [
+     "plant_fibre",
+     6
+    ],
+    [
+     "rope_30",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "arrow_wood",
+  "category": "CC_AMMO",
+  "subcategory": "CSC_AMMO_ARROWS",
+  "skill_used": "fabrication",
+  "difficulty": 1,
+  "time": "30 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "stick",
+     2
+    ]
+   ],
+   [
+    [
+     "plant_fibre",
+     2
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ],
+  "result_mult": 5
+ },
+ {
+  "type": "recipe",
+  "result": "bolt_wood",
+  "category": "CC_AMMO",
+  "subcategory": "CSC_AMMO_ARROWS",
+  "skill_used": "fabrication",
+  "difficulty": 1,
+  "time": "30 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "stick",
+     2
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ],
+  "result_mult": 5
+ },
+ {
+  "type": "recipe",
+  "result": "bolt_steel",
+  "category": "CC_AMMO",
+  "subcategory": "CSC_AMMO_ARROWS",
+  "skill_used": "fabrication",
+  "difficulty": 3,
+  "time": "40 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "stick",
+     2
+    ]
+   ],
+   [
+    [
+     "scrap",
+     2
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "CUT",
+    "level": 1
+   },
+   {
+    "id": "HAMMER",
+    "level": 2
+   }
+  ],
+  "result_mult": 5
+ },
+ {
+  "type": "recipe",
+  "result": "molotov",
+  "category": "CC_WEAPON",
+  "subcategory": "CSC_WEAPON_EXPLOSIVE",
+  "skill_used": "fabrication",
+  "difficulty": 0,
+  "time": "5 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "bottle_glass",
+     1
+    ]
+   ],
+   [
+    [
+     "rag",
+     1
+    ]
+   ],
+   [
+    [
+     "gasoline",
+     500
+    ],
+    [
+     "chem_ethanol",
+     500
+    ]
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "pipebomb",
+  "category": "CC_WEAPON",
+  "subcategory": "CSC_WEAPON_EXPLOSIVE",
+  "skill_used": "fabrication",
+  "difficulty": 4,
+  "time": "40 m",
+  "autolearn": [
+   [
+    "fabrication",
+    6
+   ]
+  ],
+  "components": [
+   [
+    [
+     "pipe",
+     1
+    ]
+   ],
+   [
+    [
+     "gasoline",
+     200
+    ],
+    [
+     "chem_ethanol",
+     200
+    ]
+   ],
+   [
+    [
+     "rag",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "SCREW",
+    "level": 1
+   }
+  ],
+  "book_learn": [
+   [
+    "textbook_fabrication",
+    4
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "longsword",
+  "category": "CC_WEAPON",
+  "subcategory": "CSC_WEAPON_CUTTING",
+  "skill_used": "fabrication",
+  "difficulty": 6,
+  "time": "5 h",
+  "autolearn": [
+   [
+    "fabrication",
+    7
+   ]
+  ],
+  "components": [
+   [
+    [
+     "steel_chunk",
+     6
+    ]
+   ],
+   [
+    [
+     "leather",
+     1
+    ],
+    [
+     "rag",
+     2
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 2
+   }
+  ],
+  "tools": [
+   [
+    [
+     "forge",
+     -1
+    ]
+   ]
+  ],
+  "book_learn": [
+   [
+    "textbook_fabrication",
+    5
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "pike",
+  "category": "CC_WEAPON",
+  "subcategory": "CSC_WEAPON_PIERCING",
+  "skill_used": "fabrication",
+  "difficulty": 5,
+  "time": "3 h",
+  "autolearn": [
+   [
+    "fabrication",
+    6
+   ]
+  ],
+  "components": [
+   [
+    [
+     "steel_chunk",
+     3
+    ]
+   ],
+   [
+    [
+     "stick",
+     2
+    ],
+    [
+     "2x4",
+     2
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 2
+   },
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ],
+  "tools": [
+   [
+    [
+     "forge",
+     -1
+    ]
+   ]
+  ],
+  "book_learn": [
+   [
+    "textbook_fabrication",
+    4
+   ],
+   [
+    "manual_fabrication",
+    4
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "armor_lightplate",
+  "category": "CC_ARMOR",
+  "subcategory": "CSC_ARMOR_TORSO",
+  "skill_used": "fabrication",
+  "difficulty": 8,
+  "time": "20 h",
+  "autolearn": [
+   [
+    "fabrication",
+    9
+   ]
+  ],
+  "components": [
+   [
+    [
+     "steel_plate",
+     6
+    ]
+   ],
+   [
+    [
+     "leather",
+     6
+    ],
+    [
+     "rag",
+     12
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 2
+   },
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ],
+  "tools": [
+   [
+    [
+     "forge",
+     -1
+    ]
+   ]
+  ],
+  "book_learn": [
+   [
+    "textbook_fabrication",
+    6
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "helmet_plate",
+  "category": "CC_ARMOR",
+  "subcategory": "CSC_ARMOR_HEAD",
+  "skill_used": "fabrication",
+  "difficulty": 7,
+  "time": "6 h",
+  "autolearn": [
+   [
+    "fabrication",
+    8
+   ]
+  ],
+  "components": [
+   [
+    [
+     "steel_plate",
+     2
+    ]
+   ],
+   [
+    [
+     "leather",
+     2
+    ],
+    [
+     "rag",
+     4
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 2
+   }
+  ],
+  "tools": [
+   [
+    [
+     "forge",
+     -1
+    ]
+   ]
+  ],
+  "book_learn": [
+   [
+    "textbook_fabrication",
+    5
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "armor_larmor",
+  "category": "CC_ARMOR",
+  "subcategory": "CSC_ARMOR_TORSO",
+  "skill_used": "tailor",
+  "difficulty": 4,
+  "time": "6 h",
+  "autolearn": [
+   [
+    "tailor",
+    5
+   ]
+  ],
+  "components": [
+   [
+    [
+     "leather",
+     20
+    ]
+   ],
+   [
+    [
+     "rope_30",
+     1
+    ],
+    [
+     "rag",
+     6
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "SEW",
+    "level": 1
+   },
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ],
+  "book_learn": [
+   [
+    "manual_tailor",
+    3
+   ],
+   [
+    "textbook_tailor",
+    3
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "gloves_work",
+  "category": "CC_ARMOR",
+  "subcategory": "CSC_ARMOR_HANDS",
+  "skill_used": "tailor",
+  "difficulty": 2,
+  "time": "2 h",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "leather",
+     3
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "SEW",
+    "level": 1
+   },
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "boots",
+  "category": "CC_ARMOR",
+  "subcategory": "CSC_ARMOR_FEET",
+  "skill_used": "tailor",
+  "difficulty": 3,
+  "time": "3 h",
+  "autolearn": [
+   [
+    "tailor",
+    4
+   ]
+  ],
+  "components": [
+   [
+    [
+     "leather",
+     8
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "SEW",
+    "level": 1
+   },
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ],
+  "book_learn": [
+   [
+    "manual_tailor",
+    2
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "backpack",
+  "category": "CC_ARMOR",
+  "subcategory": "CSC_ARMOR_STORAGE",
+  "skill_used": "tailor",
+  "difficulty": 2,
+  "time": "3 h",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "rag",
+     12
+    ],
+    [
+     "leather",
+     6
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "SEW",
+    "level": 1
+   },
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "knit_scarf",
+  "category": "CC_ARMOR",
+  "subcategory": "CSC_ARMOR_HEAD",
+  "skill_used": "tailor",
+  "difficulty": 1,
+  "time": "2 h",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "rag",
+     4
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "SEW",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "bandana",
+  "category": "CC_ARMOR",
+  "subcategory": "CSC_ARMOR_HEAD",
+  "skill_used": "tailor",
+  "difficulty": 0,
+  "time": "10 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "rag",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "holster",
+  "category": "CC_ARMOR",
+  "subcategory": "CSC_ARMOR_STORAGE",
+  "skill_used": "tailor",
+  "difficulty": 2,
+  "time": "1 h",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "leather",
+     3
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "SEW",
+    "level": 1
+   },
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "sheath",
+  "category": "CC_ARMOR",
+  "subcategory": "CSC_ARMOR_STORAGE",
+  "skill_used": "tailor",
+  "difficulty": 1,
+  "time": "40 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "leather",
+     2
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "SEW",
+    "level": 1
+   },
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "meat_cooked",
+  "category": "CC_FOOD",
+  "subcategory": "CSC_FOOD_MEAT",
+  "skill_used": "cooking",
+  "difficulty": 0,
+  "time": "15 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "meat",
+     1
+    ]
+   ]
+  ],
+  "tools": [
+   [
+    [
+     "fire",
+     -1
+    ]
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "meat_smoked",
+  "category": "CC_FOOD",
+  "subcategory": "CSC_FOOD_MEAT",
+  "skill_used": "cooking",
+  "difficulty": 2,
+  "time": "2 h",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "meat",
+     1
+    ]
+   ]
+  ],
+  "tools": [
+   [
+    [
+     "fire",
+     -1
+    ]
+   ]
+  ],
+  "result_mult": 1
+ },
+ {
+  "type": "recipe",
+  "result": "jerky",
+  "category": "CC_FOOD",
+  "subcategory": "CSC_FOOD_MEAT",
+  "skill_used": "cooking",
+  "difficulty": 2,
+  "time": "3 h",
+  "autolearn": [
+   [
+    "cooking",
+    3
+   ]
+  ],
+  "components": [
+   [
+    [
+     "meat",
+     2
+    ]
+   ]
+  ],
+  "tools": [
+   [
+    [
+     "fire",
+     -1
+    ]
+   ]
+  ],
+  "result_mult": 3,
+  "book_learn": [
+   [
+    "cookbook",
+    1
+   ],
+   [
+    "manual_survival",
+    1
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "potato_baked",
+  "category": "CC_FOOD",
+  "subcategory": "CSC_FOOD_VEGGI",
+  "skill_used": "cooking",
+  "difficulty": 0,
+  "time": "30 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "potato",
+     1
+    ]
+   ]
+  ],
+  "tools": [
+   [
+    [
+     "fire",
+     -1
+    ]
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "soup_veggy",
+  "category": "CC_FOOD",
+  "subcategory": "CSC_FOOD_VEGGI",
+  "skill_used": "cooking",
+  "difficulty": 1,
+  "time": "40 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "potato",
+     1
+    ],
+    [
+     "carrot",
+     2
+    ],
+    [
+     "cabbage",
+     1
+    ],
+    [
+     "tomato",
+     2
+    ],
+    [
+     "corn",
+     2
+    ]
+   ],
+   [
+    [
+     "water_clean",
+     1
+    ],
+    [
+     "water",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "BOIL",
+    "level": 1
+   }
+  ],
+  "tools": [
+   [
+    [
+     "fire",
+     -1
+    ]
+   ]
+  ],
+  "result_mult": 2
+ },
+ {
+  "type": "recipe",
+  "result": "flour",
+  "category": "CC_FOOD",
+  "subcategory": "CSC_FOOD_BREAD",
+  "skill_used": "cooking",
+  "difficulty": 0,
+  "time": "20 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "wheat",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "bread",
+  "category": "CC_FOOD",
+  "subcategory": "CSC_FOOD_BREAD",
+  "skill_used": "cooking",
+  "difficulty": 2,
+  "time": "1 h",
+  "autolearn": [
+   [
+    "cooking",
+    3
+   ]
+  ],
+  "components": [
+   [
+    [
+     "flour",
+     3
+    ]
+   ],
+   [
+    [
+     "water_clean",
+     1
+    ],
+    [
+     "water",
+     1
+    ]
+   ]
+  ],
+  "tools": [
+   [
+    [
+     "fake_oven",
+     -1
+    ],
+    [
+     "fire",
+     -1
+    ]
+   ]
+  ],
+  "book_learn": [
+   [
+    "cookbook",
+    1
+   ],
+   [
+    "family_cookbook",
+    1
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "water_clean",
+  "category": "CC_FOOD",
+  "subcategory": "CSC_FOOD_DRINKS",
+  "skill_used": "cooking",
+  "difficulty": 0,
+  "time": "10 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "water",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "BOIL",
+    "level": 1
+   }
+  ],
+  "tools": [
+   [
+    [
+     "fire",
+     -1
+    ]
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "weak_antibiotic",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_MEDICAL",
+  "skill_used": "firstaid",
+  "difficulty": 2,
+  "time": "30 m",
+  "autolearn": [
+   [
+    "firstaid",
+    3
+   ]
+  ],
+  "components": [
+   [
+    [
+     "mushroom",
+     2
+    ],
+    [
+     "plant_fibre",
+     4
+    ]
+   ],
+   [
+    [
+     "water_clean",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "BOIL",
+    "level": 1
+   }
+  ],
+  "tools": [
+   [
+    [
+     "fire",
+     -1
+    ]
+   ]
+  ],
+  "book_learn": [
+   [
+    "manual_first_aid",
+    1
+   ],
+   [
+    "textbook_firstaid",
+    1
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "bandages",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_MEDICAL",
+  "skill_used": "firstaid",
+  "difficulty": 1,
+  "time": "10 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "rag",
+     3
+    ]
+   ],
+   [
+    [
+     "water_clean",
+     1
+    ],
+    [
+     "whiskey",
+     1
+    ],
+    [
+     "chem_ethanol",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "chem_ethanol",
+  "category": "CC_CHEM",
+  "subcategory": "CSC_CHEM_CHEMICALS",
+  "skill_used": "cooking",
+  "difficulty": 3,
+  "time": "2 h",
+  "autolearn": [
+   [
+    "cooking",
+    5
+   ]
+  ],
+  "components": [
+   [
+    [
+     "corn",
+     4
+    ],
+    [
+     "wheat",
+     6
+    ],
+    [
+     "potato",
+     6
+    ]
+   ],
+   [
+    [
+     "water_clean",
+     2
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "BOIL",
+    "level": 1
+   }
+  ],
+  "tools": [
+   [
+    [
+     "fire",
+     -1
+    ]
+   ]
+  ],
+  "result_mult": 2,
+  "book_learn": [
+   [
+    "family_cookbook",
+    3
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "soup_meat",
+  "category": "CC_FOOD",
+  "subcategory": "CSC_FOOD_MEAT",
+  "skill_used": "cooking",
+  "difficulty": 1,
+  "time": "40 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "meat",
+     1
+    ]
+   ],
+   [
+    [
+     "potato",
+     1
+    ],
+    [
+     "carrot",
+     1
+    ],
+    [
+     "cabbage",
+     1
+    ],
+    [
+     "tomato",
+     1
+    ],
+    [
+     "corn",
+     1
+    ],
+    [
+     "mushroom",
+     2
+    ]
+   ],
+   [
+    [
+     "water_clean",
+     1
+    ],
+    [
+     "water",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "BOIL",
+    "level": 1
+   }
+  ],
+  "tools": [
+   [
+    [
+     "fire",
+     -1
+    ]
+   ]
+  ],
+  "result_mult": 2
+ },
+ {
+  "type": "recipe",
+  "result": "mushroom_cooked",
+  "category": "CC_FOOD",
+  "subcategory": "CSC_FOOD_VEGGI",
+  "skill_used": "cooking",
+  "difficulty": 0,
+  "time": "10 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "mushroom",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "COOK",
+    "level": 1
+   }
+  ],
+  "tools": [
+   [
+    [
+     "fire",
+     -1
+    ]
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "hardtack",
+  "category": "CC_FOOD",
+  "subcategory": "CSC_FOOD_BREAD",
+  "skill_used": "cooking",
+  "difficulty": 2,
+  "time": "1 h",
+  "autolearn": [
+   [
+    "cooking",
+    2
+   ]
+  ],
+  "components": [
+   [
+    [
+     "flour",
+     2
+    ]
+   ],
+   [
+    [
+     "water_clean",
+     1
+    ],
+    [
+     "water",
+     1
+    ]
+   ]
+  ],
+  "tools": [
+   [
+    [
+     "fake_oven",
+     -1
+    ],
+    [
+     "fire",
+     -1
+    ]
+   ]
+  ],
+  "book_learn": [
+   [
+    "cookbook",
+    1
+   ],
+   [
+    "manual_survival",
+    1
+   ]
+  ],
+  "result_mult": 4
+ },
+ {
+  "type": "recipe",
+  "result": "pemmican",
+  "category": "CC_FOOD",
+  "subcategory": "CSC_FOOD_MEAT",
+  "skill_used": "cooking",
+  "difficulty": 3,
+  "time": "30 m",
+  "autolearn": [
+   [
+    "cooking",
+    4
+   ]
+  ],
+  "components": [
+   [
+    [
+     "jerky",
+     2
+    ]
+   ],
+   [
+    [
+     "blueberries",
+     2
+    ],
+    [
+     "apple",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 1
+   }
+  ],
+  "book_learn": [
+   [
+    "cookbook",
+    2
+   ],
+   [
+    "manual_survival",
+    2
+   ]
+  ],
+  "result_mult": 3
+ },
+ {
+  "type": "recipe",
+  "result": "cornmeal",
+  "category": "CC_FOOD",
+  "subcategory": "CSC_FOOD_BREAD",
+  "skill_used": "cooking",
+  "difficulty": 0,
+  "time": "20 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "corn",
+     2
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 1
+   }
+  ],
+  "result_mult": 2
+ },
+ {
+  "type": "recipe",
+  "result": "cornbread",
+  "category": "CC_FOOD",
+  "subcategory": "CSC_FOOD_BREAD",
+  "skill_used": "cooking",
+  "difficulty": 2,
+  "time": "45 m",
+  "autolearn": [
+   [
+    "cooking",
+    2
+   ]
+  ],
+  "components": [
+   [
+    [
+     "cornmeal",
+     2
+    ]
+   ],
+   [
+    [
+     "water_clean",
+     1
+    ],
+    [
+     "water",
+     1
+    ]
+   ]
+  ],
+  "tools": [
+   [
+    [
+     "fake_oven",
+     -1
+    ],
+    [
+     "fire",
+     -1
+    ]
+   ]
+  ],
+  "book_learn": [
+   [
+    "cookbook",
+    1
+   ]
+  ],
+  "result_mult": 2
+ },
+ {
+  "type": "recipe",
+  "result": "pie",
+  "category": "CC_FOOD",
+  "subcategory": "CSC_FOOD_BREAD",
+  "skill_used": "cooking",
+  "difficulty": 4,
+  "time": "1 h 30 m",
+  "autolearn": [
+   [
+    "cooking",
+    5
+   ]
+  ],
+  "components": [
+   [
+    [
+     "flour",
+     3
+    ]
+   ],
+   [
+    [
+     "apple",
+     3
+    ],
+    [
+     "blueberries",
+     6
+    ]
+   ],
+   [
+    [
+     "water_clean",
+     1
+    ],
+    [
+     "water",
+     1
+    ]
+   ]
+  ],
+  "tools": [
+   [
+    [
+     "fake_oven",
+     -1
+    ],
+    [
+     "fire",
+     -1
+    ]
+   ]
+  ],
+  "book_learn": [
+   [
+    "family_cookbook",
+    3
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "brew_hb_beer",
+  "category": "CC_FOOD",
+  "subcategory": "CSC_FOOD_DRINKS",
+  "skill_used": "cooking",
+  "difficulty": 3,
+  "time": "2 h",
+  "autolearn": [
+   [
+    "cooking",
+    4
+   ]
+  ],
+  "components": [
+   [
+    [
+     "wheat",
+     4
+    ]
+   ],
+   [
+    [
+     "water_clean",
+     4
+    ],
+    [
+     "water",
+     4
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "BOIL",
+    "level": 1
+   }
+  ],
+  "tools": [
+   [
+    [
+     "fire",
+     -1
+    ]
+   ]
+  ],
+  "book_learn": [
+   [
+    "cookbook",
+    2
+   ],
+   [
+    "family_cookbook",
+    2
+   ]
+  ],
+  "result_mult": 4
+ },
+ {
+  "type": "recipe",
+  "result": "board_trap",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TRAPS",
+  "skill_used": "traps",
+  "difficulty": 0,
+  "time": "5 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "2x4",
+     3
+    ],
+    [
+     "stick",
+     3
+    ]
+   ],
+   [
+    [
+     "nail",
+     18
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 1
+   }
+  ],
+  "reversible": true
+ },
+ {
+  "type": "recipe",
+  "result": "caltrops",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TRAPS",
+  "skill_used": "fabrication",
+  "difficulty": 3,
+  "time": "30 m",
+  "autolearn": [
+   [
+    "traps",
+    1
+   ]
+  ],
+  "components": [
+   [
+    [
+     "nail",
+     10
+    ],
+    [
+     "scrap",
+     2
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 1
+   }
+  ],
+  "book_learn": [
+   [
+    "manual_traps",
+    1
+   ]
+  ],
+  "result_mult": 2
+ },
+ {
+  "type": "recipe",
+  "result": "beartrap",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TRAPS",
+  "skill_used": "traps",
+  "difficulty": 3,
+  "time": "2 h",
+  "autolearn": [
+   [
+    "traps",
+    4
+   ]
+  ],
+  "components": [
+   [
+    [
+     "spring",
+     1
+    ]
+   ],
+   [
+    [
+     "steel_chunk",
+     4
+    ],
+    [
+     "scrap",
+     12
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 2
+   },
+   {
+    "id": "WRENCH",
+    "level": 1
+   }
+  ],
+  "tools": [
+   [
+    [
+     "forge",
+     -1
+    ]
+   ]
+  ],
+  "book_learn": [
+   [
+    "manual_traps",
+    2
+   ],
+   [
+    "manual_mechanics",
+    2
+   ]
+  ],
+  "reversible": true
+ },
+ {
+  "type": "recipe",
+  "result": "suppressor",
+  "category": "CC_WEAPON",
+  "subcategory": "CSC_WEAPON_MODS",
+  "skill_used": "mechanics",
+  "difficulty": 5,
+  "time": "1 h",
+  "autolearn": [
+   [
+    "mechanics",
+    6
+   ]
+  ],
+  "components": [
+   [
+    [
+     "pipe",
+     2
+    ]
+   ],
+   [
+    [
+     "scrap",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "SAW_M",
+    "level": 1
+   },
+   {
+    "id": "SCREW",
+    "level": 1
+   }
+  ],
+  "book_learn": [
+   [
+    "manual_gun",
+    3
+   ],
+   [
+    "textbook_mechanics",
+    4
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "flashlight",
+  "category": "CC_ELECTRONIC",
+  "subcategory": "CSC_ELECTRONIC_TOOLS",
+  "skill_used": "electronics",
+  "difficulty": 1,
+  "time": "20 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "e_scrap",
+     2
+    ]
+   ],
+   [
+    [
+     "scrap",
+     3
+    ],
+    [
+     "bottle_plastic",
+     1
+    ],
+    [
+     "bottle_glass",
+     1
+    ]
+   ],
+   [
+    [
+     "cable",
+     6
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "SCREW",
+    "level": 1
+   }
+  ],
+  "reversible": true
+ },
+ {
+  "type": "recipe",
+  "result": "radio",
+  "category": "CC_ELECTRONIC",
+  "subcategory": "CSC_ELECTRONIC_TOOLS",
+  "skill_used": "electronics",
+  "difficulty": 2,
+  "time": "25 m",
+  "autolearn": [
+   [
+    "electronics",
+    2
+   ]
+  ],
+  "components": [
+   [
+    [
+     "e_scrap",
+     3
+    ]
+   ],
+   [
+    [
+     "scrap",
+     4
+    ]
+   ],
+   [
+    [
+     "cable",
+     7
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "SCREW",
+    "level": 1
+   }
+  ],
+  "book_learn": [
+   [
+    "mag_electronics",
+    1
+   ],
+   [
+    "manual_electronics",
+    1
+   ]
+  ],
+  "reversible": true
+ },
+ {
+  "type": "recipe",
+  "result": "two_way_radio",
+  "category": "CC_ELECTRONIC",
+  "subcategory": "CSC_ELECTRONIC_TOOLS",
+  "skill_used": "electronics",
+  "difficulty": 4,
+  "time": "30 m",
+  "autolearn": [
+   [
+    "electronics",
+    4
+   ]
+  ],
+  "components": [
+   [
+    [
+     "e_scrap",
+     5
+    ]
+   ],
+   [
+    [
+     "scrap",
+     4
+    ]
+   ],
+   [
+    [
+     "cable",
+     10
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "SCREW",
+    "level": 1
+   }
+  ],
+  "book_learn": [
+   [
+    "manual_electronics",
+    3
+   ],
+   [
+    "textbook_electronics",
+    2
+   ]
+  ],
+  "reversible": true
+ },
+ {
+  "type": "recipe",
+  "result": "disinfectant",
+  "category": "CC_CHEM",
+  "subcategory": "CSC_CHEM_DRUGS",
+  "skill_used": "firstaid",
+  "difficulty": 3,
+  "time": "25 m",
+  "autolearn": [
+   [
+    "firstaid",
+    3
+   ]
+  ],
+  "components": [
+   [
+    [
+     "chem_ethanol",
+     2
+    ]
+   ],
+   [
+    [
+     "water_clean",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "BOIL",
+    "level": 1
+   }
+  ],
+  "tools": [
+   [
+    [
+     "fire",
+     -1
+    ]
+   ]
+  ],
+  "book_learn": [
+   [
+    "manual_first_aid",
+    2
+   ],
+   [
+    "textbook_firstaid",
+    1
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "pants_cargo",
+  "category": "CC_ARMOR",
+  "subcategory": "CSC_ARMOR_LEGS",
+  "skill_used": "tailor",
+  "difficulty": 3,
+  "time": "50 m",
+  "autolearn": [
+   [
+    "tailor",
+    3
+   ]
+  ],
+  "components": [
+   [
+    [
+     "rag",
+     8
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "SEW",
+    "level": 1
+   },
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ],
+  "book_learn": [
+   [
+    "manual_tailor",
+    2
+   ],
+   [
+    "textbook_tailor",
+    1
+   ]
+  ]
+ },
+ {
+  "type": "uncraft",
+  "result": "alternator_car",
+  "skill_used": "mechanics",
+  "difficulty": 1,
+  "time": "30 m",
+  "qualities": [
+   {
+    "id": "SCREW",
+    "level": 1
+   },
+   {
+    "id": "WRENCH",
+    "level": 1
+   }
+  ],
+  "components": [
+   [
+    [
+     "cable",
+     12
+    ]
+   ],
+   [
+    [
+     "e_scrap",
+     2
+    ]
+   ],
+   [
+    [
+     "scrap",
+     4
+    ]
+   ]
+  ]
+ },
+ {
+  "type": "uncraft",
+  "result": "car_headlight",
+  "skill_used": "electronics",
+  "difficulty": 0,
+  "time": "10 m",
+  "qualities": [
+   {
+    "id": "SCREW",
+    "level": 1
+   }
+  ],
+  "components": [
+   [
+    [
+     "cable",
+     4
+    ]
+   ],
+   [
+    [
+     "e_scrap",
+     1
+    ]
+   ],
+   [
+    [
+     "scrap",
+     2
+    ]
+   ]
+  ]
+ },
+ {
+  "type": "uncraft",
+  "result": "horn_car",
+  "skill_used": "electronics",
+  "difficulty": 0,
+  "time": "10 m",
+  "qualities": [
+   {
+    "id": "SCREW",
+    "level": 1
+   }
+  ],
+  "components": [
+   [
+    [
+     "cable",
+     3
+    ]
+   ],
+   [
+    [
+     "e_scrap",
+     1
+    ]
+   ],
+   [
+    [
+     "scrap",
+     1
+    ]
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "welder",
+  "category": "CC_ELECTRONIC",
+  "subcategory": "CSC_ELECTRONIC_TOOLS",
+  "skill_used": "electronics",
+  "difficulty": 3,
+  "time": "45 m",
+  "autolearn": [
+   [
+    "electronics",
+    3
+   ],
+   [
+    "mechanics",
+    2
+   ]
+  ],
+  "book_learn": [
+   [
+    "manual_mechanics",
+    3
+   ],
+   [
+    "textbook_mechanics",
+    2
+   ],
+   [
+    "manual_electronics",
+    3
+   ]
+  ],
+  "components": [
+   [
+    [
+     "e_scrap",
+     6
+    ]
+   ],
+   [
+    [
+     "scrap",
+     2
+    ]
+   ],
+   [
+    [
+     "cable",
+     40
+    ]
+   ],
+   [
+    [
+     "duct_tape",
+     20
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "SCREW",
+    "level": 1
+   },
+   {
+    "id": "SAW_M",
+    "level": 1
+   }
+  ],
+  "//": "As in CBN: you can put a welder together, and you need one to weld vehicle frames and armour on."
+ }
+]

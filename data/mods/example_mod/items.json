@@ -1,0 +1,227 @@
+[
+ {
+  "//": "A plain item. looks_like borrows another item's sprite in tilesets that don't have this one.",
+  "type": "GENERIC",
+  "id": "example_widget",
+  "name": {
+   "str": "example widget"
+  },
+  "description": "A plain item: it weighs something, takes up room and can be thrown.",
+  "symbol": "*",
+  "color": "light_green",
+  "weight": "250 g",
+  "volume": "250 ml",
+  "material": [
+   "plastic"
+  ],
+  "category": "spare_parts",
+  "price": 100,
+  "price_postapoc": 10,
+  "bashing": 2,
+  "looks_like": "scrap"
+ },
+ {
+  "//": "A tool with tool qualities (what recipes and jobs ask for): a hammer, a screwdriver and a knife in one.",
+  "type": "TOOL",
+  "id": "example_multitool",
+  "name": {
+   "str": "example multitool"
+  },
+  "description": "A tool with three tool qualities: it hammers, turns screws and cuts.",
+  "symbol": ";",
+  "color": "light_green",
+  "weight": "400 g",
+  "volume": "250 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "tools",
+  "price": 2000,
+  "price_postapoc": 200,
+  "qualities": [
+   [
+    "HAMMER",
+    2
+   ],
+   [
+    "SCREW",
+    1
+   ],
+   [
+    "CUT",
+    1
+   ]
+  ],
+  "bashing": 6,
+  "cutting": 4,
+  "looks_like": "multitool"
+ },
+ {
+  "//": "Something to eat: calories, water (quench), morale (fun) and how long it keeps (spoils_in).",
+  "type": "COMESTIBLE",
+  "id": "example_ration",
+  "name": {
+   "str": "example ration"
+  },
+  "description": "Food that fills you up, quenches a little thirst, tastes good and goes off in three days.",
+  "symbol": "%",
+  "color": "light_green",
+  "weight": "300 g",
+  "volume": "250 ml",
+  "material": [
+   "veggy"
+  ],
+  "category": "food",
+  "price": 500,
+  "price_postapoc": 100,
+  "comestible_type": "FOOD",
+  "calories": 600,
+  "quench": 5,
+  "fun": 4,
+  "spoils_in": "3 days",
+  "looks_like": "can_beans"
+ },
+ {
+  "//": "Clothing: what it covers, how much, how warm and how encumbering, and a pocket.",
+  "type": "ARMOR",
+  "id": "example_jacket",
+  "name": {
+   "str": "example jacket"
+  },
+  "description": "A warm jacket with a big pocket and some protection.",
+  "symbol": "[",
+  "color": "light_green",
+  "weight": "900 g",
+  "volume": "2 L",
+  "material": [
+   "leather"
+  ],
+  "category": "clothing",
+  "price": 3000,
+  "price_postapoc": 300,
+  "covers": [
+   "torso",
+   "arms"
+  ],
+  "coverage": 90,
+  "encumbrance": 10,
+  "warmth": 30,
+  "material_thickness": 2,
+  "storage": "3 L",
+  "flags": [
+   "OUTER",
+   "POCKETS"
+  ],
+  "looks_like": "jacket_leather"
+ },
+ {
+  "//": "A gun that takes the base game's 9mm rounds and pistol magazines.",
+  "type": "GUN",
+  "id": "example_pistol",
+  "name": {
+   "str": "example pistol"
+  },
+  "description": "A pistol firing 9mm from the usual magazines, a little more accurately than most.",
+  "symbol": "(",
+  "color": "light_green",
+  "weight": "800 g",
+  "volume": "500 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "guns",
+  "price": 10000,
+  "price_postapoc": 2000,
+  "skill": "pistol",
+  "ammo": [
+   "9mm"
+  ],
+  "ranged_damage": {
+   "damage_type": "bullet",
+   "amount": 2
+  },
+  "dispersion": 200,
+  "range": 2,
+  "reload": 100,
+  "durability": 8,
+  "magazines": [
+   [
+    "9mm",
+    [
+     "glockmag"
+    ]
+   ]
+  ],
+  "magazine_well": "250 ml",
+  "looks_like": "glock_19"
+ },
+ {
+  "//": "Ammunition of an existing type: it fits whatever takes 9mm.",
+  "type": "AMMO",
+  "id": "example_9mm_hot",
+  "name": {
+   "str": "example hot 9mm round"
+  },
+  "description": "9mm ammunition that hits harder and louder.",
+  "symbol": "=",
+  "color": "light_green",
+  "weight": "8 g",
+  "volume": "5 ml",
+  "material": [
+   "steel",
+   "copper"
+  ],
+  "category": "ammo",
+  "price": 6000,
+  "price_postapoc": 2000,
+  "ammo_type": "9mm",
+  "count": 30,
+  "stack_size": 30,
+  "damage": {
+   "damage_type": "bullet",
+   "amount": 30
+  },
+  "range": 14,
+  "dispersion": 50,
+  "recoil": 550,
+  "loudness": 180,
+  "looks_like": "9mm"
+ },
+ {
+  "//": "A skill book: it trains fabrication from 0 to 2, and teaches the multitool recipe (see recipes.json).",
+  "type": "BOOK",
+  "id": "example_book",
+  "name": {
+   "str": "Example Book",
+   "str_pl": "copies of Example Book"
+  },
+  "description": "A book that teaches fabrication and one recipe.",
+  "symbol": "?",
+  "color": "light_green",
+  "weight": "300 g",
+  "volume": "500 ml",
+  "material": [
+   "paper"
+  ],
+  "category": "books",
+  "price": 800,
+  "price_postapoc": 80,
+  "skill": "fabrication",
+  "required_level": 0,
+  "max_level": 2,
+  "intelligence": 4,
+  "time": "10 m",
+  "fun": 1,
+  "chapters": 6,
+  "looks_like": "manual_fabrication"
+ },
+ {
+  "//": "Changing an item of the base game: copy-from itself, then change what you like ('proportional' multiplies, 'relative' adds).",
+  "type": "GENERIC",
+  "id": "2x4",
+  "copy-from": "2x4",
+  "relative": {
+   "bashing": 2
+  }
+ }
+]

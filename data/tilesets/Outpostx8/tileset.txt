@@ -1,0 +1,5 @@
+#Outpost 6's symbolic 8x8 tileset
+NAME: outpost6_x8
+VIEW: Outpostx8
+JSON: tile_config.json
+TILESET: tiles.png

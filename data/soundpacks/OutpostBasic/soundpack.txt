@@ -1,0 +1,3 @@
+#Outpost 6's own soundpack: a few basic sounds
+NAME: outpost_basic
+VIEW: Outpost Basic

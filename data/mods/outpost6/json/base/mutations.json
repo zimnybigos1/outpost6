@@ -1,0 +1,710 @@
+[
+ {
+  "type": "mutation",
+  "id": "FASTLEARNER",
+  "name": {
+   "str": "Quick Study"
+  },
+  "description": "Show you something once and you've got it. You get better at any skill faster than the others.",
+  "points": 3,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "o6_learning"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "TOUGH",
+  "name": {
+   "str": "Tough as Nails"
+  },
+  "description": "Years of hard work and harder knocks. You can take a beating that would put others down.",
+  "points": 3,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "o6_hp"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "GOODCARDIO",
+  "name": {
+   "str": "Tireless"
+  },
+  "description": "Long shifts and long walks have paid off. You keep going when the others need to stop for breath.",
+  "points": 2,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "o6_cardio"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "FASTHEALER",
+  "name": {
+   "str": "Quick to Mend"
+  },
+  "description": "Cuts close and bruises fade on you faster than they should.",
+  "points": 2,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "o6_healing"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "STRONGBACK",
+  "name": {
+   "str": "Strong Back"
+  },
+  "description": "You can haul a full load of scrap home and still have room for more.",
+  "points": 2,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "o6_back"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "NIGHTVISION",
+  "name": {
+   "str": "Night Owl"
+  },
+  "description": "Your eyes adjust quickly to the dark, and you were always better on the night shift anyway.",
+  "points": 2,
+  "starting_trait": true,
+  "valid": false
+ },
+ {
+  "type": "mutation",
+  "id": "EAGLEEYED",
+  "name": {
+   "str": "Sharp-Eyed"
+  },
+  "description": "You spot movement on the horizon long before anyone else.",
+  "points": 2,
+  "starting_trait": true,
+  "valid": false
+ },
+ {
+  "type": "mutation",
+  "id": "OPTIMISTIC",
+  "name": {
+   "str": "Cheerful"
+  },
+  "description": "Even now, you find something to smile about, and it rubs off on you.",
+  "points": 2,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "o6_temper"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "LIGHTEATER",
+  "name": {
+   "str": "Small Appetite"
+  },
+  "description": "A tin of beans lasts you a lot longer than it lasts anyone else.",
+  "points": 2,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "o6_appetite"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "WAKEFUL",
+  "name": {
+   "str": "Early Riser"
+  },
+  "description": "A few hours of sleep and you're up before dawn, ready for the day.",
+  "points": 1,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "o6_sleepneed"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MYOPIC",
+  "name": {
+   "str": "Short-Sighted"
+  },
+  "description": "Without your glasses the world past arm's length is a blur. You'd better not lose them.",
+  "points": -2,
+  "starting_trait": true,
+  "valid": false
+ },
+ {
+  "type": "mutation",
+  "id": "BADBACK",
+  "name": {
+   "str": "Bad Back"
+  },
+  "description": "An old injury. Carry too much and you'll pay for it.",
+  "points": -2,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "o6_back"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "SLOWLEARNER",
+  "name": {
+   "str": "Slow Learner"
+  },
+  "description": "New things take you a while to get the hang of.",
+  "points": -2,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "o6_learning"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "HUNGER",
+  "name": {
+   "str": "Big Appetite"
+  },
+  "description": "You've always eaten for two, and supplies are short.",
+  "points": -2,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "o6_appetite"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "INSOMNIA",
+  "name": {
+   "str": "Restless Sleeper"
+  },
+  "description": "You lie awake listening to every noise outside the fence, and wake up as tired as you went to bed.",
+  "points": -2,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "o6_sleep"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "BADTEMPER",
+  "name": {
+   "str": "Short Fuse"
+  },
+  "description": "Everything gets on your nerves, and you let everyone know it.",
+  "points": -2,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "o6_temper"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "SLOWHEALER",
+  "name": {
+   "str": "Slow to Mend"
+  },
+  "description": "Wounds take their time closing on you.",
+  "points": -2,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "o6_healing"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "FLIMSY",
+  "name": {
+   "str": "Frail"
+  },
+  "description": "You were never built for this kind of life, and a bad hit could finish you.",
+  "points": -2,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "o6_hp"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "hair_black",
+  "name": {
+   "str": "Hair colour: black"
+  },
+  "description": "The colour of their hair.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "hair_color"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "hair_brown",
+  "name": {
+   "str": "Hair colour: brown"
+  },
+  "description": "The colour of their hair.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "hair_color"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "hair_light_brown",
+  "name": {
+   "str": "Hair colour: light brown"
+  },
+  "description": "The colour of their hair.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "hair_color"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "hair_blond",
+  "name": {
+   "str": "Hair colour: blond"
+  },
+  "description": "The colour of their hair.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "hair_color"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "hair_red",
+  "name": {
+   "str": "Hair colour: red"
+  },
+  "description": "The colour of their hair.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "hair_color"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "hair_gray",
+  "name": {
+   "str": "Hair colour: grey"
+  },
+  "description": "The colour of their hair.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "hair_color"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "hair_white",
+  "name": {
+   "str": "Hair colour: white"
+  },
+  "description": "The colour of their hair.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "hair_color"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "hair_crewcut",
+  "name": {
+   "str": "Hair style: crew cut"
+  },
+  "description": "How they wear their hair.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "hair_style"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "hair_short",
+  "name": {
+   "str": "Hair style: short"
+  },
+  "description": "How they wear their hair.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "hair_style"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "hair_medium",
+  "name": {
+   "str": "Hair style: medium"
+  },
+  "description": "How they wear their hair.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "hair_style"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "hair_long",
+  "name": {
+   "str": "Hair style: long"
+  },
+  "description": "How they wear their hair.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "hair_style"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "hair_ponytail",
+  "name": {
+   "str": "Hair style: ponytail"
+  },
+  "description": "How they wear their hair.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "hair_style"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "hair_mohawk",
+  "name": {
+   "str": "Hair style: mohawk"
+  },
+  "description": "How they wear their hair.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "hair_style"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "HAIR_BALD",
+  "name": {
+   "str": "Hair style: bald"
+  },
+  "description": "How they wear their hair.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "hair_style"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "eye_blue",
+  "name": {
+   "str": "Eyes: blue"
+  },
+  "description": "The colour of their eyes.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "eye_color"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "eye_brown",
+  "name": {
+   "str": "Eyes: brown"
+  },
+  "description": "The colour of their eyes.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "eye_color"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "eye_hazel",
+  "name": {
+   "str": "Eyes: hazel"
+  },
+  "description": "The colour of their eyes.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "eye_color"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "eye_gray",
+  "name": {
+   "str": "Eyes: grey"
+  },
+  "description": "The colour of their eyes.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "eye_color"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "eye_green",
+  "name": {
+   "str": "Eyes: green"
+  },
+  "description": "The colour of their eyes.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "eye_color"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "SKIN_DARK",
+  "name": {
+   "str": "Skin: dark"
+  },
+  "description": "Their skin tone.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "skin_tone"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "SKIN_MEDIUM",
+  "name": {
+   "str": "Skin: medium"
+  },
+  "description": "Their skin tone.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "skin_tone"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "SKIN_TAN",
+  "name": {
+   "str": "Skin: tan"
+  },
+  "description": "Their skin tone.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "skin_tone"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "SKIN_OLIVE",
+  "name": {
+   "str": "Skin: olive"
+  },
+  "description": "Their skin tone.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "skin_tone"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "SKIN_LIGHT",
+  "name": {
+   "str": "Skin: light"
+  },
+  "description": "Their skin tone.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "skin_tone"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "PALE",
+  "name": {
+   "str": "Skin: pale"
+  },
+  "description": "Their skin tone.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "skin_tone"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "FACIAL_HAIR_NONE",
+  "name": {
+   "str": "Facial hair: clean-shaven"
+  },
+  "description": "Their beard, or lack of one.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "facial_hair"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "FACIAL_HAIR_3DAYSTUBBLE",
+  "name": {
+   "str": "Facial hair: stubble"
+  },
+  "description": "Their beard, or lack of one.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "facial_hair"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "FACIAL_HAIR_BEARD",
+  "name": {
+   "str": "Facial hair: beard"
+  },
+  "description": "Their beard, or lack of one.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "facial_hair"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "FACIAL_HAIR_GOATEE",
+  "name": {
+   "str": "Facial hair: goatee"
+  },
+  "description": "Their beard, or lack of one.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "facial_hair"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "FACIAL_HAIR_MUSTACHE",
+  "name": {
+   "str": "Facial hair: moustache"
+  },
+  "description": "Their beard, or lack of one.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "facial_hair"
+  ],
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "FACIAL_HAIR_SIDEBURNS",
+  "name": {
+   "str": "Facial hair: sideburns"
+  },
+  "description": "Their beard, or lack of one.",
+  "points": 0,
+  "starting_trait": true,
+  "valid": false,
+  "types": [
+   "facial_hair"
+  ],
+  "player_display": false
+ }
+]

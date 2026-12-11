@@ -1,0 +1,90 @@
+[
+ {
+  "//": "A recipe: skill, time, tool qualities, tools and components (each inner list is alternatives). Learned from a book or from fabrication 3.",
+  "type": "recipe",
+  "result": "example_multitool",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TOOLS",
+  "skill_used": "fabrication",
+  "difficulty": 2,
+  "time": "30 m",
+  "autolearn": [
+   [
+    "fabrication",
+    3
+   ]
+  ],
+  "book_learn": [
+   [
+    "example_book",
+    1
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 1
+   }
+  ],
+  "components": [
+   [
+    [
+     "scrap",
+     3
+    ],
+    [
+     "steel_chunk",
+     1
+    ]
+   ],
+   [
+    [
+     "duct_tape",
+     1
+    ],
+    [
+     "rag",
+     2
+    ]
+   ]
+  ]
+ },
+ {
+  "//": "A simple recipe anyone knows (autolearn: true), with a batch of two.",
+  "type": "recipe",
+  "result": "example_ration",
+  "category": "CC_FOOD",
+  "subcategory": "CSC_FOOD_MEAT",
+  "skill_used": "cooking",
+  "difficulty": 0,
+  "time": "10 m",
+  "autolearn": true,
+  "charges": 2,
+  "components": [
+   [
+    [
+     "can_beans",
+     1
+    ],
+    [
+     "can_chicken",
+     1
+    ]
+   ]
+  ]
+ },
+ {
+  "//": "Taking an item apart (uncraft): what it gives back.",
+  "type": "uncraft",
+  "result": "example_widget",
+  "time": "1 m",
+  "components": [
+   [
+    [
+     "scrap",
+     1
+    ]
+   ]
+  ]
+ }
+]

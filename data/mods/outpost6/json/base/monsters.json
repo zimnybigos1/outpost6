@@ -1,0 +1,996 @@
+[
+ {
+  "type": "MONSTER",
+  "id": "mon_zombie",
+  "name": {
+   "str": "zombie"
+  },
+  "description": "A dead person who didn't stay dead. Slow, clumsy, relentless, and never alone for long.",
+  "symbol": "Z",
+  "color": "light_green",
+  "default_faction": "zombie",
+  "species": [
+   "ZOMBIE",
+   "HUMAN"
+  ],
+  "hp": 75,
+  "speed": 70,
+  "melee_skill": 4,
+  "melee_dice": 3,
+  "melee_dice_sides": 3,
+  "melee_cut": 0,
+  "aggression": 100,
+  "morale": 100,
+  "vision_day": 40,
+  "vision_night": 3,
+  "material": [
+   "flesh"
+  ],
+  "volume": "62 L",
+  "weight": "80 kg",
+  "harvest": "zombie",
+  "special_attacks": [
+   {
+    "type": "bite",
+    "cooldown": 6
+   },
+   [
+    "GRAB",
+    8
+   ],
+   [
+    "scratch",
+    20
+   ]
+  ],
+  "death_function": [
+   "NORMAL"
+  ],
+  "flags": [
+   "SEES",
+   "HEARS",
+   "SMELLS",
+   "STUMBLES",
+   "WARM",
+   "BASHES",
+   "GROUP_BASH",
+   "POISON",
+   "NO_BREATHE",
+   "REVIVES",
+   "PUSH_MON"
+  ],
+  "upgrades": {
+   "half_life": 15,
+   "into_group": "GROUP_ZOMBIE_UPGRADE"
+  },
+  "death_drops": "default_zombie_items"
+ },
+ {
+  "type": "MONSTER",
+  "id": "mon_zombie_crawler",
+  "name": {
+   "str": "legless zombie"
+  },
+  "description": "What's left of a zombie from the waist up, dragging itself along by its hands.",
+  "symbol": "Z",
+  "color": "brown",
+  "default_faction": "zombie",
+  "species": [
+   "ZOMBIE",
+   "HUMAN"
+  ],
+  "hp": 40,
+  "speed": 25,
+  "melee_skill": 3,
+  "melee_dice": 2,
+  "melee_dice_sides": 3,
+  "melee_cut": 0,
+  "aggression": 100,
+  "morale": 100,
+  "vision_day": 40,
+  "vision_night": 3,
+  "material": [
+   "flesh"
+  ],
+  "volume": "62 L",
+  "weight": "80 kg",
+  "harvest": "zombie",
+  "special_attacks": [
+   {
+    "type": "bite",
+    "cooldown": 5
+   },
+   [
+    "scratch",
+    20
+   ]
+  ],
+  "death_function": [
+   "NORMAL"
+  ],
+  "flags": [
+   "SEES",
+   "HEARS",
+   "SMELLS",
+   "STUMBLES",
+   "WARM",
+   "BASHES",
+   "GROUP_BASH",
+   "POISON",
+   "NO_BREATHE",
+   "REVIVES"
+  ],
+  "diff": -1
+ },
+ {
+  "type": "MONSTER",
+  "id": "mon_zombie_fat",
+  "name": {
+   "str": "bloated zombie"
+  },
+  "description": "A swollen, heavy corpse. Slow, but hard to put down.",
+  "symbol": "Z",
+  "color": "green",
+  "default_faction": "zombie",
+  "species": [
+   "ZOMBIE",
+   "HUMAN"
+  ],
+  "hp": 100,
+  "speed": 55,
+  "melee_skill": 3,
+  "melee_dice": 3,
+  "melee_dice_sides": 4,
+  "melee_cut": 0,
+  "aggression": 100,
+  "morale": 100,
+  "vision_day": 40,
+  "vision_night": 3,
+  "material": [
+   "flesh"
+  ],
+  "volume": "62 L",
+  "weight": "80 kg",
+  "harvest": "zombie",
+  "special_attacks": [
+   {
+    "type": "bite",
+    "cooldown": 6
+   },
+   [
+    "scratch",
+    20
+   ]
+  ],
+  "death_function": [
+   "NORMAL"
+  ],
+  "flags": [
+   "SEES",
+   "HEARS",
+   "SMELLS",
+   "STUMBLES",
+   "WARM",
+   "BASHES",
+   "GROUP_BASH",
+   "POISON",
+   "NO_BREATHE",
+   "REVIVES",
+   "PUSH_MON"
+  ],
+  "armor_bash": 4,
+  "armor_cut": 2,
+  "attack_cost": 90,
+  "upgrades": {
+   "half_life": 12,
+   "into_group": "GROUP_O6_FAT_UPGRADE"
+  }
+ },
+ {
+  "type": "MONSTER",
+  "id": "mon_zombie_tough",
+  "name": {
+   "str": "brawny zombie"
+  },
+  "description": "A big zombie with heavy shoulders. It hits harder and takes more to stop.",
+  "symbol": "Z",
+  "color": "light_red",
+  "default_faction": "zombie",
+  "species": [
+   "ZOMBIE",
+   "HUMAN"
+  ],
+  "hp": 110,
+  "speed": 85,
+  "melee_skill": 4,
+  "melee_dice": 4,
+  "melee_dice_sides": 3,
+  "melee_cut": 1,
+  "aggression": 100,
+  "morale": 100,
+  "vision_day": 40,
+  "vision_night": 3,
+  "material": [
+   "flesh"
+  ],
+  "volume": "62 L",
+  "weight": "80 kg",
+  "harvest": "zombie",
+  "special_attacks": [
+   {
+    "type": "bite",
+    "cooldown": 6
+   },
+   [
+    "GRAB",
+    8
+   ],
+   [
+    "scratch",
+    20
+   ]
+  ],
+  "death_function": [
+   "NORMAL"
+  ],
+  "flags": [
+   "SEES",
+   "HEARS",
+   "SMELLS",
+   "STUMBLES",
+   "WARM",
+   "BASHES",
+   "GROUP_BASH",
+   "POISON",
+   "NO_BREATHE",
+   "REVIVES",
+   "PUSH_MON"
+  ],
+  "dodge": 1,
+  "armor_bash": 2,
+  "armor_cut": 1,
+  "attack_cost": 110,
+  "upgrades": {
+   "half_life": 15,
+   "into_group": "GROUP_ZOMBIE_UPGRADE"
+  }
+ },
+ {
+  "type": "MONSTER",
+  "id": "mon_zombie_runner",
+  "name": {
+   "str": "sprinter"
+  },
+  "description": "A lean, wiry zombie that runs. Fast on its feet, clumsy when it gets there.",
+  "symbol": "Z",
+  "color": "brown_white",
+  "default_faction": "zombie",
+  "species": [
+   "ZOMBIE",
+   "HUMAN"
+  ],
+  "hp": 65,
+  "speed": 105,
+  "melee_skill": 4,
+  "melee_dice": 3,
+  "melee_dice_sides": 3,
+  "melee_cut": 1,
+  "aggression": 100,
+  "morale": 100,
+  "vision_day": 40,
+  "vision_night": 3,
+  "material": [
+   "flesh"
+  ],
+  "volume": "62 L",
+  "weight": "80 kg",
+  "harvest": "zombie",
+  "special_attacks": [
+   {
+    "type": "bite",
+    "cooldown": 6
+   },
+   [
+    "scratch",
+    12
+   ]
+  ],
+  "death_function": [
+   "NORMAL"
+  ],
+  "flags": [
+   "SEES",
+   "HEARS",
+   "SMELLS",
+   "STUMBLES",
+   "WARM",
+   "BASHES",
+   "GROUP_BASH",
+   "POISON",
+   "NO_BREATHE",
+   "REVIVES",
+   "PUSH_MON"
+  ],
+  "dodge": 1,
+  "attack_cost": 130,
+  "upgrades": {
+   "half_life": 20,
+   "into_group": "GROUP_O6_RUNNER_UPGRADE"
+  }
+ },
+ {
+  "type": "MONSTER",
+  "id": "mon_zombie_hunter",
+  "name": {
+   "str": "stalker"
+  },
+  "description": "A fast, crouching zombie with long nails. It leaps at prey.",
+  "symbol": "Z",
+  "color": "light_red_white",
+  "default_faction": "zombie",
+  "species": [
+   "ZOMBIE",
+   "HUMAN"
+  ],
+  "hp": 90,
+  "speed": 115,
+  "melee_skill": 6,
+  "melee_dice": 3,
+  "melee_dice_sides": 4,
+  "melee_cut": 3,
+  "aggression": 100,
+  "morale": 100,
+  "vision_day": 40,
+  "vision_night": 3,
+  "material": [
+   "flesh"
+  ],
+  "volume": "62 L",
+  "weight": "80 kg",
+  "harvest": "zombie",
+  "special_attacks": [
+   {
+    "type": "bite",
+    "cooldown": 6
+   },
+   [
+    "scratch",
+    10
+   ],
+   [
+    "LUNGE",
+    10
+   ]
+  ],
+  "death_function": [
+   "NORMAL"
+  ],
+  "flags": [
+   "SEES",
+   "HEARS",
+   "SMELLS",
+   "STUMBLES",
+   "WARM",
+   "BASHES",
+   "GROUP_BASH",
+   "POISON",
+   "NO_BREATHE",
+   "REVIVES",
+   "PUSH_MON"
+  ],
+  "dodge": 3,
+  "diff": 3
+ },
+ {
+  "type": "MONSTER",
+  "id": "mon_zombie_soldier",
+  "name": {
+   "str": "zombie in uniform"
+  },
+  "description": "A dead soldier, still in body armour. Bullets don't bother it much.",
+  "symbol": "Z",
+  "color": "light_green_green",
+  "default_faction": "zombie",
+  "species": [
+   "ZOMBIE",
+   "HUMAN"
+  ],
+  "hp": 100,
+  "speed": 80,
+  "melee_skill": 5,
+  "melee_dice": 3,
+  "melee_dice_sides": 5,
+  "melee_cut": 0,
+  "aggression": 100,
+  "morale": 100,
+  "vision_day": 40,
+  "vision_night": 3,
+  "material": [
+   "flesh"
+  ],
+  "volume": "62 L",
+  "weight": "80 kg",
+  "harvest": "zombie",
+  "special_attacks": [
+   {
+    "type": "bite",
+    "cooldown": 6
+   },
+   [
+    "GRAB",
+    8
+   ],
+   [
+    "scratch",
+    20
+   ]
+  ],
+  "death_function": [
+   "NORMAL"
+  ],
+  "flags": [
+   "SEES",
+   "HEARS",
+   "SMELLS",
+   "STUMBLES",
+   "WARM",
+   "BASHES",
+   "GROUP_BASH",
+   "POISON",
+   "NO_BREATHE",
+   "REVIVES",
+   "PUSH_MON"
+  ],
+  "dodge": 1,
+  "armor_bash": 9,
+  "armor_cut": 16,
+  "armor_bullet": 24,
+  "attack_cost": 110,
+  "death_drops": "mon_zombie_soldier_death_drops",
+  "upgrades": {
+   "half_life": 20,
+   "into_group": "GROUP_O6_SOLDIER_UPGRADE"
+  }
+ },
+ {
+  "type": "MONSTER",
+  "id": "mon_zombie_brute",
+  "name": {
+   "str": "brute"
+  },
+  "description": "A massive zombie, swollen with muscle. It grabs and throws people.",
+  "symbol": "Z",
+  "color": "red",
+  "default_faction": "zombie",
+  "species": [
+   "ZOMBIE",
+   "HUMAN"
+  ],
+  "hp": 130,
+  "speed": 100,
+  "melee_skill": 4,
+  "melee_dice": 4,
+  "melee_dice_sides": 7,
+  "melee_cut": 0,
+  "aggression": 100,
+  "morale": 100,
+  "vision_day": 40,
+  "vision_night": 3,
+  "material": [
+   "flesh"
+  ],
+  "volume": "100 L",
+  "weight": "140 kg",
+  "harvest": "zombie",
+  "special_attacks": [
+   [
+    "SMASH",
+    30
+   ],
+   [
+    "GRAB",
+    7
+   ],
+   [
+    "scratch",
+    15
+   ]
+  ],
+  "death_function": [
+   "NORMAL"
+  ],
+  "flags": [
+   "SEES",
+   "HEARS",
+   "SMELLS",
+   "STUMBLES",
+   "WARM",
+   "BASHES",
+   "GROUP_BASH",
+   "POISON",
+   "NO_BREATHE",
+   "REVIVES",
+   "PUSH_MON"
+  ],
+  "armor_bash": 4,
+  "armor_cut": 5,
+  "armor_bullet": 4,
+  "diff": 3,
+  "//sweep": "Round 86: CBN's brute smashes people aside (SMASH); the base one only bit and clawed, an easier brute than Cataclysm's."
+ },
+ {
+  "type": "MONSTER",
+  "id": "mon_boomer",
+  "name": {
+   "str": "spewer"
+  },
+  "description": "A grotesquely bloated zombie. It vomits bile, and bursts when it dies.",
+  "symbol": "Z",
+  "color": "pink",
+  "default_faction": "zombie",
+  "species": [
+   "ZOMBIE",
+   "HUMAN"
+  ],
+  "hp": 45,
+  "speed": 55,
+  "melee_skill": 3,
+  "melee_dice": 2,
+  "melee_dice_sides": 4,
+  "melee_cut": 0,
+  "aggression": 100,
+  "morale": 100,
+  "vision_day": 40,
+  "vision_night": 3,
+  "material": [
+   "flesh"
+  ],
+  "volume": "62 L",
+  "weight": "80 kg",
+  "harvest": "zombie",
+  "special_attacks": [
+   [
+    "BOOMER",
+    20
+   ],
+   [
+    "scratch",
+    20
+   ]
+  ],
+  "death_function": [
+   "BOOMER"
+  ],
+  "flags": [
+   "SEES",
+   "HEARS",
+   "SMELLS",
+   "STUMBLES",
+   "WARM",
+   "BASHES",
+   "GROUP_BASH",
+   "POISON",
+   "NO_BREATHE",
+   "REVIVES",
+   "PUSH_MON",
+   "BILE_BLOOD"
+  ],
+  "diff": 4
+ },
+ {
+  "type": "MONSTER",
+  "id": "mon_zombie_screecher",
+  "name": {
+   "str": "howler"
+  },
+  "description": "A zombie with a torn throat that screams to call others.",
+  "symbol": "Z",
+  "color": "magenta_cyan",
+  "default_faction": "zombie",
+  "species": [
+   "ZOMBIE",
+   "HUMAN"
+  ],
+  "hp": 80,
+  "speed": 100,
+  "melee_skill": 5,
+  "melee_dice": 3,
+  "melee_dice_sides": 4,
+  "melee_cut": 3,
+  "aggression": 100,
+  "morale": 100,
+  "vision_day": 40,
+  "vision_night": 8,
+  "material": [
+   "flesh"
+  ],
+  "volume": "62 L",
+  "weight": "80 kg",
+  "harvest": "zombie",
+  "special_attacks": [
+   [
+    "SHRIEK_ALERT",
+    20
+   ],
+   [
+    "SHRIEK_STUN",
+    1
+   ],
+   [
+    "scratch",
+    20
+   ]
+  ],
+  "death_function": [
+   "NORMAL"
+  ],
+  "flags": [
+   "SEES",
+   "HEARS",
+   "SMELLS",
+   "STUMBLES",
+   "WARM",
+   "BASHES",
+   "GROUP_BASH",
+   "POISON",
+   "NO_BREATHE",
+   "REVIVES",
+   "PUSH_MON"
+  ],
+  "dodge": 2,
+  "diff": 2
+ },
+ {
+  "type": "MONSTER",
+  "id": "mon_zombie_dog",
+  "name": {
+   "str": "dead dog"
+  },
+  "description": "A dog that died and got back up. Fast, low to the ground, all teeth.",
+  "symbol": "d",
+  "color": "light_green",
+  "default_faction": "zombie",
+  "species": [
+   "ZOMBIE"
+  ],
+  "hp": 35,
+  "speed": 110,
+  "melee_skill": 4,
+  "melee_dice": 1,
+  "melee_dice_sides": 6,
+  "melee_cut": 2,
+  "aggression": 100,
+  "morale": 100,
+  "vision_day": 40,
+  "vision_night": 3,
+  "material": [
+   "flesh"
+  ],
+  "volume": "30 L",
+  "weight": "35 kg",
+  "harvest": "zombie",
+  "special_attacks": [
+   {
+    "type": "bite",
+    "cooldown": 6
+   }
+  ],
+  "death_function": [
+   "NORMAL"
+  ],
+  "flags": [
+   "SEES",
+   "HEARS",
+   "SMELLS",
+   "STUMBLES",
+   "WARM",
+   "BASHES",
+   "GROUP_BASH",
+   "POISON",
+   "NO_BREATHE",
+   "REVIVES",
+   "PUSH_MON"
+  ],
+  "dodge": 1
+ },
+ {
+  "type": "MONSTER",
+  "id": "mon_deer",
+  "name": {
+   "str": "deer"
+  },
+  "description": "A shy deer. Runs at the first sound.",
+  "symbol": "D",
+  "color": "brown",
+  "default_faction": "herbivore",
+  "species": [
+   "MAMMAL"
+  ],
+  "hp": 60,
+  "speed": 300,
+  "melee_skill": 3,
+  "melee_dice": 3,
+  "melee_dice_sides": 3,
+  "melee_cut": 0,
+  "aggression": -99,
+  "morale": -5,
+  "vision_day": 40,
+  "vision_night": 12,
+  "material": [
+   "flesh"
+  ],
+  "volume": "85 L",
+  "weight": "85 kg",
+  "harvest": "animal",
+  "special_attacks": [],
+  "death_function": [
+   "NORMAL"
+  ],
+  "flags": [
+   "SEES",
+   "HEARS",
+   "SMELLS",
+   "ANIMAL",
+   "WARM"
+  ],
+  "dodge": 3,
+  "fear_triggers": [
+   "SOUND",
+   "PLAYER_CLOSE"
+  ]
+ },
+ {
+  "type": "MONSTER",
+  "id": "mon_rabbit",
+  "name": {
+   "str": "rabbit"
+  },
+  "description": "A brown rabbit.",
+  "symbol": "r",
+  "color": "brown",
+  "default_faction": "small_animal",
+  "species": [
+   "MAMMAL"
+  ],
+  "hp": 8,
+  "speed": 160,
+  "melee_skill": 0,
+  "melee_dice": 1,
+  "melee_dice_sides": 1,
+  "melee_cut": 0,
+  "aggression": -99,
+  "morale": -7,
+  "vision_day": 40,
+  "vision_night": 3,
+  "material": [
+   "flesh"
+  ],
+  "volume": "2 L",
+  "weight": "2 kg",
+  "harvest": "animal_small",
+  "special_attacks": [],
+  "death_function": [
+   "NORMAL"
+  ],
+  "flags": [
+   "SEES",
+   "HEARS",
+   "SMELLS",
+   "ANIMAL",
+   "WARM"
+  ],
+  "dodge": 6,
+  "fear_triggers": [
+   "SOUND",
+   "PLAYER_CLOSE"
+  ]
+ },
+ {
+  "type": "MONSTER",
+  "id": "mon_boar_wild",
+  "name": {
+   "str": "wild boar"
+  },
+  "description": "A bristly wild pig with tusks and a temper.",
+  "symbol": "P",
+  "color": "brown",
+  "default_faction": "pig",
+  "species": [
+   "MAMMAL"
+  ],
+  "hp": 70,
+  "speed": 140,
+  "melee_skill": 6,
+  "melee_dice": 2,
+  "melee_dice_sides": 4,
+  "melee_cut": 2,
+  "aggression": 10,
+  "morale": 30,
+  "vision_day": 40,
+  "vision_night": 3,
+  "material": [
+   "flesh"
+  ],
+  "volume": "80 L",
+  "weight": "80 kg",
+  "harvest": "animal",
+  "special_attacks": [],
+  "death_function": [
+   "NORMAL"
+  ],
+  "flags": [
+   "SEES",
+   "HEARS",
+   "SMELLS",
+   "ANIMAL",
+   "WARM"
+  ],
+  "dodge": 1,
+  "armor_bash": 2,
+  "anger_triggers": [
+   "PLAYER_CLOSE",
+   "HURT"
+  ]
+ },
+ {
+  "type": "MONSTER",
+  "id": "mon_wolf",
+  "name": {
+   "str": "wolf",
+   "str_pl": "wolves"
+  },
+  "description": "wolf",
+  "symbol": "w",
+  "color": "light_gray",
+  "default_faction": "wolf",
+  "species": [
+   "MAMMAL"
+  ],
+  "hp": 40,
+  "speed": 160,
+  "melee_skill": 7,
+  "melee_dice": 2,
+  "melee_dice_sides": 3,
+  "melee_cut": 4,
+  "aggression": 0,
+  "morale": 20,
+  "vision_day": 40,
+  "vision_night": 3,
+  "material": [
+   "flesh"
+  ],
+  "volume": "27 L",
+  "weight": "27 kg",
+  "harvest": "animal",
+  "special_attacks": [],
+  "death_function": [
+   "NORMAL"
+  ],
+  "flags": [
+   "SEES",
+   "HEARS",
+   "SMELLS",
+   "ANIMAL",
+   "WARM"
+  ],
+  "dodge": 4,
+  "anger_triggers": [
+   "STALK",
+   "PLAYER_WEAK",
+   "PLAYER_CLOSE"
+  ]
+ },
+ {
+  "type": "MONSTER",
+  "id": "mon_spider_wolf",
+  "name": {
+   "str": "giant spider"
+  },
+  "description": "A spider the size of a dog. Thankfully rare.",
+  "symbol": "s",
+  "color": "brown",
+  "default_faction": "spider",
+  "species": [
+   "SPIDER"
+  ],
+  "hp": 40,
+  "speed": 110,
+  "melee_skill": 6,
+  "melee_dice": 1,
+  "melee_dice_sides": 8,
+  "melee_cut": 3,
+  "aggression": 40,
+  "morale": 40,
+  "vision_day": 40,
+  "vision_night": 3,
+  "material": [
+   "flesh"
+  ],
+  "volume": "25 L",
+  "weight": "20 kg",
+  "harvest": "null",
+  "special_attacks": [],
+  "death_function": [
+   "NORMAL"
+  ],
+  "flags": [
+   "SEES",
+   "SMELLS",
+   "HEARS"
+  ],
+  "dodge": 3
+ },
+ {
+  "type": "MONSTER",
+  "id": "mon_turret_rifle",
+  "name": {
+   "str": "automated turret"
+  },
+  "description": "A rifle turret on a tripod. It still shoots at anything that moves.",
+  "symbol": "t",
+  "color": "light_gray",
+  "default_faction": "military",
+  "species": [
+   "ROBOT"
+  ],
+  "hp": 60,
+  "speed": 100,
+  "melee_skill": 0,
+  "melee_dice": 0,
+  "melee_dice_sides": 0,
+  "melee_cut": 0,
+  "armor_bash": 14,
+  "armor_cut": 14,
+  "armor_bullet": 12,
+  "aggression": 100,
+  "morale": 100,
+  "vision_day": 50,
+  "vision_night": 50,
+  "material": [
+   "steel"
+  ],
+  "volume": "30 L",
+  "weight": "40 kg",
+  "harvest": "null",
+  "special_attacks": [
+   {
+    "type": "gun",
+    "cooldown": 1,
+    "gun_type": "ar15",
+    "ammo_type": "223",
+    "fake_skills": [
+     [
+      "gun",
+      4
+     ],
+     [
+      "rifle",
+      6
+     ]
+    ],
+    "ranges": [
+     [
+      0,
+      30,
+      "DEFAULT"
+     ]
+    ]
+   }
+  ],
+  "starting_ammo": {
+   "223": 300
+  },
+  "death_function": [
+   "BROKEN"
+  ],
+  "death_drops": "robots",
+  "flags": [
+   "SEES",
+   "NOHEAD",
+   "ELECTRONIC",
+   "IMMOBILE",
+   "NO_BREATHE",
+   "INTERIOR_AMMO"
+  ]
+ }
+]

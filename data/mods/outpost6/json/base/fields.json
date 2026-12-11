@@ -1,0 +1,281 @@
+[
+ {
+  "type": "field_type",
+  "id": "fd_null",
+  "intensity_levels": [
+   {
+    "name": "nothing"
+   }
+  ],
+  "has_fire": false,
+  "priority": 2,
+  "half_life": "10 m",
+  "phase": "liquid"
+ },
+ {
+  "type": "field_type",
+  "id": "fd_blood",
+  "intensity_levels": [
+   {
+    "name": "blood splatter"
+   },
+   {
+    "name": "blood splatter"
+   },
+   {
+    "name": "blood splatter"
+   }
+  ],
+  "has_fire": false,
+  "priority": 2,
+  "half_life": "2 days",
+  "phase": "liquid"
+ },
+ {
+  "type": "field_type",
+  "id": "fd_bile",
+  "intensity_levels": [
+   {
+    "name": "bile"
+   },
+   {
+    "name": "bile"
+   },
+   {
+    "name": "bile"
+   }
+  ],
+  "has_fire": false,
+  "priority": 2,
+  "half_life": "2 days",
+  "phase": "liquid"
+ },
+ {
+  "type": "field_type",
+  "id": "fd_acid",
+  "intensity_levels": [
+   {
+    "name": "acid"
+   },
+   {
+    "name": "acid"
+   },
+   {
+    "name": "acid"
+   }
+  ],
+  "has_fire": false,
+  "priority": 2,
+  "half_life": "10 m",
+  "phase": "liquid"
+ },
+ {
+  "type": "field_type",
+  "id": "fd_fire",
+  "intensity_levels": [
+   {
+    "name": "fire"
+   },
+   {
+    "name": "fire"
+   },
+   {
+    "name": "fire"
+   }
+  ],
+  "has_fire": true,
+  "priority": 4,
+  "half_life": "10 m",
+  "phase": "plasma"
+ },
+ {
+  "type": "field_type",
+  "id": "fd_smoke",
+  "intensity_levels": [
+   {
+    "name": "smoke"
+   },
+   {
+    "name": "smoke"
+   },
+   {
+    "name": "smoke"
+   }
+  ],
+  "has_fire": false,
+  "priority": 2,
+  "half_life": "10 m",
+  "phase": "gas"
+ },
+ {
+  "type": "field_type",
+  "id": "fd_toxic_gas",
+  "intensity_levels": [
+   {
+    "name": "toxic gas"
+   },
+   {
+    "name": "toxic gas"
+   },
+   {
+    "name": "toxic gas"
+   }
+  ],
+  "has_fire": false,
+  "priority": 2,
+  "half_life": "10 m",
+  "phase": "gas"
+ },
+ {
+  "type": "field_type",
+  "id": "fd_tear_gas",
+  "intensity_levels": [
+   {
+    "name": "tear gas"
+   },
+   {
+    "name": "tear gas"
+   },
+   {
+    "name": "tear gas"
+   }
+  ],
+  "has_fire": false,
+  "priority": 2,
+  "half_life": "10 m",
+  "phase": "gas"
+ },
+ {
+  "type": "field_type",
+  "id": "fd_web",
+  "intensity_levels": [
+   {
+    "name": "cobweb"
+   },
+   {
+    "name": "cobweb"
+   },
+   {
+    "name": "cobweb"
+   }
+  ],
+  "has_fire": false,
+  "priority": 2,
+  "half_life": "2 days",
+  "phase": "liquid"
+ },
+ {
+  "type": "field_type",
+  "id": "fd_electricity",
+  "intensity_levels": [
+   {
+    "name": "electric sparks"
+   },
+   {
+    "name": "electric sparks"
+   },
+   {
+    "name": "electric sparks"
+   }
+  ],
+  "has_fire": false,
+  "priority": 2,
+  "half_life": "10 m",
+  "phase": "liquid"
+ },
+ {
+  "type": "field_type",
+  "id": "fd_nuke_gas",
+  "intensity_levels": [
+   {
+    "name": "radioactive gas"
+   },
+   {
+    "name": "radioactive gas"
+   },
+   {
+    "name": "radioactive gas"
+   }
+  ],
+  "has_fire": false,
+  "priority": 2,
+  "half_life": "10 m",
+  "phase": "gas"
+ },
+ {
+  "type": "field_type",
+  "id": "fd_fungicidal_gas",
+  "intensity_levels": [
+   {
+    "name": "fungicidal gas"
+   },
+   {
+    "name": "fungicidal gas"
+   },
+   {
+    "name": "fungicidal gas"
+   }
+  ],
+  "has_fire": false,
+  "priority": 2,
+  "half_life": "10 m",
+  "phase": "gas"
+ },
+ {
+  "type": "field_type",
+  "id": "fd_insecticidal_gas",
+  "intensity_levels": [
+   {
+    "name": "insecticidal gas"
+   },
+   {
+    "name": "insecticidal gas"
+   },
+   {
+    "name": "insecticidal gas"
+   }
+  ],
+  "has_fire": false,
+  "priority": 2,
+  "half_life": "10 m",
+  "phase": "gas"
+ },
+ {
+  "type": "field_type",
+  "id": "fd_plasma",
+  "intensity_levels": [
+   {
+    "name": "plasma"
+   },
+   {
+    "name": "plasma"
+   },
+   {
+    "name": "plasma"
+   }
+  ],
+  "has_fire": true,
+  "priority": 4,
+  "half_life": "10 m",
+  "phase": "plasma"
+ },
+ {
+  "type": "field_type",
+  "id": "fd_gibs_flesh",
+  "intensity_levels": [
+   {
+    "name": "gore"
+   },
+   {
+    "name": "gore"
+   },
+   {
+    "name": "gore"
+   }
+  ],
+  "has_fire": false,
+  "priority": 2,
+  "half_life": "2 days",
+  "phase": "liquid"
+ }
+]

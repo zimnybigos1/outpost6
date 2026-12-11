@@ -1,0 +1,2038 @@
+[
+ {
+  "type": "terrain",
+  "id": "t_grass",
+  "name": "grass",
+  "description": "Grass, ankle high.",
+  "symbol": ".",
+  "color": "green",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "DIGGABLE",
+   "FLAT",
+   "PLOWABLE"
+  ],
+  "digging_results": {
+   "digging_min": 1,
+   "result_ter": "t_pit_shallow",
+   "num_minutes": 60
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_dirt",
+  "name": "dirt",
+  "description": "Bare earth.",
+  "symbol": ".",
+  "color": "brown",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "DIGGABLE",
+   "FLAT",
+   "PLOWABLE"
+  ],
+  "digging_results": {
+   "digging_min": 1,
+   "result_ter": "t_pit_shallow",
+   "num_minutes": 60
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_sand",
+  "name": "sand",
+  "description": "Loose sand.",
+  "symbol": ".",
+  "color": "yellow",
+  "move_cost": 3,
+  "flags": [
+   "TRANSPARENT",
+   "DIGGABLE",
+   "FLAT"
+  ],
+  "digging_results": {
+   "digging_min": 1,
+   "result_ter": "t_pit_shallow",
+   "num_minutes": 60
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_dirtmound",
+  "name": "mound of dirt",
+  "description": "Turned earth, ready for planting.",
+  "symbol": "#",
+  "color": "brown",
+  "move_cost": 3,
+  "flags": [
+   "TRANSPARENT",
+   "DIGGABLE",
+   "PLANTABLE",
+   "MOUNTABLE"
+  ]
+ },
+ {
+  "type": "terrain",
+  "id": "t_pit_shallow",
+  "name": "shallow pit",
+  "description": "A hole dug part of the way.",
+  "symbol": "0",
+  "color": "yellow",
+  "move_cost": 8,
+  "flags": [
+   "TRANSPARENT",
+   "DIGGABLE"
+  ]
+ },
+ {
+  "type": "terrain",
+  "id": "t_pit",
+  "name": "pit",
+  "description": "A deep hole in the ground.",
+  "symbol": "0",
+  "color": "brown",
+  "move_cost": 10,
+  "flags": [
+   "TRANSPARENT",
+   "DIGGABLE"
+  ]
+ },
+ {
+  "type": "terrain",
+  "id": "t_rock_floor",
+  "name": "rock floor",
+  "description": "Bare rock underfoot.",
+  "symbol": ".",
+  "color": "light_gray",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "FLAT",
+   "INDOORS",
+   "SUPPORTS_ROOF"
+  ],
+  "roof": "t_rock"
+ },
+ {
+  "type": "terrain",
+  "id": "t_rock",
+  "name": "solid rock",
+  "description": "Solid rock.",
+  "symbol": "#",
+  "color": "white",
+  "move_cost": 0,
+  "flags": [
+   "NOITEM",
+   "SUPPORTS_ROOF",
+   "WALL",
+   "MINEABLE"
+  ],
+  "bash": {
+   "str_min": 100,
+   "str_max": 300,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "ter_set": "t_rock_floor",
+   "items": [
+    {
+     "item": "rock",
+     "count": [
+      4,
+      8
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_pavement",
+  "name": "pavement",
+  "description": "Asphalt.",
+  "symbol": ".",
+  "color": "dark_gray",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "FLAT",
+   "ROAD"
+  ]
+ },
+ {
+  "type": "terrain",
+  "id": "t_pavement_y",
+  "name": "yellow line",
+  "description": "A painted line on the asphalt.",
+  "symbol": "_",
+  "color": "yellow",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "FLAT",
+   "ROAD"
+  ],
+  "looks_like": "t_pavement"
+ },
+ {
+  "type": "terrain",
+  "id": "t_sidewalk",
+  "name": "sidewalk",
+  "description": "Concrete paving.",
+  "symbol": ".",
+  "color": "light_gray",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "FLAT",
+   "ROAD"
+  ]
+ },
+ {
+  "type": "terrain",
+  "id": "t_concrete",
+  "name": "concrete",
+  "description": "A concrete slab.",
+  "symbol": ".",
+  "color": "light_gray",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "FLAT",
+   "ROAD"
+  ]
+ },
+ {
+  "type": "terrain",
+  "id": "t_floor",
+  "name": "wooden floor",
+  "description": "Floorboards.",
+  "symbol": ".",
+  "color": "cyan",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "FLAT",
+   "INDOORS",
+   "SUPPORTS_ROOF",
+   "FLAMMABLE_HARD"
+  ],
+  "roof": "t_flat_roof",
+  "bash": {
+   "str_min": 10,
+   "str_max": 60,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "ter_set": "t_null",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      2,
+      6
+     ]
+    }
+   ]
+  },
+  "deconstruct": {
+   "ter_set": "t_dirt",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      2,
+      3
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      4,
+      8
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_dirtfloor",
+  "name": "dirt floor",
+  "description": "Packed earth under a roof.",
+  "symbol": ".",
+  "color": "brown",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "FLAT",
+   "INDOORS",
+   "SUPPORTS_ROOF",
+   "DIGGABLE"
+  ],
+  "roof": "t_flat_roof"
+ },
+ {
+  "type": "terrain",
+  "id": "t_thconc_floor",
+  "name": "concrete floor",
+  "description": "A smooth concrete floor.",
+  "symbol": ".",
+  "color": "light_gray",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "FLAT",
+   "INDOORS",
+   "SUPPORTS_ROOF"
+  ],
+  "roof": "t_flat_roof"
+ },
+ {
+  "type": "terrain",
+  "id": "t_strconc_floor",
+  "name": "reinforced concrete floor",
+  "description": "A thick concrete floor.",
+  "symbol": ".",
+  "color": "light_gray",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "FLAT",
+   "INDOORS",
+   "SUPPORTS_ROOF"
+  ],
+  "roof": "t_flat_roof",
+  "looks_like": "t_thconc_floor"
+ },
+ {
+  "type": "terrain",
+  "id": "t_metal_floor",
+  "name": "metal floor",
+  "description": "Steel deck plating.",
+  "symbol": ".",
+  "color": "light_cyan",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "FLAT",
+   "INDOORS",
+   "SUPPORTS_ROOF"
+  ],
+  "roof": "t_flat_roof"
+ },
+ {
+  "type": "terrain",
+  "id": "t_flat_roof",
+  "name": "flat roof",
+  "description": "A flat roof.",
+  "symbol": ".",
+  "color": "white",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "FLAT",
+   "NO_FLOOR_WATER"
+  ],
+  "looks_like": "t_thconc_floor"
+ },
+ {
+  "type": "terrain",
+  "id": "t_open_air",
+  "name": "open air",
+  "description": "Nothing but air.",
+  "symbol": " ",
+  "color": "i_cyan",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "NO_FLOOR"
+  ]
+ },
+ {
+  "type": "terrain",
+  "id": "t_tree",
+  "name": "tree",
+  "description": "A tall tree.",
+  "symbol": "7",
+  "color": "green",
+  "move_cost": 0,
+  "flags": [
+   "FLAMMABLE_ASH",
+   "NOITEM",
+   "SUPPORTS_ROOF",
+   "TREE",
+   "REDUCE_SCENT"
+  ],
+  "roof": "t_open_air",
+  "bash": {
+   "str_min": 80,
+   "str_max": 180,
+   "sound": "crunch!",
+   "sound_fail": "whack!",
+   "ter_set": "t_stump",
+   "items": [
+    {
+     "item": "log",
+     "count": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "stick",
+     "count": [
+      3,
+      6
+     ]
+    },
+    {
+     "item": "splinter",
+     "count": [
+      4,
+      10
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_stump",
+  "name": "tree stump",
+  "description": "What's left of a tree.",
+  "symbol": "o",
+  "color": "brown",
+  "move_cost": 3,
+  "flags": [
+   "TRANSPARENT",
+   "FLAMMABLE_ASH",
+   "MOUNTABLE"
+  ],
+  "bash": {
+   "str_min": 40,
+   "str_max": 120,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "ter_set": "t_dirt",
+   "items": [
+    {
+     "item": "splinter",
+     "count": [
+      3,
+      8
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_shrub",
+  "name": "bush",
+  "description": "A thick, scratchy bush.",
+  "symbol": "#",
+  "color": "green",
+  "move_cost": 0,
+  "flags": [
+   "TRANSPARENT",
+   "FLAMMABLE_ASH",
+   "SHRUB",
+   "RAMMABLE"
+  ],
+  "bash": {
+   "str_min": 4,
+   "str_max": 60,
+   "sound": "crunch.",
+   "sound_fail": "brush.",
+   "ter_set": "t_dirt",
+   "items": [
+    {
+     "item": "stick",
+     "count": [
+      0,
+      2
+     ]
+    },
+    {
+     "item": "plant_fibre",
+     "count": [
+      0,
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_shrub_blueberry",
+  "name": "berry bush",
+  "description": "A bush heavy with small dark berries in summer.",
+  "symbol": "#",
+  "color": "magenta",
+  "move_cost": 0,
+  "flags": [
+   "TRANSPARENT",
+   "FLAMMABLE_ASH",
+   "SHRUB",
+   "RAMMABLE"
+  ],
+  "looks_like": "t_shrub",
+  "transforms_into": "t_shrub_blueberry_harvested",
+  "examine_action": "harvest_ter",
+  "harvest_by_season": [
+   {
+    "seasons": [
+     "summer",
+     "autumn"
+    ],
+    "entries": [
+     {
+      "drop": "blueberries",
+      "base_num": [
+       2,
+       5
+      ],
+      "scale_num": [
+       0,
+       0.5
+      ]
+     }
+    ]
+   }
+  ],
+  "bash": {
+   "str_min": 4,
+   "str_max": 60,
+   "sound": "crunch.",
+   "sound_fail": "brush.",
+   "ter_set": "t_dirt",
+   "items": [
+    {
+     "item": "stick",
+     "count": [
+      0,
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_shrub_blueberry_harvested",
+  "name": "picked berry bush",
+  "description": "A berry bush, picked clean.",
+  "symbol": "#",
+  "color": "green",
+  "move_cost": 0,
+  "flags": [
+   "TRANSPARENT",
+   "FLAMMABLE_ASH",
+   "SHRUB",
+   "RAMMABLE",
+   "HARVESTED"
+  ],
+  "looks_like": "t_shrub",
+  "transforms_into": "t_shrub_blueberry",
+  "bash": {
+   "str_min": 4,
+   "str_max": 60,
+   "sound": "crunch.",
+   "sound_fail": "brush.",
+   "ter_set": "t_dirt",
+   "items": [
+    {
+     "item": "stick",
+     "count": [
+      0,
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_water_sh",
+  "name": "shallow water",
+  "description": "Knee-deep water.",
+  "symbol": "~",
+  "color": "light_blue",
+  "move_cost": 5,
+  "flags": [
+   "TRANSPARENT",
+   "LIQUID",
+   "SWIMMABLE",
+   "FISHABLE"
+  ],
+  "examine_action": "water_source"
+ },
+ {
+  "type": "terrain",
+  "id": "t_water_dp",
+  "name": "deep water",
+  "description": "Water too deep to stand in.",
+  "symbol": "~",
+  "color": "blue",
+  "move_cost": 8,
+  "flags": [
+   "TRANSPARENT",
+   "LIQUID",
+   "SWIMMABLE",
+   "DEEP_WATER",
+   "FISHABLE",
+   "NO_FLOOR"
+  ],
+  "examine_action": "water_source"
+ },
+ {
+  "type": "terrain",
+  "id": "t_sewage",
+  "name": "sewage",
+  "description": "Foul, stinking water.",
+  "symbol": "~",
+  "color": "light_green",
+  "move_cost": 6,
+  "flags": [
+   "TRANSPARENT",
+   "LIQUID",
+   "SWIMMABLE"
+  ]
+ },
+ {
+  "type": "terrain",
+  "id": "t_wall_wood",
+  "name": "wooden wall",
+  "description": "Planks nailed to a frame.",
+  "symbol": "#",
+  "color": "brown",
+  "move_cost": 0,
+  "flags": [
+   "FLAMMABLE",
+   "NOITEM",
+   "SUPPORTS_ROOF",
+   "WALL",
+   "BLOCK_WIND"
+  ],
+  "roof": "t_flat_roof",
+  "bash": {
+   "str_min": 30,
+   "str_max": 120,
+   "sound": "crunch!",
+   "sound_fail": "whump.",
+   "ter_set": "t_wall_half",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      1,
+      4
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      2,
+      6
+     ]
+    },
+    {
+     "item": "splinter",
+     "count": [
+      2,
+      6
+     ]
+    }
+   ]
+  },
+  "deconstruct": {
+   "ter_set": "t_wall_half",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      4,
+      4
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      6,
+      10
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_wall_half",
+  "name": "half-built wall",
+  "description": "A wall frame with a few planks on it.",
+  "symbol": "#",
+  "color": "light_red",
+  "move_cost": 4,
+  "flags": [
+   "TRANSPARENT",
+   "FLAMMABLE",
+   "NOITEM",
+   "MOUNTABLE"
+  ],
+  "bash": {
+   "str_min": 10,
+   "str_max": 60,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "ter_set": "t_dirt",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      2,
+      6
+     ]
+    }
+   ]
+  },
+  "deconstruct": {
+   "ter_set": "t_dirt",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      6,
+      6
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      8,
+      12
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_wall_log",
+  "name": "log wall",
+  "description": "Logs stacked and notched together.",
+  "symbol": "#",
+  "color": "brown",
+  "move_cost": 0,
+  "flags": [
+   "FLAMMABLE",
+   "NOITEM",
+   "SUPPORTS_ROOF",
+   "WALL",
+   "BLOCK_WIND"
+  ],
+  "roof": "t_flat_roof",
+  "bash": {
+   "str_min": 60,
+   "str_max": 200,
+   "sound": "crunch!",
+   "sound_fail": "whump.",
+   "ter_set": "t_dirt",
+   "items": [
+    {
+     "item": "log",
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "splinter",
+     "count": [
+      4,
+      8
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_wall",
+  "name": "wall",
+  "description": "A plastered wall.",
+  "symbol": "#",
+  "color": "light_gray",
+  "move_cost": 0,
+  "flags": [
+   "NOITEM",
+   "SUPPORTS_ROOF",
+   "WALL",
+   "BLOCK_WIND"
+  ],
+  "roof": "t_flat_roof",
+  "bash": {
+   "str_min": 40,
+   "str_max": 150,
+   "sound": "crash!",
+   "sound_fail": "whump.",
+   "ter_set": "t_dirt",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "splinter",
+     "count": [
+      2,
+      6
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      2,
+      6
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_concrete_wall",
+  "name": "concrete wall",
+  "description": "Poured concrete.",
+  "symbol": "#",
+  "color": "light_gray",
+  "move_cost": 0,
+  "flags": [
+   "NOITEM",
+   "SUPPORTS_ROOF",
+   "WALL",
+   "BLOCK_WIND",
+   "MINEABLE"
+  ],
+  "roof": "t_flat_roof",
+  "bash": {
+   "str_min": 120,
+   "str_max": 400,
+   "sound": "crash!",
+   "sound_fail": "whump.",
+   "ter_set": "t_thconc_floor",
+   "items": [
+    {
+     "item": "rock",
+     "count": [
+      4,
+      10
+     ]
+    },
+    {
+     "item": "scrap",
+     "count": [
+      1,
+      4
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_palisade",
+  "name": "palisade",
+  "description": "Sharpened logs driven into the ground.",
+  "symbol": "#",
+  "color": "brown",
+  "move_cost": 0,
+  "flags": [
+   "FLAMMABLE",
+   "NOITEM",
+   "WALL",
+   "SUPPORTS_ROOF"
+  ],
+  "bash": {
+   "str_min": 60,
+   "str_max": 200,
+   "sound": "crunch!",
+   "sound_fail": "whump.",
+   "ter_set": "t_pit_shallow",
+   "items": [
+    {
+     "item": "log",
+     "count": [
+      1,
+      3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_palisade_gate",
+  "name": "palisade gate",
+  "description": "A gate in the palisade, shut.",
+  "symbol": "+",
+  "color": "brown",
+  "move_cost": 0,
+  "flags": [
+   "FLAMMABLE",
+   "NOITEM",
+   "DOOR",
+   "CONNECT_TO_WALL"
+  ],
+  "open": "t_palisade_gate_o",
+  "bash": {
+   "str_min": 50,
+   "str_max": 180,
+   "sound": "crunch!",
+   "sound_fail": "whump.",
+   "ter_set": "t_pit_shallow",
+   "items": [
+    {
+     "item": "log",
+     "count": [
+      1,
+      3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_palisade_gate_o",
+  "name": "open palisade gate",
+  "description": "A gate in the palisade, open.",
+  "symbol": ".",
+  "color": "brown",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "FLAMMABLE",
+   "FLAT",
+   "CONNECT_TO_WALL"
+  ],
+  "close": "t_palisade_gate",
+  "looks_like": "t_palisade_gate"
+ },
+ {
+  "type": "terrain",
+  "id": "t_chainfence",
+  "name": "chain-link fence",
+  "description": "Wire mesh on steel posts.",
+  "symbol": "|",
+  "color": "cyan",
+  "move_cost": 0,
+  "flags": [
+   "TRANSPARENT",
+   "NOITEM",
+   "THIN_OBSTACLE",
+   "PERMEABLE",
+   "CLIMBABLE"
+  ],
+  "connects_to": "CHAINFENCE",
+  "bash": {
+   "str_min": 10,
+   "str_max": 150,
+   "sound": "metal screeching!",
+   "sound_fail": "clang!",
+   "ter_set": "t_dirt",
+   "items": [
+    {
+     "item": "wire",
+     "count": [
+      4,
+      10
+     ]
+    },
+    {
+     "item": "pipe",
+     "count": [
+      0,
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_chainfence_posts",
+  "name": "chain-link fence posts",
+  "description": "Steel posts where a chain-link fence was. The mesh is gone.",
+  "symbol": "#",
+  "color": "cyan",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "FLAT"
+  ],
+  "connects_to": "CHAINFENCE",
+  "deconstruct": {
+   "ter_set": "t_dirt",
+   "items": [
+    {
+     "item": "pipe",
+     "count": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  "bash": {
+   "str_min": 4,
+   "str_max": 60,
+   "sound": "clang!",
+   "sound_fail": "clang!",
+   "ter_set": "t_dirt",
+   "items": [
+    {
+     "item": "pipe",
+     "count": [
+      0,
+      2
+     ]
+    },
+    {
+     "item": "scrap",
+     "count": [
+      0,
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_chaingate_c",
+  "name": "chain-link gate",
+  "description": "A gate in the fence, shut.",
+  "symbol": "+",
+  "color": "cyan",
+  "move_cost": 0,
+  "flags": [
+   "TRANSPARENT",
+   "NOITEM",
+   "PERMEABLE",
+   "DOOR"
+  ],
+  "connects_to": "CHAINFENCE",
+  "open": "t_chaingate_o",
+  "bash": {
+   "str_min": 10,
+   "str_max": 150,
+   "sound": "metal screeching!",
+   "sound_fail": "clang!",
+   "ter_set": "t_dirt",
+   "items": [
+    {
+     "item": "wire",
+     "count": [
+      4,
+      10
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_chaingate_o",
+  "name": "open chain-link gate",
+  "description": "A gate in the fence, open.",
+  "symbol": ".",
+  "color": "cyan",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "FLAT"
+  ],
+  "connects_to": "CHAINFENCE",
+  "close": "t_chaingate_c",
+  "looks_like": "t_chaingate_c"
+ },
+ {
+  "type": "terrain",
+  "id": "t_door_c",
+  "name": "closed door",
+  "description": "A wooden door.",
+  "symbol": "+",
+  "color": "brown",
+  "move_cost": 0,
+  "flags": [
+   "FLAMMABLE",
+   "NOITEM",
+   "DOOR",
+   "CONNECT_TO_WALL",
+   "BARRICADABLE_DOOR"
+  ],
+  "open": "t_door_o",
+  "roof": "t_flat_roof",
+  "bash": {
+   "str_min": 10,
+   "str_max": 80,
+   "sound": "smash!",
+   "sound_fail": "whump.",
+   "ter_set": "t_door_b",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      0,
+      2
+     ]
+    },
+    {
+     "item": "splinter",
+     "count": [
+      1,
+      4
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_door_o",
+  "name": "open door",
+  "description": "A wooden door, open.",
+  "symbol": "'",
+  "color": "brown",
+  "move_cost": 2,
+  "flags": [
+   "FLAMMABLE",
+   "TRANSPARENT",
+   "FLAT",
+   "CONNECT_TO_WALL",
+   "INDOORS"
+  ],
+  "close": "t_door_c",
+  "roof": "t_flat_roof",
+  "looks_like": "t_door_c",
+  "bash": {
+   "str_min": 5,
+   "str_max": 60,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "ter_set": "t_door_frame",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      1,
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_door_locked",
+  "name": "locked door",
+  "description": "A wooden door, locked.",
+  "symbol": "+",
+  "color": "brown",
+  "move_cost": 0,
+  "flags": [
+   "FLAMMABLE",
+   "NOITEM",
+   "DOOR",
+   "CONNECT_TO_WALL",
+   "LOCKED"
+  ],
+  "roof": "t_flat_roof",
+  "looks_like": "t_door_c",
+  "bash": {
+   "str_min": 15,
+   "str_max": 80,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "ter_set": "t_door_b",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      0,
+      2
+     ]
+    },
+    {
+     "item": "splinter",
+     "count": [
+      1,
+      4
+     ]
+    }
+   ]
+  },
+  "lockpick_result": "t_door_c",
+  "lockpick_message": "With a satisfying click, the lock on the door opens.",
+  "pry": {
+   "success_message": "You pry open the door.",
+   "fail_message": "You pry, but cannot pry open the door.",
+   "break_message": "You damage the door!",
+   "pry_quality": 1,
+   "pry_bonus_mult": 3,
+   "noise": 12,
+   "break_noise": 10,
+   "breakable": true,
+   "difficulty": 11,
+   "new_ter_type": "t_door_o",
+   "break_ter_type": "t_door_b",
+   "break_items": [
+    {
+     "item": "2x4",
+     "prob": 25
+    },
+    {
+     "item": "splinter",
+     "count": [
+      1,
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_door_b",
+  "name": "damaged door",
+  "description": "A wooden door, split and splintered by blows. It won't open any more and you can see through it, but it still holds. A hammer and some planks would fix it; another good hit will break it.",
+  "symbol": "&",
+  "color": "brown",
+  "move_cost": 0,
+  "flags": [
+   "FLAMMABLE",
+   "TRANSPARENT",
+   "NOITEM",
+   "CONNECT_TO_WALL",
+   "INDOORS"
+  ],
+  "roof": "t_flat_roof",
+  "looks_like": "t_door_c",
+  "bash": {
+   "str_min": 5,
+   "str_max": 40,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "ter_set": "t_door_frame",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      1,
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_door_frame",
+  "name": "door frame",
+  "description": "An empty door frame.",
+  "symbol": ".",
+  "color": "brown",
+  "move_cost": 2,
+  "flags": [
+   "FLAMMABLE",
+   "TRANSPARENT",
+   "FLAT",
+   "CONNECT_TO_WALL",
+   "INDOORS"
+  ],
+  "roof": "t_flat_roof",
+  "bash": {
+   "str_min": 10,
+   "str_max": 60,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "ter_set": "t_dirt",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      1,
+      3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_door_metal_c",
+  "name": "metal door",
+  "description": "A steel door.",
+  "symbol": "+",
+  "color": "cyan",
+  "move_cost": 0,
+  "flags": [
+   "NOITEM",
+   "DOOR",
+   "CONNECT_TO_WALL"
+  ],
+  "open": "t_door_metal_o",
+  "roof": "t_flat_roof",
+  "bash": {
+   "str_min": 80,
+   "str_max": 250,
+   "sound": "metal screeching!",
+   "sound_fail": "clang!",
+   "ter_set": "t_door_frame",
+   "items": [
+    {
+     "item": "steel_chunk",
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "scrap",
+     "count": [
+      2,
+      6
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_door_metal_o",
+  "name": "open metal door",
+  "description": "A steel door, open.",
+  "symbol": "'",
+  "color": "cyan",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "FLAT",
+   "CONNECT_TO_WALL",
+   "INDOORS"
+  ],
+  "close": "t_door_metal_c",
+  "roof": "t_flat_roof",
+  "looks_like": "t_door_metal_c"
+ },
+ {
+  "type": "terrain",
+  "id": "t_door_metal_locked",
+  "name": "locked metal door",
+  "description": "A steel door with an electronic lock.",
+  "symbol": "+",
+  "color": "cyan",
+  "move_cost": 0,
+  "flags": [
+   "NOITEM",
+   "DOOR",
+   "CONNECT_TO_WALL",
+   "LOCKED"
+  ],
+  "roof": "t_flat_roof",
+  "looks_like": "t_door_metal_c",
+  "bash": {
+   "str_min": 100,
+   "str_max": 300,
+   "sound": "metal screeching!",
+   "sound_fail": "clang!",
+   "ter_set": "t_door_frame",
+   "items": [
+    {
+     "item": "steel_chunk",
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "scrap",
+     "count": [
+      2,
+      6
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_door_metal_pickable",
+  "name": "locked metal door",
+  "description": "A steel door with a key lock: a lockpick or a crowbar gets it open.",
+  "symbol": "+",
+  "color": "cyan",
+  "move_cost": 0,
+  "flags": [
+   "NOITEM",
+   "DOOR",
+   "CONNECT_TO_WALL",
+   "LOCKED"
+  ],
+  "roof": "t_flat_roof",
+  "looks_like": "t_door_metal_c",
+  "bash": {
+   "str_min": 100,
+   "str_max": 300,
+   "sound": "metal screeching!",
+   "sound_fail": "clang!",
+   "ter_set": "t_door_frame",
+   "items": [
+    {
+     "item": "steel_chunk",
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "scrap",
+     "count": [
+      2,
+      6
+     ]
+    }
+   ]
+  },
+  "lockpick_result": "t_door_metal_c",
+  "lockpick_message": "With a satisfying click, the lock on the door opens.",
+  "pry": {
+   "success_message": "You pry open the door.",
+   "fail_message": "You pry, but cannot pry open the door.",
+   "pry_quality": 3,
+   "noise": 24,
+   "sound": "metal screeching!",
+   "difficulty": 4,
+   "new_ter_type": "t_door_metal_o"
+  },
+  "//": "CBN needs PRY 4 (a halligan bar); the base game has no halligan bar, so a crowbar (PRY 3) does."
+ },
+ {
+  "type": "terrain",
+  "id": "t_window",
+  "name": "window",
+  "description": "A glass window.",
+  "symbol": "\"",
+  "color": "light_cyan",
+  "move_cost": 0,
+  "flags": [
+   "TRANSPARENT",
+   "NOITEM",
+   "WINDOW",
+   "CONNECT_TO_WALL",
+   "BARRICADABLE_WINDOW"
+  ],
+  "roof": "t_flat_roof",
+  "bash": {
+   "str_min": 3,
+   "str_max": 6,
+   "sound": "glass breaking!",
+   "sound_fail": "whack!",
+   "ter_set": "t_window_frame",
+   "items": [
+    {
+     "item": "glass_shard",
+     "count": [
+      3,
+      6
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_window_frame",
+  "name": "empty window frame",
+  "description": "A window with no glass left in it.",
+  "symbol": "0",
+  "color": "light_gray",
+  "move_cost": 8,
+  "flags": [
+   "TRANSPARENT",
+   "NOITEM",
+   "CONNECT_TO_WALL",
+   "MOUNTABLE"
+  ],
+  "roof": "t_flat_roof",
+  "bash": {
+   "str_min": 30,
+   "str_max": 120,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "ter_set": "t_dirt",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "splinter",
+     "count": [
+      1,
+      3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_window_boarded",
+  "name": "boarded window",
+  "description": "A window with planks nailed over it.",
+  "symbol": "#",
+  "color": "brown",
+  "move_cost": 0,
+  "flags": [
+   "NOITEM",
+   "CONNECT_TO_WALL",
+   "FLAMMABLE"
+  ],
+  "roof": "t_flat_roof",
+  "bash": {
+   "str_min": 15,
+   "str_max": 80,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "ter_set": "t_window_frame",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      2,
+      6
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_reinforced_glass",
+  "name": "reinforced glass",
+  "description": "A thick pane of laminated glass.",
+  "symbol": "\"",
+  "color": "light_cyan",
+  "move_cost": 0,
+  "flags": [
+   "TRANSPARENT",
+   "NOITEM",
+   "WALL",
+   "SUPPORTS_ROOF"
+  ],
+  "roof": "t_flat_roof",
+  "bash": {
+   "str_min": 60,
+   "str_max": 200,
+   "sound": "glass breaking!",
+   "sound_fail": "thunk!",
+   "ter_set": "t_thconc_floor",
+   "items": [
+    {
+     "item": "glass_shard",
+     "count": [
+      6,
+      12
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_stairs_up",
+  "name": "stairs up",
+  "description": "A flight of stairs going up.",
+  "symbol": "<",
+  "color": "yellow",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "FLAT",
+   "GOES_UP",
+   "INDOORS"
+  ],
+  "roof": "t_flat_roof"
+ },
+ {
+  "type": "terrain",
+  "id": "t_stairs_down",
+  "name": "stairs down",
+  "description": "A flight of stairs going down.",
+  "symbol": ">",
+  "color": "yellow",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "FLAT",
+   "GOES_DOWN",
+   "INDOORS"
+  ],
+  "roof": "t_flat_roof"
+ },
+ {
+  "type": "terrain",
+  "id": "t_wood_stairs_up",
+  "name": "wooden stairs up",
+  "description": "Wooden steps going up.",
+  "symbol": "<",
+  "color": "brown",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "FLAT",
+   "GOES_UP",
+   "INDOORS",
+   "FLAMMABLE"
+  ],
+  "roof": "t_flat_roof",
+  "looks_like": "t_stairs_up"
+ },
+ {
+  "type": "terrain",
+  "id": "t_wood_stairs_down",
+  "name": "wooden stairs down",
+  "description": "Wooden steps going down.",
+  "symbol": ">",
+  "color": "brown",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "FLAT",
+   "GOES_DOWN",
+   "FLAMMABLE"
+  ],
+  "looks_like": "t_stairs_down"
+ },
+ {
+  "type": "terrain",
+  "id": "t_ladder_up",
+  "name": "ladder up",
+  "description": "A ladder going up.",
+  "symbol": "<",
+  "color": "dark_gray",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "GOES_UP",
+   "DIFFICULT_Z"
+  ]
+ },
+ {
+  "type": "terrain",
+  "id": "t_ladder_down",
+  "name": "ladder down",
+  "description": "A ladder going down.",
+  "symbol": ">",
+  "color": "dark_gray",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "GOES_DOWN",
+   "DIFFICULT_Z"
+  ]
+ },
+ {
+  "type": "terrain",
+  "id": "t_ladder_up_down",
+  "name": "ladder",
+  "description": "A ladder going up and down.",
+  "symbol": "H",
+  "color": "dark_gray",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "GOES_UP",
+   "GOES_DOWN",
+   "DIFFICULT_Z"
+  ]
+ },
+ {
+  "type": "terrain",
+  "id": "t_manhole",
+  "name": "manhole",
+  "description": "An open hole down into the sewers.",
+  "symbol": ">",
+  "color": "dark_gray",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "GOES_DOWN"
+  ]
+ },
+ {
+  "type": "terrain",
+  "id": "t_console",
+  "name": "computer console",
+  "description": "A console with a screen that still lights up.",
+  "symbol": "6",
+  "color": "blue",
+  "move_cost": 0,
+  "flags": [
+   "TRANSPARENT",
+   "CONSOLE",
+   "NOITEM",
+   "INDOORS"
+  ],
+  "roof": "t_flat_roof",
+  "bash": {
+   "str_min": 8,
+   "str_max": 50,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "ter_set": "t_console_broken",
+   "items": [
+    {
+     "item": "scrap",
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "cable",
+     "count": [
+      1,
+      3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_console_broken",
+  "name": "broken console",
+  "description": "A console with a smashed screen.",
+  "symbol": "6",
+  "color": "light_gray",
+  "move_cost": 0,
+  "flags": [
+   "TRANSPARENT",
+   "NOITEM",
+   "INDOORS"
+  ],
+  "roof": "t_flat_roof",
+  "looks_like": "t_console",
+  "bash": {
+   "str_min": 8,
+   "str_max": 50,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "ter_set": "t_thconc_floor",
+   "items": [
+    {
+     "item": "scrap",
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "cable",
+     "count": [
+      1,
+      3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_card_science",
+  "name": "card reader",
+  "description": "A slot for an ID card, by a heavy door.",
+  "symbol": "6",
+  "color": "pink",
+  "move_cost": 0,
+  "flags": [
+   "NOITEM",
+   "WALL",
+   "SUPPORTS_ROOF"
+  ],
+  "roof": "t_flat_roof",
+  "bash": {
+   "str_min": 40,
+   "str_max": 200,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "ter_set": "t_concrete_wall",
+   "items": [
+    {
+     "item": "scrap",
+     "count": [
+      1,
+      3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_gas_pump",
+  "name": "fuel pump",
+  "description": "A pump at a filling station.",
+  "symbol": "&",
+  "color": "red",
+  "move_cost": 0,
+  "flags": [
+   "NOITEM",
+   "SEALED"
+  ],
+  "bash": {
+   "str_min": 8,
+   "str_max": 120,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "ter_set": "t_concrete",
+   "items": [
+    {
+     "item": "scrap",
+     "count": [
+      2,
+      6
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_diesel_pump",
+  "name": "diesel pump",
+  "description": "A diesel pump at a filling station.",
+  "symbol": "&",
+  "color": "green",
+  "move_cost": 0,
+  "flags": [
+   "NOITEM",
+   "SEALED"
+  ],
+  "looks_like": "t_gas_pump",
+  "bash": {
+   "str_min": 8,
+   "str_max": 120,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "ter_set": "t_concrete",
+   "items": [
+    {
+     "item": "scrap",
+     "count": [
+      2,
+      6
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_machinery_heavy",
+  "name": "heavy machinery",
+  "description": "Big, broken machines.",
+  "symbol": "%",
+  "color": "light_gray",
+  "move_cost": 0,
+  "flags": [
+   "NOITEM",
+   "SUPPORTS_ROOF",
+   "INDOORS"
+  ],
+  "roof": "t_flat_roof",
+  "bash": {
+   "str_min": 60,
+   "str_max": 200,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "ter_set": "t_thconc_floor",
+   "items": [
+    {
+     "item": "scrap",
+     "count": [
+      4,
+      10
+     ]
+    },
+    {
+     "item": "steel_chunk",
+     "count": [
+      1,
+      3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_machinery_light",
+  "name": "machinery",
+  "description": "Machines of some kind.",
+  "symbol": "%",
+  "color": "light_gray",
+  "move_cost": 0,
+  "flags": [
+   "TRANSPARENT",
+   "NOITEM",
+   "INDOORS"
+  ],
+  "roof": "t_flat_roof",
+  "looks_like": "t_machinery_heavy",
+  "bash": {
+   "str_min": 30,
+   "str_max": 150,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "ter_set": "t_thconc_floor",
+   "items": [
+    {
+     "item": "scrap",
+     "count": [
+      2,
+      6
+     ]
+    },
+    {
+     "item": "cable",
+     "count": [
+      1,
+      3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_grate",
+  "name": "metal grate",
+  "description": "A drain grate.",
+  "symbol": "#",
+  "color": "dark_gray",
+  "move_cost": 2,
+  "flags": [
+   "TRANSPARENT",
+   "FLAT"
+  ]
+ },
+ {
+  "type": "terrain",
+  "id": "t_pit_spiked",
+  "name": "spiked pit",
+  "description": "A deep pit with sharpened stakes at the bottom.",
+  "symbol": "0",
+  "color": "light_red",
+  "move_cost": 10,
+  "trap": "tr_spike_pit",
+  "flags": [
+   "TRANSPARENT"
+  ],
+  "bash": {
+   "sound": "thump",
+   "ter_set": "t_pit",
+   "str_min": 40,
+   "str_max": 100
+  }
+ },
+ {
+  "type": "terrain",
+  "id": "t_scrap_wall",
+  "name": "metal wall",
+  "description": "Steel plates welded and bolted into a wall. Very hard to get through.",
+  "symbol": "#",
+  "color": "light_gray",
+  "move_cost": 0,
+  "flags": [
+   "NOITEM",
+   "WALL",
+   "SUPPORTS_ROOF",
+   "CONNECT_TO_WALL"
+  ],
+  "roof": "t_flat_roof",
+  "bash": {
+   "str_min": 100,
+   "str_max": 300,
+   "sound": "crashing!",
+   "sound_fail": "whump!",
+   "ter_set": "t_dirt",
+   "items": [
+    {
+     "item": "steel_plate",
+     "count": [
+      0,
+      1
+     ]
+    },
+    {
+     "item": "scrap",
+     "count": [
+      6,
+      12
+     ]
+    }
+   ]
+  },
+  "deconstruct": {
+   "ter_set": "t_dirt",
+   "items": [
+    {
+     "item": "steel_plate",
+     "count": [
+      2,
+      2
+     ]
+    },
+    {
+     "item": "scrap",
+     "count": [
+      2,
+      4
+     ]
+    }
+   ]
+  }
+ }
+]

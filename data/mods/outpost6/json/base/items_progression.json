@@ -1,0 +1,472 @@
+[
+ {
+  "type": "GENERIC",
+  "id": "cordage_6",
+  "name": {
+   "str": "piece of cordage",
+   "str_pl": "pieces of cordage"
+  },
+  "description": "A short length of plant fibre twisted into cord, good for lashing things together.",
+  "symbol": "~",
+  "color": "brown",
+  "weight": "10 g",
+  "volume": "50 ml",
+  "material": [
+   "dry_plant"
+  ],
+  "category": "spare_parts",
+  "price": 60,
+  "price_postapoc": 20
+ },
+ {
+  "type": "GENERIC",
+  "id": "primitive_hammer",
+  "name": {
+   "str": "stone hammer"
+  },
+  "description": "A heavy, rounded stone lashed to a wooden handle. It drives nails, if you're patient.",
+  "symbol": ";",
+  "color": "brown",
+  "weight": "1 kg",
+  "volume": "400 ml",
+  "material": [
+   "stone",
+   "wood"
+  ],
+  "category": "tools",
+  "price": 1500,
+  "price_postapoc": 500,
+  "qualities": [
+   [
+    "HAMMER",
+    2
+   ],
+   [
+    "HAMMER_FINE",
+    1
+   ]
+  ],
+  "bashing": 12,
+  "to_hit": -1,
+  "use_action": "HAMMER"
+ },
+ {
+  "type": "GENERIC",
+  "id": "primitive_knife",
+  "name": {
+   "str": "stone knife",
+   "str_pl": "stone knives"
+  },
+  "description": "A sharp flake of stone set in a wooden grip. It cuts rope and skins game well enough.",
+  "symbol": ";",
+  "color": "light_gray",
+  "weight": "300 g",
+  "volume": "250 ml",
+  "material": [
+   "stone",
+   "wood"
+  ],
+  "category": "weapons",
+  "price": 2400,
+  "price_postapoc": 800,
+  "qualities": [
+   [
+    "CUT",
+    1
+   ],
+   [
+    "BUTCHER",
+    8
+   ]
+  ],
+  "cutting": 5,
+  "to_hit": -1,
+  "flags": [
+   "STAB"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "primitive_axe",
+  "name": {
+   "str": "stone axe"
+  },
+  "description": "A chipped stone head bound into a split branch. Slow work, but it will fell a tree.",
+  "symbol": "/",
+  "color": "light_gray",
+  "weight": "2500 g",
+  "volume": "3 L",
+  "material": [
+   "stone",
+   "wood"
+  ],
+  "category": "weapons",
+  "price": 2400,
+  "price_postapoc": 800,
+  "qualities": [
+   [
+    "AXE",
+    1
+   ],
+   [
+    "HAMMER",
+    1
+   ]
+  ],
+  "cutting": 12,
+  "bashing": 8
+ },
+ {
+  "type": "GENERIC",
+  "id": "primitive_adze",
+  "name": {
+   "str": "stone adze"
+  },
+  "description": "A stone blade set crosswise on a handle, for shaping and splitting wood into boards.",
+  "symbol": ";",
+  "color": "brown",
+  "weight": "1300 g",
+  "volume": "1 L",
+  "material": [
+   "stone",
+   "wood"
+  ],
+  "category": "tools",
+  "price": 1500,
+  "price_postapoc": 500,
+  "qualities": [
+   [
+    "SAW_W",
+    1
+   ]
+  ],
+  "cutting": 10,
+  "bashing": 6,
+  "to_hit": -2
+ },
+ {
+  "type": "GENERIC",
+  "id": "digging_stick",
+  "name": {
+   "str": "digging stick"
+  },
+  "description": "A stout stick with a sharpened, fire-hardened end. Slow, but it breaks up soil.",
+  "symbol": "/",
+  "color": "brown",
+  "weight": "1100 g",
+  "volume": "1250 ml",
+  "material": [
+   "wood"
+  ],
+  "category": "tools_farming",
+  "price": 1200,
+  "price_postapoc": 400,
+  "qualities": [
+   [
+    "DIG",
+    1
+   ]
+  ],
+  "bashing": 7,
+  "to_hit": -1
+ },
+ {
+  "type": "GENERIC",
+  "id": "primitive_shovel",
+  "name": {
+   "str": "stone shovel"
+  },
+  "description": "A flat slab of stone lashed to a pole. It digs better than your hands.",
+  "symbol": "/",
+  "color": "brown",
+  "weight": "1600 g",
+  "volume": "4 L",
+  "material": [
+   "stone",
+   "wood"
+  ],
+  "category": "tools_farming",
+  "price": 1200,
+  "price_postapoc": 400,
+  "qualities": [
+   [
+    "DIG",
+    2
+   ],
+   [
+    "COOK",
+    1
+   ]
+  ],
+  "bashing": 12
+ },
+ {
+  "type": "GENERIC",
+  "id": "stone_chisel",
+  "name": {
+   "str": "stone chisel"
+  },
+  "description": "A narrow, sharp stone on a short handle, for fine cuts in wood.",
+  "symbol": ";",
+  "color": "light_gray",
+  "weight": "600 g",
+  "volume": "250 ml",
+  "material": [
+   "stone",
+   "wood"
+  ],
+  "category": "tools",
+  "price": 1500,
+  "price_postapoc": 500,
+  "qualities": [
+   [
+    "CHISEL",
+    1
+   ]
+  ],
+  "bashing": 2,
+  "to_hit": 1
+ },
+ {
+  "type": "GENERIC",
+  "id": "makeshift_hammer",
+  "name": {
+   "str": "scrap hammer"
+  },
+  "description": "A lump of steel bolted to a wooden handle. Crude, but it hits like a real hammer.",
+  "symbol": ";",
+  "color": "brown",
+  "weight": "1 kg",
+  "volume": "350 ml",
+  "material": [
+   "steel",
+   "wood"
+  ],
+  "category": "tools",
+  "price": 1500,
+  "price_postapoc": 500,
+  "qualities": [
+   [
+    "HAMMER",
+    2
+   ],
+   [
+    "HAMMER_FINE",
+    1
+   ]
+  ],
+  "bashing": 9,
+  "to_hit": -1,
+  "use_action": "HAMMER"
+ },
+ {
+  "type": "GENERIC",
+  "id": "makeshift_crowbar",
+  "name": {
+   "str": "pipe crowbar"
+  },
+  "description": "A length of pipe with one end hammered flat. It pries things open, slowly.",
+  "symbol": ";",
+  "color": "dark_gray",
+  "weight": "1250 g",
+  "volume": "500 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "tools_entry",
+  "price": 2400,
+  "price_postapoc": 800,
+  "qualities": [
+   [
+    "PRY",
+    1
+   ],
+   [
+    "HAMMER",
+    1
+   ]
+  ],
+  "bashing": 11,
+  "to_hit": -1
+ },
+ {
+  "type": "GENERIC",
+  "id": "makeshift_knife",
+  "name": {
+   "str": "spike knife",
+   "str_pl": "spike knives"
+  },
+  "description": "A steel spike ground to an edge, its grip wrapped in cloth.",
+  "symbol": ";",
+  "color": "dark_gray",
+  "weight": "500 g",
+  "volume": "250 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "weapons",
+  "price": 2400,
+  "price_postapoc": 800,
+  "qualities": [
+   [
+    "CUT",
+    1
+   ],
+   [
+    "BUTCHER",
+    10
+   ]
+  ],
+  "cutting": 9,
+  "to_hit": -1,
+  "flags": [
+   "STAB"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "makeshift_machete",
+  "name": {
+   "str": "scrap machete"
+  },
+  "description": "A blade cut from sheet metal and hammered sharp, with a taped handle. It chops brush and worse.",
+  "symbol": "/",
+  "color": "light_gray",
+  "weight": "700 g",
+  "volume": "2 L",
+  "material": [
+   "steel"
+  ],
+  "category": "weapons",
+  "price": 2400,
+  "price_postapoc": 800,
+  "qualities": [
+   [
+    "CUT",
+    1
+   ],
+   [
+    "BUTCHER",
+    4
+   ]
+  ],
+  "cutting": 14,
+  "bashing": 4
+ },
+ {
+  "type": "GENERIC",
+  "id": "pot_makeshift",
+  "name": {
+   "str": "makeshift pot"
+  },
+  "description": "A piece of sheet metal beaten into a rough bowl. It holds water over a fire.",
+  "symbol": ")",
+  "color": "light_gray",
+  "weight": "900 g",
+  "volume": "1500 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "tools_cooking",
+  "price": 600,
+  "price_postapoc": 200,
+  "qualities": [
+   [
+    "BOIL",
+    1
+   ],
+   [
+    "COOK",
+    1
+   ],
+   [
+    "CONTAIN",
+    1
+   ]
+  ],
+  "bashing": 6
+ },
+ {
+  "type": "GENERIC",
+  "id": "pointy_stick",
+  "name": {
+   "str": "pointy stick"
+  },
+  "description": "A stick whittled to a point. It's better than nothing, just about.",
+  "symbol": "/",
+  "color": "brown",
+  "weight": "800 g",
+  "volume": "1250 ml",
+  "material": [
+   "wood"
+  ],
+  "category": "weapons",
+  "price": 2400,
+  "price_postapoc": 800,
+  "cutting": 8,
+  "bashing": 4,
+  "flags": [
+   "STAB"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "spear_stone",
+  "name": {
+   "str": "stone spear"
+  },
+  "description": "A long pole tipped with a knapped stone point. It keeps things at a distance.",
+  "symbol": "/",
+  "color": "light_gray",
+  "weight": "1100 g",
+  "volume": "1750 ml",
+  "material": [
+   "wood",
+   "stone"
+  ],
+  "category": "weapons",
+  "price": 2400,
+  "price_postapoc": 800,
+  "cutting": 14,
+  "bashing": 4,
+  "to_hit": 1,
+  "flags": [
+   "SPEAR",
+   "REACH_ATTACK",
+   "STAB"
+  ]
+ },
+ {
+  "type": "TOOL",
+  "id": "flint_steel",
+  "name": {
+   "str": "flint and steel",
+   "str_pl": "sets of flint and steel"
+  },
+  "description": "A shaped piece of hard steel and a sharp stone. Strike them together over dry tinder.",
+  "symbol": ",",
+  "color": "dark_gray",
+  "weight": "300 g",
+  "volume": "250 ml",
+  "material": [
+   "stone",
+   "steel"
+  ],
+  "category": "tools_cooking",
+  "price": 600,
+  "price_postapoc": 200,
+  "flags": [
+   "FIRESTARTER"
+  ],
+  "use_action": {
+   "type": "firestarter",
+   "moves": 600
+  },
+  "qualities": [
+   [
+    "FIRESTARTER",
+    1
+   ]
+  ]
+ }
+]

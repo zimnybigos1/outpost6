@@ -1,0 +1,104 @@
+[
+ {
+  "type": "ammunition_type",
+  "id": "9mm",
+  "name": "9mm",
+  "default": "9mm"
+ },
+ {
+  "type": "ammunition_type",
+  "id": "223",
+  "name": ".223",
+  "default": "223"
+ },
+ {
+  "type": "ammunition_type",
+  "id": "shot",
+  "name": "shotgun shells",
+  "default": "shot_00"
+ },
+ {
+  "type": "ammunition_type",
+  "id": "arrow",
+  "name": "arrows",
+  "default": "arrow_wood"
+ },
+ {
+  "type": "ammunition_type",
+  "id": "bolt",
+  "name": "crossbow bolts",
+  "default": "bolt_wood"
+ },
+ {
+  "type": "ammunition_type",
+  "id": "battery",
+  "name": "batteries",
+  "default": "battery"
+ },
+ {
+  "type": "ammunition_type",
+  "id": "nail",
+  "name": "nails",
+  "default": "nail"
+ },
+ {
+  "type": "ammunition_type",
+  "id": "rock",
+  "name": "rocks",
+  "default": "rock"
+ },
+ {
+  "type": "ammunition_type",
+  "id": "pebble",
+  "name": "pebbles",
+  "default": "pebble"
+ },
+ {
+  "type": "ammunition_type",
+  "id": "glass_shard",
+  "name": "glass shards",
+  "default": "glass_shard"
+ },
+ {
+  "type": "ammunition_type",
+  "id": "charcoal",
+  "name": "charcoal",
+  "default": "charcoal"
+ },
+ {
+  "type": "ammunition_type",
+  "id": "coal",
+  "name": "coal",
+  "default": "coal_lump"
+ },
+ {
+  "type": "ammunition_type",
+  "id": "water",
+  "name": "water",
+  "default": "water"
+ },
+ {
+  "type": "ammunition_type",
+  "id": "gasoline",
+  "name": "gasoline",
+  "default": "gasoline"
+ },
+ {
+  "type": "ammunition_type",
+  "id": "diesel",
+  "name": "diesel",
+  "default": "diesel"
+ },
+ {
+  "type": "ammunition_type",
+  "id": "lamp_oil",
+  "name": "lamp oil",
+  "default": "lamp_oil"
+ },
+ {
+  "type": "ammunition_type",
+  "id": "motor_oil",
+  "name": "motor oil",
+  "default": "motor_oil"
+ }
+]

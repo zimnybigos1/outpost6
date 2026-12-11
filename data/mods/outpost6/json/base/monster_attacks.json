@@ -1,0 +1,45 @@
+[
+ {
+  "type": "monster_attack",
+  "attack_type": "melee",
+  "id": "bite",
+  "cooldown": 5,
+  "damage_max_instance": [
+   {
+    "damage_type": "stab",
+    "amount": 6
+   }
+  ],
+  "hit_dmg_u": "The %1$s bites your %2$s!",
+  "no_dmg_msg_u": "The %1$s bites at your %2$s, but misses!"
+ },
+ {
+  "type": "monster_attack",
+  "attack_type": "melee",
+  "id": "scratch",
+  "cooldown": 6,
+  "damage_max_instance": [
+   {
+    "damage_type": "cut",
+    "amount": 6
+   }
+  ],
+  "hit_dmg_u": "The %1$s scratches your %2$s!",
+  "no_dmg_msg_u": "The %1$s claws at your %2$s, but misses!"
+ },
+ {
+  "type": "monster_attack",
+  "attack_type": "melee",
+  "id": "smash",
+  "cooldown": 20,
+  "damage_max_instance": [
+   {
+    "damage_type": "bash",
+    "amount": 20
+   }
+  ],
+  "throw_strength": 80,
+  "hit_dmg_u": "The %1$s slams into you!",
+  "no_dmg_msg_u": "The %1$s swings at you and misses!"
+ }
+]

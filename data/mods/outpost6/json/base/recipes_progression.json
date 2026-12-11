@@ -1,0 +1,714 @@
+[
+ {
+  "type": "recipe",
+  "result": "cordage_6",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_MATERIALS",
+  "skill_used": "survival",
+  "difficulty": 0,
+  "time": "5 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "plant_fibre",
+     3
+    ],
+    [
+     "withered",
+     2
+    ]
+   ]
+  ],
+  "result_mult": 1
+ },
+ {
+  "type": "recipe",
+  "result": "primitive_hammer",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TOOLS",
+  "skill_used": "survival",
+  "difficulty": 0,
+  "time": "10 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "stick",
+     1
+    ],
+    [
+     "2x4",
+     1
+    ]
+   ],
+   [
+    [
+     "rock",
+     1
+    ]
+   ],
+   [
+    [
+     "cordage_6",
+     2
+    ],
+    [
+     "rope_30",
+     1
+    ],
+    [
+     "vine_30",
+     1
+    ],
+    [
+     "rag",
+     2
+    ],
+    [
+     "duct_tape",
+     1
+    ]
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "primitive_knife",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TOOLS",
+  "skill_used": "survival",
+  "difficulty": 0,
+  "time": "20 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "stick",
+     1
+    ],
+    [
+     "2x4",
+     1
+    ],
+    [
+     "bone",
+     1
+    ]
+   ],
+   [
+    [
+     "sharp_rock",
+     1
+    ],
+    [
+     "ceramic_shard",
+     1
+    ]
+   ],
+   [
+    [
+     "cordage_6",
+     2
+    ],
+    [
+     "rope_30",
+     1
+    ],
+    [
+     "vine_30",
+     1
+    ],
+    [
+     "rag",
+     2
+    ],
+    [
+     "duct_tape",
+     1
+    ]
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "primitive_axe",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TOOLS",
+  "skill_used": "survival",
+  "difficulty": 1,
+  "time": "40 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "stick",
+     1
+    ],
+    [
+     "2x4",
+     1
+    ]
+   ],
+   [
+    [
+     "sharp_rock",
+     1
+    ],
+    [
+     "ceramic_shard",
+     1
+    ]
+   ],
+   [
+    [
+     "cordage_6",
+     2
+    ],
+    [
+     "rope_30",
+     1
+    ],
+    [
+     "vine_30",
+     1
+    ],
+    [
+     "rag",
+     2
+    ],
+    [
+     "duct_tape",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "primitive_adze",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TOOLS",
+  "skill_used": "fabrication",
+  "difficulty": 1,
+  "time": "40 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "stick",
+     1
+    ],
+    [
+     "2x4",
+     1
+    ]
+   ],
+   [
+    [
+     "sharp_rock",
+     1
+    ],
+    [
+     "ceramic_shard",
+     1
+    ]
+   ],
+   [
+    [
+     "cordage_6",
+     2
+    ],
+    [
+     "rope_30",
+     1
+    ],
+    [
+     "vine_30",
+     1
+    ],
+    [
+     "rag",
+     2
+    ],
+    [
+     "duct_tape",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "digging_stick",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TOOLS",
+  "skill_used": "survival",
+  "difficulty": 0,
+  "time": "15 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "stick",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "primitive_shovel",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TOOLS",
+  "skill_used": "survival",
+  "difficulty": 1,
+  "time": "40 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "stick",
+     1
+    ]
+   ],
+   [
+    [
+     "rock",
+     1
+    ]
+   ],
+   [
+    [
+     "cordage_6",
+     2
+    ],
+    [
+     "rope_30",
+     1
+    ],
+    [
+     "vine_30",
+     1
+    ],
+    [
+     "rag",
+     2
+    ],
+    [
+     "duct_tape",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "stone_chisel",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TOOLS",
+  "skill_used": "fabrication",
+  "difficulty": 1,
+  "time": "20 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "stick",
+     1
+    ],
+    [
+     "2x4",
+     1
+    ]
+   ],
+   [
+    [
+     "sharp_rock",
+     1
+    ],
+    [
+     "ceramic_shard",
+     1
+    ]
+   ],
+   [
+    [
+     "cordage_6",
+     2
+    ],
+    [
+     "rope_30",
+     1
+    ],
+    [
+     "vine_30",
+     1
+    ],
+    [
+     "rag",
+     2
+    ],
+    [
+     "duct_tape",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "pointy_stick",
+  "category": "CC_WEAPON",
+  "subcategory": "CSC_WEAPON_PIERCING",
+  "skill_used": "fabrication",
+  "difficulty": 0,
+  "time": "5 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "stick",
+     1
+    ],
+    [
+     "2x4",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "spear_stone",
+  "category": "CC_WEAPON",
+  "subcategory": "CSC_WEAPON_PIERCING",
+  "skill_used": "fabrication",
+  "difficulty": 1,
+  "time": "30 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "stick",
+     1
+    ]
+   ],
+   [
+    [
+     "sharp_rock",
+     1
+    ],
+    [
+     "ceramic_shard",
+     1
+    ]
+   ],
+   [
+    [
+     "cordage_6",
+     2
+    ],
+    [
+     "rope_30",
+     1
+    ],
+    [
+     "vine_30",
+     1
+    ],
+    [
+     "rag",
+     2
+    ],
+    [
+     "duct_tape",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "makeshift_hammer",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TOOLS",
+  "skill_used": "fabrication",
+  "difficulty": 1,
+  "time": "15 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "stick",
+     1
+    ],
+    [
+     "2x4",
+     1
+    ]
+   ],
+   [
+    [
+     "steel_chunk",
+     1
+    ]
+   ],
+   [
+    [
+     "cordage_6",
+     2
+    ],
+    [
+     "rope_30",
+     1
+    ],
+    [
+     "vine_30",
+     1
+    ],
+    [
+     "rag",
+     2
+    ],
+    [
+     "duct_tape",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "makeshift_crowbar",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TOOLS",
+  "skill_used": "fabrication",
+  "difficulty": 1,
+  "time": "15 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "pipe",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 2
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "makeshift_knife",
+  "category": "CC_WEAPON",
+  "subcategory": "CSC_WEAPON_CUTTING",
+  "skill_used": "fabrication",
+  "difficulty": 1,
+  "time": "20 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "spike",
+     1
+    ]
+   ],
+   [
+    [
+     "rag",
+     1
+    ],
+    [
+     "duct_tape",
+     1
+    ],
+    [
+     "cordage_6",
+     2
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "makeshift_machete",
+  "category": "CC_WEAPON",
+  "subcategory": "CSC_WEAPON_CUTTING",
+  "skill_used": "fabrication",
+  "difficulty": 2,
+  "time": "40 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "sheet_metal_small",
+     2
+    ]
+   ],
+   [
+    [
+     "duct_tape",
+     1
+    ],
+    [
+     "rag",
+     2
+    ],
+    [
+     "leather",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 2
+   },
+   {
+    "id": "CUT",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "pot_makeshift",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TOOLS",
+  "skill_used": "fabrication",
+  "difficulty": 1,
+  "time": "20 m",
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "sheet_metal_small",
+     1
+    ],
+    [
+     "sheet_metal",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 2
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "flint_steel",
+  "category": "CC_OTHER",
+  "subcategory": "CSC_OTHER_TOOLS",
+  "skill_used": "survival",
+  "difficulty": 3,
+  "time": "1 h",
+  "autolearn": [
+   [
+    "survival",
+    4
+   ]
+  ],
+  "components": [
+   [
+    [
+     "sharp_rock",
+     1
+    ]
+   ],
+   [
+    [
+     "steel_chunk",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "HAMMER",
+    "level": 2
+   }
+  ],
+  "tools": [
+   [
+    [
+     "forge",
+     -1
+    ]
+   ]
+  ],
+  "book_learn": [
+   [
+    "manual_survival",
+    2
+   ],
+   [
+    "textbook_survival",
+    3
+   ]
+  ]
+ }
+]

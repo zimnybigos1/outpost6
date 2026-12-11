@@ -1,0 +1,1383 @@
+[
+ {
+  "type": "GENERIC",
+  "id": "bat",
+  "name": {
+   "str": "baseball bat"
+  },
+  "description": "A solid wooden bat.",
+  "symbol": "/",
+  "color": "brown",
+  "weight": "900 g",
+  "volume": "1500 ml",
+  "material": [
+   "wood"
+  ],
+  "category": "weapons",
+  "price": 1200,
+  "price_postapoc": 400,
+  "bashing": 16,
+  "to_hit": 1,
+  "flags": [
+   "DURABLE_MELEE"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "nailbat",
+  "name": {
+   "str": "nail bat"
+  },
+  "description": "A bat with nails driven through the end.",
+  "symbol": "/",
+  "color": "brown",
+  "weight": "1 kg",
+  "volume": "1500 ml",
+  "material": [
+   "wood",
+   "steel"
+  ],
+  "category": "weapons",
+  "price": 1350,
+  "price_postapoc": 450,
+  "bashing": 16,
+  "cutting": 6,
+  "to_hit": 1
+ },
+ {
+  "type": "GENERIC",
+  "id": "cudgel",
+  "name": {
+   "str": "wooden club"
+  },
+  "description": "A heavy branch, trimmed into a club.",
+  "symbol": "/",
+  "color": "brown",
+  "weight": "900 g",
+  "volume": "1250 ml",
+  "material": [
+   "wood"
+  ],
+  "category": "weapons",
+  "price": 300,
+  "price_postapoc": 100,
+  "bashing": 12,
+  "to_hit": 1
+ },
+ {
+  "type": "GENERIC",
+  "id": "machete",
+  "name": {
+   "str": "machete"
+  },
+  "description": "A long, heavy blade for chopping brush, or anything else.",
+  "symbol": "/",
+  "color": "light_gray",
+  "weight": "800 g",
+  "volume": "1 L",
+  "material": [
+   "steel",
+   "plastic"
+  ],
+  "category": "weapons",
+  "price": 3600,
+  "price_postapoc": 1200,
+  "cutting": 20,
+  "to_hit": 1,
+  "qualities": [
+   [
+    "CUT",
+    1
+   ],
+   [
+    "BUTCHER",
+    10
+   ]
+  ],
+  "flags": [
+   "DURABLE_MELEE"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "hammer_sledge",
+  "name": {
+   "str": "sledgehammer"
+  },
+  "description": "A heavy two-handed hammer.",
+  "symbol": "/",
+  "color": "light_gray",
+  "weight": "5 kg",
+  "volume": "3 L",
+  "material": [
+   "steel",
+   "wood"
+  ],
+  "category": "weapons",
+  "price": 2700,
+  "price_postapoc": 900,
+  "bashing": 34,
+  "to_hit": -2,
+  "qualities": [
+   [
+    "HAMMER",
+    3
+   ],
+   [
+    "MINE",
+    2
+   ]
+  ],
+  "flags": [
+   "NONCONDUCTIVE"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "spear_wood",
+  "name": {
+   "str": "wooden spear"
+  },
+  "description": "A long stick with a fire-hardened point.",
+  "symbol": "/",
+  "color": "brown",
+  "weight": "1200 g",
+  "volume": "2500 ml",
+  "material": [
+   "wood"
+  ],
+  "category": "weapons",
+  "price": 300,
+  "price_postapoc": 100,
+  "cutting": 10,
+  "to_hit": 1,
+  "flags": [
+   "SPEAR",
+   "REACH_ATTACK"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "spear_knife",
+  "name": {
+   "str": "knife spear"
+  },
+  "description": "A knife lashed to a long pole.",
+  "symbol": "/",
+  "color": "brown",
+  "weight": "1400 g",
+  "volume": "2500 ml",
+  "material": [
+   "wood",
+   "steel"
+  ],
+  "category": "weapons",
+  "price": 1200,
+  "price_postapoc": 400,
+  "cutting": 16,
+  "to_hit": 1,
+  "flags": [
+   "SPEAR",
+   "REACH_ATTACK"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "longsword",
+  "name": {
+   "str": "sword"
+  },
+  "description": "A straight, double-edged steel blade with a long grip, forged for fighting and nothing else.",
+  "symbol": "/",
+  "color": "light_gray",
+  "weight": "1600 g",
+  "volume": "2500 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "weapons",
+  "price": 7500,
+  "price_postapoc": 2500,
+  "cutting": 34,
+  "bashing": 8,
+  "to_hit": 2,
+  "flags": [
+   "DURABLE_MELEE",
+   "SHEATH_SWORD"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "pike",
+  "name": {
+   "str": "pike"
+  },
+  "description": "A steel spearhead on a pole twice your height. Whatever it's pointed at stays three steps away.",
+  "symbol": "/",
+  "color": "light_gray",
+  "weight": "2500 g",
+  "volume": "3500 ml",
+  "material": [
+   "steel",
+   "wood"
+  ],
+  "category": "weapons",
+  "price": 3600,
+  "price_postapoc": 1200,
+  "cutting": 30,
+  "bashing": 6,
+  "to_hit": 0,
+  "flags": [
+   "SPEAR",
+   "REACH_ATTACK",
+   "REACH3",
+   "ALWAYS_TWOHAND",
+   "DURABLE_MELEE"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "throwing_knife",
+  "name": {
+   "str": "throwing knife",
+   "str_pl": "throwing knives"
+  },
+  "description": "A balanced knife made for throwing.",
+  "symbol": "/",
+  "color": "light_gray",
+  "weight": "150 g",
+  "volume": "100 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "weapons",
+  "price": 2400,
+  "price_postapoc": 800,
+  "cutting": 8
+ },
+ {
+  "type": "GENERIC",
+  "id": "javelin",
+  "name": {
+   "str": "javelin"
+  },
+  "description": "A light spear made for throwing.",
+  "symbol": "/",
+  "color": "brown",
+  "weight": "800 g",
+  "volume": "2 L",
+  "material": [
+   "wood",
+   "steel"
+  ],
+  "category": "weapons",
+  "price": 2400,
+  "price_postapoc": 800,
+  "cutting": 14
+ },
+ {
+  "type": "GENERIC",
+  "id": "throwing_axe",
+  "name": {
+   "str": "throwing axe"
+  },
+  "description": "A small, balanced axe.",
+  "symbol": "/",
+  "color": "light_gray",
+  "weight": "700 g",
+  "volume": "500 ml",
+  "material": [
+   "steel",
+   "wood"
+  ],
+  "category": "weapons",
+  "price": 2400,
+  "price_postapoc": 800,
+  "cutting": 14
+ },
+ {
+  "type": "GENERIC",
+  "id": "bolas",
+  "name": {
+   "str": "bolas",
+   "str_pl": "bolas"
+  },
+  "description": "Weights on cords, thrown to tangle legs.",
+  "symbol": "/",
+  "color": "brown",
+  "weight": "500 g",
+  "volume": "500 ml",
+  "material": [
+   "leather",
+   "stone"
+  ],
+  "category": "weapons",
+  "price": 2400,
+  "price_postapoc": 800,
+  "bashing": 4
+ },
+ {
+  "type": "GUN",
+  "id": "glock_19",
+  "name": {
+   "str": "pistol"
+  },
+  "description": "A 9mm semi-automatic handgun. Reliable and easy to carry.",
+  "symbol": "(",
+  "color": "dark_gray",
+  "weight": "650 g",
+  "volume": "500 ml",
+  "material": [
+   "plastic",
+   "steel"
+  ],
+  "category": "guns",
+  "price": 9000,
+  "price_postapoc": 3000,
+  "skill": "pistol",
+  "ammo": [
+   "9mm"
+  ],
+  "ranged_damage": {
+   "damage_type": "bullet",
+   "amount": 0
+  },
+  "dispersion": 300,
+  "range": 0,
+  "reload": 100,
+  "durability": 7,
+  "to_hit": -2,
+  "magazines": [
+   [
+    "9mm",
+    [
+     "glockmag"
+    ]
+   ]
+  ],
+  "magazine_well": "250 ml",
+  "valid_mod_locations": [
+   [
+    "muzzle",
+    1
+   ],
+   [
+    "sights",
+    1
+   ]
+  ]
+ },
+ {
+  "type": "MAGAZINE",
+  "id": "glockmag",
+  "name": {
+   "str": "pistol magazine"
+  },
+  "description": "A 15-round magazine for a 9mm pistol.",
+  "symbol": "#",
+  "color": "light_gray",
+  "weight": "100 g",
+  "volume": "250 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "magazines",
+  "price": 900,
+  "price_postapoc": 300,
+  "ammo_type": [
+   "9mm"
+  ],
+  "capacity": 15
+ },
+ {
+  "type": "GUN",
+  "id": "shotgun_s",
+  "name": {
+   "str": "single-barrel shotgun"
+  },
+  "description": "A simple break-action shotgun. One shot, then reload.",
+  "symbol": "(",
+  "color": "dark_gray",
+  "weight": "2500 g",
+  "volume": "2 L",
+  "material": [
+   "steel",
+   "wood"
+  ],
+  "category": "guns",
+  "price": 6000,
+  "price_postapoc": 2000,
+  "skill": "shotgun",
+  "ammo": [
+   "shot"
+  ],
+  "ranged_damage": {
+   "damage_type": "bullet",
+   "amount": 0
+  },
+  "dispersion": 220,
+  "range": 0,
+  "reload": 120,
+  "durability": 7,
+  "flags": [
+   "NEVER_JAMS"
+  ],
+  "clip_size": 1,
+  "valid_mod_locations": [
+   [
+    "sights",
+    1
+   ]
+  ]
+ },
+ {
+  "type": "GUN",
+  "id": "shotgun_d",
+  "name": {
+   "str": "double-barrel shotgun"
+  },
+  "description": "A side-by-side shotgun. Two shots, then reload.",
+  "symbol": "(",
+  "color": "dark_gray",
+  "weight": "3200 g",
+  "volume": "2500 ml",
+  "material": [
+   "steel",
+   "wood"
+  ],
+  "category": "guns",
+  "price": 7500,
+  "price_postapoc": 2500,
+  "skill": "shotgun",
+  "ammo": [
+   "shot"
+  ],
+  "ranged_damage": {
+   "damage_type": "bullet",
+   "amount": 0
+  },
+  "dispersion": 220,
+  "range": 0,
+  "reload": 120,
+  "durability": 7,
+  "flags": [
+   "NEVER_JAMS"
+  ],
+  "clip_size": 2,
+  "valid_mod_locations": [
+   [
+    "sights",
+    1
+   ]
+  ]
+ },
+ {
+  "type": "GUN",
+  "id": "remington_870",
+  "name": {
+   "str": "pump shotgun"
+  },
+  "description": "A pump-action shotgun with a tube that holds six shells.",
+  "symbol": "(",
+  "color": "dark_gray",
+  "weight": "3400 g",
+  "volume": "3 L",
+  "material": [
+   "steel",
+   "wood"
+  ],
+  "category": "guns",
+  "price": 12000,
+  "price_postapoc": 4000,
+  "skill": "shotgun",
+  "ammo": [
+   "shot"
+  ],
+  "ranged_damage": {
+   "damage_type": "bullet",
+   "amount": 0
+  },
+  "dispersion": 200,
+  "range": 0,
+  "reload": 100,
+  "durability": 7,
+  "clip_size": 6,
+  "valid_mod_locations": [
+   [
+    "sights",
+    1
+   ]
+  ]
+ },
+ {
+  "type": "GUN",
+  "id": "ar15",
+  "name": {
+   "str": "semi-automatic rifle"
+  },
+  "description": "A light .223 rifle that takes box magazines.",
+  "symbol": "(",
+  "color": "dark_gray",
+  "weight": "3 kg",
+  "volume": "3 L",
+  "material": [
+   "steel",
+   "plastic"
+  ],
+  "category": "guns",
+  "price": 18000,
+  "price_postapoc": 6000,
+  "skill": "rifle",
+  "ammo": [
+   "223"
+  ],
+  "ranged_damage": {
+   "damage_type": "bullet",
+   "amount": 0
+  },
+  "dispersion": 150,
+  "range": 6,
+  "reload": 100,
+  "durability": 7,
+  "magazines": [
+   [
+    "223",
+    [
+     "stanag30"
+    ]
+   ]
+  ],
+  "magazine_well": "250 ml",
+  "valid_mod_locations": [
+   [
+    "muzzle",
+    1
+   ],
+   [
+    "sights",
+    1
+   ]
+  ]
+ },
+ {
+  "type": "MAGAZINE",
+  "id": "stanag30",
+  "name": {
+   "str": "rifle magazine"
+  },
+  "description": "A 30-round .223 box magazine.",
+  "symbol": "#",
+  "color": "light_gray",
+  "weight": "150 g",
+  "volume": "250 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "magazines",
+  "price": 900,
+  "price_postapoc": 300,
+  "ammo_type": [
+   "223"
+  ],
+  "capacity": 30
+ },
+ {
+  "type": "GUN",
+  "id": "hk_mp5",
+  "name": {
+   "str": "submachine gun"
+  },
+  "description": "A compact automatic 9mm gun.",
+  "symbol": "(",
+  "color": "dark_gray",
+  "weight": "2500 g",
+  "volume": "2 L",
+  "material": [
+   "steel",
+   "plastic"
+  ],
+  "category": "guns",
+  "price": 16500,
+  "price_postapoc": 5500,
+  "skill": "smg",
+  "ammo": [
+   "9mm"
+  ],
+  "ranged_damage": {
+   "damage_type": "bullet",
+   "amount": 2
+  },
+  "dispersion": 260,
+  "range": 0,
+  "reload": 100,
+  "durability": 7,
+  "modes": [
+   [
+    "DEFAULT",
+    "semi-auto",
+    1
+   ],
+   [
+    "AUTO",
+    "auto",
+    3
+   ]
+  ],
+  "magazines": [
+   [
+    "9mm",
+    [
+     "mp5mag"
+    ]
+   ]
+  ],
+  "magazine_well": "250 ml",
+  "valid_mod_locations": [
+   [
+    "muzzle",
+    1
+   ],
+   [
+    "sights",
+    1
+   ]
+  ]
+ },
+ {
+  "type": "MAGAZINE",
+  "id": "mp5mag",
+  "name": {
+   "str": "submachine gun magazine"
+  },
+  "description": "A 30-round 9mm magazine.",
+  "symbol": "#",
+  "color": "light_gray",
+  "weight": "150 g",
+  "volume": "250 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "magazines",
+  "price": 900,
+  "price_postapoc": 300,
+  "ammo_type": [
+   "9mm"
+  ],
+  "capacity": 30
+ },
+ {
+  "type": "GUN",
+  "id": "m249",
+  "name": {
+   "str": "light machine gun"
+  },
+  "description": "A belt-fed .223 machine gun, heavy and hard to hold on target. It takes rifle magazines too. Best of all bolted to a vehicle's roof.",
+  "symbol": "(",
+  "color": "dark_gray",
+  "weight": "7300 g",
+  "volume": "5 L",
+  "material": [
+   "steel",
+   "plastic"
+  ],
+  "category": "guns",
+  "price": 27000,
+  "price_postapoc": 9000,
+  "skill": "rifle",
+  "ammo": [
+   "223"
+  ],
+  "ranged_damage": {
+   "damage_type": "bullet",
+   "amount": 2
+  },
+  "dispersion": 420,
+  "range": 8,
+  "reload": 100,
+  "durability": 7,
+  "to_hit": -3,
+  "modes": [
+   [
+    "DEFAULT",
+    "burst",
+    5
+   ],
+   [
+    "AUTO",
+    "auto",
+    10
+   ]
+  ],
+  "magazines": [
+   [
+    "223",
+    [
+     "stanag30",
+     "belt223"
+    ]
+   ]
+  ],
+  "magazine_well": "250 ml",
+  "valid_mod_locations": [
+   [
+    "muzzle",
+    1
+   ],
+   [
+    "sights",
+    1
+   ]
+  ]
+ },
+ {
+  "type": "MAGAZINE",
+  "id": "belt223",
+  "name": {
+   "str": "ammunition belt"
+  },
+  "description": "A linked belt of a hundred .223 rounds, for the light machine gun.",
+  "symbol": "#",
+  "color": "light_gray",
+  "weight": "300 g",
+  "volume": "250 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "magazines",
+  "price": 1800,
+  "price_postapoc": 600,
+  "ammo_type": [
+   "223"
+  ],
+  "capacity": 100
+ },
+ {
+  "type": "GUN",
+  "id": "crossbow",
+  "name": {
+   "str": "crossbow"
+  },
+  "description": "A hunting crossbow. Slow to reload, quiet to shoot.",
+  "symbol": "(",
+  "color": "brown",
+  "weight": "3 kg",
+  "volume": "3 L",
+  "material": [
+   "wood",
+   "steel"
+  ],
+  "category": "guns",
+  "price": 6000,
+  "price_postapoc": 2000,
+  "skill": "archery",
+  "ammo": [
+   "bolt"
+  ],
+  "clip_size": 1,
+  "ranged_damage": {
+   "damage_type": "stab",
+   "amount": 12
+  },
+  "dispersion": 180,
+  "range": 8,
+  "reload": 300,
+  "durability": 8,
+  "flags": [
+   "NEVER_JAMS",
+   "RELOAD_ONE",
+   "PRIMITIVE_RANGED_WEAPON"
+  ]
+ },
+ {
+  "type": "GUN",
+  "id": "huge_crossbow",
+  "name": {
+   "str": "heavy crossbow"
+  },
+  "description": "A big crossbow on a wooden stock, cranked back with a windlass. Too heavy to carry far, it hits very hard; mounted on a vehicle it makes a quiet turret.",
+  "symbol": "(",
+  "color": "brown",
+  "weight": "8 kg",
+  "volume": "8 L",
+  "material": [
+   "wood",
+   "steel"
+  ],
+  "category": "guns",
+  "price": 7500,
+  "price_postapoc": 2500,
+  "skill": "archery",
+  "ammo": [
+   "bolt"
+  ],
+  "clip_size": 1,
+  "ranged_damage": {
+   "damage_type": "stab",
+   "amount": 24
+  },
+  "dispersion": 150,
+  "range": 10,
+  "reload": 600,
+  "durability": 9,
+  "to_hit": -3,
+  "flags": [
+   "NEVER_JAMS",
+   "RELOAD_ONE",
+   "PRIMITIVE_RANGED_WEAPON"
+  ]
+ },
+ {
+  "type": "GUN",
+  "id": "shortbow",
+  "name": {
+   "str": "bow"
+  },
+  "description": "A wooden hunting bow.",
+  "symbol": "(",
+  "color": "brown",
+  "weight": "800 g",
+  "volume": "2 L",
+  "material": [
+   "wood"
+  ],
+  "category": "guns",
+  "price": 3600,
+  "price_postapoc": 1200,
+  "skill": "archery",
+  "ammo": [
+   "arrow"
+  ],
+  "clip_size": 1,
+  "ranged_damage": {
+   "damage_type": "stab",
+   "amount": 6
+  },
+  "dispersion": 300,
+  "range": 6,
+  "reload": 60,
+  "durability": 6,
+  "flags": [
+   "NEVER_JAMS",
+   "RELOAD_AND_SHOOT",
+   "PRIMITIVE_RANGED_WEAPON",
+   "STR_DRAW"
+  ]
+ },
+ {
+  "type": "GUN",
+  "id": "sling",
+  "name": {
+   "str": "sling"
+  },
+  "description": "A leather pouch on two cords for slinging stones.",
+  "symbol": "(",
+  "color": "brown",
+  "weight": "100 g",
+  "volume": "250 ml",
+  "material": [
+   "leather"
+  ],
+  "category": "guns",
+  "price": 600,
+  "price_postapoc": 200,
+  "skill": "throw",
+  "ammo": [
+   "rock",
+   "pebble"
+  ],
+  "clip_size": 1,
+  "ranged_damage": {
+   "damage_type": "bash",
+   "amount": 2
+  },
+  "dispersion": 400,
+  "range": 4,
+  "reload": 50,
+  "durability": 5,
+  "flags": [
+   "NEVER_JAMS",
+   "RELOAD_AND_SHOOT",
+   "PRIMITIVE_RANGED_WEAPON"
+  ]
+ },
+ {
+  "type": "AMMO",
+  "id": "9mm",
+  "name": {
+   "str": "9mm round"
+  },
+  "description": "A box of 9mm pistol ammunition.",
+  "symbol": "=",
+  "color": "yellow",
+  "weight": "8 g",
+  "volume": "5 ml",
+  "material": [
+   "steel",
+   "copper"
+  ],
+  "category": "ammo",
+  "price": 4500,
+  "price_postapoc": 1500,
+  "ammo_type": "9mm",
+  "count": 50,
+  "stack_size": 50,
+  "damage": {
+   "damage_type": "bullet",
+   "amount": 24
+  },
+  "range": 14,
+  "dispersion": 60,
+  "recoil": 450,
+  "loudness": 150
+ },
+ {
+  "type": "AMMO",
+  "id": "223",
+  "name": {
+   "str": ".223 round"
+  },
+  "description": "Rifle ammunition.",
+  "symbol": "=",
+  "color": "yellow",
+  "weight": "12 g",
+  "volume": "8 ml",
+  "material": [
+   "steel",
+   "copper"
+  ],
+  "category": "ammo",
+  "price": 6000,
+  "price_postapoc": 2000,
+  "ammo_type": "223",
+  "count": 30,
+  "stack_size": 30,
+  "damage": {
+   "damage_type": "bullet",
+   "amount": 36,
+   "armor_penetration": 4
+  },
+  "range": 36,
+  "dispersion": 30,
+  "recoil": 600,
+  "loudness": 200
+ },
+ {
+  "type": "AMMO",
+  "id": "shot_00",
+  "name": {
+   "str": "buckshot shell"
+  },
+  "description": "A shotgun shell full of heavy pellets.",
+  "symbol": "=",
+  "color": "red",
+  "weight": "40 g",
+  "volume": "25 ml",
+  "material": [
+   "plastic",
+   "lead"
+  ],
+  "category": "ammo",
+  "price": 3600,
+  "price_postapoc": 1200,
+  "ammo_type": "shot",
+  "count": 20,
+  "stack_size": 20,
+  "damage": {
+   "damage_type": "bullet",
+   "amount": 50
+  },
+  "range": 8,
+  "dispersion": 400,
+  "recoil": 2000,
+  "loudness": 200,
+  "shot": {
+   "count": 6,
+   "half_angle": 3
+  }
+ },
+ {
+  "type": "AMMO",
+  "id": "shot_slug",
+  "name": {
+   "str": "shotgun slug"
+  },
+  "description": "A shotgun shell with one heavy lead slug.",
+  "symbol": "=",
+  "color": "red",
+  "weight": "40 g",
+  "volume": "25 ml",
+  "material": [
+   "plastic",
+   "lead"
+  ],
+  "category": "ammo",
+  "price": 3600,
+  "price_postapoc": 1200,
+  "ammo_type": "shot",
+  "count": 20,
+  "stack_size": 20,
+  "damage": {
+   "damage_type": "bullet",
+   "amount": 52,
+   "armor_penetration": 4
+  },
+  "range": 14,
+  "dispersion": 100,
+  "recoil": 2400,
+  "loudness": 200
+ },
+ {
+  "type": "AMMO",
+  "id": "arrow_wood",
+  "name": {
+   "str": "wooden arrow"
+  },
+  "description": "A straight shaft with a sharpened point and feather fletching.",
+  "symbol": "=",
+  "color": "green",
+  "weight": "30 g",
+  "volume": "100 ml",
+  "material": [
+   "wood"
+  ],
+  "category": "ammo",
+  "price": 900,
+  "price_postapoc": 300,
+  "ammo_type": "arrow",
+  "count": 10,
+  "stack_size": 10,
+  "damage": {
+   "damage_type": "stab",
+   "amount": 8
+  },
+  "dispersion": 100,
+  "range": 12
+ },
+ {
+  "type": "AMMO",
+  "id": "bolt_wood",
+  "name": {
+   "str": "wooden bolt"
+  },
+  "description": "A short, thick crossbow bolt.",
+  "symbol": "=",
+  "color": "green",
+  "weight": "40 g",
+  "volume": "100 ml",
+  "material": [
+   "wood"
+  ],
+  "category": "ammo",
+  "price": 900,
+  "price_postapoc": 300,
+  "ammo_type": "bolt",
+  "count": 10,
+  "stack_size": 10,
+  "damage": {
+   "damage_type": "stab",
+   "amount": 10
+  },
+  "dispersion": 80,
+  "range": 12
+ },
+ {
+  "type": "AMMO",
+  "id": "bolt_steel",
+  "name": {
+   "str": "steel bolt"
+  },
+  "description": "A crossbow bolt with a steel head.",
+  "symbol": "=",
+  "color": "light_gray",
+  "weight": "60 g",
+  "volume": "100 ml",
+  "material": [
+   "wood",
+   "steel"
+  ],
+  "category": "ammo",
+  "price": 1800,
+  "price_postapoc": 600,
+  "ammo_type": "bolt",
+  "count": 10,
+  "stack_size": 10,
+  "damage": {
+   "damage_type": "stab",
+   "amount": 16,
+   "armor_penetration": 4
+  },
+  "dispersion": 60,
+  "range": 14,
+  "looks_like": "bolt_wood"
+ },
+ {
+  "type": "TOOL",
+  "id": "pipebomb",
+  "name": {
+   "str": "pipe bomb"
+  },
+  "description": "A capped pipe packed with powder and a fuse.",
+  "symbol": "*",
+  "color": "light_gray",
+  "weight": "700 g",
+  "volume": "500 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "weapons",
+  "price": 4500,
+  "price_postapoc": 1500,
+  "use_action": {
+   "type": "transform",
+   "target": "pipebomb_act",
+   "msg": "You light it.",
+   "active": true,
+   "need_fire": 1,
+   "menu_text": "Light",
+   "target_charges": 4
+  }
+ },
+ {
+  "type": "TOOL",
+  "id": "pipebomb_act",
+  "name": {
+   "str": "lit pipe bomb"
+  },
+  "description": "It's lit. Throw it!",
+  "symbol": "*",
+  "color": "light_gray",
+  "weight": "700 g",
+  "volume": "500 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "weapons",
+  "price": 2400,
+  "looks_like": "pipebomb",
+  "max_charges": 4,
+  "initial_charges": 4,
+  "use_action": {
+   "type": "explosion",
+   "explosion": {
+    "damage": 180,
+    "radius": 3,
+    "fragment": {
+     "impact": {
+      "damage_type": "cut",
+      "amount": 30
+     },
+     "range": 6
+    }
+   }
+  },
+  "flags": [
+   "TRADER_AVOID",
+   "BOMB"
+  ],
+  "price_postapoc": 800
+ },
+ {
+  "type": "TOOL",
+  "id": "grenade",
+  "name": {
+   "str": "grenade"
+  },
+  "description": "An army fragmentation grenade. Pull the pin, throw, take cover.",
+  "symbol": "*",
+  "color": "green",
+  "weight": "400 g",
+  "volume": "250 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "weapons",
+  "price": 7500,
+  "price_postapoc": 2500,
+  "use_action": {
+   "type": "transform",
+   "target": "grenade_act",
+   "msg": "You pull the pin.",
+   "active": true,
+   "menu_text": "Pull pin",
+   "target_charges": 5
+  }
+ },
+ {
+  "type": "TOOL",
+  "id": "grenade_act",
+  "name": {
+   "str": "active grenade"
+  },
+  "description": "The pin is out. Throw it!",
+  "symbol": "*",
+  "color": "green",
+  "weight": "400 g",
+  "volume": "250 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "weapons",
+  "price": 2400,
+  "looks_like": "grenade",
+  "max_charges": 5,
+  "initial_charges": 5,
+  "use_action": {
+   "type": "explosion",
+   "explosion": {
+    "damage": 220,
+    "radius": 3,
+    "fragment": {
+     "impact": {
+      "damage_type": "cut",
+      "amount": 45
+     },
+     "range": 8
+    }
+   }
+  },
+  "flags": [
+   "TRADER_AVOID",
+   "BOMB"
+  ],
+  "price_postapoc": 800
+ },
+ {
+  "type": "TOOL",
+  "id": "molotov",
+  "name": {
+   "str": "fire bomb"
+  },
+  "description": "A bottle of fuel with a rag stuffed in the neck.",
+  "symbol": "*",
+  "color": "light_red",
+  "weight": "700 g",
+  "volume": "750 ml",
+  "material": [
+   "glass",
+   "cotton"
+  ],
+  "category": "weapons",
+  "price": 1200,
+  "price_postapoc": 400,
+  "use_action": {
+   "type": "transform",
+   "target": "molotov_lit",
+   "msg": "You light the rag.",
+   "active": true,
+   "need_fire": 1,
+   "menu_text": "Light"
+  }
+ },
+ {
+  "type": "TOOL",
+  "id": "molotov_lit",
+  "name": {
+   "str": "lit fire bomb"
+  },
+  "description": "The rag is burning. Throw it!",
+  "symbol": "*",
+  "color": "light_red",
+  "weight": "700 g",
+  "volume": "750 ml",
+  "material": [
+   "glass",
+   "cotton"
+  ],
+  "category": "weapons",
+  "price": 2400,
+  "looks_like": "molotov",
+  "use_action": "MOLOTOV_LIT",
+  "flags": [
+   "TRADER_AVOID"
+  ],
+  "price_postapoc": 800
+ },
+ {
+  "type": "GUNMOD",
+  "id": "suppressor",
+  "name": {
+   "str": "suppressor"
+  },
+  "description": "A can on the end of the barrel that takes the crack out of a shot. Much quieter: less attention.",
+  "symbol": ":",
+  "color": "dark_gray",
+  "weight": "500 g",
+  "volume": "250 ml",
+  "material": [
+   "steel"
+  ],
+  "category": "mods",
+  "price": 77000,
+  "price_postapoc": 1500,
+  "location": "muzzle",
+  "mod_targets": [
+   "pistol",
+   "smg",
+   "rifle"
+  ],
+  "install_time": "0 m",
+  "handling_modifier": 5,
+  "loudness_modifier": -45
+ },
+ {
+  "type": "GUNMOD",
+  "id": "red_dot_sight",
+  "name": {
+   "str": "red dot sight"
+  },
+  "description": "A small sight with a lit dot: quick to aim with.",
+  "symbol": ":",
+  "color": "dark_gray",
+  "weight": "300 g",
+  "volume": "250 ml",
+  "material": [
+   "plastic",
+   "steel"
+  ],
+  "category": "mods",
+  "price": 68000,
+  "price_postapoc": 500,
+  "location": "sights",
+  "mod_targets": [
+   "pistol",
+   "smg",
+   "rifle",
+   "shotgun"
+  ],
+  "sight_dispersion": 26,
+  "aim_speed": 9,
+  "flags": [
+   "DISABLE_SIGHTS"
+  ]
+ },
+ {
+  "type": "GUNMOD",
+  "id": "rifle_scope",
+  "name": {
+   "str": "rifle scope"
+  },
+  "description": "A long telescopic sight for a rifle: slow to aim, but dead on at range.",
+  "symbol": ":",
+  "color": "dark_gray",
+  "weight": "670 g",
+  "volume": "435 ml",
+  "material": [
+   "aluminum",
+   "glass"
+  ],
+  "category": "mods",
+  "price": 68000,
+  "price_postapoc": 750,
+  "location": "sights",
+  "mod_targets": [
+   "rifle"
+  ],
+  "install_time": "30 m",
+  "sight_dispersion": 0,
+  "aim_speed": 0,
+  "flags": [
+   "DISABLE_SIGHTS",
+   "ZOOM"
+  ]
+ }
+]
