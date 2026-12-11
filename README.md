@@ -17,7 +17,7 @@ This is a personal project - feel free to submit any issues or feedback, fork th
 
 ###Godot
 
-1. Install **Godot 4.5** (the standard build; .NET isn't needed).
+1. Install **Godot 4.5** or newer (the standard build; .NET isn't needed).
 2. Open `project.godot` in Godot. The first import takes a minute.
 3. Press **Play** (F5).
 
