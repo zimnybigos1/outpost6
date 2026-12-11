@@ -1,6 +1,6 @@
 # Outpost 6
 
-Outpost 6 is a Cataclysm-inspired base builder. Take over an abandoned Old Guard outpost, set up defences, explore for loot, fend off attacks and find out what happened to the outpost's previous inhabitants.
+Outpost 6 is a Cataclysm-inspired base-building game. Take over an abandoned Old Guard outpost, set up defences, explore for loot, fend off attacks and find out what happened to the outpost's previous inhabitants.
 
 The game is designed to work with Cataclysm: Bright Nights JSON definitions. You can use CBN mods, tilesets and soundpacks, and you can even use CBN itself as a mod. Dark Days Ahead compatibility is planned for the future.
 Outpost 6 is an unofficial fan game, not made or endorsed by the Bright Nights or Dark Days Ahead teams.
@@ -10,18 +10,18 @@ By [Somewhat Decent Software](https://somewhatdecentsoftware.itch.io/)/[ZimnyBig
 
 ## Disclaimer
 
-This is a personal project - feel free to submit any issues or feedback, fork the game or modify it any way you want - but I'm currently NOT looking for contributors.
+This is a personal project - feel free to submit any issues or feedback, fork the game or modify it in any way you want - but I'm currently NOT looking for contributors.
 
 
 ## Running it
 
-#Godot
+###Godot
 
 1. Install **Godot 4.5** (the standard build; .NET isn't needed).
 2. Open `project.godot` in Godot. The first import takes a minute.
 3. Press **Play** (F5).
 
-#Releases
+###Releases
 
 1. Download a build from the "releases" page that matches your OS, unzip and play
 
@@ -35,7 +35,7 @@ The two documents to read before changing anything:
   own rules and numbers live.
 
 
-Outpost 6 is meant to be easy to take and change. Please give a fork its own name and look, so players
+Outpost 6 is meant to be easy to take over and modify. Please give a fork its own name and look, so players
 can tell it apart from Outpost 6:
 
 - the game's name: `config/name` in `project.godot` (it also names the save folder);
