@@ -62,9 +62,6 @@ The game is not shipped with, but a built-in mod manager has download links for:
 - CC-Sounds (downloaded with the import, into the user folder's `soundpacks/CC-Sounds/`): CC BY-SA 4.0; each sound has
   its own licence and author, listed in the pack's credits files.
 
-The full texts of those two Creative Commons licences are in `LICENSES/`. [CREDITS.md](CREDITS.md) lists
-every source and its authors, and the in-game Credits screen shows the same.
-
 
 
 <img width="1195" height="1008" alt="preview" src="https://github.com/user-attachments/assets/951986fe-1be6-4abb-890d-09d96e8ec692" />
