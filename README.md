@@ -1,6 +1,10 @@
 # Outpost 6
 
-Outpost 6 is a Cataclysm-inspired base-building game. Take over an abandoned Old Guard outpost, set up defences, explore for loot, fend off attacks and find out what happened to the outpost's previous inhabitants.
+Outpost 6 is a survival base-building game based on, and set in, the universe of Cataclysm, an open-source roguelike by Whales:
+
+https://github.com/Whales/Cataclysm
+
+Take over an abandoned Old Guard outpost, explore for loot, set up defences and fend off attacks from bandits, zombies and worse.
 
 The game is designed to work with Cataclysm: Bright Nights JSON definitions. You can use CBN mods, tilesets and soundpacks, and you can even use CBN itself as a mod. Dark Days Ahead compatibility is planned for the future.
 Outpost 6 is an unofficial fan game, not made or endorsed by the Bright Nights or Dark Days Ahead teams.
