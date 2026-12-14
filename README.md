@@ -10,7 +10,7 @@ Outpost 6 is a Cataclysm-inspired base-building game. Take over an abandoned Old
 The game is designed to work with Cataclysm: Bright Nights JSON definitions. You can use CBN mods, tilesets and soundpacks, and you can even use CBN itself as a mod. Dark Days Ahead compatibility is planned for the future.
 Outpost 6 is an unofficial fan game, not made or endorsed by the Bright Nights or Dark Days Ahead teams.
 
-By [Somewhat Decent Software](https://somewhatdecentsoftware.itch.io/)/[ZimnyBigos1](https://github.com/zimnybigos1). The game is MIT-licensed; what you download into it keeps its own licenses (see [Licences](#licences)).
+By [Somewhat Decent Software](https://somewhatdecentsoftware.itch.io/)/[ZimnyBigos1](https://github.com/zimnybigos1). The game is MIT-licensed; with optional downloads under different lcenses (see [Licences](#licences)).
 
 
 ## Disclaimer
