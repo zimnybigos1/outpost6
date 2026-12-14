@@ -1,8 +1,3 @@
-<img width="1797" height="399" alt="logo_01_wordmark" src="https://github.com/user-attachments/assets/2ad772a1-487d-43ce-8b6d-96efacbef253" />
-
-
-
-
 # Outpost 6
 
 Outpost 6 is a Cataclysm-inspired base-building game. Take over an abandoned Old Guard outpost, set up defences, explore for loot, fend off attacks and find out what happened to the outpost's previous inhabitants.
