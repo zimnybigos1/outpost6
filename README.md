@@ -1,3 +1,8 @@
+<img width="1797" height="399" alt="logo_01_wordmark" src="https://github.com/user-attachments/assets/2ad772a1-487d-43ce-8b6d-96efacbef253" />
+
+
+
+
 # Outpost 6
 
 Outpost 6 is a Cataclysm-inspired base-building game. Take over an abandoned Old Guard outpost, set up defences, explore for loot, fend off attacks and find out what happened to the outpost's previous inhabitants.
@@ -5,7 +10,7 @@ Outpost 6 is a Cataclysm-inspired base-building game. Take over an abandoned Old
 The game is designed to work with Cataclysm: Bright Nights JSON definitions. You can use CBN mods, tilesets and soundpacks, and you can even use CBN itself as a mod. Dark Days Ahead compatibility is planned for the future.
 Outpost 6 is an unofficial fan game, not made or endorsed by the Bright Nights or Dark Days Ahead teams.
 
-By [Somewhat Decent Software](https://somewhatdecentsoftware.itch.io/)/[ZimnyBigos1](https://github.com/zimnybigos1). The game is MIT-licensed; what you download into it keeps its own licences (see [Licences](#licences)).
+By [Somewhat Decent Software](https://somewhatdecentsoftware.itch.io/)/[ZimnyBigos1](https://github.com/zimnybigos1). The game is MIT-licensed; what you download into it keeps its own licenses (see [Licences](#licences)).
 
 
 ## Disclaimer
@@ -43,30 +48,28 @@ can tell it apart from Outpost 6:
   `STUDIO_URL`, `ITCH_URL` and `GITHUB_URL` in `scripts/ui/credits_panel.gd`;
 - the icon (`icon.png`, drawn from `icon.svg`) and the title-screen art (`art/`).
 
-Keep the game's copyright notice (`LICENSE`), and anything a fork bundles credited and under its licence:
-the Credits screen does that for what a player downloads, as long as the licence and credits files stay
+Keep the game's copyright notice (`LICENSE`), and anything a fork bundles credited and under its license:
+the Credits screen does that for what a player downloads, as long as the license and credits files stay
 in place.
-
-Bug reports: `.github/ISSUE_TEMPLATE/bug_report.yml` is a GitHub issue form. In the game, *Settings →
-Game → Bug report* copies a report (system, settings, recent log lines) to paste into it.
 
 ## Licences
 
-All of Outpost 6 is under MIT, © 2026 Somewhat Decent Software (see `LICENSE`): the code (`scripts/`,
-`tests/`, `main.tscn`, `project.godot`), the art (`art/`, `icon.svg`, `icon.png`), its own tileset and
-sounds (`data/tilesets/Outpostx16/`, `data/tilesets/Outpostx8/`, `data/soundpacks/OutpostBasic/`), its content (`data/mods/outpost6/`, written
-for the game in Cataclysm's JSON format, `data/mods/o6_bn_rules/` and the example mod) and its translations
-(`lang/`). Not the itch.io and GitHub logos in `art/`, which are their owners' trademarks.
+All of Outpost 6 is licensed under MIT, © 2026 Somewhat Decent Software (see `LICENSE`): the code, the art, its own tileset and
+sounds, its content and its translations.
 
-Nothing from Cataclysm comes with the game. What a player adds from the mod manager keeps its own licence,
-and its licence file is installed with it:
+The itch.io and GitHub logos in `art/`, are their owners' trademarks and not covered by the MIT license.
 
-- **Cataclysm: Bright Nights data** (downloaded into the user folder's `mods/bn/`, its tilesets and
+The game is not shipped with, but a built-in mod manager has download links for:
+
+- [Cataclysm: Bright Nights](https://github.com/cataclysmbn/Cataclysm-BN) (downloaded into the user folder's `mods/bn/`, its tilesets and
   soundpacks into `tilesets/` and `soundpacks/`): CC BY-SA 3.0, by the CBN contributors. The credits'
   Imported Content tab has its full licence text.
-- **CC-Sounds** (downloaded with the import, into the user folder's `soundpacks/CC-Sounds/`): CC BY-SA 4.0; each sound has
-  its own licence and author, listed in the pack's credits files. Three sounds whose licences were unclear
-  are left out when it's downloaded.
+- CC-Sounds (downloaded with the import, into the user folder's `soundpacks/CC-Sounds/`): CC BY-SA 4.0; each sound has
+  its own licence and author, listed in the pack's credits files.
 
 The full texts of those two Creative Commons licences are in `LICENSES/`. [CREDITS.md](CREDITS.md) lists
 every source and its authors, and the in-game Credits screen shows the same.
+
+
+
+<img width="1195" height="1008" alt="preview" src="https://github.com/user-attachments/assets/951986fe-1be6-4abb-890d-09d96e8ec692" />
