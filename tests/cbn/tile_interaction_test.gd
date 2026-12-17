@@ -101,7 +101,7 @@ func run(main) -> void:
 	w.select(a)
 	hud.open_context(a, tc)
 	check("context menu offers Harvest on a pine", has_action(hud, "tile:harvest"))
-	check("(r45) Smash at the base, from the menu", has_action(hud, "smash"))
+	check("Smash at the base, from the menu", has_action(hud, "smash"))
 	hud._ctx.hide()
 	order(w, hud, a, tc, "harvest")
 	check("harvest is a marked order the survivor takes on", w.designations.has(map.idx(tc)) and a.job != null, a.job_text)

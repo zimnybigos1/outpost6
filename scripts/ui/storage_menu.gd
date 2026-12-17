@@ -9,6 +9,7 @@ const Supplies = preload("res://scripts/game/supplies.gd")
 const UI = preload("res://scripts/ui/ui.gd")
 const ItemStats = preload("res://scripts/ui/item_stats.gd")
 const Search = preload("res://scripts/game/search.gd")
+const Traits = preload("res://scripts/game/traits.gd")
 const Needs = preload("res://scripts/game/needs.gd")
 const Req = preload("res://scripts/core/requirements.gd")
 const Jobs = preload("res://scripts/game/jobs.gd")
@@ -198,11 +199,28 @@ static func supply_details(world_) -> Dictionary:
 	# (a lambda can't change the function's numbers, only what's in a dictionary)
 	var a := {"kcal": 0.0, "keeps": 0.0, "spoil": 0.0, "spoil_n": 0, "soonest": INF}
 	var ml := {"clean": 0.0, "water": 0.0, "other": 0.0}
+	# what someone with a special diet in the outpost can eat (kcal by mutation)
+	var diet := {}
+	for sv in world_.survivors:
+		for mid in ["CARNIVORE", "HERBIVORE", "SAPROVORE", "SAPROPHAGE"]:
+			if Traits.has(sv, mid):
+				diet[mid] = 0.0
 	var temp: float = world_.env.temperature if world_.env != null else 16.0
 	var add := func(it: Dictionary, rate: float):
 		var id := str(it.id)
 		var n := int(it.n)
-		if n <= 0 or Supplies.is_rotten(it):
+		if n <= 0:
+			return
+		var rot: bool = Supplies.is_rotten(it)
+		if not diet.is_empty() and not Needs.is_drug(id):
+			var dk := kcal_of(id) * n
+			var fk: Dictionary = Traits.food_kind(id)
+			for mid in diet:
+				var ok: bool = (rot if mid in ["SAPROVORE", "SAPROPHAGE"] else not rot) and \
+					(mid != "CARNIVORE" or not fk.plant or fk.carnivore_ok) and (mid != "HERBIVORE" or not fk.meat)
+				if ok:
+					diet[mid] += dk
+		if rot:
 			return
 		if id == Supplies.CLEAN or id == Supplies.DIRTY:
 			ml["clean" if id == Supplies.CLEAN else "water"] += Content.item_volume_ml(id, n)
@@ -234,7 +252,7 @@ static func supply_details(world_) -> Dictionary:
 	for sv in world_.survivors:
 		for it in Supplies.view(sv.inventory + sv.carrying):
 			add.call(it, Supplies.rot_rate(temp))
-	return {"kcal": a.kcal, "keeps": a.keeps, "spoil": a.spoil / a.spoil_n if a.spoil_n > 0 else -1.0,
+	return {"kcal": a.kcal, "keeps": a.keeps, "spoil": a.spoil / a.spoil_n if a.spoil_n > 0 else -1.0, "diet": diet,
 		"soonest": a.soonest, "clean_l": ml.clean / 1000.0, "water_l": ml.water / 1000.0, "other_l": ml.other / 1000.0}
 
 
@@ -254,6 +272,8 @@ static func supply_tips(world_) -> Dictionary:
 	food.append("%s: %s kcal" % [Lang.t("non-perishables"), str(int(round(d.keeps)))])
 	food.append("%s: %s" % [Lang.t("average spoilage"), "—" if d.spoil < 0.0 else "%d%%" % int(round(d.spoil * 100.0))])
 	food.append("%s: %s" % [Lang.t("starts spoiling in"), "—" if d.soonest == INF else _span(d.soonest)])
+	for mid in d.diet:
+		food.append("%s: %s kcal" % [Traits.name_of(mid), str(int(round(d.diet[mid])))])
 	var water := PackedStringArray()
 	water.append("%s: %.1f L" % [Lang.t("clean water"), d.clean_l])
 	water.append("%s: %.1f L" % [Lang.t("water"), d.water_l])

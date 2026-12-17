@@ -330,6 +330,18 @@
    {
     "item": "textbook_electronics",
     "prob": 3
+   },
+   {
+    "item": "chemistry_set",
+    "prob": 4
+   },
+   {
+    "group": "o6_mutagens",
+    "prob": 3
+   },
+   {
+    "item": "anesthetic_kit",
+    "prob": 2
    }
   ]
  },
@@ -559,6 +571,14 @@
    {
     "item": "jack",
     "prob": 3
+   },
+   {
+    "item": "jumper_cable",
+    "prob": 4
+   },
+   {
+    "item": "hose",
+    "prob": 4
    }
   ]
  },
@@ -618,6 +638,10 @@
    {
     "group": "books_medical",
     "prob": 5
+   },
+   {
+    "item": "anesthetic_kit",
+    "prob": 1
    }
   ]
  },

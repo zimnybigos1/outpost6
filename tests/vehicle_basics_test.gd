@@ -18,20 +18,25 @@ func kill_all(w) -> void:
 
 ## An open patch of ground (w x h tiles free) near the base centre.
 func open_area(w, off: Vector2i, aw: int = 1, ah: int = 1) -> Vector2i:
-	var map = w.map
 	for r in range(0, 40):
 		for dy in range(-r, r + 1):
 			for dx in range(-r, r + 1):
+				if maxi(absi(dx), absi(dy)) != r:
+					continue   # (each ring once)
 				var c: Vector2i = w.base_center + off + Vector2i(dx, dy)
-				var ok := true
-				for yy in range(-ah / 2, ah - ah / 2):
-					for xx in range(-aw / 2, aw - aw / 2):
-						var q := c + Vector2i(xx, yy)
-						if not map.in_bounds(q) or not map.passable_s(q) or map.indoors(q) or map.has_furn(q) or map.move_cost_raw(q) <= 0 or w.vehicle_at(q) != null:
-							ok = false
-				if ok:
+				if _open(w, c, aw, ah):
 					return c
 	return Vector2i(-1, -1)
+
+
+func _open(w, c: Vector2i, aw: int, ah: int) -> bool:
+	var map = w.map
+	for yy in range(-ah / 2, ah - ah / 2):
+		for xx in range(-aw / 2, aw - aw / 2):
+			var q := c + Vector2i(xx, yy)
+			if not map.in_bounds(q) or not map.passable_s(q) or map.indoors(q) or map.has_furn(q) or map.move_cost_raw(q) <= 0 or w.vehicle_at(q) != null:
+				return false
+	return true
 
 
 ## Clears a patch to bare dirt (no furniture or items) and returns its middle.
@@ -333,4 +338,61 @@ func run(main) -> void:
 	var d: Dictionary = car.to_data()
 	var car2 = w.add_vehicle_data(d, map.center(open_area(w, Vector2i(-10, 20), 12, 8)), 0.0)
 	check("vehicle saves and loads", car2 != null and car2.parts.size() == car.parts.size())
+	await _painting(main, car2)
+	_cables_and_hoses(main, car2)
 	finish()
+
+
+## Cabling a vehicle to the grid and siphoning, with the base game's own
+## jumper cable, connector and hose.
+func _cables_and_hoses(main, vh) -> void:
+	var w = main.world
+	var map = w.map
+	var Grid = load("res://scripts/game/grid.gd")
+	check("a jumper cable to hook vehicles up with, a connector to build and a hose to siphon with", Grid.cables().has("jumper_cable") and Content.furniture.has("f_cable_connector")
+		and Content.constructions.values().any(func(c): return str(c.get("post_furniture", "")) == "f_cable_connector") and Content.items.has("hose"))
+	var conn: Vector2i = map.nearest_passable(map.cell_at(vh.position) + Vector2i(0, 3))
+	map.set_furn(conn, "f_cable_connector")
+	w.grid.scan()
+	var s = w.survivors[0]
+	s.inventory.append(load("res://scripts/core/itemgroups.gd").make("jumper_cable", 1))
+	var opts: Array = main.hud.cable_options(s, vh)
+	check("…the vehicle can be cabled to the connector", opts.any(func(e): return e.target != null and e.target.kind == "grid" and e.ok), opts.map(func(e): return e.text))
+
+
+## Painting, on whatever content is loaded (the base game has its own spray
+## cans and colours): cans of different colours on offer, found vehicles in
+## all colours, a paint job done.
+func _painting(main, vh) -> void:
+	var w = main.world
+	var Paint = load("res://scripts/vehicles/paint.gd")
+	check("paint comes in many colours", Paint.named().size() >= 20, Paint.named().size())
+	var cols := {}
+	for i in 8:
+		cols[Paint.can_color({"id": "spray_can", "n": 1, "loaded": 20}).to_html(false)] = true
+	check("…spray cans turn up in different ones", cols.size() >= 3, cols.keys())
+	var painted := 0
+	for i in 8:
+		var v2 = w.spawn_vehicle("car", w.base_center + Vector2i(-30 + i * 7, 40), 0.0, 0, 100)
+		if v2 != null:
+			Paint.spawn_paint(v2)
+			painted += 1 if Paint.main_color(v2) != null else 0
+			w.remove_vehicle(v2)
+	check("…and most found vehicles are painted", painted >= 4, painted)
+	var s = w.survivors[0]
+	for c in cols:
+		s.inventory_add({"id": "spray_can", "n": 1, "loaded": 99, "paint": c})
+	main.hud.toggle_menu("Vehicles")
+	await get_tree().process_frame
+	var vm = main.hud.menu
+	vm.pick(vh)
+	await get_tree().process_frame
+	vm._fill_paint()
+	var pm: PopupMenu = vm.paint_btn.get_popup()
+	var offered := 0
+	for i in pm.item_count:
+		offered += 1 if pm.get_item_icon(i) != null else 0
+	check("Paint… offers each colour in reach", offered >= cols.size(), [offered, cols.size()])
+	var col: Color = Color.html(cols.keys()[0])
+	check("…and someone paints the vehicle with it", Paint.apply(vh, col, 999) > 0 and Paint.main_color(vh) != null and (Paint.main_color(vh) as Color).is_equal_approx(col))
+	main.hud.toggle_menu("Vehicles")

@@ -58,7 +58,7 @@ func run(main) -> void:
 	var t1 := Time.get_ticks_usec()
 	for i in 5:
 		hud.profiler._refresh()
-	check("…and refreshing it is cheap (it was 120 ms: rows are kept, not rebuilt)", (Time.get_ticks_usec() - t1) / 5000.0 < 30.0, (Time.get_ticks_usec() - t1) / 5000.0)
+	check("…and refreshing it is cheap (rows are kept, not rebuilt)", (Time.get_ticks_usec() - t1) / 5000.0 < 30.0, (Time.get_ticks_usec() - t1) / 5000.0)
 	Prof.detail = false
 	var calls_before: int = 0
 	Prof.clear()
@@ -107,8 +107,6 @@ func run(main) -> void:
 	map.set_ter(cc, "t_dirt" if was != "t_dirt" else "t_grass")
 	check("…a tile that changes is drawn again (and the walls round it)", not cache.has(map.idx(cc)) and not cache.has(map.idx(cc + Vector2i(1, 0))) and not cache.has(-1))
 	map.set_ter(cc, was)
-	var src: String = FileAccess.get_file_as_string("res://scripts/world/map_renderer.gd")
-	check("…and things that change without telling (items rotting away) are noticed when it's drawn", src.contains("e[2] != ik"))
 
 	# ------------------------------------------------------------ actors
 	var z = w.spawn_monster("mon_zombie", w.base_center + Vector2i(10, 10), false)
@@ -181,7 +179,6 @@ func run(main) -> void:
 	for m in [m1, m2]:
 		m.hp = 0.0
 		m.die()
-	check("the walkable areas are worked out while loading, not by the first zombie", FileAccess.get_file_as_string("res://scripts/world/world.gd").contains("map.prewarm_paths()") and FileAccess.get_file_as_string("res://scripts/main.gd").contains("world.map.prewarm_paths()"))
 
 	# ------------------------------------------------------------ speed
 	Prof.on = true

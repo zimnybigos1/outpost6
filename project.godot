@@ -16,9 +16,9 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="Outpost 6"
 config/description="Outpost 6 is a base builder set in the world of Cataclysm. Take over an abandoned Old Guard outpost, set up defences, explore for loot, fend off attacks and find out what happened to the outpost's previous inhabitants. "
-config/version="0.1.0"
+config/version="0.2.0"
 run/main_scene="res://main.tscn"
-config/features=PackedStringArray("4.7", "GL Compatibility")
+config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.png"
 
 [autoload]
@@ -41,6 +41,10 @@ gdscript/warnings/confusable_local_declaration=0
 
 window/size/viewport_width=1600
 window/size/viewport_height=900
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/o6_export/plugin.cfg")
 
 [rendering]
 

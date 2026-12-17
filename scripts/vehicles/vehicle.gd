@@ -83,7 +83,7 @@ var hotwired := true          # (found vehicles need hotwiring to drive)
 var racked: Array = []        # vehicles carried on bike racks (saved data)
 var bandit := false           # came with bandits (theirs while any of them are aboard)
 var park_zone := -1            # the parking zone it goes to (Zones), -1 = any
-var _tint_layer: Node2D = null   # painted parts, drawn with CBN's tint blend (Paint)
+var _tint_layer: Node2D = null   # painted parts, drawn with the paint shader (Paint)
 var _tint_cmds: Array = []
 var npc_stuck_t := 0.0
 var roofed_view := true       # drawn with its roof on (nobody inside)
@@ -772,7 +772,7 @@ func block_kind(m: Vector2i) -> int:
 
 
 ## Paint (CBN's own painting, see paint.gd): a part's colour is
-## part["tint"], drawn over its sprite with CBN's tint blend.
+## part["tint"], its sprite drawn with the paint shader (TINT_SHADER).
 const Paint = preload("res://scripts/vehicles/paint.gd")
 const Actor = preload("res://scripts/actors/actor.gd")
 const Sfx = preload("res://scripts/core/sfx.gd")
@@ -791,6 +791,8 @@ static func is_body(pid: String) -> bool:
 	for w in ["window", "windshield", "glass", "curtain", "seat", "wheel", "dashboard", "controls", "turret", "solar", "bed", "aisle", "cargo", "basket", "rack"]:
 		if pid.contains(w):
 			b = false
+	if pid.begins_with("ram_"):
+		b = false   # (a ram's bare metal, wood or bone: not painted with the body)
 	_body_cache[pid] = b
 	return b
 
@@ -2746,6 +2748,11 @@ func unboard(s) -> void:
 		steer = 0.0
 		ai = {}
 	s.in_vehicle = null
+	# (from inside a locked door just opens: the locks are off now)
+	if locked:
+		locked = false
+		dirty()
+		update_cells()
 	# out through the vehicle (doors open for them) to the nearest tile
 	# outside it; a long way out (a big vehicle): they stand up and walk
 	var map = world.map
@@ -2886,9 +2893,12 @@ func _prof_draw() -> void:
 		var sd: int = _seed + m.x * 7 + m.y * 13
 		if ts != null and not ts.ascii:
 			# the frame underneath first: some parts' sprites are overlays
-			# (armour plating is see-through, on a Humvee's or an armoured
-			# car's nose it left a hole)
+			# (armour plating is see-through: alone, a Humvee's or an armoured
+			# car's nose would show a hole)
 			var ids: Array = _sprite_ids(str(p.id))
+			var auto := _ram_shape(p, m)
+			if auto != "":
+				ids = ram_ids(str(p.id), auto) + ids
 			if is_open:
 				var opened: Array = ids.map(func(x): return str(x) + "_open")
 				for cand in opened:
@@ -2908,8 +2918,8 @@ func _prof_draw() -> void:
 					if ts.has_tile(cand):
 						drawn = _draw_sprite(ts, cand, tl, sd, mod, tint, rota, multi_angle, false, false, is_roof)
 						break
-			# armour: its sprite is only a plate along the edge (on a Humvee's
-			# or an armoured car's nose the tile looked empty): the frame it's
+			# armour: its sprite is only a plate along the edge (alone, a Humvee's
+			# or an armoured car's nose would look empty): the frame it's
 			# bolted to under it, the plate drawn over that (black keyed out)
 			if drawn and V.location(p.id) == "armor":
 				var fr = structure_at(m)
@@ -2950,79 +2960,82 @@ func _prof_draw() -> void:
 
 
 ## One part's sprite: plain on the vehicle, or (painted) on the tint layer.
-## roof: a roof, painted to match what the body came out as.
+## roof: a roof (matched to its own shading only: roof sprites are usually
+## much darker or lighter than the panels).
 func _draw_sprite(ts, id: String, tl: Vector2, sd: int, mod: Color, tint, rota: int, multi_angle: float, no_bg: bool = false, keyed: bool = false, roof: bool = false) -> bool:
-	if tint == null:
+	if tint == null or mod.a < 1.0:
+		# (unpainted, or see-through: the paint shader has no room for that)
 		return ts.draw(self, id, tl, -1, sd, mod, 3, no_bg, keyed, multi_angle, rota)
-	# the paint colour goes in as the vertex colour (the shader blends it in;
-	# a broken part's is darker), the sprite's own alpha kept
-	var tc: Color = tint
-	if roof and _body_ref != "":
-		# (a roof's sprite is usually much darker than the panels: tinted the
-		# same way it came out another colour; now it's the body's, shaded)
-		var body: Color = tint_rgb(ts.mean_color(_body_ref), tint)
-		var g: float = ts.mean_color(id).get_luminance() if ts.mean_color(id).a > 0.0 else 0.5
-		tc = Color(body.r * mod.r, body.g * mod.g, body.b * mod.b, clampf(g * 0.5, 0.01, 0.49))
-		_tint_cmds.append([id, tl, sd, tc, rota, no_bg, keyed, multi_angle])
-		return true
-	tc = Color(tc.r * mod.r, tc.g * mod.g, tc.b * mod.b, mod.a)
-	_tint_cmds.append([id, tl, sd, tc, rota, no_bg, keyed, multi_angle])
+	_tint_cmds.append([id, tl, sd, paint_vertex(ts, id, tint, mod, "" if roof else _body_ref), rota, no_bg, keyed, multi_angle])
 	return true
+
+
+## What a painted sprite is drawn with: the paint (times `mod`: a broken
+## part's is darker) as the colour, and in its alpha how bright the
+## sprite's paintable pixels are on average, the brightness the paint
+## colour stands for (half way to the vehicle's main panel's, so parts
+## keep some of their own light and shade but the body reads as one).
+static func paint_vertex(ts, id: String, tint: Color, mod: Color, body_ref: String = "") -> Color:
+	var ref: float = ts.paint_ref(id)
+	if body_ref != "" and body_ref != id:
+		var b: float = ts.paint_ref(body_ref)
+		if b > 0.0 and ref > 0.0:
+			ref = sqrt(ref * b)
+	if ref <= 0.0:
+		ref = 0.6
+	return Color(tint.r * mod.r, tint.g * mod.g, tint.b * mod.b, clampf(ref, 0.03, 1.0))
 
 
 const TINT_SHADER := """
 shader_type canvas_item;
-// CBN's "tint" blend (cata_tiles.cpp, apply_surf_blend_effect): the
-// sprite's hue becomes the paint's; its saturation and brightness go half
-// way to the paint's (brightness by an overlay blend).
-vec3 rgb2hsv(vec3 c) {
-	vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);
-	vec4 p = mix(vec4(c.bg, K.wz), vec4(c.gb, K.xy), step(c.b, c.g));
-	vec4 q = mix(vec4(p.xyw, c.r), vec4(c.r, p.yzx), step(p.x, c.r));
-	float d = q.x - min(q.w, q.y);
-	float e = 1.0e-10;
-	return vec3(abs(q.z + (q.w - q.y) / (6.0 * d + e)), d / (q.x + e), q.x);
-}
-vec3 hsv2rgb(vec3 c) {
-	vec3 p = abs(fract(c.xxx + vec3(1.0, 2.0 / 3.0, 1.0 / 3.0)) * 6.0 - 3.0);
-	return c.z * mix(vec3(1.0), clamp(p - 1.0, 0.0, 1.0), c.y);
-}
-float ov(float b, float l) {
-	return b > 0.498 ? clamp(1.0 - max(1.0 - l, 0.004) * (1.0 - b) * 2.008, 0.0, 1.0) : clamp(l * b * 2.008, 0.0, 1.0);
-}
+// Car paint. The colour drawn with is the paint; its alpha how bright
+// the sprite's paintable pixels are on average. Each pixel's brightness
+// against that picks a shade of the paint: the average is the paint
+// itself, shade goes deeper and richer (as paint does, not greyer), light
+// goes paler and the brightest get a clear-coat glint. The outline, glass
+// and lamps keep their own colours (Tileset.paintable is the same test).
+// A soft band of reflected sky runs across the paint, fixed on the
+// screen's diagonal, so it slides over a vehicle as it moves.
 varying vec4 paint;
+varying vec2 world;
 void vertex() {
-	paint = COLOR;   // (the paint: the colour it's drawn with)
+	paint = COLOR;
+	world = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
 }
 void fragment() {
 	vec4 base = texture(TEXTURE, UV);
-	if (paint.a < 0.5) {
-		// a roof: the colour the body came out (paint.rgb), with
-		// the roof sprite's own light and shade (its brightness over its
-		// average, paint.a * 2), so it matches the rest of the vehicle
-		float g = dot(base.rgb, vec3(0.299, 0.587, 0.114));
-		float m = max(paint.a * 2.0, 0.02);
-		COLOR = vec4(clamp(paint.rgb * clamp(g / m, 0.4, 1.6), 0.0, 1.0), base.a);
-	} else {
-		vec3 b = rgb2hsv(base.rgb);
-		vec3 t = rgb2hsv(paint.rgb);
-		float s = mix(min(b.y, t.y), t.y, 0.498);
-		float v = mix(b.z, ov(b.z, t.z), 0.498);
-		COLOR = vec4(hsv2rgb(vec3(t.x, s, v)), base.a * paint.a);
+	vec3 c = base.rgb;
+	float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+	float mx = max(max(c.r, c.g), c.b);
+	float mn = min(min(c.r, c.g), c.b);
+	float sat = mx > 0.0 ? (mx - mn) / mx : 0.0;
+	float hue = 0.0;
+	if (mx > mn) {
+		float d = mx - mn;
+		hue = mx == c.r ? mod((c.g - c.b) / d, 6.0) : (mx == c.g ? (c.b - c.r) / d + 2.0 : (c.r - c.g) / d + 4.0);
+		hue /= 6.0;
 	}
+	float glass = smoothstep(0.2, 0.28, sat) * step(0.5, hue) * step(hue, 0.62);
+	float lamp = smoothstep(0.55, 0.65, sat) * step(0.5, mx);
+	float body = smoothstep(0.07, 0.13, l) * (1.0 - max(glass, lamp));
+	vec3 p = paint.rgb;
+	float k = l / max(paint.a, 0.03);
+	vec3 col;
+	if (k < 1.0) {
+		float t = clamp(k, 0.0, 1.0);
+		col = pow(p, vec3(mix(1.7, 1.0, t))) * mix(0.3, 1.0, t);
+	} else {
+		float t = clamp((k - 1.0) * 2.2, 0.0, 1.0);
+		col = mix(p, mix(p, vec3(1.0), 0.5), t);
+		col = mix(col, vec3(1.0), smoothstep(1.35, 1.6, k) * 0.6);
+	}
+	float sheen = pow(max(0.0, sin((world.x - world.y) * 0.02)), 12.0);
+	col = mix(col, vec3(0.92, 0.96, 1.0), sheen * 0.14 * smoothstep(0.7, 1.0, k));
+	COLOR = vec4(mix(c, col, body), base.a);
 }
 """
 static var _tint_mat: ShaderMaterial = null
-var _body_ref := ""   # a body panel's sprite, what roofs are matched to
-
-
-## CBN's tint blend on one colour (what the shader does to each pixel).
-static func tint_rgb(base: Color, paint: Color) -> Color:
-	var s := lerpf(minf(base.s, paint.s), paint.s, 0.498)
-	var l := paint.v
-	var b := base.v
-	var ovv: float = clampf(1.0 - maxf(1.0 - l, 0.004) * (1.0 - b) * 2.008, 0.0, 1.0) if b > 0.498 else clampf(l * b * 2.008, 0.0, 1.0)
-	return Color.from_hsv(paint.h, s, lerpf(b, ovv, 0.498))
+var _body_ref := ""   # the vehicle's main body panel's sprite (Vehicle.paint_vertex)
 
 
 ## The material painted parts are drawn with (shared; the vehicles screen
@@ -3089,13 +3102,49 @@ func _roof_part(m: Vector2i):
 static var _sprite_cache := {}
 
 
+## A ram of no particular shape (Bright Nights' come in one) drawn in the
+## shape its place calls for: a row along the front, the back or a side,
+## and the row's ends, so it joins up like one bar. "" if it's not a ram,
+## already has a shape, or stands alone.
+func _ram_shape(p: Dictionary, m: Vector2i) -> String:
+	var pid := str(p.id)
+	if not pid.begins_with("ram_") or V.info(pid).has("base_part"):
+		return ""
+	var body := func(d: Vector2i) -> bool: return not parts_at(m + d).is_empty()
+	var ram := func(d: Vector2i) -> bool: return parts_at(m + d).any(func(q): return str(q.id).begins_with("ram_"))
+	var l: bool = ram.call(Vector2i(0, -1))
+	var r: bool = ram.call(Vector2i(0, 1))
+	if body.call(Vector2i(-1, 0)) and not body.call(Vector2i(1, 0)):
+		return "horizontal_front" if l and r else ("nw" if r else ("ne" if l else ""))
+	if body.call(Vector2i(1, 0)) and not body.call(Vector2i(-1, 0)):
+		return "horizontal_rear" if (l and r) or not (l or r) else ("sw" if r else "se")
+	if body.call(Vector2i(0, 1)) and not body.call(Vector2i(0, -1)):
+		return "vertical_left"
+	if body.call(Vector2i(0, -1)) and not body.call(Vector2i(0, 1)):
+		return "vertical_right"
+	return ""
+
+
+## The sprites to try for a ram in that shape: the shape, then the plain
+## row it's the end of (a tileset may only draw the rows).
+static func ram_ids(pid: String, shape: String) -> Array:
+	var out: Array = ["vp_%s_%s" % [pid, shape]]
+	var row := {"nw": "horizontal_front", "ne": "horizontal_front", "sw": "horizontal_rear", "se": "horizontal_rear"}
+	if row.has(shape):
+		out.append("vp_%s_%s" % [pid, row[shape]])
+	return out
+
+
 func _sprite_ids(pid: String) -> Array:
 	if _sprite_cache.has(pid):
 		return _sprite_cache[pid]
 	var out: Array = ["vp_" + pid]
 	var inf := V.info(pid)
 	if inf.has("base_part"):
-		out.append("vp_" + str(inf.base_part))
+		var bp := str(inf.base_part)
+		if bp.begins_with("ram_"):
+			out = ram_ids(bp, pid.substr(bp.length() + 1))
+		out.append("vp_" + bp)
 	var cf := str(inf.get("copy-from", ""))
 	if cf != "":
 		out.append("vp_" + cf)

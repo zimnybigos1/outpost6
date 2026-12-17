@@ -1,0 +1,1481 @@
+[
+ {
+  "type": "bionic",
+  "id": "bio_power_storage",
+  "name": {
+   "str": "Bionic Power Cell"
+  },
+  "description": "A capacitor bank in the chest that stores bionic power: 100 kJ.  Every powered bionic draws on it, and more than one can be installed.",
+  "points": 1,
+  "capacity": "100 kJ",
+  "flags": [
+   "MULTIINSTALL",
+   "BIONIC_SHOCKPROOF"
+  ]
+ },
+ {
+  "type": "bionic",
+  "id": "bio_metabolics",
+  "name": {
+   "str": "Bionic Metabolic Converter"
+  },
+  "description": "Burns the body's stored calories for bionic power while it is switched on: power for food.",
+  "points": 2,
+  "occupied_bodyparts": [
+   [
+    "torso",
+    10
+   ]
+  ],
+  "fuel_options": [
+   "metabolism"
+  ],
+  "fuel_efficiency": 0.25,
+  "time": 1,
+  "flags": [
+   "BIONIC_POWER_SOURCE",
+   "BIONIC_TOGGLED"
+  ]
+ },
+ {
+  "type": "bionic",
+  "id": "bio_batteries",
+  "name": {
+   "str": "Bionic Battery Socket"
+  },
+  "description": "A port under the ribs that drains battery cells into bionic power.  The survivor charges it from charged battery cells in storage when the power runs low, or when you tell them to.",
+  "points": 1,
+  "occupied_bodyparts": [
+   [
+    "torso",
+    10
+   ]
+  ],
+  "fuel_options": [
+   "battery"
+  ],
+  "fuel_efficiency": 1,
+  "fuel_capacity": 1000,
+  "time": 1,
+  "flags": [
+   "BIONIC_POWER_SOURCE",
+   "BIONIC_TOGGLED"
+  ]
+ },
+ {
+  "type": "bionic",
+  "id": "bn_bio_solar",
+  "name": {
+   "str": "Bionic Solar Skin"
+  },
+  "description": "Photovoltaic patches grown into the skin of the back and arms: a trickle of bionic power while outdoors in daylight.",
+  "points": 1,
+  "occupied_bodyparts": [
+   [
+    "torso",
+    4
+   ],
+   [
+    "arm_l",
+    2
+   ],
+   [
+    "arm_r",
+    2
+   ]
+  ],
+  "fuel_options": [
+   "sunlight"
+  ],
+  "fuel_efficiency": 1,
+  "time": 1,
+  "flags": [
+   "BIONIC_POWER_SOURCE",
+   "BIONIC_TOGGLED"
+  ]
+ },
+ {
+  "type": "bionic",
+  "id": "bio_furnace",
+  "name": {
+   "str": "Bionic Furnace"
+  },
+  "description": "A small furnace in the gut burns wood, sticks, paper and the like for bionic power while it is switched on.  It is filled from the stores like a stove.",
+  "points": 3,
+  "occupied_bodyparts": [
+   [
+    "torso",
+    30
+   ]
+  ],
+  "time": 1,
+  "flags": [
+   "BIONIC_POWER_SOURCE",
+   "BIONIC_TOGGLED"
+  ]
+ },
+ {
+  "type": "bionic",
+  "id": "bio_fuel_cell_gasoline",
+  "name": {
+   "str": "Bionic Fuel Cell"
+  },
+  "description": "Turns gasoline into bionic power while it is switched on.  It is filled from the stores.",
+  "points": 3,
+  "occupied_bodyparts": [
+   [
+    "torso",
+    20
+   ]
+  ],
+  "fuel_options": [
+   "gasoline"
+  ],
+  "fuel_efficiency": 0.25,
+  "fuel_capacity": 500,
+  "time": 1,
+  "flags": [
+   "BIONIC_POWER_SOURCE",
+   "BIONIC_TOGGLED"
+  ]
+ },
+ {
+  "type": "bionic",
+  "id": "bio_cable",
+  "name": {
+   "str": "Bionic Charging Cable"
+  },
+  "description": "A cable in the wrist charges bionic power while it is switched on: from the outpost's power grid, or from a vehicle's batteries close by.",
+  "points": 2,
+  "occupied_bodyparts": [
+   [
+    "arm_l",
+    5
+   ]
+  ],
+  "remote_fuel_draw": "1 kJ",
+  "fuel_efficiency": 1,
+  "time": 1,
+  "flags": [
+   "BIONIC_POWER_SOURCE",
+   "BIONIC_TOGGLED"
+  ]
+ },
+ {
+  "type": "bionic",
+  "id": "bio_carbon",
+  "name": {
+   "str": "Bionic Subdermal Plating"
+  },
+  "description": "A mesh of armoured plates under the skin of the whole body.  Blows, cuts and bullets are blunted wherever they land.",
+  "points": 3,
+  "occupied_bodyparts": [
+   [
+    "torso",
+    10
+   ],
+   [
+    "head",
+    4
+   ],
+   [
+    "arm_l",
+    4
+   ],
+   [
+    "arm_r",
+    4
+   ],
+   [
+    "leg_l",
+    6
+   ],
+   [
+    "leg_r",
+    6
+   ]
+  ],
+  "bash_protec": [
+   [
+    "torso",
+    4
+   ],
+   [
+    "head",
+    4
+   ],
+   [
+    "eyes",
+    4
+   ],
+   [
+    "mouth",
+    4
+   ],
+   [
+    "arm_l",
+    4
+   ],
+   [
+    "arm_r",
+    4
+   ],
+   [
+    "hand_l",
+    4
+   ],
+   [
+    "hand_r",
+    4
+   ],
+   [
+    "leg_l",
+    4
+   ],
+   [
+    "leg_r",
+    4
+   ],
+   [
+    "foot_l",
+    4
+   ],
+   [
+    "foot_r",
+    4
+   ]
+  ],
+  "cut_protec": [
+   [
+    "torso",
+    4
+   ],
+   [
+    "head",
+    4
+   ],
+   [
+    "eyes",
+    4
+   ],
+   [
+    "mouth",
+    4
+   ],
+   [
+    "arm_l",
+    4
+   ],
+   [
+    "arm_r",
+    4
+   ],
+   [
+    "hand_l",
+    4
+   ],
+   [
+    "hand_r",
+    4
+   ],
+   [
+    "leg_l",
+    4
+   ],
+   [
+    "leg_r",
+    4
+   ],
+   [
+    "foot_l",
+    4
+   ],
+   [
+    "foot_r",
+    4
+   ]
+  ],
+  "bullet_protec": [
+   [
+    "torso",
+    3
+   ],
+   [
+    "head",
+    3
+   ],
+   [
+    "eyes",
+    3
+   ],
+   [
+    "mouth",
+    3
+   ],
+   [
+    "arm_l",
+    3
+   ],
+   [
+    "arm_r",
+    3
+   ],
+   [
+    "hand_l",
+    3
+   ],
+   [
+    "hand_r",
+    3
+   ],
+   [
+    "leg_l",
+    3
+   ],
+   [
+    "leg_r",
+    3
+   ],
+   [
+    "foot_l",
+    3
+   ],
+   [
+    "foot_r",
+    3
+   ]
+  ],
+  "flags": [
+   "BIONIC_SHOCKPROOF"
+  ]
+ },
+ {
+  "type": "bionic",
+  "id": "bio_str_enhancer",
+  "name": {
+   "str": "Bionic Muscle Fibres"
+  },
+  "description": "Synthetic fibres woven through the major muscles: permanently stronger.",
+  "points": 1,
+  "occupied_bodyparts": [
+   [
+    "torso",
+    6
+   ],
+   [
+    "arm_l",
+    4
+   ],
+   [
+    "arm_r",
+    4
+   ],
+   [
+    "leg_l",
+    8
+   ],
+   [
+    "leg_r",
+    8
+   ]
+  ],
+  "stat_bonus": [
+   [
+    "STR",
+    2
+   ]
+  ]
+ },
+ {
+  "type": "bionic",
+  "id": "bio_dex_enhancer",
+  "name": {
+   "str": "Bionic Reflex Wiring"
+  },
+  "description": "Fast signal lines laid along the nerves: permanently quicker and more agile.",
+  "points": 1,
+  "occupied_bodyparts": [
+   [
+    "arm_l",
+    3
+   ],
+   [
+    "arm_r",
+    3
+   ],
+   [
+    "leg_l",
+    3
+   ],
+   [
+    "leg_r",
+    3
+   ]
+  ],
+  "stat_bonus": [
+   [
+    "DEX",
+    2
+   ]
+  ]
+ },
+ {
+  "type": "bionic",
+  "id": "bio_weight",
+  "name": {
+   "str": "Bionic Bone Bracing"
+  },
+  "description": "Struts bonded to the spine and the long bones: carries 20 kg more without slowing down.",
+  "points": 2,
+  "occupied_bodyparts": [
+   [
+    "torso",
+    8
+   ],
+   [
+    "leg_l",
+    4
+   ],
+   [
+    "leg_r",
+    4
+   ]
+  ],
+  "weight_capacity_bonus": "20 kg",
+  "flags": [
+   "BIONIC_SHOCKPROOF"
+  ]
+ },
+ {
+  "type": "bionic",
+  "id": "bio_flashlight",
+  "name": {
+   "str": "Bionic Eye Lamp"
+  },
+  "description": "A small, bright lamp behind one eye.  Lights the way in the dark while it is on.",
+  "points": 1,
+  "occupied_bodyparts": [
+   [
+    "eyes",
+    1
+   ]
+  ],
+  "act_cost": "8 J",
+  "react_cost": "8 J",
+  "time": 1,
+  "flags": [
+   "BIONIC_TOGGLED"
+  ],
+  "bio_enchantments": [
+   {
+    "conditions": [
+     "ACTIVE"
+    ],
+    "values": [
+     {
+      "value": "LUMINATION",
+      "max": 300
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "bionic",
+  "id": "bio_night_vision",
+  "name": {
+   "str": "Bionic Night Eyes"
+  },
+  "description": "Light-amplifying implants in the eyes: sees in the dark while they are on.  The eyes glow faintly green.",
+  "points": 3,
+  "occupied_bodyparts": [
+   [
+    "eyes",
+    1
+   ]
+  ],
+  "act_cost": "10 J",
+  "react_cost": "10 J",
+  "time": 1,
+  "flags": [
+   "BIONIC_TOGGLED"
+  ],
+  "bio_enchantments": [
+   {
+    "conditions": [
+     "ACTIVE"
+    ],
+    "values": [
+     {
+      "value": "NIGHT_VISION",
+      "max": 10
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "bionic",
+  "id": "bio_climate",
+  "name": {
+   "str": "Bionic Climate Control"
+  },
+  "description": "A web of heating and cooling lines under the skin: comfortable in any heat or cold while it is on.",
+  "points": 2,
+  "occupied_bodyparts": [
+   [
+    "torso",
+    6
+   ],
+   [
+    "arm_l",
+    2
+   ],
+   [
+    "arm_r",
+    2
+   ],
+   [
+    "leg_l",
+    2
+   ],
+   [
+    "leg_r",
+    2
+   ]
+  ],
+  "act_cost": "100 J",
+  "react_cost": "100 J",
+  "time": 1,
+  "flags": [
+   "BIONIC_TOGGLED"
+  ],
+  "bio_enchantments": [
+   {
+    "conditions": [
+     "ACTIVE"
+    ],
+    "values": [
+     {
+      "value": "CLIMATE_CONTROL",
+      "add": 750
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "bionic",
+  "id": "bio_claws",
+  "name": {
+   "str": "Bionic Blades"
+  },
+  "description": "Blades that slide out from under the knuckles for a fight.  They cut deep, but nothing else can be held while they are out.",
+  "points": 2,
+  "occupied_bodyparts": [
+   [
+    "hand_l",
+    2
+   ],
+   [
+    "hand_r",
+    2
+   ]
+  ],
+  "act_cost": "25 J",
+  "fake_item": "bio_claws_weapon",
+  "flags": [
+   "BIONIC_TOGGLED",
+   "BIONIC_WEAPON"
+  ]
+ },
+ {
+  "type": "bionic",
+  "id": "bio_laser",
+  "name": {
+   "str": "Bionic Laser"
+  },
+  "description": "A laser emitter in the forearm, fired through the palm.  Each shot burns a good deal of bionic power.",
+  "points": 3,
+  "occupied_bodyparts": [
+   [
+    "arm_r",
+    2
+   ]
+  ],
+  "act_cost": "10 kJ",
+  "fake_item": "bio_laser_gun",
+  "flags": [
+   "BIONIC_GUN"
+  ]
+ },
+ {
+  "type": "bionic",
+  "id": "bio_nanobots",
+  "name": {
+   "str": "Bionic Repair Nanites"
+  },
+  "description": "Machines in the blood that close wounds while they are on, at a cost of power and a few calories.",
+  "points": 4,
+  "occupied_bodyparts": [
+   [
+    "torso",
+    10
+   ]
+  ],
+  "act_cost": "300 J",
+  "trigger_cost": "3 kJ",
+  "kcal_trigger_cost": 5,
+  "flags": [
+   "BIONIC_TOGGLED",
+   "BIONIC_SLEEP_FRIENDLY"
+  ]
+ },
+ {
+  "type": "bionic",
+  "id": "bio_tools",
+  "name": {
+   "str": "Bionic Toolkit"
+  },
+  "description": "A hammer, screwdriver, wrench, saw and pry bar that fold out of the hands whenever a job needs them.",
+  "points": 3,
+  "occupied_bodyparts": [
+   [
+    "hand_l",
+    3
+   ],
+   [
+    "hand_r",
+    3
+   ]
+  ],
+  "fake_item": "toolset",
+  "flags": [
+   "BIONIC_TOGGLED",
+   "BIONIC_TOOLS",
+   "INITIALLY_ACTIVATE"
+  ]
+ },
+ {
+  "type": "bionic",
+  "id": "bio_itchy",
+  "name": {
+   "str": "Itchy Bionic Remnant"
+  },
+  "description": "Something left inside after a botched operation.  It itches, all the time.",
+  "points": -1,
+  "flags": [
+   "BIONIC_FAULTY"
+  ]
+ },
+ {
+  "type": "bionic",
+  "id": "bio_noise",
+  "name": {
+   "str": "Screeching Bionic Remnant"
+  },
+  "description": "A part that never seated properly: now and then it lets out a loud screech.",
+  "points": -2,
+  "flags": [
+   "BIONIC_FAULTY"
+  ]
+ },
+ {
+  "type": "BIONIC_ITEM",
+  "id": "bio_power_storage",
+  "name": {
+   "str": "Bionic Power Cell"
+  },
+  "description": "A bionic module, sealed in its sterile pack.  Installed on an Autodoc, by someone at its console.",
+  "symbol": ":",
+  "color": "yellow",
+  "category": "bionics",
+  "weight": "500 g",
+  "volume": "500 ml",
+  "price": 200000,
+  "price_postapoc": 5000,
+  "difficulty": 2,
+  "material": [
+   "steel",
+   "plastic"
+  ]
+ },
+ {
+  "type": "BIONIC_ITEM",
+  "id": "bio_metabolics",
+  "name": {
+   "str": "Bionic Metabolic Converter"
+  },
+  "description": "A bionic module, sealed in its sterile pack.  Installed on an Autodoc, by someone at its console.",
+  "symbol": ":",
+  "color": "yellow",
+  "category": "bionics",
+  "weight": "500 g",
+  "volume": "500 ml",
+  "price": 200000,
+  "price_postapoc": 5000,
+  "difficulty": 4,
+  "material": [
+   "steel",
+   "plastic"
+  ]
+ },
+ {
+  "type": "BIONIC_ITEM",
+  "id": "bio_batteries",
+  "name": {
+   "str": "Bionic Battery Socket"
+  },
+  "description": "A bionic module, sealed in its sterile pack.  Installed on an Autodoc, by someone at its console.",
+  "symbol": ":",
+  "color": "yellow",
+  "category": "bionics",
+  "weight": "500 g",
+  "volume": "500 ml",
+  "price": 200000,
+  "price_postapoc": 5000,
+  "difficulty": 3,
+  "material": [
+   "steel",
+   "plastic"
+  ]
+ },
+ {
+  "type": "BIONIC_ITEM",
+  "id": "bn_bio_solar",
+  "name": {
+   "str": "Bionic Solar Skin"
+  },
+  "description": "A bionic module, sealed in its sterile pack.  Installed on an Autodoc, by someone at its console.",
+  "symbol": ":",
+  "color": "yellow",
+  "category": "bionics",
+  "weight": "500 g",
+  "volume": "500 ml",
+  "price": 200000,
+  "price_postapoc": 5000,
+  "difficulty": 3,
+  "material": [
+   "steel",
+   "plastic"
+  ]
+ },
+ {
+  "type": "BIONIC_ITEM",
+  "id": "bio_furnace",
+  "name": {
+   "str": "Bionic Furnace"
+  },
+  "description": "A bionic module, sealed in its sterile pack.  Installed on an Autodoc, by someone at its console.",
+  "symbol": ":",
+  "color": "yellow",
+  "category": "bionics",
+  "weight": "700 g",
+  "volume": "500 ml",
+  "price": 250000,
+  "price_postapoc": 5000,
+  "difficulty": 5,
+  "material": [
+   "steel",
+   "plastic"
+  ]
+ },
+ {
+  "type": "BIONIC_ITEM",
+  "id": "bio_fuel_cell_gasoline",
+  "name": {
+   "str": "Bionic Fuel Cell"
+  },
+  "description": "A bionic module, sealed in its sterile pack.  Installed on an Autodoc, by someone at its console.",
+  "symbol": ":",
+  "color": "yellow",
+  "category": "bionics",
+  "weight": "700 g",
+  "volume": "500 ml",
+  "price": 250000,
+  "price_postapoc": 5000,
+  "difficulty": 5,
+  "material": [
+   "steel",
+   "plastic"
+  ]
+ },
+ {
+  "type": "BIONIC_ITEM",
+  "id": "bio_cable",
+  "name": {
+   "str": "Bionic Charging Cable"
+  },
+  "description": "A bionic module, sealed in its sterile pack.  Installed on an Autodoc, by someone at its console.",
+  "symbol": ":",
+  "color": "yellow",
+  "category": "bionics",
+  "weight": "700 g",
+  "volume": "500 ml",
+  "price": 150000,
+  "price_postapoc": 5000,
+  "difficulty": 4,
+  "material": [
+   "steel",
+   "plastic"
+  ]
+ },
+ {
+  "type": "BIONIC_ITEM",
+  "id": "bio_carbon",
+  "name": {
+   "str": "Bionic Subdermal Plating"
+  },
+  "description": "A bionic module, sealed in its sterile pack.  Installed on an Autodoc, by someone at its console.",
+  "symbol": ":",
+  "color": "yellow",
+  "category": "bionics",
+  "weight": "3000 g",
+  "volume": "500 ml",
+  "price": 200000,
+  "price_postapoc": 5000,
+  "difficulty": 6,
+  "material": [
+   "steel",
+   "plastic"
+  ]
+ },
+ {
+  "type": "BIONIC_ITEM",
+  "id": "bio_str_enhancer",
+  "name": {
+   "str": "Bionic Muscle Fibres"
+  },
+  "description": "A bionic module, sealed in its sterile pack.  Installed on an Autodoc, by someone at its console.",
+  "symbol": ":",
+  "color": "yellow",
+  "category": "bionics",
+  "weight": "500 g",
+  "volume": "500 ml",
+  "price": 200000,
+  "price_postapoc": 5000,
+  "difficulty": 6,
+  "material": [
+   "steel",
+   "plastic"
+  ]
+ },
+ {
+  "type": "BIONIC_ITEM",
+  "id": "bio_dex_enhancer",
+  "name": {
+   "str": "Bionic Reflex Wiring"
+  },
+  "description": "A bionic module, sealed in its sterile pack.  Installed on an Autodoc, by someone at its console.",
+  "symbol": ":",
+  "color": "yellow",
+  "category": "bionics",
+  "weight": "500 g",
+  "volume": "500 ml",
+  "price": 200000,
+  "price_postapoc": 5000,
+  "difficulty": 6,
+  "material": [
+   "steel",
+   "plastic"
+  ]
+ },
+ {
+  "type": "BIONIC_ITEM",
+  "id": "bio_weight",
+  "name": {
+   "str": "Bionic Bone Bracing"
+  },
+  "description": "A bionic module, sealed in its sterile pack.  Installed on an Autodoc, by someone at its console.",
+  "symbol": ":",
+  "color": "yellow",
+  "category": "bionics",
+  "weight": "500 g",
+  "volume": "500 ml",
+  "price": 200000,
+  "price_postapoc": 5000,
+  "difficulty": 5,
+  "material": [
+   "steel",
+   "plastic"
+  ]
+ },
+ {
+  "type": "BIONIC_ITEM",
+  "id": "bio_flashlight",
+  "name": {
+   "str": "Bionic Eye Lamp"
+  },
+  "description": "A bionic module, sealed in its sterile pack.  Installed on an Autodoc, by someone at its console.",
+  "symbol": ":",
+  "color": "yellow",
+  "category": "bionics",
+  "weight": "500 g",
+  "volume": "500 ml",
+  "price": 200000,
+  "price_postapoc": 5000,
+  "difficulty": 2,
+  "material": [
+   "steel",
+   "plastic"
+  ]
+ },
+ {
+  "type": "BIONIC_ITEM",
+  "id": "bio_night_vision",
+  "name": {
+   "str": "Bionic Night Eyes"
+  },
+  "description": "A bionic module, sealed in its sterile pack.  Installed on an Autodoc, by someone at its console.",
+  "symbol": ":",
+  "color": "yellow",
+  "category": "bionics",
+  "weight": "500 g",
+  "volume": "500 ml",
+  "price": 200000,
+  "price_postapoc": 5000,
+  "difficulty": 5,
+  "material": [
+   "steel",
+   "plastic"
+  ]
+ },
+ {
+  "type": "BIONIC_ITEM",
+  "id": "bio_climate",
+  "name": {
+   "str": "Bionic Climate Control"
+  },
+  "description": "A bionic module, sealed in its sterile pack.  Installed on an Autodoc, by someone at its console.",
+  "symbol": ":",
+  "color": "yellow",
+  "category": "bionics",
+  "weight": "500 g",
+  "volume": "500 ml",
+  "price": 200000,
+  "price_postapoc": 5000,
+  "difficulty": 4,
+  "material": [
+   "steel",
+   "plastic"
+  ]
+ },
+ {
+  "type": "BIONIC_ITEM",
+  "id": "bio_claws",
+  "name": {
+   "str": "Bionic Blades"
+  },
+  "description": "A bionic module, sealed in its sterile pack.  Installed on an Autodoc, by someone at its console.",
+  "symbol": ":",
+  "color": "yellow",
+  "category": "bionics",
+  "weight": "500 g",
+  "volume": "500 ml",
+  "price": 200000,
+  "price_postapoc": 5000,
+  "difficulty": 5,
+  "material": [
+   "steel",
+   "plastic"
+  ]
+ },
+ {
+  "type": "BIONIC_ITEM",
+  "id": "bio_laser",
+  "name": {
+   "str": "Bionic Laser"
+  },
+  "description": "A bionic module, sealed in its sterile pack.  Installed on an Autodoc, by someone at its console.",
+  "symbol": ":",
+  "color": "yellow",
+  "category": "bionics",
+  "weight": "500 g",
+  "volume": "500 ml",
+  "price": 200000,
+  "price_postapoc": 5000,
+  "difficulty": 6,
+  "material": [
+   "steel",
+   "plastic"
+  ]
+ },
+ {
+  "type": "BIONIC_ITEM",
+  "id": "bio_nanobots",
+  "name": {
+   "str": "Bionic Repair Nanites"
+  },
+  "description": "A bionic module, sealed in its sterile pack.  Installed on an Autodoc, by someone at its console.",
+  "symbol": ":",
+  "color": "yellow",
+  "category": "bionics",
+  "weight": "500 g",
+  "volume": "500 ml",
+  "price": 200000,
+  "price_postapoc": 5000,
+  "difficulty": 8,
+  "material": [
+   "steel",
+   "plastic"
+  ]
+ },
+ {
+  "type": "BIONIC_ITEM",
+  "id": "bio_tools",
+  "name": {
+   "str": "Bionic Toolkit"
+  },
+  "description": "A bionic module, sealed in its sterile pack.  Installed on an Autodoc, by someone at its console.",
+  "symbol": ":",
+  "color": "yellow",
+  "category": "bionics",
+  "weight": "500 g",
+  "volume": "500 ml",
+  "price": 200000,
+  "price_postapoc": 5000,
+  "difficulty": 6,
+  "material": [
+   "steel",
+   "plastic"
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "bio_claws_weapon",
+  "name": {
+   "str_sp": "bionic blades"
+  },
+  "description": "Blades out from under the knuckles.",
+  "symbol": "{",
+  "color": "light_gray",
+  "weight": "1 g",
+  "volume": "1 ml",
+  "price": 0,
+  "cutting": 18,
+  "bashing": 2,
+  "to_hit": 1,
+  "flags": [
+   "UNARMED_WEAPON",
+   "NO_DROP",
+   "NO_UNWIELD",
+   "UNBREAKABLE_MELEE",
+   "TRADER_AVOID"
+  ],
+  "qualities": [
+   [
+    "CUT",
+    1
+   ],
+   [
+    "BUTCHER",
+    12
+   ]
+  ]
+ },
+ {
+  "type": "GUN",
+  "id": "bio_laser_gun",
+  "name": {
+   "str": "bionic laser"
+  },
+  "description": "The laser in the forearm.",
+  "symbol": "(",
+  "color": "magenta",
+  "weight": "1 g",
+  "volume": "1 ml",
+  "price": 0,
+  "skill": "pistol",
+  "range": 30,
+  "ranged_damage": {
+   "damage_type": "heat",
+   "amount": 14,
+   "armor_penetration": 4
+  },
+  "dispersion": 10,
+  "flags": [
+   "NEVER_JAMS",
+   "NO_DROP",
+   "TRADER_AVOID"
+  ]
+ },
+ {
+  "type": "TOOL",
+  "id": "toolset",
+  "name": {
+   "str": "bionic toolkit"
+  },
+  "description": "Tools that fold out of the hands.",
+  "symbol": ";",
+  "color": "light_gray",
+  "weight": "1 g",
+  "volume": "1 ml",
+  "price": 0,
+  "flags": [
+   "PSEUDO",
+   "BIONIC_TOOLS"
+  ],
+  "qualities": [
+   [
+    "HAMMER",
+    3
+   ],
+   [
+    "SCREW",
+    1
+   ],
+   [
+    "WRENCH",
+    1
+   ],
+   [
+    "SAW_W",
+    1
+   ],
+   [
+    "SAW_M",
+    1
+   ],
+   [
+    "PRY",
+    1
+   ],
+   [
+    "CUT",
+    1
+   ]
+  ]
+ },
+ {
+  "type": "furniture",
+  "id": "f_autodoc",
+  "name": "Autodoc",
+  "description": "A surgical machine that installs and removes bionics: a console, arms and a rack of instruments.  It needs its couch beside it, an anesthesia kit, and someone who knows what they're doing at the console.",
+  "symbol": "&",
+  "color": "light_cyan",
+  "move_cost_mod": -1,
+  "coverage": 35,
+  "required_str": -1,
+  "flags": [
+   "TRANSPARENT",
+   "AUTODOC"
+  ],
+  "surgery_skill_multiplier": 1,
+  "deconstruct": {
+   "items": [
+    {
+     "item": "autodoc",
+     "count": 1
+    },
+    {
+     "item": "cable",
+     "count": [
+      10,
+      20
+     ]
+    }
+   ]
+  },
+  "bash": {
+   "str_min": 16,
+   "str_max": 150,
+   "sound": "crunch!",
+   "sound_fail": "whack!",
+   "items": [
+    {
+     "item": "e_scrap",
+     "count": [
+      2,
+      6
+     ]
+    },
+    {
+     "item": "scrap",
+     "count": [
+      4,
+      8
+     ]
+    },
+    {
+     "item": "cable",
+     "count": [
+      2,
+      8
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_autodoc_couch",
+  "name": "Autodoc couch",
+  "description": "A padded couch with straps, set under the Autodoc's arms.  Patients lie here for their operation.",
+  "symbol": "H",
+  "color": "red",
+  "move_cost_mod": 2,
+  "coverage": 40,
+  "comfort": 3,
+  "required_str": 10,
+  "flags": [
+   "TRANSPARENT",
+   "FLAMMABLE_ASH",
+   "CAN_SIT",
+   "AUTODOC_COUCH",
+   "MOUNTABLE"
+  ],
+  "deconstruct": {
+   "items": [
+    {
+     "item": "autodoc_couch",
+     "count": 1
+    }
+   ]
+  },
+  "bash": {
+   "str_min": 12,
+   "str_max": 40,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "rag",
+     "count": [
+      2,
+      6
+     ]
+    },
+    {
+     "item": "2x4",
+     "count": [
+      1,
+      3
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "TOOL",
+  "id": "autodoc",
+  "name": {
+   "str": "Autodoc (packed)"
+  },
+  "description": "An Autodoc taken apart for moving.  Set it up again from the Building menu (Electronics 3), with its couch beside it.",
+  "symbol": "&",
+  "color": "light_cyan",
+  "weight": "60 kg",
+  "volume": "50 L",
+  "material": [
+   "steel",
+   "plastic"
+  ],
+  "price": 40000
+ },
+ {
+  "type": "TOOL",
+  "id": "autodoc_couch",
+  "name": {
+   "str": "Autodoc couch (packed)"
+  },
+  "description": "An Autodoc's couch, ready to be set up again.",
+  "symbol": "H",
+  "color": "red",
+  "weight": "30 kg",
+  "volume": "40 L",
+  "material": [
+   "cotton",
+   "steel"
+  ],
+  "price": 5000
+ },
+ {
+  "type": "TOOL",
+  "id": "anesthetic_kit",
+  "name": {
+   "str": "anesthesia kit"
+  },
+  "description": "Canisters of anesthetic for an Autodoc: an operation takes a share of it, the harder the longer.",
+  "symbol": "!",
+  "color": "white",
+  "weight": "100 g",
+  "volume": "3 L",
+  "material": [
+   "glass"
+  ],
+  "price": 1000,
+  "price_postapoc": 10000,
+  "max_charges": 3000,
+  "initial_charges": 3000,
+  "qualities": [
+   [
+    "ANESTHESIA",
+    1
+   ]
+  ]
+ },
+ {
+  "type": "construction",
+  "id": "constr_f_autodoc",
+  "group": "install_autodoc",
+  "category": "FURN",
+  "required_skills": [
+   [
+    "electronics",
+    3
+   ]
+  ],
+  "time": "30 m",
+  "components": [
+   [
+    [
+     "autodoc",
+     1
+    ]
+   ],
+   [
+    [
+     "cable",
+     10
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "SCREW",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_autodoc"
+ },
+ {
+  "type": "construction",
+  "id": "constr_f_autodoc_couch",
+  "group": "install_autodoc_couch",
+  "category": "FURN",
+  "required_skills": [
+   [
+    "electronics",
+    1
+   ]
+  ],
+  "time": "15 m",
+  "components": [
+   [
+    [
+     "autodoc_couch",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "SCREW",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_autodoc_couch"
+ },
+ {
+  "type": "construction_group",
+  "id": "install_autodoc",
+  "name": "Set Up Autodoc"
+ },
+ {
+  "type": "construction_group",
+  "id": "install_autodoc_couch",
+  "name": "Set Up Autodoc Couch"
+ },
+ {
+  "type": "tool_quality",
+  "id": "ANESTHESIA",
+  "name": {
+   "str": "anesthesia"
+  }
+ },
+ {
+  "type": "item_group",
+  "id": "o6_cbms",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "bio_power_storage",
+    "prob": 30
+   },
+   {
+    "item": "bio_metabolics",
+    "prob": 10
+   },
+   {
+    "item": "bio_batteries",
+    "prob": 10
+   },
+   {
+    "item": "bn_bio_solar",
+    "prob": 8
+   },
+   {
+    "item": "bio_carbon",
+    "prob": 8
+   },
+   {
+    "item": "bio_str_enhancer",
+    "prob": 6
+   },
+   {
+    "item": "bio_dex_enhancer",
+    "prob": 6
+   },
+   {
+    "item": "bio_weight",
+    "prob": 6
+   },
+   {
+    "item": "bio_flashlight",
+    "prob": 10
+   },
+   {
+    "item": "bio_night_vision",
+    "prob": 6
+   },
+   {
+    "item": "bio_climate",
+    "prob": 6
+   },
+   {
+    "item": "bio_claws",
+    "prob": 6
+   },
+   {
+    "item": "bio_laser",
+    "prob": 4
+   },
+   {
+    "item": "bio_nanobots",
+    "prob": 3
+   },
+   {
+    "item": "bio_tools",
+    "prob": 6
+   },
+   {
+    "item": "bio_furnace",
+    "prob": 5
+   },
+   {
+    "item": "bio_fuel_cell_gasoline",
+    "prob": 5
+   },
+   {
+    "item": "bio_cable",
+    "prob": 6
+   }
+  ]
+ }
+]

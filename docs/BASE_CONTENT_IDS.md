@@ -7,10 +7,12 @@ Cataclysm: Bright Nights defines. Outpost 6's own base content has to define the
 simply takes their place. Strings that happen to match an id (a word in a sentence) are in here too:
 check before writing one.
 
-## Item (345)
+## Item (382)
 
+- `acoustic_guitar`: item_groups_places.json, items_tools.json
 - `adrenaline_injector`: item_groups.json, item_groups_places.json, items_medical.json
 - `alternator_car`: items_vehicle_parts.json, recipes.json, vehicle_parts.json, vehicles.json
+- `anesthetic_kit`: bionics.json, item_groups.json, item_groups_places.json
 - `antibiotics`: item_groups.json, item_groups_places.json, items_medical.json, needs.gd
 - `apple`: item_groups.json, items_food.json, recipes.json
 - `ar15`: item_groups.json, item_groups_places.json, items_weapons.json, monsters.json, npc_classes.json, vehicle_parts.json
@@ -19,21 +21,43 @@ check before writing one.
 - `army_top`: item_groups.json, items_clothing.json, npc_classes.json, professions.json, scenario.json
 - `arrow_wood`: ammo_types.json, item_groups.json, item_groups_places.json, items_weapons.json, professions.json, recipes.json
 - `aspirin`: item_groups.json, items_medical.json
+- `autodoc`: bionics.json, item_groups_places.json, recipes.json
+- `autodoc_couch`: bionics.json, item_groups_places.json, recipes.json
 - `ax`: item_groups_places.json, items_tools.json, professions.json
 - `backpack`: item_groups.json, items_clothing.json, recipes.json, scenario.json
 - `bag_canvas`: furniture.json, item_groups_places.json, items_resources.json, recipes.json
 - `bag_plastic`: item_groups.json, items_liquids.json
-- `bandages`: item_groups.json, item_groups_places.json, items_medical.json, professions.json, recipes.json, vehicles.json, mapgen_outpost6.json, scenario.json, needs.gd
+- `bandages`: item_groups.json, item_groups_places.json, items_medical.json, professions.json, recipes.json, vehicles.json, mapgen_outpost6.json, scenario.json
 - `bandana`: item_groups.json, items_clothing.json, npc_classes.json, recipes.json, scenario.json
 - `basket`: items_vehicle_parts.json, vehicle_parts.json, vehicle.gd
 - `bat`: item_groups_places.json, items_weapons.json, npc_classes.json, recipes.json, scenario.json, vehicles.gd
-- `battery`: ammo_types.json, furniture.json, item_categories.json, items_tools.json, items_vehicle_parts.json, vehicle_parts.json, construction.gd, grid.gd, jobs.gd, power.gd, use_actions.gd, debug_menu.gd, exploration_menu.gd, inspect.gd, vehicles_menu.gd, vehicle.gd, vehicle_systems.gd, vehicle_trips.gd, vehicles.gd, world.gd
+- `battery`: ammo_types.json, bionics.json, furniture.json, item_categories.json, items_tools.json, items_vehicle_parts.json, vehicle_parts.json, construction.gd, grid.gd, jobs.gd, power.gd, use_actions.gd, debug_menu.gd, exploration_menu.gd, hud.gd, inspect.gd, vehicles_menu.gd, vehicle.gd, vehicle_systems.gd, vehicle_trips.gd, vehicles.gd, world.gd
 - `battery_car`: items_vehicle_parts.json, vehicle_parts.json, vehicles.json
 - `beartrap`: effects.json, item_groups.json, item_groups_places.json, items_tools.json, recipes.json, traps.json, devices.gd
 - `beer`: item_groups.json, items_food.json, items_liquids.json
 - `belt223`: item_groups.json, items_weapons.json
+- `bio_batteries`: bionics.json
+- `bio_cable`: bionics.json
+- `bio_carbon`: bionics.json, overlay_order.json, professions.json, debug_menu.gd
+- `bio_claws`: bionics.json, debug_menu.gd
+- `bio_claws_weapon`: bionics.json
+- `bio_climate`: bionics.json, needs.gd
+- `bio_dex_enhancer`: bionics.json
+- `bio_flashlight`: bionics.json, overlay_order.json, debug_menu.gd
+- `bio_fuel_cell_gasoline`: bionics.json
+- `bio_furnace`: bionics.json
+- `bio_laser`: bionics.json, debug_menu.gd
+- `bio_laser_gun`: bionics.json
+- `bio_metabolics`: bionics.json, professions.json, debug_menu.gd
+- `bio_nanobots`: bionics.json, professions.json, bionics.gd, debug_menu.gd
+- `bio_night_vision`: bionics.json, overlay_order.json, professions.json, debug_menu.gd
+- `bio_power_storage`: bionics.json, professions.json, debug_menu.gd
+- `bio_str_enhancer`: bionics.json, debug_menu.gd
+- `bio_tools`: bionics.json, debug_menu.gd
+- `bio_weight`: bionics.json, debug_menu.gd
 - `birchbark`: item_groups.json, items_resources.json, scenario.json
 - `blueberries`: item_groups.json, items_food.json, recipes.json, terrain.json
+- `bn_bio_solar`: bionics.json, overlay_order.json
 - `board_trap`: items_tools.json, recipes.json, traps.json
 - `bolas`: items_weapons.json, recipes.json, throwing.gd
 - `bolt_steel`: items_weapons.json, recipes.json
@@ -51,7 +75,7 @@ check before writing one.
 - `brew_hb_beer`: items_food.json, recipes.json
 - `brick`: constructions.json, items_resources.json, recipes.json, vehicle.gd
 - `cabbage`: item_groups.json, items_food.json, recipes.json
-- `cable`: constructions.json, furniture.json, item_groups.json, item_groups_places.json, items_resources.json, professions.json, recipes.json, terrain.json, vehicle_parts.json, grid.gd
+- `cable`: bionics.json, constructions.json, furniture.json, item_groups.json, item_groups_places.json, items_resources.json, professions.json, recipes.json, terrain.json, vehicle_parts.json, grid.gd
 - `caffeine`: item_groups.json, items_medical.json, needs.gd
 - `caltrops`: item_groups.json, item_groups_places.json, items_tools.json, recipes.json, traps.json, devices.gd
 - `can_beans`: item_groups.json, items_food.json, mapgen_outpost6.json
@@ -62,17 +86,19 @@ check before writing one.
 - `candy`: item_groups.json, item_groups_places.json, items_food.json
 - `canteen`: item_groups.json, item_groups_places.json, items_liquids.json, professions.json, recipes.json
 - `car_headlight`: items_vehicle_parts.json, recipes.json, vehicle_parts.json
-- `cardboard`: item_groups.json, items_liquids.json, items_resources.json, materials.json, scenario.json, fire.gd
+- `cardboard`: item_groups.json, items_liquids.json, items_resources.json, items_tools.json, materials.json, scenario.json, fire.gd
 - `cargo_rack`: items_vehicle_parts.json, vehicle_parts.json
 - `carrot`: item_groups.json, item_groups_places.json, items_food.json, recipes.json
 - `cattail_rhizome`: item_groups.json, items_food.json
 - `cattail_stalk`: items_resources.json, recipes.json, scenario.json
 - `ceramic_shard`: furniture.json, items_resources.json, recipes_progression.json
-- `chain`: item_groups_places.json, items_resources.json, butchery.gd, exploration.gd, save_game.gd, main.gd, exploration_menu.gd, vehicle.gd
+- `chain`: constructions.json, furniture.json, item_groups_places.json, items_resources.json, butchery.gd, exploration.gd, save_game.gd, main.gd, exploration_menu.gd, vehicle.gd
 - `chain_link`: items_resources.json, vehicle.gd
 - `char_kiln`: furniture.json, items_resources.json, recipes.json, fire.gd
 - `charcoal`: ammo_types.json, items_resources.json, recipes.json, scenario.json, fire.gd
 - `chem_ethanol`: items_liquids.json, recipes.json, vehicle_systems.gd, vehicles.gd
+- `chemistry_set`: item_groups.json, item_groups_places.json, mutagens.json
+- `chess`: item_groups_places.json, items_tools.json
 - `chips`: item_groups.json, items_food.json
 - `cig`: effects.json, item_groups.json, items_medical.json, traits.gd
 - `clay_lump`: item_groups.json, items_resources.json, recipes.json, scenario.json
@@ -96,13 +122,18 @@ check before writing one.
 - `cu_pipe`: item_groups_places.json, items_resources.json
 - `cudgel`: items_weapons.json, recipes.json
 - `dayquil`: item_groups.json, items_medical.json
+- `deck_of_cards`: item_groups_places.json, items_tools.json, mapgen_outpost6.json
 - `diesel`: ammo_types.json, item_groups.json, items_liquids.json, mapgen_town.json, vehicle_systems.gd, vehicles.gd, mapgen.gd
 - `digging_stick`: item_groups.json, items_progression.json, recipes_progression.json
 - `disinfectant`: item_groups.json, items_medical.json, professions.json, recipes.json, mapgen_outpost6.json, scenario.json, needs.gd
 - `duct_tape`: item_groups.json, item_groups_places.json, items_resources.json, professions.json, recipes.json, recipes_progression.json, vehicle_parts.json, vehicles.json
-- `e_scrap`: constructions.json, furniture.json, item_groups.json, item_groups_places.json, items_resources.json, recipes.json, vehicle_parts.json
+- `e_scrap`: bionics.json, constructions.json, furniture.json, item_groups.json, item_groups_places.json, items_resources.json, recipes.json, vehicle_parts.json
 - `e_tool`: items_tools.json, professions.json
 - `fake_oven`: furniture.json, items_resources.json, recipes.json, fire.gd
+- `fake_pool_table`: furniture.json, items_resources.json
+- `fake_training_dartboard`: furniture.json, items_resources.json
+- `fake_training_dummy`: furniture.json, items_resources.json
+- `fake_training_punching_bag`: furniture.json, items_resources.json
 - `family_cookbook`: books.json, item_groups_books.json, recipes.json
 - `fire`: fields.json, items_resources.json, recipes.json, survivor.gd, settings.gd, sfx.gd, combat.gd, fire.gd, jobs.gd, medicine.gd, inspect.gd, item_stats.gd, tool_colors.gd, fields.gd, world.gd
 - `fire_drill`: items_tools.json, professions.json, recipes.json
@@ -113,11 +144,11 @@ check before writing one.
 - `foot_crank`: items_vehicle_parts.json, vehicle_parts.json
 - `forge`: furniture.json, items_resources.json, recipes.json, recipes_progression.json
 - `frame`: items_vehicle_parts.json, vehicle_parts.json, prof.gd, construction.gd, vehicles_menu.gd, vehicle.gd
-- `gasoline`: ammo_types.json, item_groups_places.json, items_liquids.json, mapgen_town.json, recipes.json, vehicle_parts.json, vehicles.json, debug_menu.gd, vehicle_systems.gd, vehicles.gd, mapgen.gd
-- `glass_shard`: ammo_types.json, furniture.json, item_groups.json, items_resources.json, materials.json, terrain.json, vehicle_parts.json, throwing.gd
+- `gasoline`: ammo_types.json, bionics.json, item_groups_places.json, items_liquids.json, mapgen_town.json, recipes.json, vehicle_parts.json, vehicles.json, debug_menu.gd, vehicle_systems.gd, vehicles.gd, mapgen.gd
+- `glass_shard`: ammo_types.json, furniture.json, item_groups.json, items_resources.json, materials.json, recipes.json, terrain.json, vehicle_parts.json, throwing.gd
 - `glass_sheet`: items_vehicle_parts.json, vehicle_parts.json
 - `glasses_eye`: item_groups.json, item_groups_places.json, items_clothing.json, traits.json
-- `glasses_reading`: item_groups.json, items_clothing.json, traits.json
+- `glasses_reading`: item_groups.json, items_clothing.json
 - `glock_19`: item_groups.json, item_groups_places.json, items_weapons.json, npc_classes.json, scenario.json
 - `glockmag`: item_groups.json, item_groups_places.json, items_weapons.json
 - `gloves_light`: item_groups.json, items_clothing.json, scenario.json
@@ -141,10 +172,11 @@ check before writing one.
 - `holster`: item_groups.json, item_groups_places.json, items_clothing.json, professions.json, recipes.json, holsters.gd
 - `hoodie`: item_groups.json, items_clothing.json, npc_classes.json, scenario.json
 - `horn_car`: items_vehicle_parts.json, recipes.json, vehicle_parts.json, vehicles.json
+- `hose`: item_groups.json, items_tools.json, vehicles.json, hud.gd
 - `huge_crossbow`: items_weapons.json, recipes.json, vehicle_parts.json
 - `i4_combustion`: items_vehicle_parts.json, vehicle_parts.json
 - `id_science`: item_groups.json, item_groups_places.json, items_tools.json, devices.gd
-- `inhaler`: item_groups.json, items_tools.json, traits.json, traits.gd
+- `inhaler`: item_groups.json, items_tools.json, traits.gd
 - `jack`: item_groups.json, items_tools.json, vehicles.json
 - `jacket_leather`: item_groups.json, items_clothing.json, npc_classes.json
 - `jacket_light`: item_groups.json, item_groups_places.json, items_clothing.json, npc_classes.json, professions.json, scenario.json
@@ -155,12 +187,13 @@ check before writing one.
 - `jerrycan`: item_groups.json, item_groups_places.json, items_liquids.json, vehicles.json, mapgen_outpost6.json
 - `jug_plastic`: item_groups.json, items_liquids.json
 - `juice`: item_groups.json, items_liquids.json
+- `jumper_cable`: item_groups.json, items_tools.json, vehicles.json, grid.gd
 - `kevlar`: item_groups.json, item_groups_places.json, items_clothing.json, materials.json
 - `knife_butcher`: item_groups.json, item_groups_places.json, items_tools.json, professions.json, recipes.json
 - `knife_hunting`: item_groups.json, item_groups_places.json, items_tools.json, npc_classes.json, professions.json, recipes.json, scenario.json
 - `knit_scarf`: item_groups.json, items_clothing.json, recipes.json, scenario.json
 - `lamp_oil`: ammo_types.json, item_groups.json, item_groups_places.json, items_liquids.json, vehicle_systems.gd, vehicles.gd
-- `leather`: constructions.json, harvest.json, items_clothing.json, items_resources.json, items_weapons.json, materials.json, recipes.json, recipes_progression.json, fire.gd
+- `leather`: constructions.json, furniture.json, harvest.json, items_clothing.json, items_resources.json, items_weapons.json, materials.json, recipes.json, recipes_progression.json, fire.gd
 - `light_battery_cell`: item_groups.json, item_groups_places.json, items_tools.json, vehicles.json
 - `lighter`: item_groups.json, items_tools.json, medicine.gd
 - `log`: constructions.json, items_resources.json, recipes.json, terrain.json, mapgen_outpost6.json, scenario.json, fire.gd, save_game.gd, hud.gd, vehicle.gd, world.gd
@@ -207,11 +240,12 @@ check before writing one.
 - `mask_gas`: item_groups.json, item_groups_places.json, items_clothing.json
 - `matches`: item_groups.json, items_tools.json, medicine.gd
 - `material_sand`: constructions.json, furniture.json, items_resources.json, recipes.json
-- `meat`: harvest.json, item_groups.json, items_food.json, recipes.json
+- `meat`: harvest.json, item_groups.json, items_food.json, recipes.json, traits.gd
 - `meat_cooked`: items_food.json, recipes.json
 - `meat_smoked`: items_food.json, recipes.json
-- `medical_gauze`: item_groups.json, items_medical.json, professions.json, needs.gd
-- `medium_battery_cell`: item_groups.json, item_groups_places.json, items_tools.json
+- `meat_tainted`: harvest.json, mutagens.json, recipes.json
+- `medical_gauze`: item_groups.json, items_medical.json, professions.json
+- `medium_battery_cell`: item_groups.json, item_groups_places.json, items_tools.json, recipes.json
 - `medium_storage_battery`: constructions.json, furniture.json, item_groups_places.json, items_vehicle_parts.json, vehicle_parts.json, vehicles.json
 - `metal_tank`: items_vehicle_parts.json, vehicle_parts.json
 - `milk`: item_groups.json, items_food.json, materials.json, traits.gd
@@ -225,6 +259,7 @@ check before writing one.
 - `muffler`: items_vehicle_parts.json, vehicle_parts.json, vehicles.json
 - `mushroom`: item_groups.json, items_food.json, materials.json, recipes.json, scenario.json
 - `mushroom_cooked`: items_food.json, recipes.json
+- `mutagen`: mutagens.json, recipes.json, mutations.gd, needs.gd
 - `nail`: ammo_types.json, constructions.json, furniture.json, item_groups.json, item_groups_places.json, items_resources.json, professions.json, recipes.json, terrain.json, mapgen_outpost6.json
 - `nailbat`: items_weapons.json, npc_classes.json, recipes.json
 - `needle_bone`: items_tools.json, recipes.json
@@ -260,9 +295,10 @@ check before writing one.
 - `primitive_hammer`: items_progression.json, recipes_progression.json
 - `primitive_knife`: item_groups.json, items_progression.json, recipes_progression.json
 - `primitive_shovel`: items_progression.json, recipes_progression.json
-- `quikclot`: item_groups.json, item_groups_places.json, items_medical.json, needs.gd
+- `purifier`: mutagens.json, recipes.json
+- `quikclot`: item_groups.json, item_groups_places.json, items_medical.json
 - `radio`: item_groups.json, items_tools.json, recipes.json, use_actions.gd, intro.gd
-- `rag`: constructions.json, furniture.json, harvest.json, item_groups.json, items_resources.json, materials.json, recipes.json, recipes_progression.json, vehicle_parts.json, vehicles.json
+- `rag`: bionics.json, constructions.json, furniture.json, harvest.json, item_groups.json, items_resources.json, materials.json, recipes.json, recipes_progression.json, vehicle_parts.json, vehicles.json
 - `red_dot_sight`: item_groups.json, item_groups_places.json, items_weapons.json
 - `remington_870`: item_groups.json, item_groups_places.json, items_weapons.json, vehicle_parts.json
 - `rifle_scope`: item_groups.json, item_groups_places.json, items_weapons.json
@@ -273,7 +309,7 @@ check before writing one.
 - `sandbag`: constructions.json, items_resources.json, recipes.json, mapgen_outpost6.json
 - `saw`: item_groups.json, item_groups_places.json, items_tools.json, recipes.json, scenario.json
 - `scissors`: item_groups.json, items_tools.json, professions.json
-- `scrap`: constructions.json, furniture.json, item_groups.json, items_resources.json, materials.json, recipes.json, terrain.json, vehicle_parts.json, disassembly.gd, map_extras.gd, vehicle_systems.gd
+- `scrap`: bionics.json, constructions.json, furniture.json, item_groups.json, items_resources.json, materials.json, recipes.json, terrain.json, vehicle_parts.json, disassembly.gd, map_extras.gd, vehicle_systems.gd
 - `screwdriver`: item_groups.json, items_tools.json, professions.json, scenario.json
 - `seat`: items_vehicle_parts.json, vehicle_parts.json, vehicles.json, jobs.gd, hud.gd, paint.gd, vehicle.gd, world.gd
 - `seatbelt`: items_vehicle_parts.json, vehicle_parts.json, vehicles.json
@@ -295,7 +331,7 @@ check before writing one.
 - `shotgun_d`: item_groups.json, items_weapons.json, npc_classes.json, devices.gd
 - `shotgun_s`: item_groups.json, item_groups_places.json, items_weapons.json, npc_classes.json, devices.gd
 - `shovel`: item_groups.json, item_groups_places.json, items_tools.json, recipes.json, jobs.gd
-- `sling`: items_weapons.json, recipes.json, gunmods.gd, traits.gd
+- `sling`: items_weapons.json, recipes.json, traits.gd
 - `sneakers`: item_groups.json, items_clothing.json, npc_classes.json, professions.json, scenario.json
 - `socks`: item_groups.json, items_clothing.json, professions.json
 - `solar_panel`: constructions.json, furniture.json, item_groups_places.json, items_vehicle_parts.json, vehicle_parts.json, vehicles.json
@@ -327,6 +363,7 @@ check before writing one.
 - `throwing_axe`: item_groups_places.json, items_weapons.json, throwing.gd
 - `throwing_knife`: item_groups_places.json, items_weapons.json, throwing.gd
 - `tomato`: item_groups.json, items_food.json, recipes.json
+- `toolset`: bionics.json
 - `tshirt`: item_groups.json, items_clothing.json, npc_classes.json, professions.json, recipes.json, scenario.json
 - `turret_controls`: item_groups.json, items_vehicle_parts.json, recipes.json, vehicle_parts.json
 - `two_way_radio`: item_groups_places.json, items_tools.json, professions.json, recipes.json, intro.gd
@@ -351,7 +388,7 @@ check before writing one.
 - `whistle`: item_groups.json, item_groups_places.json, items_tools.json, use_actions.gd
 - `wire`: constructions.json, item_groups.json, item_groups_places.json, items_resources.json, terrain.json, vehicle_parts.json, map_extras.gd
 - `withered`: item_groups.json, items_food.json, items_resources.json, recipes_progression.json, scenario.json
-- `wood_panel`: constructions.json, item_groups_places.json, items_resources.json, recipes.json, mapgen_outpost6.json
+- `wood_panel`: constructions.json, furniture.json, item_groups_places.json, items_resources.json, recipes.json, mapgen_outpost6.json
 - `wrench`: item_groups.json, items_tools.json, professions.json, vehicles.json
 - `xlframe`: items_vehicle_parts.json, vehicle_parts.json
 
@@ -376,7 +413,7 @@ check before writing one.
 - `t_door_locked`: mapgen_town.json, terrain.json
 - `t_door_metal_c`: constructions.json, mapgen_town.json, terrain.json, mapgen_outpost6.json, devices.gd, lab_gen.gd
 - `t_door_metal_locked`: terrain.json, mapgen_outpost6.json, survivor.gd, devices.gd
-- `t_door_metal_o`: terrain.json
+- `t_door_metal_o`: terrain.json, devices.gd
 - `t_door_metal_pickable`: mapgen_town.json, terrain.json
 - `t_door_o`: terrain.json
 - `t_flat_roof`: terrain.json
@@ -428,9 +465,11 @@ check before writing one.
 - `t_wood_stairs_down`: terrain.json, construction.gd
 - `t_wood_stairs_up`: constructions.json, terrain.json
 
-## Furniture (54)
+## Furniture (61)
 
 - `f_ash`: furniture.json, map_extras.gd
+- `f_autodoc`: bionics.json, mapgen_places.json
+- `f_autodoc_couch`: bionics.json, mapgen_places.json
 - `f_barricade_road`: constructions.json, furniture.json, mapgen_outpost6.json, map_extras.gd
 - `f_battery`: constructions.json, furniture.json
 - `f_bed`: constructions.json, furniture.json, mapgen_town.json, mapgen_outpost6.json
@@ -440,10 +479,12 @@ check before writing one.
 - `f_boulder_medium`: furniture.json, world.gd
 - `f_boulder_small`: furniture.json, world.gd
 - `f_brazier`: constructions.json, furniture.json
+- `f_cable_connector`: constructions.json, furniture.json
 - `f_chair`: constructions.json, furniture.json, mapgen_town.json, mapgen_outpost6.json
 - `f_counter`: constructions.json, furniture.json, mapgen_town.json, mapgen_outpost6.json
 - `f_crate_c`: furniture.json, mapgen_town.json, map_extras.gd
 - `f_crate_o`: constructions.json, furniture.json, mapgen_town.json, mapgen_outpost6.json
+- `f_dartboard`: constructions.json, furniture.json
 - `f_desk`: furniture.json, mapgen_town.json, mapgen_outpost6.json
 - `f_dresser`: furniture.json, mapgen_town.json
 - `f_fireplace`: constructions.json, furniture.json, mapgen_town.json
@@ -464,6 +505,8 @@ check before writing one.
 - `f_plant_mature`: furniture.json, farming.gd
 - `f_plant_seed`: furniture.json, farming.gd
 - `f_plant_seedling`: furniture.json, farming.gd
+- `f_pool_table`: constructions.json, furniture.json
+- `f_punching_bag`: constructions.json, furniture.json
 - `f_rack`: constructions.json, furniture.json, mapgen_town.json, mapgen_outpost6.json
 - `f_rack_wood`: constructions.json, furniture.json, mapgen_town.json, mapgen_outpost6.json
 - `f_rubble`: furniture.json, mapgen_town.json, mapgen_outpost6.json, mapgen.gd
@@ -478,6 +521,7 @@ check before writing one.
 - `f_straw_bed`: constructions.json, furniture.json
 - `f_table`: constructions.json, furniture.json, mapgen_town.json, mapgen_outpost6.json
 - `f_toilet`: furniture.json, mapgen_town.json, mapgen.gd
+- `f_training_dummy`: constructions.json, furniture.json
 - `f_trashcan`: furniture.json, mapgen_town.json, mapgen_outpost6.json
 - `f_utility_shelf`: furniture.json, mapgen_town.json, mapgen_outpost6.json
 - `f_vending_c`: furniture.json, mapgen_town.json, mapgen.gd
@@ -506,7 +550,7 @@ check before writing one.
 - `mon_zombie_soldier`: item_groups_places.json, mapgen_places.json, monstergroups.json, monsters.json, map_extras.gd
 - `mon_zombie_tough`: item_groups_places.json, monstergroups.json, monsters.json
 
-## Item Group (135)
+## Item Group (137)
 
 - `NC_BANDIT_coat`: npc_classes.json
 - `NC_BANDIT_extra`: npc_classes.json
@@ -607,13 +651,13 @@ check before writing one.
 - `digging_soil_loam_200L`: constructions.json, item_groups.json, construction.gd
 - `farm_stores`: item_groups_places.json, mapgen_places.json
 - `farm_tools`: item_groups_places.json, mapgen_places.json
-- `field`: item_groups.json, overmap.json, region_settings.json, map_extras.json, locations.gd, map_extras.gd, mapgen.gd, wild_map.gd, world.gd
+- `field`: item_groups.json, overmap.json, region_settings.json, map_extras.json, bionics.gd, locations.gd, map_extras.gd, mutations.gd, mapgen.gd, wild_map.gd, world.gd
 - `fire_gear`: item_groups_places.json, mapgen_town.json
 - `forage_autumn`: item_groups.json
 - `forage_spring`: item_groups.json
 - `forage_summer`: item_groups.json
 - `forage_winter`: item_groups.json
-- `forest`: item_groups.json, npc_classes.json, region_settings.json, map_extras.json, scenario.json, locations.gd, wild_map.gd, world.gd
+- `forest`: item_groups.json, npc_classes.json, overmap.json, region_settings.json, map_extras.json, scenario.json, locations.gd, mutations.gd, wild_map.gd, world.gd
 - `fridge`: item_groups.json, mapgen_town.json, vehicles.gd
 - `guns_civilian`: item_groups.json, mapgen_town.json
 - `guns_military`: item_groups.json, item_groups_places.json, mapgen_places.json, vehicles.json
@@ -632,6 +676,8 @@ check before writing one.
 - `mon_zombie_scientist_death_drops`: item_groups_places.json
 - `mon_zombie_soldier_death_drops`: item_groups.json, monsters.json
 - `mx_roadworks`: item_groups.json, map_extras.json, map_extras.gd
+- `o6_cbms`: bionics.json, item_groups_places.json
+- `o6_mutagens`: item_groups.json, item_groups_places.json, mutagens.json
 - `office`: item_groups.json, item_groups_places.json, mapgen_library.json, mapgen_places.json, mapgen_town.json, mapgen_outpost6.json
 - `police_gear`: item_groups_places.json, mapgen_town.json
 - `road`: item_groups.json, map_extras.json, locations.gd, map_extras.gd, save_game.gd, expedition_map.gd, wild_map.gd, world.gd
@@ -646,8 +692,8 @@ check before writing one.
 
 ## Monster Group (9)
 
-- `GROUP_FOREST`: monstergroups.json, scenario.json, events.gd
-- `GROUP_LAB`: item_groups_places.json, overmap.json
+- `GROUP_FOREST`: monstergroups.json, overmap.json, scenario.json, events.gd
+- `GROUP_LAB`: item_groups_places.json, monstergroups.json, overmap.json
 - `GROUP_O6_FAT_UPGRADE`: monstergroups.json, monsters.json
 - `GROUP_O6_RUNNER_UPGRADE`: monstergroups.json, monsters.json
 - `GROUP_O6_SOLDIER_UPGRADE`: monstergroups.json, monsters.json
@@ -656,9 +702,9 @@ check before writing one.
 - `GROUP_ZOMBIE`: mapgen_library.json, mapgen_places.json, mapgen_town.json, monstergroups.json, scenario.json, horde.gd, map_extras.gd, world.gd
 - `GROUP_ZOMBIE_UPGRADE`: monstergroups.json, monsters.json
 
-## Effect (49)
+## Effect (50)
 
-- `adrenaline`: effects.json, medicine.gd, traits.gd
+- `adrenaline`: effects.json, bionics.gd, medicine.gd, traits.gd
 - `alarm_clock`: effects.json, use_actions.gd
 - `anemia`: effects.json, vitamins.json, medicine.gd, needs.gd
 - `antibiotic`: effects.json, medicine.gd, needs.gd
@@ -667,7 +713,7 @@ check before writing one.
 - `bandaged`: effects.json, medicine.gd, needs.gd
 - `beartrap`: effects.json, item_groups.json, item_groups_places.json, items_tools.json, recipes.json, traps.json, devices.gd
 - `bite`: effects.json, item_groups_places.json, monster_attacks.json, monsters.json, combat.gd, medicine.gd, monster_specials.gd, needs.gd, debug_menu.gd, inspect.gd
-- `bleed`: effects.json, exploration.gd, jobs.gd, medicine.gd, monster_specials.gd, needs.gd, debug_menu.gd, inspect.gd
+- `bleed`: effects.json, survivor.gd, exploration.gd, jobs.gd, medicine.gd, monster_specials.gd, needs.gd, debug_menu.gd, inspect.gd
 - `boomered`: effects.json, survivor.gd, monster_specials.gd, fields.gd
 - `cig`: effects.json, item_groups.json, items_medical.json, traits.gd
 - `cold`: effects.json, medicine.gd, needs.gd
@@ -675,25 +721,26 @@ check before writing one.
 - `datura`: effects.json, medicine.gd
 - `dazed`: effects.json, monster_specials.gd
 - `depressants`: effects.json, traits.gd
-- `disabled`: effects.json, ui.gd
+- `disabled`: effects.json, recreation.gd, ui.gd
 - `disinfected`: effects.json, medicine.gd, needs.gd
 - `downed`: effects.json, survivor.gd, monster_specials.gd
 - `dragging`: effects.json, actor.gd
-- `drunk`: effects.json, medicine.gd, traits.gd
+- `drunk`: effects.json, bionics.json, medicine.gd, traits.gd
 - `flu`: effects.json, difficulty.gd, needs.gd
-- `foodpoison`: effects.json, supplies.gd, traits.gd
-- `high`: effects.json, traits.gd
+- `foodpoison`: effects.json, bionics.json, supplies.gd, traits.gd
+- `high`: effects.json, bionics.json, traits.gd
 - `hot`: effects.json, medicine.gd, needs.gd
 - `hypovitA`: effects.json, vitamins.json, medicine.gd, needs.gd
 - `hypovitB`: effects.json, vitamins.json, medicine.gd, needs.gd
 - `infected`: effects.json, jobs.gd, medicine.gd, needs.gd, traits.gd, debug_menu.gd
 - `infection`: effects.json, difficulty.gd, needs.gd
-- `music`: effects.json, settings.gd
+- `music`: effects.json, settings.gd, recreation.gd
 - `o6_flu`: effects.json, events.gd, medicine.gd, needs.gd, debug_menu.gd
+- `o6_mutagen_sick`: effects.json, mutations.gd
 - `on_roof`: effects.json, vehicle_parts.json, vehicles_menu.gd, vehicle.gd, vehicles.gd
-- `pkill1`: effects.json, medicine.gd, traits.gd
-- `pkill2`: effects.json, medicine.gd, traits.gd
-- `pkill3`: effects.json, medicine.gd, traits.gd
+- `pkill1`: effects.json, bionics.json, medicine.gd, traits.gd
+- `pkill2`: effects.json, bionics.json, medicine.gd, traits.gd
+- `pkill3`: effects.json, bionics.json, medicine.gd, traits.gd
 - `pkill_l`: effects.json, medicine.gd, traits.gd
 - `pushed`: effects.json, vehicle.gd
 - `recover`: effects.json, needs.gd
@@ -708,71 +755,75 @@ check before writing one.
 - `weed_high`: effects.json
 - `wet`: effects.json, medicine.gd
 
-## Tool Quality (31)
+## Tool Quality (33)
 
+- `ANESTHESIA`: bionics.json, surgery.gd
 - `AXE`: constructions.json, items_progression.json, items_tools.json, tool_qualities.json, scenario.json, jobs.gd
-- `BOIL`: items_progression.json, items_resources.json, items_tools.json, recipes.json, tool_qualities.json
-- `BUTCHER`: items_progression.json, items_resources.json, items_tools.json, items_weapons.json, tool_qualities.json, jobs.gd
-- `CHEM`: tool_qualities.json
+- `BOIL`: items_progression.json, items_resources.json, items_tools.json, mutagens.json, recipes.json, tool_qualities.json
+- `BUTCHER`: bionics.json, items_progression.json, items_resources.json, items_tools.json, items_weapons.json, tool_qualities.json, survivor.gd, jobs.gd
+- `CHEM`: mutagens.json, recipes.json, tool_qualities.json
 - `CHISEL`: items_progression.json, tool_qualities.json
-- `CONTAIN`: items_progression.json, items_tools.json, tool_qualities.json
+- `CONTAIN`: items_progression.json, items_tools.json, mutagens.json, tool_qualities.json
 - `COOK`: items_progression.json, items_resources.json, items_tools.json, recipes.json, tool_qualities.json
-- `CUT`: items_progression.json, items_resources.json, items_tools.json, items_weapons.json, recipes.json, recipes_progression.json, tool_qualities.json
+- `CUT`: bionics.json, items_progression.json, items_resources.json, items_tools.json, items_weapons.json, recipes.json, recipes_progression.json, tool_qualities.json
 - `CUT_FINE`: items_tools.json, tool_qualities.json
 - `DIG`: constructions.json, items_progression.json, items_tools.json, recipe_categories.json, tool_qualities.json, construction.gd, jobs.gd, tile_actions.gd, building_menu.gd
 - `DRILL`: tool_qualities.json
 - `FABRIC_CUT`: items_tools.json, tool_qualities.json
 - `FIRESTARTER`: items_progression.json, items_tools.json, tool_qualities.json, fire.gd, medicine.gd
 - `GLARE`: items_clothing.json, tool_qualities.json, jobs.gd
-- `HAMMER`: constructions.json, items_progression.json, items_resources.json, items_tools.json, items_weapons.json, recipes.json, recipes_progression.json, tool_qualities.json
+- `HAMMER`: bionics.json, constructions.json, items_progression.json, items_resources.json, items_tools.json, items_weapons.json, recipes.json, recipes_progression.json, tool_qualities.json, bionics.json
 - `HAMMER_FINE`: items_progression.json, tool_qualities.json
+- `HOSE`: items_tools.json, tool_qualities.json
 - `JACK`: items_tools.json, tool_qualities.json, vehicle_parts.json, jobs.gd
 - `LIFT`: tool_qualities.json
 - `LOCKPICK`: items_tools.json, tool_qualities.json, survivor.gd, devices.gd, jobs.gd, hud.gd
 - `MINE`: items_tools.json, items_weapons.json, tool_qualities.json, jobs.gd
-- `PRY`: constructions.json, items_progression.json, items_tools.json, tool_qualities.json, survivor.gd, devices.gd, jobs.gd, hud.gd, vehicle_systems.gd
-- `SAW_M`: constructions.json, items_tools.json, recipes.json, tool_qualities.json, vehicle_parts.json, jobs.gd, tile_actions.gd
+- `PRY`: bionics.json, constructions.json, items_progression.json, items_tools.json, tool_qualities.json, bionics.json, survivor.gd, devices.gd, jobs.gd, hud.gd, vehicle_systems.gd
+- `SAW_M`: bionics.json, constructions.json, items_tools.json, recipes.json, tool_qualities.json, vehicle_parts.json, bionics.json, jobs.gd, tile_actions.gd
 - `SAW_M_FINE`: items_tools.json, tool_qualities.json, jobs.gd
-- `SAW_W`: constructions.json, items_progression.json, items_tools.json, recipes.json, tool_qualities.json, scenario.json
-- `SCREW`: constructions.json, items_tools.json, recipes.json, tool_qualities.json, vehicle_parts.json
+- `SAW_W`: bionics.json, constructions.json, items_progression.json, items_tools.json, recipes.json, tool_qualities.json, scenario.json
+- `SCREW`: bionics.json, constructions.json, items_tools.json, recipes.json, tool_qualities.json, vehicle_parts.json
 - `SCREW_FINE`: items_tools.json, tool_qualities.json
-- `SEW`: items_tools.json, recipes.json, tool_qualities.json
+- `SEW`: constructions.json, items_tools.json, recipes.json, tool_qualities.json
 - `SMOOTH`: tool_qualities.json
-- `WELD`: items_tools.json, tool_qualities.json, vehicle_parts.json, jobs.gd
-- `WRENCH`: constructions.json, items_tools.json, recipes.json, tool_qualities.json, vehicle_parts.json
+- `WELD`: items_tools.json, recipes.json, tool_qualities.json, vehicle_parts.json, jobs.gd
+- `WRENCH`: bionics.json, constructions.json, items_tools.json, recipes.json, tool_qualities.json, vehicle_parts.json
 - `WRENCH_FINE`: tool_qualities.json
 
 ## Skill (26)
 
 - `archery`: books.json, items_weapons.json, npc_classes.json, professions.json, skills.json, traits.gd
-- `bashing`: books.json, npc_classes.json, professions.json, skills.json, scenario.json, survivor.gd, content.gd, combat.gd, events.gd, holsters.gd, npc_ai.gd, professions.gd, throwing.gd, traits.gd, inspect.gd, item_stats.gd, tasks_menu.gd
-- `computer`: skills.json, bots.gd, devices.gd
+- `bashing`: books.json, npc_classes.json, professions.json, skills.json, scenario.json, survivor.gd, content.gd, bionics.gd, combat.gd, events.gd, holsters.gd, npc_ai.gd, professions.gd, throwing.gd, traits.gd, inspect.gd, item_stats.gd, tasks_menu.gd
+- `computer`: recipes.json, skills.json, bots.gd, devices.gd, surgery.gd
 - `cooking`: books.json, npc_classes.json, professions.json, recipes.json, skills.json, tool_qualities.json, professions.gd, tasks_menu.gd
-- `cutting`: books.json, npc_classes.json, professions.json, skills.json, tool_qualities.json, scenario.json, survivor.gd, content.gd, combat.gd, gunmods.gd, holsters.gd, npc_ai.gd, professions.gd, throwing.gd, traits.gd, inspect.gd, item_stats.gd, tasks_menu.gd
+- `cutting`: books.json, npc_classes.json, professions.json, skills.json, tool_qualities.json, scenario.json, survivor.gd, content.gd, bionics.gd, combat.gd, gunmods.gd, holsters.gd, npc_ai.gd, professions.gd, throwing.gd, traits.gd, inspect.gd, item_stats.gd, tasks_menu.gd
 - `dodge`: books.json, npc_classes.json, professions.json, skills.json, scenario.json, survivor.gd, content.gd, combat.gd, events.gd, hud.gd, tasks_menu.gd
 - `driving`: books.json, professions.json, skills.json, exploration.gd, vehicle.gd, vehicle_systems.gd, world.gd
-- `electronics`: books.json, constructions.json, item_categories.json, items_resources.json, items_tools.json, items_vehicle_parts.json, professions.json, recipes.json, skills.json, vehicle_parts.json, survivor.gd, bots.gd, professions.gd, tasks_menu.gd, vehicle_systems.gd
+- `electronics`: bionics.json, books.json, constructions.json, item_categories.json, items_resources.json, items_tools.json, items_vehicle_parts.json, professions.json, recipes.json, skills.json, vehicle_parts.json, survivor.gd, bots.gd, professions.gd, surgery.gd, tasks_menu.gd, vehicle_systems.gd
 - `fabrication`: books.json, constructions.json, professions.json, recipes.json, recipes_progression.json, skills.json, scenario.json, disassembly.gd, events.gd, jobs.gd, professions.gd, tile_actions.gd, tasks_menu.gd
-- `firstaid`: books.json, npc_classes.json, professions.json, recipes.json, skills.json, scenario.json, events.gd, medicine.gd, needs.gd, professions.gd, storage_menu.gd, tasks_menu.gd
-- `gun`: books.json, monsters.json, npc_classes.json, professions.json, skills.json, scenario.json, monster.gd, survivor.gd, content.gd, sfx.gd, combat.gd, events.gd, gunmods.gd, monster_specials.gd, npc_ai.gd, professions.gd, traits.gd, tasks_menu.gd, vehicle_systems.gd
+- `firstaid`: books.json, npc_classes.json, professions.json, recipes.json, skills.json, scenario.json, events.gd, medicine.gd, needs.gd, professions.gd, surgery.gd, storage_menu.gd, tasks_menu.gd
+- `gun`: books.json, monsters.json, npc_classes.json, professions.json, skills.json, scenario.json, monster.gd, survivor.gd, content.gd, sfx.gd, bionics.gd, combat.gd, events.gd, gunmods.gd, monster_specials.gd, npc_ai.gd, professions.gd, traits.gd, tasks_menu.gd, vehicle_systems.gd
 - `launcher`: skills.json, survivor.gd, traits.gd
 - `mechanics`: books.json, professions.json, recipes.json, skills.json, vehicle_parts.json, survivor.gd, devices.gd, jobs.gd, professions.gd, tile_actions.gd, tasks_menu.gd, vehicle_systems.gd
-- `melee`: books.json, monster_attacks.json, npc_classes.json, professions.json, skills.json, scenario.json, survivor.gd, combat.gd, events.gd, gunmods.gd, professions.gd, traits.gd, tasks_menu.gd
-- `pistol`: books.json, items_clothing.json, items_weapons.json, npc_classes.json, professions.json, skills.json, scenario.json, survivor.gd, events.gd, npc_ai.gd, professions.gd, traits.gd, tasks_menu.gd
+- `melee`: books.json, items_resources.json, monster_attacks.json, npc_classes.json, professions.json, skills.json, scenario.json, survivor.gd, combat.gd, events.gd, gunmods.gd, professions.gd, traits.gd, tasks_menu.gd
+- `pistol`: bionics.json, books.json, items_clothing.json, items_weapons.json, npc_classes.json, professions.json, skills.json, scenario.json, survivor.gd, events.gd, npc_ai.gd, professions.gd, traits.gd, tasks_menu.gd
 - `rifle`: books.json, items_weapons.json, monsters.json, npc_classes.json, professions.json, skills.json, scenario.json, npc_ai.gd, professions.gd, traits.gd, tasks_menu.gd
 - `shotgun`: books.json, items_weapons.json, npc_classes.json, skills.json, scenario.json, survivor.gd, devices.gd, npc_ai.gd, professions.gd, traits.gd, tasks_menu.gd
 - `smg`: items_weapons.json, skills.json, npc_ai.gd, traits.gd, tasks_menu.gd
 - `speech`: books.json, professions.json, skills.json, monster.gd, content.gd, sfx.gd, bots.gd, events.gd, jobs.gd, npc_ai.gd
 - `stabbing`: books.json, skills.json, npc_ai.gd, traits.gd, tasks_menu.gd
 - `survival`: books.json, npc_classes.json, professions.json, recipes.json, recipes_progression.json, skills.json, scenario.json, events.gd, exploration.gd, farming.gd, jobs.gd, professions.gd, tile_actions.gd, tasks_menu.gd
-- `tailor`: books.json, professions.json, recipes.json, skills.json, professions.gd, tasks_menu.gd
-- `throw`: books.json, items_weapons.json, skills.json, keybinds.gd, throwing.gd, traits.gd, hud.gd, world.gd
+- `tailor`: books.json, constructions.json, professions.json, recipes.json, skills.json, professions.gd, tasks_menu.gd
+- `throw`: books.json, items_resources.json, items_weapons.json, skills.json, keybinds.gd, throwing.gd, traits.gd, hud.gd, world.gd
 - `traps`: books.json, constructions.json, recipes.json, skills.json, lang_tool.gd, jobs.gd, save_game.gd, mapgen.gd, world.gd
-- `unarmed`: books.json, skills.json, traits.gd, exploration_menu.gd, tasks_menu.gd
+- `unarmed`: books.json, items_resources.json, skills.json, traits.gd, exploration_menu.gd, tasks_menu.gd
 - `weapon`: skills.json, throwing.gd, effects.gd
 
-## Profession (13)
+## Profession (16)
 
+- `bio_soldier`: professions.json
+- `bionic_patient`: professions.json
 - `construction_worker`: item_groups.json, professions.json, scenario.json
 - `cook`: professions.json
 - `cop`: professions.json, scenario.json
@@ -782,43 +833,76 @@ check before writing one.
 - `lumberjack`: professions.json, scenario.json
 - `mechanic`: professions.json, survivor.gd, jobs.gd, professions.gd, save_game.gd, tasks_menu.gd, vehicles_menu.gd
 - `medic`: professions.json, scenario.json
+- `migo_experiment`: professions.json
 - `soldier`: professions.json, scenario.json
 - `survivalist`: professions.json, scenario.json
-- `tailor`: books.json, professions.json, recipes.json, skills.json, professions.gd, tasks_menu.gd
+- `tailor`: books.json, constructions.json, professions.json, recipes.json, skills.json, professions.gd, tasks_menu.gd
 - `unemployed`: professions.json
 
-## Trait / Mutation (49)
+## Trait / Mutation (83)
 
 - `BADBACK`: mutations.json
+- `BADHEARING`: mutagens.json
 - `BADTEMPER`: mutations.json, traits.gd
+- `BIOLUM1`: mutagens.json, overlay_order.json
+- `CLUMSY`: mutagens.json, mutations.gd, traits.gd
+- `DEX_UP`: mutagens.json
 - `EAGLEEYED`: mutations.json, traits.gd
+- `EATHEALTH`: mutagens.json, mutations.gd
+- `EYEBULGE`: mutagens.json, overlay_order.json
 - `FACIAL_HAIR_3DAYSTUBBLE`: mutations.json
 - `FACIAL_HAIR_BEARD`: mutations.json
 - `FACIAL_HAIR_GOATEE`: mutations.json
 - `FACIAL_HAIR_MUSTACHE`: mutations.json
 - `FACIAL_HAIR_NONE`: mutations.json, traits.gd, hud.gd, new_game.gd
 - `FACIAL_HAIR_SIDEBURNS`: mutations.json
-- `FASTHEALER`: mutations.json
+- `FASTHEALER`: mutagens.json, mutations.json
+- `FASTHEALER2`: mutagens.json, mutations.json
 - `FASTLEARNER`: mutations.json, traits.gd
+- `FAST_REFLEXES`: mutagens.json
 - `FLIMSY`: mutations.json
-- `GOODCARDIO`: mutations.json, traits.gd
+- `FLIMSY2`: mutagens.json
+- `GOODCARDIO`: mutations.json, mutations.gd, traits.gd
+- `GOODHEARING`: mutagens.json, monster.gd
 - `HAIR_BALD`: mutations.json
-- `HUNGER`: mutations.json, traits.gd
+- `HEADBUMPS`: mutagens.json, overlay_order.json
+- `HUNGER`: mutations.json, professions.json, mutations.gd, traits.gd
 - `INSOMNIA`: mutations.json, traits.gd
+- `INT_UP`: mutagens.json
+- `LARGE`: mutagens.json, survivor.gd, content.gd
+- `LEAVES2`: mutagens.json, mutations.gd
 - `LIGHTEATER`: mutations.json
+- `LIGHTSTEP`: mutagens.json, mutations.gd, traits.gd
+- `MUT_TOUGH`: mutagens.json
 - `MYOPIC`: mutations.json, traits.gd
-- `NIGHTVISION`: mutations.json
+- `NAUSEA`: mutagens.json, mutations.gd
+- `NIGHTVISION`: mutagens.json, mutations.json, professions.json
+- `NIGHTVISION2`: mutagens.json, mutations.json, overlay_order.json, professions.json
 - `OPTIMISTIC`: mutations.json, traits.gd
 - `PALE`: mutations.json
+- `PER_UP`: mutagens.json
+- `PONDEROUS1`: mutagens.json
+- `QUICK`: mutagens.json
+- `ROBUST`: mutagens.json, mutations.gd
+- `ROOTS2`: mutagens.json, mutations.gd
 - `SKIN_DARK`: mutations.json
 - `SKIN_LIGHT`: mutations.json
 - `SKIN_MEDIUM`: mutations.json
 - `SKIN_OLIVE`: mutations.json
+- `SKIN_ROUGH`: mutagens.json, overlay_order.json
 - `SKIN_TAN`: mutations.json
+- `SLEEPY`: mutagens.json
 - `SLOWHEALER`: mutations.json
 - `SLOWLEARNER`: mutations.json, traits.gd
+- `SLOWRUNNER`: mutagens.json
+- `SPOTS`: mutagens.json, overlay_order.json, professions.json
 - `STRONGBACK`: mutations.json
-- `TOUGH`: mutations.json
+- `STR_UP`: mutagens.json
+- `STR_UP_2`: mutagens.json
+- `THICKSKIN`: mutagens.json, overlay_order.json, professions.json
+- `THINSKIN`: mutagens.json, overlay_order.json
+- `THIRST`: mutagens.json
+- `TOUGH`: mutations.json, debug_menu.gd
 - `WAKEFUL`: mutations.json
 - `eye_blue`: mutations.json
 - `eye_brown`: mutations.json
@@ -838,6 +922,8 @@ check before writing one.
 - `hair_red`: mutations.json
 - `hair_short`: mutations.json
 - `hair_white`: mutations.json
+- `o6_HARDSKIN`: mutagens.json
+- `o6_SURGE`: mutagens.json
 
 ## Trap (4)
 
@@ -864,7 +950,7 @@ check before writing one.
 - `fd_toxic_gas`: fields.json, fields.gd
 - `fd_web`: fields.json, map_extras.gd
 
-## Vehicle Part (71)
+## Vehicle Part (76)
 
 - `alternator_car`: items_vehicle_parts.json, recipes.json, vehicle_parts.json, vehicles.json
 - `basketlg_cart`: vehicle_parts.json, vehicles.json
@@ -909,7 +995,10 @@ check before writing one.
 - `mounted_remington_870`: vehicle_parts.json
 - `muffler`: items_vehicle_parts.json, vehicle_parts.json, vehicles.json
 - `plating_steel`: vehicle_parts.json, vehicles.json
-- `ram_steel`: vehicle_parts.json, vehicles.json
+- `ram_steel`: vehicle_parts.json
+- `ram_steel_horizontal_front`: vehicles.json
+- `ram_steel_ne`: vehicles.json
+- `ram_steel_nw`: vehicles.json
 - `roof`: vehicle_parts.json, vehicles.json, content.gd, vehicles_menu.gd, vehicle.gd, vehicle_systems.gd, vehicles.gd, expedition_map.gd
 - `seat`: items_vehicle_parts.json, vehicle_parts.json, vehicles.json, jobs.gd, hud.gd, paint.gd, vehicle.gd, world.gd
 - `seatbelt`: items_vehicle_parts.json, vehicle_parts.json, vehicles.json
@@ -929,6 +1018,8 @@ check before writing one.
 - `windshield_horizontal_front`: vehicles.json
 - `windshield_ne`: vehicles.json
 - `windshield_nw`: vehicles.json
+- `windshield_vertical_left`: vehicles.json
+- `windshield_vertical_right`: vehicles.json
 - `xlframe`: items_vehicle_parts.json, vehicle_parts.json
 - `xlframe_horizontal`: vehicles.json
 - `xlframe_ne`: vehicles.json
@@ -968,14 +1059,14 @@ check before writing one.
 - `aluminum`: items_liquids.json, items_tools.json, items_vehicle_parts.json, items_weapons.json, materials.json, sfx.gd, monster_specials.gd
 - `bone`: harvest.json, item_groups.json, items_resources.json, items_tools.json, materials.json, recipes.json, recipes_progression.json, sfx.gd, butchery.gd, fire.gd, supplies.gd
 - `budget_steel`: materials.json, sfx.gd, monster_specials.gd
-- `cardboard`: item_groups.json, items_liquids.json, items_resources.json, materials.json, scenario.json, fire.gd
+- `cardboard`: item_groups.json, items_liquids.json, items_resources.json, items_tools.json, materials.json, scenario.json, fire.gd
 - `ceramic`: items_resources.json, materials.json, throwing.gd
-- `copper`: items_resources.json, items_vehicle_parts.json, items_weapons.json, materials.json, sfx.gd, monster_specials.gd
-- `cotton`: items_clothing.json, items_medical.json, items_resources.json, items_vehicle_parts.json, items_weapons.json, materials.json, fire.gd
+- `copper`: items_resources.json, items_tools.json, items_vehicle_parts.json, items_weapons.json, materials.json, sfx.gd, monster_specials.gd
+- `cotton`: bionics.json, items_clothing.json, items_medical.json, items_resources.json, items_vehicle_parts.json, items_weapons.json, materials.json, fire.gd
 - `dry_plant`: items_medical.json, items_progression.json, items_resources.json, materials.json, fire.gd
-- `flesh`: harvest.json, item_groups_places.json, items_food.json, materials.json, monsters.json, content.gd, sfx.gd, butchery.gd, supplies.gd, traits.gd
+- `flesh`: harvest.json, item_groups_places.json, items_food.json, materials.json, monsters.json, mutagens.json, content.gd, sfx.gd, butchery.gd, supplies.gd, traits.gd
 - `fruit`: items_food.json, materials.json, farming.gd, traits.gd
-- `glass`: items_clothing.json, items_liquids.json, items_resources.json, items_vehicle_parts.json, items_weapons.json, materials.json, sfx.gd, combat.gd, devices.gd, throwing.gd, paint.gd, vehicle.gd, lab_gen.gd
+- `glass`: bionics.json, items_clothing.json, items_liquids.json, items_resources.json, items_vehicle_parts.json, items_weapons.json, materials.json, mutagens.json, sfx.gd, combat.gd, devices.gd, throwing.gd, paint.gd, vehicle.gd, lab_gen.gd
 - `gold`: materials.json, monster_specials.gd
 - `hardsteel`: materials.json, sfx.gd, monster_specials.gd
 - `hflesh`: items_resources.json, materials.json, sfx.gd, supplies.gd, traits.gd
@@ -984,15 +1075,15 @@ check before writing one.
 - `junk`: items_food.json, materials.json, traits.gd
 - `kevlar`: item_groups.json, item_groups_places.json, items_clothing.json, materials.json
 - `lead`: items_vehicle_parts.json, items_weapons.json, materials.json, sfx.gd, monster_specials.gd
-- `leather`: constructions.json, harvest.json, items_clothing.json, items_resources.json, items_weapons.json, materials.json, recipes.json, recipes_progression.json, fire.gd
+- `leather`: constructions.json, furniture.json, harvest.json, items_clothing.json, items_resources.json, items_weapons.json, materials.json, recipes.json, recipes_progression.json, fire.gd
 - `milk`: item_groups.json, items_food.json, materials.json, traits.gd
 - `mushroom`: item_groups.json, items_food.json, materials.json, recipes.json, scenario.json
 - `nomex`: materials.json, fire.gd
 - `paper`: books.json, item_groups.json, item_groups_places.json, items_resources.json, items_tools.json, materials.json, scenario.json, fire.gd
-- `plastic`: items_clothing.json, items_liquids.json, items_medical.json, items_resources.json, items_tools.json, items_vehicle_parts.json, items_weapons.json, materials.json, fire.gd, vehicle.gd
-- `rubber`: items_clothing.json, items_resources.json, items_vehicle_parts.json, materials.json, fire.gd
+- `plastic`: bionics.json, items_clothing.json, items_liquids.json, items_medical.json, items_resources.json, items_tools.json, items_vehicle_parts.json, items_weapons.json, materials.json, mutagens.json, fire.gd, vehicle.gd
+- `rubber`: items_clothing.json, items_resources.json, items_tools.json, items_vehicle_parts.json, materials.json, fire.gd
 - `silver`: materials.json, monster_specials.gd
-- `steel`: items_clothing.json, items_liquids.json, items_progression.json, items_resources.json, items_tools.json, items_vehicle_parts.json, items_weapons.json, materials.json, monsters.json, sfx.gd, monster_specials.gd, vehicle.gd
+- `steel`: bionics.json, items_clothing.json, items_liquids.json, items_progression.json, items_resources.json, items_tools.json, items_vehicle_parts.json, items_weapons.json, materials.json, monsters.json, sfx.gd, monster_specials.gd, vehicle.gd
 - `stone`: items_progression.json, items_resources.json, items_weapons.json, materials.json, sfx.gd, jobs.gd
 - `superalloy`: items_clothing.json, materials.json, sfx.gd, monster_specials.gd
 - `veggy`: items_food.json, items_medical.json, items_resources.json, materials.json, sfx.gd, fire.gd, supplies.gd, traits.gd
@@ -1004,13 +1095,13 @@ check before writing one.
 ## Ammo Type (15)
 
 - `arrow`: ammo_types.json, items_weapons.json
-- `battery`: ammo_types.json, furniture.json, item_categories.json, items_tools.json, items_vehicle_parts.json, vehicle_parts.json, construction.gd, grid.gd, jobs.gd, power.gd, use_actions.gd, debug_menu.gd, exploration_menu.gd, inspect.gd, vehicles_menu.gd, vehicle.gd, vehicle_systems.gd, vehicle_trips.gd, vehicles.gd, world.gd
+- `battery`: ammo_types.json, bionics.json, furniture.json, item_categories.json, items_tools.json, items_vehicle_parts.json, vehicle_parts.json, construction.gd, grid.gd, jobs.gd, power.gd, use_actions.gd, debug_menu.gd, exploration_menu.gd, hud.gd, inspect.gd, vehicles_menu.gd, vehicle.gd, vehicle_systems.gd, vehicle_trips.gd, vehicles.gd, world.gd
 - `bolt`: ammo_types.json, items_weapons.json
 - `charcoal`: ammo_types.json, items_resources.json, recipes.json, scenario.json, fire.gd
 - `coal`: ammo_types.json, items_resources.json, fire.gd
 - `diesel`: ammo_types.json, item_groups.json, items_liquids.json, mapgen_town.json, vehicle_systems.gd, vehicles.gd, mapgen.gd
-- `gasoline`: ammo_types.json, item_groups_places.json, items_liquids.json, mapgen_town.json, recipes.json, vehicle_parts.json, vehicles.json, debug_menu.gd, vehicle_systems.gd, vehicles.gd, mapgen.gd
-- `glass_shard`: ammo_types.json, furniture.json, item_groups.json, items_resources.json, materials.json, terrain.json, vehicle_parts.json, throwing.gd
+- `gasoline`: ammo_types.json, bionics.json, item_groups_places.json, items_liquids.json, mapgen_town.json, recipes.json, vehicle_parts.json, vehicles.json, debug_menu.gd, vehicle_systems.gd, vehicles.gd, mapgen.gd
+- `glass_shard`: ammo_types.json, furniture.json, item_groups.json, items_resources.json, materials.json, recipes.json, terrain.json, vehicle_parts.json, throwing.gd
 - `lamp_oil`: ammo_types.json, item_groups.json, item_groups_places.json, items_liquids.json, vehicle_systems.gd, vehicles.gd
 - `motor_oil`: ammo_types.json, item_groups_places.json, items_liquids.json, vehicles.json, vehicle_systems.gd, vehicles.gd
 - `nail`: ammo_types.json, constructions.json, furniture.json, item_groups.json, item_groups_places.json, items_resources.json, professions.json, recipes.json, terrain.json, mapgen_outpost6.json
@@ -1029,7 +1120,7 @@ check before writing one.
 
 ## Species (14)
 
-- `ALL`: npc_classes.json, species.json, npc_ai.gd
+- `ALL`: mutagens.json, npc_classes.json, species.json, npc_ai.gd
 - `BIRD`: species.json
 - `FISH`: species.json, world.gd
 - `FUNGUS`: species.json, sfx.gd
@@ -1046,48 +1137,48 @@ check before writing one.
 
 ## Body Part (12)
 
-- `arm_l`: body_parts.json, armor.gd, traits.gd
-- `arm_r`: body_parts.json, armor.gd, traits.gd
-- `eyes`: body_parts.json, items_clothing.json, armor.gd
-- `foot_l`: body_parts.json, survivor.gd, armor.gd
-- `foot_r`: body_parts.json, armor.gd
-- `hand_l`: body_parts.json, armor.gd
-- `hand_r`: body_parts.json, armor.gd
-- `head`: body_parts.json, items_clothing.json, armor.gd, traits.gd
-- `leg_l`: body_parts.json, armor.gd, traits.gd
-- `leg_r`: body_parts.json, armor.gd, traits.gd
-- `mouth`: body_parts.json, items_clothing.json, armor.gd
-- `torso`: body_parts.json, items_clothing.json, armor.gd, traits.gd
+- `arm_l`: bionics.json, body_parts.json, armor.gd, traits.gd
+- `arm_r`: bionics.json, body_parts.json, armor.gd, traits.gd
+- `eyes`: bionics.json, body_parts.json, items_clothing.json, armor.gd
+- `foot_l`: bionics.json, body_parts.json, survivor.gd, armor.gd, mutations.gd, traits.gd
+- `foot_r`: bionics.json, body_parts.json, armor.gd, mutations.gd, traits.gd
+- `hand_l`: bionics.json, body_parts.json, armor.gd, traits.gd
+- `hand_r`: bionics.json, body_parts.json, armor.gd, traits.gd
+- `head`: bionics.json, body_parts.json, items_clothing.json, armor.gd, traits.gd
+- `leg_l`: bionics.json, body_parts.json, armor.gd, traits.gd
+- `leg_r`: bionics.json, body_parts.json, armor.gd, traits.gd
+- `mouth`: bionics.json, body_parts.json, items_clothing.json, armor.gd
+- `torso`: bionics.json, body_parts.json, items_clothing.json, armor.gd, traits.gd
 
 ## Item Category (25)
 
-- `ammo`: item_categories.json, items_weapons.json, monster.gd, survivor.gd, content.gd, itemgroups.gd, requirements.gd, sfx.gd, combat.gd, construction.gd, gunmods.gd, holsters.gd, power.gd, save_game.gd, use_actions.gd, debug_menu.gd, item_stats.gd, vehicle_systems.gd, map_data.gd
-- `battery`: ammo_types.json, furniture.json, item_categories.json, items_tools.json, items_vehicle_parts.json, vehicle_parts.json, construction.gd, grid.gd, jobs.gd, power.gd, use_actions.gd, debug_menu.gd, exploration_menu.gd, inspect.gd, vehicles_menu.gd, vehicle.gd, vehicle_systems.gd, vehicle_trips.gd, vehicles.gd, world.gd
-- `bionics`: item_categories.json, content.gd
+- `ammo`: item_categories.json, items_weapons.json, monster.gd, survivor.gd, content.gd, itemgroups.gd, requirements.gd, sfx.gd, bionics.gd, combat.gd, construction.gd, gunmods.gd, holsters.gd, power.gd, save_game.gd, use_actions.gd, debug_menu.gd, item_stats.gd, vehicle_systems.gd, map_data.gd
+- `battery`: ammo_types.json, bionics.json, furniture.json, item_categories.json, items_tools.json, items_vehicle_parts.json, vehicle_parts.json, construction.gd, grid.gd, jobs.gd, power.gd, use_actions.gd, debug_menu.gd, exploration_menu.gd, hud.gd, inspect.gd, vehicles_menu.gd, vehicle.gd, vehicle_systems.gd, vehicle_trips.gd, vehicles.gd, world.gd
+- `bionics`: bionics.json, item_categories.json, content.gd, lang_tool.gd, armor.gd, combat.gd, enchant.gd, needs.gd, save_game.gd, traits.gd, hud.gd
 - `books`: books.json, item_categories.json, content.gd, item_stats.gd
 - `clothing`: item_categories.json, item_groups.json, item_groups_places.json, items_clothing.json, mapgen_places.json, mapgen_town.json, content.gd, item_stats.gd
 - `container`: item_categories.json, items_liquids.json, content.gd, itemgroups.gd, supplies.gd, inspect.gd, item_stats.gd
 - `cooking_ingredients`: item_categories.json, items_food.json, item_stats.gd
 - `corpses`: item_categories.json, items_resources.json, content.gd, world.gd
 - `drugs`: item_categories.json, items_medical.json, items_tools.json, content.gd, needs.gd, item_stats.gd
-- `electronics`: books.json, constructions.json, item_categories.json, items_resources.json, items_tools.json, items_vehicle_parts.json, professions.json, recipes.json, skills.json, vehicle_parts.json, survivor.gd, bots.gd, professions.gd, tasks_menu.gd, vehicle_systems.gd
+- `electronics`: bionics.json, books.json, constructions.json, item_categories.json, items_resources.json, items_tools.json, items_vehicle_parts.json, professions.json, recipes.json, skills.json, vehicle_parts.json, survivor.gd, bots.gd, professions.gd, surgery.gd, tasks_menu.gd, vehicle_systems.gd
 - `food`: item_categories.json, items_food.json, items_liquids.json, content.gd, needs.gd, hud.gd, item_stats.gd, storage_menu.gd
 - `fuel`: item_categories.json, items_liquids.json, items_resources.json, combat.gd, fire.gd, jobs.gd, use_actions.gd, debug_menu.gd, vehicles_menu.gd, vehicle.gd, vehicle_systems.gd, vehicle_trips.gd, vehicles.gd, mapgen.gd, world.gd
 - `guns`: item_categories.json, items_weapons.json, content.gd, item_stats.gd
 - `magazines`: item_categories.json, items_weapons.json, content.gd, gunmods.gd, power.gd, item_stats.gd
 - `mods`: item_categories.json, items_weapons.json, survivor.gd, content.gd, downloads.gd, settings.gd, sfx.gd, gunmods.gd, save_game.gd, main.gd, hud.gd, inspect.gd, mod_panel.gd
-- `other`: item_categories.json, survivor.gd, content.gd, bots.gd, construction.gd, devices.gd, farming.gd, fire.gd, game_state.gd, grid.gd, gunmods.gd, jobs.gd, needs.gd, supplies.gd, tile_actions.gd, traits.gd, use_actions.gd, main.gd, crafting_menu.gd, debug_menu.gd, hud.gd, loot_panel.gd, profiler_panel.gd, storage_menu.gd, vehicles_menu.gd, vehicle.gd, vehicle_systems.gd, wild_map.gd, world.gd
+- `other`: item_categories.json, items_tools.json, mutagens.json, survivor.gd, content.gd, bionics.gd, bots.gd, construction.gd, devices.gd, farming.gd, fire.gd, game_state.gd, grid.gd, gunmods.gd, jobs.gd, medicine.gd, mutations.gd, needs.gd, recreation.gd, supplies.gd, tile_actions.gd, traits.gd, use_actions.gd, main.gd, crafting_menu.gd, debug_menu.gd, hud.gd, loot_panel.gd, profiler_panel.gd, storage_menu.gd, vehicles_menu.gd, vehicle.gd, vehicle_systems.gd, wild_map.gd, world.gd
 - `seeds`: item_categories.json, item_groups.json, item_groups_places.json, items_food.json, mapgen_places.json, npc_classes.json
 - `spare_parts`: item_categories.json, items_progression.json, items_resources.json, items_vehicle_parts.json
-- `tools`: item_categories.json, items_progression.json, items_tools.json, content.gd, requirements.gd, construction.gd, disassembly.gd, jobs.gd, tile_actions.gd, item_stats.gd, vehicles.gd
+- `tools`: item_categories.json, items_progression.json, items_tools.json, mutagens.json, content.gd, requirements.gd, construction.gd, disassembly.gd, jobs.gd, tile_actions.gd, item_stats.gd, vehicles.gd
 - `tools_chemistry`: item_categories.json, item_stats.gd
 - `tools_cooking`: item_categories.json, items_progression.json, items_tools.json, item_stats.gd
 - `tools_entry`: item_categories.json, items_progression.json, items_tools.json, item_stats.gd
 - `tools_farming`: item_categories.json, items_progression.json, items_tools.json, item_stats.gd
 - `tools_workshop`: item_categories.json, items_tools.json, item_stats.gd
-- `weapons`: item_categories.json, items_progression.json, items_resources.json, items_tools.json, items_weapons.json, skills.json, content.gd, item_stats.gd
+- `weapons`: item_categories.json, items_progression.json, items_resources.json, items_tools.json, items_weapons.json, content.gd, item_stats.gd
 
-## Morale Type (42)
+## Morale Type (46)
 
 - `morale_antifruit`: morale_types.json, traits.gd
 - `morale_antijunk`: morale_types.json, traits.gd
@@ -1097,10 +1188,10 @@ check before writing one.
 - `morale_clutter_intolerant`: morale_types.json, traits.gd
 - `morale_cold`: morale_types.json, needs.gd
 - `morale_comfy`: morale_types.json
-- `morale_feeling_good`: morale_types.json, medicine.gd
+- `morale_feeling_good`: morale_types.json, bionics.gd, medicine.gd
 - `morale_food_bad`: morale_types.json, needs.gd, supplies.gd
 - `morale_food_good`: morale_types.json, needs.gd
-- `morale_game`: morale_types.json, use_actions.gd
+- `morale_game`: morale_types.json, recreation.gd, use_actions.gd
 - `morale_high`: morale_types.json, medicine.gd
 - `morale_hot`: morale_types.json, needs.gd
 - `morale_killed_monster`: morale_types.json, traits.gd
@@ -1108,7 +1199,7 @@ check before writing one.
 - `morale_lactose`: morale_types.json, traits.gd
 - `morale_meatarian`: morale_types.json, traits.gd
 - `morale_moodswing`: morale_types.json, traits.gd
-- `morale_music`: morale_types.json, use_actions.gd, vehicle_systems.gd
+- `morale_music`: morale_types.json, recreation.gd, use_actions.gd, vehicle_systems.gd
 - `morale_pain`: morale_types.json
 - `morale_perm_hoarder`: morale_types.json, traits.gd
 - `morale_perm_masochist`: morale_types.json, needs.gd
@@ -1119,11 +1210,15 @@ check before writing one.
 - `morale_vegetarian`: morale_types.json, traits.gd
 - `morale_wet`: morale_types.json
 - `o6_morale_dark`: effects.json, traits.gd
+- `o6_morale_faulty_bionic`: effects.json, bionics.gd
 - `o6_morale_friend_died`: effects.json, exploration.gd, world.gd
+- `o6_morale_fun`: effects.json, recreation.gd
 - `o6_morale_hallucination`: effects.json, traits.gd
 - `o6_morale_hungry`: effects.json, needs.gd
 - `o6_morale_hurt`: effects.json, needs.gd
 - `o6_morale_indoors`: effects.json, traits.gd
+- `o6_morale_mutagen`: effects.json, mutations.gd
+- `o6_morale_mutagen_joy`: effects.json, mutations.gd
 - `o6_morale_outdoors`: effects.json, traits.gd
 - `o6_morale_sick`: effects.json, needs.gd
 - `o6_morale_slept_bed`: effects.json, jobs.gd
@@ -1132,7 +1227,7 @@ check before writing one.
 - `o6_morale_thirsty`: effects.json, needs.gd
 - `o6_morale_tired`: effects.json, needs.gd
 
-## Construction Group (52)
+## Construction Group (59)
 
 - `board_up_window`: constructions.json
 - `build_bed`: constructions.json, building_menu.gd
@@ -1145,12 +1240,14 @@ check before writing one.
 - `build_concrete_wall`: constructions.json
 - `build_counter`: constructions.json
 - `build_crate`: constructions.json
+- `build_dartboard`: constructions.json
 - `build_dirt_floor`: constructions.json
 - `build_door`: constructions.json, building_menu.gd
 - `build_door_frame`: constructions.json, building_menu.gd
 - `build_fermenting_vat`: constructions.json
 - `build_floor_lamp`: constructions.json
 - `build_forge`: constructions.json
+- `build_jumper_cable_connector`: constructions.json
 - `build_ladder`: constructions.json
 - `build_locker`: constructions.json
 - `build_log_wall`: constructions.json, building_menu.gd
@@ -1160,6 +1257,8 @@ check before writing one.
 - `build_metal_wall`: constructions.json
 - `build_palisade_gate`: constructions.json
 - `build_palisade_wall`: constructions.json
+- `build_pool_table`: constructions.json
+- `build_punching_bag`: constructions.json
 - `build_road_barricade`: constructions.json, building_menu.gd
 - `build_roof`: constructions.json
 - `build_sandbag_barricade`: constructions.json
@@ -1169,6 +1268,7 @@ check before writing one.
 - `build_stone_fireplace`: constructions.json
 - `build_straw_bed`: constructions.json
 - `build_table`: constructions.json
+- `build_training_dummy`: constructions.json
 - `build_window`: constructions.json
 - `build_wood_wall`: constructions.json, building_menu.gd
 - `build_wooden_rack`: constructions.json, building_menu.gd
@@ -1180,6 +1280,8 @@ check before writing one.
 - `dig_a_deep_pit`: constructions.json
 - `dig_a_shallow_pit`: constructions.json
 - `fill_pit`: constructions.json
+- `install_autodoc`: bionics.json
+- `install_autodoc_couch`: bionics.json
 - `install_battery`: constructions.json
 - `install_solar_panel`: constructions.json
 - `mine_downstair`: constructions.json
@@ -1187,14 +1289,16 @@ check before writing one.
 - `spike_pit`: constructions.json
 - `till_soil`: constructions.json
 
-## Recipe (101)
+## Recipe (105)
 
 - `armor_larmor`: items_clothing.json, recipes.json
 - `armor_lightplate`: items_clothing.json, recipes.json
 - `arrow_wood`: ammo_types.json, item_groups.json, item_groups_places.json, items_weapons.json, professions.json, recipes.json
+- `autodoc`: bionics.json, item_groups_places.json, recipes.json
+- `autodoc_couch`: bionics.json, item_groups_places.json, recipes.json
 - `backpack`: item_groups.json, items_clothing.json, recipes.json, scenario.json
 - `bag_canvas`: furniture.json, item_groups_places.json, items_resources.json, recipes.json
-- `bandages`: item_groups.json, item_groups_places.json, items_medical.json, professions.json, recipes.json, vehicles.json, mapgen_outpost6.json, scenario.json, needs.gd
+- `bandages`: item_groups.json, item_groups_places.json, items_medical.json, professions.json, recipes.json, vehicles.json, mapgen_outpost6.json, scenario.json
 - `bandana`: item_groups.json, items_clothing.json, npc_classes.json, recipes.json, scenario.json
 - `beartrap`: effects.json, item_groups.json, item_groups_places.json, items_tools.json, recipes.json, traps.json, devices.gd
 - `board_trap`: items_tools.json, recipes.json, traps.json
@@ -1245,6 +1349,7 @@ check before writing one.
 - `molotov`: items_weapons.json, recipes.json, throwing.gd, use_actions.gd
 - `motor`: items_vehicle_parts.json, recipes.json, vehicle_parts.json
 - `mushroom_cooked`: items_food.json, recipes.json
+- `mutagen`: mutagens.json, recipes.json, mutations.gd, needs.gd
 - `nail`: ammo_types.json, constructions.json, furniture.json, item_groups.json, item_groups_places.json, items_resources.json, professions.json, recipes.json, terrain.json, mapgen_outpost6.json
 - `nailbat`: items_weapons.json, npc_classes.json, recipes.json
 - `needle_bone`: items_tools.json, recipes.json
@@ -1264,8 +1369,9 @@ check before writing one.
 - `primitive_hammer`: items_progression.json, recipes_progression.json
 - `primitive_knife`: item_groups.json, items_progression.json, recipes_progression.json
 - `primitive_shovel`: items_progression.json, recipes_progression.json
+- `purifier`: mutagens.json, recipes.json
 - `radio`: item_groups.json, items_tools.json, recipes.json, use_actions.gd, intro.gd
-- `rag`: constructions.json, furniture.json, harvest.json, item_groups.json, items_resources.json, materials.json, recipes.json, recipes_progression.json, vehicle_parts.json, vehicles.json
+- `rag`: bionics.json, constructions.json, furniture.json, harvest.json, item_groups.json, items_resources.json, materials.json, recipes.json, recipes_progression.json, vehicle_parts.json, vehicles.json
 - `rope_30`: constructions.json, item_groups.json, item_groups_places.json, items_resources.json, recipes.json, recipes_progression.json, butchery.gd
 - `sandbag`: constructions.json, items_resources.json, recipes.json, mapgen_outpost6.json
 - `saw`: item_groups.json, item_groups_places.json, items_tools.json, recipes.json, scenario.json
@@ -1274,7 +1380,7 @@ check before writing one.
 - `sheet_metal_small`: constructions.json, furniture.json, item_groups_places.json, items_resources.json, recipes.json, recipes_progression.json, map_extras.gd
 - `shortbow`: item_groups.json, item_groups_places.json, items_weapons.json, professions.json, recipes.json
 - `shovel`: item_groups.json, item_groups_places.json, items_tools.json, recipes.json, jobs.gd
-- `sling`: items_weapons.json, recipes.json, gunmods.gd, traits.gd
+- `sling`: items_weapons.json, recipes.json, traits.gd
 - `soup_meat`: items_food.json, recipes.json
 - `soup_veggy`: items_food.json, recipes.json
 - `spear_knife`: items_weapons.json, recipes.json
@@ -1289,7 +1395,7 @@ check before writing one.
 - `water_clean`: constructions.json, item_groups.json, item_groups_places.json, items_liquids.json, recipes.json, vehicles.json, mapgen_outpost6.json, supplies.gd, hud.gd, vehicle_systems.gd
 - `weak_antibiotic`: effects.json, items_medical.json, recipes.json, needs.gd
 - `welder`: item_groups.json, item_groups_places.json, items_tools.json, recipes.json
-- `wood_panel`: constructions.json, item_groups_places.json, items_resources.json, recipes.json, mapgen_outpost6.json
+- `wood_panel`: constructions.json, furniture.json, item_groups_places.json, items_resources.json, recipes.json, mapgen_outpost6.json
 
 ## Monster Attack (3)
 
@@ -1307,7 +1413,7 @@ check before writing one.
 
 ## Weather (14)
 
-- `clear`: weather.json, jobs.gd, tile_actions.gd, hud.gd, env.gd, overlay.gd
+- `clear`: weather.json, jobs.gd, tile_actions.gd, traits.gd, hud.gd, env.gd, overlay.gd
 - `cloudy`: weather.json, env.gd
 - `drizzle`: weather.json, env.gd, weather_layer.gd
 - `flurries`: weather.json, env.gd, weather_layer.gd
@@ -1319,5 +1425,5 @@ check before writing one.
 - `rain`: weather.json, difficulty.gd, env.gd, weather_layer.gd
 - `snowing`: weather.json, env.gd, weather_layer.gd
 - `snowstorm`: weather.json, env.gd, weather_layer.gd
-- `sunny`: weather.json, env.gd
+- `sunny`: weather.json, traits.gd, env.gd
 - `thunder`: weather.json, sfx.gd, env.gd, weather_layer.gd

@@ -1,6 +1,6 @@
 ## Walking into vehicles (doors open), seats, getting out of a tank, bushes,
 ## harnesses, fuel and engines, getting out of the way, drivers stopping for
-## friends, hold fire, turrets, tow cables, a vehicle with no way out,
+## friends, hold fire, turrets, tow cables, a locked car, a vehicle with no way out,
 ## parking, and the debug spawner.
 ## suites: core cbn (the checks marked "if cbn()" are on Cataclysm's own content)
 extends "res://tests/lib/test_case.gd"
@@ -275,6 +275,21 @@ func run(main) -> void:
 	s.inventory_add({"id": "hd_tow_cable", "n": 1})
 	check("a tow cable on someone: towing", w.has_tow_cable(tank))
 	s.pack_remove("hd_tow_cable", 1)
+	# ------------------------------------------------------------ a locked car
+	var lc: Vector2i = clear_area(w, w.base_center + Vector2i(0, 24), 16, 10)
+	var lcar = w.spawn_vehicle("car", lc, 0.0, 1, 100)
+	load("res://scripts/vehicles/vehicle_systems.gd").lock_up(lcar)
+	var ls = w.survivors[0]
+	ls._cancel_job()
+	var lseat: int = lcar.free_seat(true)
+	var sc2: Vector2i = lcar.mount_cell(lcar.parts[lseat].mount)
+	ls.position = map.center(sc2 + Vector2i(0, -2))
+	var r_in: String = ls.vehicle_use(lcar, sc2)
+	check("a locked car can't just be got into", ls.in_vehicle == null and r_in != "", r_in)
+	lcar.board(ls, lseat, false)   # (got in some other way)
+	lcar.unboard(ls)
+	check("…but from inside the door opens: out, and it's unlocked", ls.in_vehicle == null and not lcar.cells.has(map.idx(ls.cell())) and not lcar.locked, [ls.cell(), lcar.locked])
+	w.remove_vehicle(lcar)
 	# ------------------------------------------------------------ no way out
 	for vh in w.vehicles.duplicate():
 		w.remove_vehicle(vh)

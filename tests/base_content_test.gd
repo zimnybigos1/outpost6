@@ -401,7 +401,7 @@ func run(main) -> void:
 		[err, kit])
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 
-	# round 86's additions: each works with the game's own systems
+	# gun mods, traps, brewing, power armour, recipes, stairs: each works with the game's own systems
 	check("gun mods fit the base game's guns (a suppressor on the rifle; no scope on a pistol)", Gunmods.why_not({"id": "ar15"}, "suppressor") == ""
 		and Gunmods.why_not({"id": "glock_19"}, "red_dot_sight") == "" and Gunmods.why_not({"id": "glock_19"}, "rifle_scope") != "")
 	check("traps: a nailboard, caltrops and a bear trap can be set", ["board_trap", "caltrops", "beartrap"].all(func(i): return Devices.trap_for_item(i) != ""))
@@ -418,7 +418,7 @@ func run(main) -> void:
 	check("stairs: up, and mined down; a spiked pit; a metal wall", Content.constructions.has("constr_wood_stairs_up") and Content.constructions.has("constr_mine_downstair")
 		and Content.constructions.has("constr_pit_spiked") and Content.constructions.has("constr_scrap_wall"))
 
-	# round 87: river water, merged items, the storage tooltips, breaks
+	# river water, merged items, the storage tooltips, breaks
 	var w7 = main.world
 	var m7 = w7.map
 	var s7 = w7.survivors[0]
@@ -478,4 +478,20 @@ func run(main) -> void:
 	var Spw = load("res://scripts/game/spawns.gd")
 	check("labs have their own monsters (GROUP_LAB); the wild has animals on trips", Content.monster_groups.has("GROUP_LAB")
 		and ["field", "forest", "forest_thick", "forest_water"].all(func(o): return Content.monster_groups.has(str(Spw.oter_spawns(o).get("group", "")))))
+	# Outpost 6's own settings name only its own content (Cataclysm's is
+	# added by the CBN patch mod, with "extend")
+	var tr_cfg: Dictionary = Content.o6.get("o6_traits", {}).get("default", {})
+	var named: Array = []
+	for k in ["effects", "blacklist", "starting_items"]:
+		named.append_array(tr_cfg.get(k, {}).keys())
+	check("the traits settings name only the base content's traits", named.all(func(t): return Content.mutations.has(t)), named.filter(func(t): return not Content.mutations.has(t)))
+	var mx: Array = Content.o6.get("o6_map_extras", {}).get("default", {}).get("extras", {}).keys()
+	check("…and the map extras settings its map extras", not mx.is_empty() and mx.all(func(t): return Content.map_extras.has(t)), mx.filter(func(t): return not Content.map_extras.has(t)))
+	var bv: Array = Content.balance().get("npcs", {}).get("bandit_vehicles", {}).get("protos", [])
+	check("…and the bandits' vehicles its vehicles", not bv.is_empty() and bv.all(func(v): return Content.vehicle_protos.has(v)), bv)
+	# "extend" and "delete" on an o6_* setting
+	var into := {"a": {"b": 1, "l": [1, 2]}, "c": 3}
+	Content._o6_delete(into, {"c": true, "a": {"l": [1]}})
+	Content._o6_extend(into, {"a": {"d": 4, "l": [5]}})
+	check("an o6 setting can be added to (\"extend\") and taken from (\"delete\")", into == {"a": {"b": 1, "l": [2, 5], "d": 4}}, into)
 	finish()

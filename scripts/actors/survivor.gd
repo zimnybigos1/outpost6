@@ -2,6 +2,9 @@
 ## during attacks) unless the player takes direct twin-stick control.
 extends "res://scripts/actors/actor.gd"
 
+const Bionics = preload("res://scripts/game/bionics.gd")
+const Mutations = preload("res://scripts/game/mutations.gd")
+const Enchant = preload("res://scripts/game/enchant.gd")
 const Keybinds = preload("res://scripts/core/keybinds.gd")
 const Sfx = preload("res://scripts/core/sfx.gd")
 
@@ -37,7 +40,17 @@ var departing := false         # walking to the map edge to leave the base
 var _kit_settled := false      # (what didn't fit of their starting kit has been put down)
 var painkiller := 0.0          # dulls the "hurt" morale penalty
 var description := ""
-var traits: Array = []         # CBN starting traits (traits.gd)
+var traits: Array = []         # CBN starting traits (traits.gd), and mutations since
+var bionics: Array = []        # installed CBN bionics: [{id, on}] (bionics.gd)
+var bio_wield: Dictionary = {}  # the bionic weapon they hold while it's out (wield is then Bionics.BIO_WIELD)
+var bio_power := 0.0           # bionic power, J
+var bio_fuel := {}             # power-source bionic id -> {fuel id: units in it}
+var mutated: Array = []        # mutations gained in the game (also in traits; mutations.gd)
+var mut_levels := {}           # mutation line -> how far along it (mutagen taken)
+var mut_active: Array = []     # active mutations switched on
+var ui_order := {}             # list (bionics, mutations) -> ids in the order the player arranged them
+var ench_ver := 0              # goes up when bionics or mutations change (enchant.gd's cache)
+var bio_cd := {}               # bionic / mutation ability -> game time it's ready again
 var appearance: Array = []     # hair, eyes, skin, facial hair (CBN cosmetic traits)
 var trait_t := {}
 var stat_why := {}             # what changes each stat right now (Needs._update_stats), for the tooltips
@@ -145,6 +158,12 @@ func setup(w, data: Dictionary, pos: Vector2) -> void:
 				traits.erase(c)
 			traits.append(t)
 	traits = traits.filter(func(t): return Content.mutations.has(str(t)) and Traits.blacklist_reason(str(t)) == "")
+	# a profession's bionics (CBN CBMs), with their power cells full
+	for b in data.get("cbms", []):
+		if Content.bionics.has(str(b)) and (not Bionics.installed(self, str(b)) or Bionics.has_flag(str(b), "MULTIINSTALL")):
+			Bionics.install(self, str(b))
+	if not bionics.is_empty():
+		bio_power = Bionics.max_power(self)
 	appearance = (data.appearance as Array).duplicate() if data.has("appearance") else Traits.random_appearance(trng, male)
 	trait_t = {"last_raid": Game.time, "saw_fire": Game.time}
 	var b: Dictionary = Content.balance()
@@ -312,7 +331,7 @@ func work_time_factor(req_skills: Array) -> float:
 
 func carry_capacity_g() -> float:
 	var b: Dictionary = Content.balance()
-	return (float(b.get("carry_base_kg", 6)) + float(b.get("carry_per_str_kg", 4)) * st) * 1000.0 * Traits.carry_mult(self)
+	return (float(b.get("carry_base_kg", 6)) + float(b.get("carry_per_str_kg", 4)) * st) * 1000.0 * Traits.carry_mult(self) + (Bionics.carry_bonus_g(self) if not bionics.is_empty() else 0.0)
 
 
 static func _w(arr: Array) -> float:
@@ -337,7 +356,7 @@ func volume_capacity_ml() -> float:
 	var v := float(Content.balance().get("exploration", {}).get("base_volume_l", 3.0)) * 1000.0
 	for it in worn:
 		v += Units.volume_ml(Content.item(it.id).get("storage", 0))
-	return v * Traits.volume_mult(self)   # Packmule, Disorganized
+	return v * Traits.volume_mult(self) + Enchant.add(self, "CARRY_STORAGE")   # Packmule, Disorganized; Internal Storage
 
 
 func carried_volume_ml() -> float:
@@ -461,13 +480,15 @@ func inventory_add(inst: Dictionary) -> void:
 				o.n += inst.n
 				return
 	inventory.append(inst)
-	if wield < 0:
+	if wield == -1:
 		_auto_wield()
 
 
 ## Runs a fill or drain on the pack, keeping the wielded item wielded
 ## (containers get split and merged).
 func _pack_liquid(f: Callable):
+	if wield == Bionics.BIO_WIELD:
+		return f.call()   # (a bionic weapon out: not in the pack)
 	var w := wielded()
 	var r = f.call()
 	if not w.is_empty():
@@ -521,6 +542,10 @@ func vehicle_use(vh, c: Vector2i) -> String:
 			return tr("%s is already pulling it.") % vh.dragger.sname
 		start_drag(vh)
 		return tr("%s grabs the %s. Press %s to let go.") % [sname, vh.vname, Keybinds.key("interact")]
+	# (locked doors: pry them open first; a car without locks lets anyone in)
+	var Sys = load("res://scripts/vehicles/vehicle_systems.gd")
+	if vh.locked and vh.parts.any(func(p): return Sys.door_locked(vh, p) and not vh.broken(p)):
+		return tr("The %s is locked.") % vh.vname
 	var seat := -1
 	var drive := false
 	for i in vh.parts.size():
@@ -631,7 +656,7 @@ func drop_item(inst: Dictionary) -> void:
 		return
 	_remove_index(i)
 	world.map.add_items(cell(), [inst])   # (a container with what's in it)
-	if wield < 0:
+	if wield == -1:
 		_auto_wield()
 
 
@@ -816,6 +841,12 @@ func has_item(id: String) -> bool:
 
 func quality_level(q: String) -> int:
 	var best := -999
+	# bionic tools (an integrated toolset, a fingerpick...) and claws
+	if not bionics.is_empty():
+		best = int(Bionics.qualities(self).get(q, -999))
+	if q == "BUTCHER" and not mutated.is_empty():
+		for t in traits:
+			best = maxi(best, int(Traits.data(str(t)).get("butchering_quality", -999)))
 	for o in inventory + Holsters.contents(self):   # (a knife in its sheath still cuts)
 		var qs := Content.item_qualities(o.id)
 		if qs.has(q):
@@ -850,6 +881,8 @@ func wielded() -> Dictionary:
 		var tp = manned_turret()
 		if tp != null:
 			return turret_gun(tp)
+	if wield == Bionics.BIO_WIELD:
+		return Bionics.held(self)   # (a bionic weapon out: blades, a laser)
 	if wield >= 0 and wield < inventory.size():
 		return inventory[wield]
 	return {}
@@ -882,7 +915,16 @@ static func turret_gun(tp: Dictionary) -> Dictionary:
 
 
 func melee_weapon() -> Dictionary:
-	return wielded()
+	return wielded()   # (a bionic weapon out - blades - is wielded too)
+
+
+## Max HP from strength (as they started), traits, mutations and bionics;
+## the share of it they have is kept.
+func recalc_max_hp() -> void:
+	var b: Dictionary = Content.balance()
+	var was: float = hp / maxf(1.0, max_hp)
+	max_hp = maxf(10.0, (float(b.get("survivor_base_hp", 80)) + float(b.get("hp_per_str", 6)) * (int(base_stats.get("str", st)) - 8)) * Traits.hp_mult(self) + Enchant.add(self, "MAX_HP"))
+	hp = clampf(was * max_hp, minf(hp, max_hp), max_hp)
 
 
 ## Holding a gun (in any fire mode, melee ones too).
@@ -1126,6 +1168,8 @@ func _burst_tick(dt: float) -> void:
 ## Seconds between trigger pulls (single shots, or between bursts).
 func fire_delay() -> float:
 	var w := active_gun()
+	if w.has("bionic"):
+		return Bionics.gun_cooldown(str(w.bionic))
 	var gi: Dictionary = Content.gun_info(w.id)
 	var d := 0.32 if gi.skill == "pistol" else 0.42
 	if gi.skill == "shotgun":
@@ -1295,6 +1339,8 @@ func engage_range() -> float:
 	if can_shoot():
 		var w := active_gun()
 		var gi: Dictionary = Gunmods.stats(w)
+		if w.has("bionic"):
+			return minf(float(Bionics.gun_stats(str(w.bionic)).get("range", 10.0)), 30.0)   # (a bionic gun: its own range)
 		var aid: String = str(w.get("ammo", "")) if str(w.get("ammo", "")) != "" else (compatible_ammo()[0] if compatible_ammo().size() > 0 else "")
 		var ar: float = Content.ammo_info(aid).range if aid != "" else 10.0
 		return min(ar + gi.range_bonus, 30.0)
@@ -1463,6 +1509,27 @@ func cpu_tick(dt: float) -> void:
 		_turret_ai(dt)
 
 
+var _bio_think := 0.0
+
+
+## A bionic burst or shot in a fight, if one's ready and worth it. True if
+## they used one (this tick's action).
+func _bionic_fight(_d: float) -> bool:
+	var near := 0
+	for m in world.monsters:
+		if m.alive and m.is_threat() and m.position.distance_to(position) < T() * 2.5:
+			near += 1
+	if near >= int(Bionics.cfg().get("burst_when_crowded", 3)):
+		for bid in ["bio_shockwave", "bio_flashbang", "bio_resonator"]:
+			if Bionics.installed(self, bid) and bio_power >= Bionics.act_cost(bid) and Game.time >= float(bio_cd.get(bid, 0.0)):
+				Bionics.activate(self, bid)
+				bio_cd[bid] = Game.time + float(Bionics.cfg().get("burst_cooldown_s", 30.0))
+				attack_cd = 1.0
+				job_text = Bionics.name_of(bid)
+				return true
+	return false
+
+
 func tick(dt: float) -> void:
 	if not alive:
 		return
@@ -1478,6 +1545,14 @@ func tick(dt: float) -> void:
 		Prof.add("s.needs", _pn)
 		if not alive:
 			return
+		if not bionics.is_empty():
+			Bionics.tick(self, g)
+		if not traits.is_empty() or not mut_active.is_empty():
+			Mutations.tick(self, g)   # (a profession's mutations are in traits only)
+		_bio_think -= g / Game.clock_scale
+		if _bio_think <= 0.0 and not bionics.is_empty():
+			_bio_think = 2.0
+			Bionics.decide(self)
 		if not on_expedition and in_vehicle == null:
 			settle_hands()
 			# (a strength or trait change can leave them overloaded; the first
@@ -2146,6 +2221,9 @@ func use_item(i: int) -> void:
 		Game.note("other", tr("%s uses the %s.") % [sname, Content.item_name(mid)], Color(0.6, 1, 0.6))
 		return
 	if Needs.is_food(it.id) or Needs.is_drink(it.id):
+		if Needs.is_food(it.id) and not Traits.diet_ok(self, it.id):
+			Game.note("other", tr("%s cannot stomach the %s.") % [sname, Content.item_name(it.id)])
+			return
 		Needs.consume_portion(self, it.id)
 		inventory_take(it.id, 1)
 		Game.note("other", tr("%s has some %s.") % [sname, Content.item_name(it.id)])
@@ -2222,6 +2300,9 @@ func wield_item(i: int) -> void:
 
 
 func unwield() -> void:
+	if wield == Bionics.BIO_WIELD:
+		Bionics.set_on(self, str(bio_wield.get("bionic", "")), false)
+		return
 	if wield >= 0 and wield < inventory.size():
 		Game.note("other", tr("%s puts away the %s.") % [sname, Content.item_name(inventory[wield].id)])
 	wield = -1
@@ -2642,13 +2723,20 @@ func _fight(dt: float, combat_mode: bool) -> bool:
 				attack_cd += 1.2
 				job_text = tr("Throwing ") + Content.item_name(gid)
 				var k: int = inventory.find(prev) if not prev.is_empty() else -1
-				if k >= 0:
+				if prev.has("bionic"):
+					wield = Bionics.BIO_WIELD   # (back to the bionic weapon)
+				elif k >= 0:
 					wield = k
 				else:
 					_auto_wield()
 				return true
 			var k2: int = inventory.find(prev) if not prev.is_empty() else -1
-			wield = k2
+			wield = Bionics.BIO_WIELD if prev.has("bionic") else k2
+	# bionics in a fight: a burst when crowded (flashbang, shockwave,
+	# resonator), and a bionic gun (finger laser...) when there's no gun
+	if not bionics.is_empty() and (not controlled or not has_gun()) and attack_cd <= 0.0 and not below:   # (yours too, when you attack with no gun in hand)
+		if _bionic_fight(d):
+			return true
 	if may_shoot() and st_ == "aggressive" and d > engage_range() and not below:
 		# out of range: close in until it is
 		job_text = tr("Closing in")
@@ -2936,7 +3024,25 @@ func _draw_overlays(center: Vector2, mod: Color) -> void:
 	var ts = Content.tileset
 	var ang := display_angle()
 	for sid in overlay_ids():
-		ts.draw_actor(self, sid, center, ang, facing_left, mod)
+		ts.draw_actor(self, sid, center, ang, facing_left, mod, body_size())
+
+
+## CBN body_size mutations (Large, Huge, Small, Tiny): drawn bigger or smaller.
+const BODY_SIZES := {"TINY": 0.75, "SMALL": 0.875, "LARGE": 1.125, "HUGE": 1.25}   # (whole pixels at 16 px a tile)
+var _size_key := -1
+var _size := 1.0
+
+
+func body_size() -> float:
+	var h: int = traits.hash()
+	if h != _size_key:
+		_size_key = h
+		_size = 1.0
+		for t in traits:
+			var bs := str(Traits.data(str(t)).get("body_size", ""))
+			if BODY_SIZES.has(bs):
+				_size = BODY_SIZES[bs]
+	return _size
 
 
 ## The overlay sprites drawn over them (look, clothes, what they hold), in
@@ -2952,19 +3058,39 @@ func overlay_ids() -> Array:
 	var w := hands_item()
 	if w.is_empty():
 		w = wielded()
-	var key: Array = [g, _look_ids.size(), worn.size(), w.get("id", "") if not sleeping else "", Content.tileset_name]
+	var key: Array = [g, _look_ids.size(), worn.size(), w.get("id", "") if not sleeping else "", Content.tileset_name, traits.hash(), mut_active.hash(), bionics.size()]
 	for it in worn:
 		key.append(it.id)
+	for b in bionics:
+		key.append(b.get("on", false))
 	if key != _ov_key:
 		_ov_key = key
 		_ov_ids = []
 		for oid in _look_ids:
 			_ov_add(ts, ["overlay_%s_%s" % [g, oid], "overlay_" + oid])
+		# mutations and bionics over their look, under their clothes (CBN
+		# overlay_mutation_<id>, _active_<id> while on; in CBN's overlay_order)
+		for oid in _mod_overlay_ids():
+			var plain: String = oid.replace("mutation_active_", "mutation_")
+			_ov_add(ts, ["overlay_%s_%s" % [g, oid], "overlay_" + oid, "overlay_%s_%s" % [g, plain], "overlay_" + plain])
 		for it in worn:
 			_ov_add(ts, _ov_choices(g, "worn", it.id))
 		if not w.is_empty() and not sleeping:
 			_ov_add(ts, _ov_choices(g, "wielded", w.id))
 	return _ov_ids
+
+
+## Their mutations' and bionics' overlay ids ("mutation_<id>",
+## "mutation_active_<id>" while on), in drawing order.
+func _mod_overlay_ids() -> Array:
+	var ids: Array = []
+	for t in traits:
+		if not Traits.is_appearance(str(t)):
+			ids.append([str(t), mut_active.has(t)])
+	for b in bionics:
+		ids.append([str(b.id), bool(b.get("on", false))])
+	ids.sort_custom(func(a, b2): return int(Content.overlay_order.get(a[0], 9999)) < int(Content.overlay_order.get(b2[0], 9999)))
+	return ids.map(func(e): return "mutation_" + ("active_" if e[1] else "") + e[0])
 
 
 ## The sprites to try for an item worn or held: its own, then what it

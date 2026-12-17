@@ -46,6 +46,9 @@ static func _ua(id: String):
 
 ## Label for the "use" action of an item, or "" if it does nothing here.
 static func use_label(id: String) -> String:
+	var ml: String = load("res://scripts/game/mutations.gd").use_label(id)
+	if ml != "":
+		return ml   # (mutagen, serum, purifier)
 	var o := Content.item(id)
 	var ua = _ua(id)
 	if typeof(ua) == TYPE_ARRAY and ua.size() > 0:
@@ -88,6 +91,10 @@ static func heal_value(id: String, fa: float = 0.0) -> Dictionary:
 ## Uses one of an item. Returns "" on success, or why it can't be used.
 ## Unpacking returns the contents through `out_items`.
 static func use(s, id: String, out_items: Array = []) -> String:
+	var Mut = load("res://scripts/game/mutations.gd")
+	if not Mut.use_of(id).is_empty():
+		Game.note("other", Mut.use(s, id), Color(0.85, 0.7, 1.0), s.cell())
+		return ""
 	var o := Content.item(id)
 	var ua = _ua(id)
 	if typeof(ua) == TYPE_ARRAY and ua.size() > 0:

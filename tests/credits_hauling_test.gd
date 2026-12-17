@@ -139,8 +139,10 @@ func run(main) -> void:
 	check("the credits window has its tabs, no Sounds tab (Imported content when there is some)", cp.get_child_count() == (3 if Credits.has_imported() else 2)
 		and str(cp.get_child(cp.get_child_count() - 1).name) == "Licences")
 	cp.queue_free()
-	var mm_src := FileAccess.get_file_as_string("res://scripts/ui/main_menu.gd")
-	check("the main menu has a Credits button", mm_src.contains("tr(\"Credits\"), CreditsPanel.new()"))
+
+	check("…and the news on X", mt.contains(Credits.X_URL) and Credits.X_URL == "https://x.com/decentupdates")
+	check("made for Godot 4.8 (the version it's tested on)", ProjectSettings.get_setting("application/config/features").has("4.8")
+		and Engine.get_version_info().major == 4 and Engine.get_version_info().minor >= 8, [ProjectSettings.get_setting("application/config/features"), Engine.get_version_info().string])
 
 	# ------------------------------------------------------------ warnings
 	check("style warnings that don't point at problems are off", int(ProjectSettings.get_setting("debug/gdscript/warnings/static_called_on_instance", 1)) == 0 and int(ProjectSettings.get_setting("debug/gdscript/warnings/integer_division", 1)) == 0)

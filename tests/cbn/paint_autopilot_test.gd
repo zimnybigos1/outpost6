@@ -107,7 +107,7 @@ func run(main) -> void:
 	check("an older save's colour is kept, as paint on the parts", car3 != null and Paint.main_color(car3) != null)
 	if car3 != null:
 		w.remove_vehicle(car3)
-	check("painted parts are drawn on a layer with CBN's tint blend (a shader)", Vehicle.TINT_SHADER.contains("rgb2hsv") and car._tint_layer_node().material is ShaderMaterial)
+	check("painted parts are drawn on a layer with the paint shader", car._tint_layer_node().material is ShaderMaterial and (car._tint_layer_node().material as ShaderMaterial).shader.code == Vehicle.TINT_SHADER)
 
 	# ------------------------------------------------------------ perspective
 	car.facing = 0.0

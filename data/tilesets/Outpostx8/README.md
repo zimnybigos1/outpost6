@@ -20,7 +20,11 @@ stand bare in winter.
 Walls and the windows set in them join up with their neighbours, so a run of wall reads as one block.
 Gravel is its own speckled grey ground, and railway tracks lie on it, ties and rails turned with the track.
 Vehicle parts inside a vehicle sit on its dark floor, so the ground never shows through a seat; parts on
-the outside (rams, mirrors, a bare frame, a bicycle's bits) show the ground round them.
+the outside (rams, mirrors, a bare frame, a bicycle's bits) show the ground round them. A steel body's
+panels, windscreen and doors are drawn by shape, with an edge only on the vehicle's outside, and rams
+as a bar joined to the body (a row along the front with its ends, the back or a side).
+
+Mutations drawn: horns and antlers, tails and wings, and glowing eyes (night vision).
 
 People wear what they have on, each piece in one colour on its part of the figure (a hat on the
 head, a shirt on the body, sleeves, gloves, trousers, boots, glasses, a scarf). Hair and skin aren't drawn:

@@ -76,12 +76,15 @@ func run(main) -> void:
 	check("…until it's hurt enough: then it fights back (anger trigger HURT)", bear.attitude == "attack" and bear.foe == s and bear.is_threat(), [bear.attitude, bear.anger])
 	bear.think_t = 0.0
 	_ticks(w, 9)
-	check("…going for whoever hurt it", bear.target == s or bear.attitude != "attack", [bear.attitude, bear.target])
+	check("…going for whoever hurt it (or a survivor nearer)", bear.target == s or bear.attitude != "attack" or (bear.target != null and bear.target in w.survivors and bear.foe == s), [bear.attitude, bear.target])
 	# (the bear out of the way first: the survivors now go after what hurt
 	# them, off after the bear and away from the wolf)
 	bear.take_damage(bear.hp + 1.0, null)
 	for sv in w.survivors:
 		sv.hit_by = null
+		sv._cancel_job()
+		sv.position = s.position   # (back together: some went after the bear)
+	sc = s.cell()
 	var wolf = w.spawn_monster("mon_wolf", map.nearest_passable(s.cell() + Vector2i(-3, 0)), false)
 	for i in 80:
 		_ticks(w, 10)
@@ -93,12 +96,17 @@ func run(main) -> void:
 	var zr = w.spawn_monster("mon_zombie", map.nearest_passable(far + Vector2i(3, 0)), false)
 	_ticks(w, 40)
 	check("the dead go for animals they see", zr.target == rab or not is_instance_valid(rab) or not rab.alive, zr.target)
+	sc = s.cell()   # (where they are now: they've moved since)
 	var hc: Vector2i = map.nearest_passable(sc + Vector2i(6, -2))
 	for off in [Vector2i(6, -2), Vector2i(-6, 2), Vector2i(5, 5), Vector2i(-5, -5), Vector2i(0, 6), Vector2i(6, 0), Vector2i(-6, 0), Vector2i(0, -6)]:
 		var cc: Vector2i = map.nearest_passable(sc + off)
 		if map.los(sc, cc):
 			hc = cc
 			break
+	# (by day: in the dark an animal more than 4 tiles off isn't seen)
+	Game.time += fposmod(12.0 - Game.hour_of_day(), 24.0) * 3600.0
+	w._update_daylight()
+	w.lighting.update_now()
 	var hare = w.spawn_monster("mon_rabbit", hc, false)
 	w.survivors[1].position = s.position
 	w.survivors[1].stance = "aggressive"

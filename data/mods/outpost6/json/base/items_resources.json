@@ -1103,5 +1103,115 @@
   "material": [
    "hflesh"
   ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "fake_training_punching_bag",
+  "name": {
+   "str": "punching bag"
+  },
+  "description": "Something close at hand that can be used for the job.",
+  "symbol": "$",
+  "color": "red",
+  "price": 0,
+  "volume": "1 ml",
+  "weight": "1 g",
+  "flags": [
+   "PSEUDO"
+  ],
+  "//": "The punching bag (f_punching_bag): Unarmed 0-3, about 20 xp an hour (CBN's tier 1).",
+  "use_action": [
+   {
+    "type": "train_skill",
+    "training_msg": "You swing and jab at the punching bag.",
+    "training_skill": "unarmed",
+    "training_skill_min_level": 0,
+    "training_skill_xp": 4,
+    "training_skill_max_level": 3,
+    "training_skill_fatigue": 1,
+    "training_skill_interval": 12,
+    "training_skill_xp_chance": 90
+   }
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "fake_training_dummy",
+  "name": {
+   "str": "training dummy"
+  },
+  "description": "Something close at hand that can be used for the job.",
+  "symbol": "$",
+  "color": "red",
+  "price": 0,
+  "volume": "1 ml",
+  "weight": "1 g",
+  "flags": [
+   "PSEUDO"
+  ],
+  "//": "The training dummy (f_training_dummy): Melee 0-3, about 20 xp an hour.",
+  "use_action": [
+   {
+    "type": "train_skill",
+    "training_msg": "You practise swings and parries on the training dummy.",
+    "training_skill": "melee",
+    "training_skill_min_level": 0,
+    "training_skill_xp": 4,
+    "training_skill_max_level": 3,
+    "training_skill_fatigue": 1,
+    "training_skill_interval": 12,
+    "training_skill_xp_chance": 90
+   }
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "fake_training_dartboard",
+  "name": {
+   "str": "dartboard"
+  },
+  "description": "Something close at hand that can be used for the job.",
+  "symbol": "$",
+  "color": "red",
+  "price": 0,
+  "volume": "1 ml",
+  "weight": "1 g",
+  "flags": [
+   "PSEUDO"
+  ],
+  "//": "The dartboard (f_dartboard): Throwing 0-3, about 20 xp an hour, not tiring.",
+  "use_action": [
+   {
+    "type": "train_skill",
+    "training_msg": "You throw darts at the board.",
+    "training_skill": "throw",
+    "training_skill_min_level": 0,
+    "training_skill_xp": 4,
+    "training_skill_max_level": 3,
+    "training_skill_fatigue": 0,
+    "training_skill_interval": 12,
+    "training_skill_xp_chance": 90
+   }
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "fake_pool_table",
+  "name": {
+   "str": "pool table"
+  },
+  "description": "Something close at hand that can be used for the job.",
+  "symbol": "$",
+  "color": "red",
+  "price": 0,
+  "volume": "1 ml",
+  "weight": "1 g",
+  "flags": [
+   "PSEUDO"
+  ],
+  "//": "The pool table (f_pool_table): a game, for morale (o6_recreation: two can play).",
+  "use_action": [
+   "PLAY_GAME"
+  ]
  }
 ]

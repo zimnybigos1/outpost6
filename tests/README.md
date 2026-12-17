@@ -21,10 +21,10 @@ tests/run_tests.sh --cbn horde_test      # a core test with Cataclysm's content
 GODOT=/path/to/godot tests/run_tests.sh  # if Godot isn't on the PATH as "godot"
 ```
 
-The runner prints one line per test and a summary, and lists the failed checks. Each test's full output
+The runner prints one line per test (with how long it took) and a summary, and lists the failed checks. Each test's full output
 is in `tests/logs/<name>.log` (`cbn_<name>.log` for the CBN suite's own, `<name>+cbn.log` for a core test
 run with Cataclysm's content). It exits with 1 if anything failed, so it can run in CI. The core suite takes
-about 10 minutes, the CBN suite about 30; most single tests take under a minute.
+about 7 minutes, the CBN suite about 8; most single tests take under 20 seconds.
 
 To run one test by hand:
 
@@ -41,7 +41,7 @@ Cataclysm's content out even when it's imported (the core suite runs everything 
 |---|---|---|
 | `tests/*_test.gd` | The core suite: each test checks one area of the game, on Outpost 6's own content. The comment at the top of each says what it covers. | yes |
 | `tests/cbn/` | The CBN suite: tests on Cataclysm: Bright Nights' content. `cbn/vehicle_driving_test.gd` also has the driving helpers other tests use. | with `--cbn` |
-| `tests/display/` | Tests that need a display (dragging panels). The runner uses `xvfb-run` if it's installed. | when named |
+| `tests/display/` | Tests that need a display (dragging panels, rearranging lists by drag and drop). The runner uses `xvfb-run` if it's installed. | when named |
 | `tests/bench/` | Benchmarks and long runs: frame and tick times, horde and combat balance, multi-day soaks, a sweep over all the CBN data. They print measurements, not PASS/FAIL. | no |
 | `tests/tools/` | Content reports: what items can be obtained and how, sprites missing from tilesets, mapgen problems, loot and spawn numbers by place. Useful after updating the CBN data. | no |
 | `tests/lib/` | `test_case.gd`, the base every test extends. | — |

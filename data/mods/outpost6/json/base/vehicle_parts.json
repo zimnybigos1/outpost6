@@ -3845,7 +3845,41 @@
   "location": "structure",
   "damage_reduction": {
    "all": 150
-  }
+  },
+  "shapes": [
+   {
+    "direction": "horizontal_front",
+    "symbol": "X"
+   },
+   {
+    "direction": "nw",
+    "symbol": "X"
+   },
+   {
+    "direction": "ne",
+    "symbol": "X"
+   },
+   {
+    "direction": "horizontal_rear",
+    "symbol": "X"
+   },
+   {
+    "direction": "sw",
+    "symbol": "X"
+   },
+   {
+    "direction": "se",
+    "symbol": "X"
+   },
+   {
+    "direction": "vertical_left",
+    "symbol": "X"
+   },
+   {
+    "direction": "vertical_right",
+    "symbol": "X"
+   }
+  ]
  },
  {
   "type": "vehicle_part",

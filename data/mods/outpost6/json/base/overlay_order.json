@@ -1,0 +1,13 @@
+[
+  {
+    "type": "overlay_order",
+    "//": "Where mutation and bionic sprites go in the stack (CBN overlay_order: low numbers under the others; all of them over a survivor's look and under their clothes). Cataclysm's own adds its mutations.",
+    "overlay_ordering": [
+      { "id": [ "bio_carbon", "bn_bio_solar" ], "order": 1400 },
+      { "id": [ "THICKSKIN", "THINSKIN", "SKIN_ROUGH", "SPOTS" ], "order": 1500 },
+      { "id": [ "BIOLUM1" ], "order": 1700 },
+      { "id": [ "HEADBUMPS" ], "order": 6000 },
+      { "id": [ "NIGHTVISION2", "EYEBULGE", "bio_night_vision", "bio_flashlight" ], "order": 6500 }
+    ]
+  }
+]

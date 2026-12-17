@@ -609,7 +609,7 @@ func set_emergency(v: bool) -> void:
 		else:
 			for s in survivors:
 				s.defense_cell = Vector2i(-1, -1)
-		# (not all looking for work the same tick: with a dozen, that was a lag spike)
+		# (not all looking for work the same tick: with a dozen, that would be a lag spike)
 		for s in survivors:
 			if s.job == null:
 				s.job_think = randf_range(0.2, 2.0)
@@ -2784,6 +2784,10 @@ func _unhandled_input(ev: InputEvent) -> void:
 	var mc: Vector2i = map.cell_at(mouse)
 	if ev is InputEventMouseButton:
 		var mb := ev as InputEventMouseButton
+		if hud != null and hud._ctx != null and is_instance_valid(hud._ctx) and hud._ctx.visible \
+				and mb.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_MIDDLE]:
+			hud._ctx_wheel(mb)   # (a menu's open: the wheel picks in it, not zooms)
+			return
 		if mb.button_index == MOUSE_BUTTON_WHEEL_UP and mb.pressed:
 			set_zoom(_zoom_step(1))
 		elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN and mb.pressed:
@@ -2792,7 +2796,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 			_pan_drag = mb.pressed
 		elif Game.controlled != null and not debug_tool_on():
 			if mb.button_index == MOUSE_BUTTON_LEFT:
-				ctrl_lmb = mb.pressed   # (a click that began on the map, not on a menu)
+				ctrl_lmb = mb.pressed and not (hud != null and hud.menu_just_closed())   # (a click that began on the map, not on a menu)
 			return  # LMB/RMB are shoot/aim in direct control (but debug tools place)
 		elif mb.button_index == MOUSE_BUTTON_LEFT:
 			if tool.mode == "select":
@@ -2901,7 +2905,9 @@ func _unhandled_input(ev: InputEvent) -> void:
 		elif ev.is_action_pressed("fire_mode"):
 			s.cycle_fire_mode()
 		elif ev.is_action_pressed("interact"):
-			if not Game.paused:
+			# (several things to do there: the menu; one: just done)
+			if not Game.paused and not (s.in_vehicle == null and s.dragging == null and Vector2(mc - s.cell()).length() <= 1.6 \
+					and hud != null and hud.interact_menu(s, mc)):
 				s.interact(mc)
 		elif ev.is_action_pressed("use_item"):
 			if hud != null:

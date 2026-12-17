@@ -1620,6 +1620,43 @@
  },
  {
   "type": "construction",
+  "id": "constr_cable_connector",
+  "group": "build_jumper_cable_connector",
+  "category": "WORKSHOP",
+  "required_skills": [
+   [
+    "electronics",
+    1
+   ]
+  ],
+  "time": "45 m",
+  "qualities": [
+   [
+    {
+     "id": "SCREW",
+     "level": 1
+    }
+   ]
+  ],
+  "components": [
+   [
+    [
+     "cable",
+     6
+    ]
+   ],
+   [
+    [
+     "scrap",
+     1
+    ]
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_cable_connector"
+ },
+ {
+  "type": "construction",
   "id": "constr_floor_lamp",
   "group": "build_floor_lamp",
   "category": "FURN",
@@ -2311,6 +2348,11 @@
  },
  {
   "type": "construction_group",
+  "id": "build_jumper_cable_connector",
+  "name": "Build Jumper Cable Connector"
+ },
+ {
+  "type": "construction_group",
   "id": "install_solar_panel",
   "name": "Install Solar Panel"
  },
@@ -2417,5 +2459,227 @@
   "type": "construction_group",
   "id": "build_metal_wall",
   "name": "Build Metal Wall"
+ },
+ {
+  "type": "construction",
+  "id": "constr_o6_punching_bag",
+  "group": "build_punching_bag",
+  "category": "FURN",
+  "required_skills": [
+   [
+    "fabrication",
+    1
+   ],
+   [
+    "tailor",
+    1
+   ]
+  ],
+  "time": "1 h",
+  "components": [
+   [
+    [
+     "leather",
+     4
+    ]
+   ],
+   [
+    [
+     "rag",
+     8
+    ]
+   ],
+   [
+    [
+     "material_sand",
+     10
+    ]
+   ],
+   [
+    [
+     "chain",
+     1
+    ],
+    [
+     "rope_30",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "SEW",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_punching_bag"
+ },
+ {
+  "type": "construction",
+  "id": "constr_o6_training_dummy",
+  "group": "build_training_dummy",
+  "category": "FURN",
+  "required_skills": [
+   [
+    "fabrication",
+    1
+   ]
+  ],
+  "time": "40 m",
+  "components": [
+   [
+    [
+     "2x4",
+     3
+    ]
+   ],
+   [
+    [
+     "nail",
+     6
+    ]
+   ],
+   [
+    [
+     "rag",
+     6
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ],
+   [
+    {
+     "id": "SAW_W",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_training_dummy"
+ },
+ {
+  "type": "construction",
+  "id": "constr_o6_dartboard",
+  "group": "build_dartboard",
+  "category": "FURN",
+  "required_skills": [
+   [
+    "fabrication",
+    0
+   ]
+  ],
+  "time": "20 m",
+  "components": [
+   [
+    [
+     "wood_panel",
+     1
+    ],
+    [
+     "2x4",
+     2
+    ]
+   ],
+   [
+    [
+     "nail",
+     8
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_dartboard"
+ },
+ {
+  "type": "construction",
+  "id": "constr_o6_pool_table",
+  "group": "build_pool_table",
+  "category": "FURN",
+  "required_skills": [
+   [
+    "fabrication",
+    2
+   ]
+  ],
+  "time": "2 h",
+  "components": [
+   [
+    [
+     "2x4",
+     8
+    ]
+   ],
+   [
+    [
+     "nail",
+     16
+    ]
+   ],
+   [
+    [
+     "wood_panel",
+     2
+    ]
+   ],
+   [
+    [
+     "rag",
+     4
+    ]
+   ]
+  ],
+  "qualities": [
+   [
+    {
+     "id": "HAMMER",
+     "level": 2
+    }
+   ],
+   [
+    {
+     "id": "SAW_W",
+     "level": 1
+    }
+   ]
+  ],
+  "pre_special": "check_empty",
+  "post_furniture": "f_pool_table"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_punching_bag",
+  "name": "Build Punching Bag"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_training_dummy",
+  "name": "Build Training Dummy"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_dartboard",
+  "name": "Build Dartboard"
+ },
+ {
+  "type": "construction_group",
+  "id": "build_pool_table",
+  "name": "Build Pool Table"
  }
 ]

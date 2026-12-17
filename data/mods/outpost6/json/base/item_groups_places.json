@@ -59,6 +59,18 @@
    {
     "group": "books_home",
     "prob": 6
+   },
+   {
+    "item": "deck_of_cards",
+    "prob": 3
+   },
+   {
+    "item": "chess",
+    "prob": 1
+   },
+   {
+    "item": "acoustic_guitar",
+    "prob": 1
    }
   ]
  },
@@ -702,6 +714,30 @@
    {
     "item": "power_armor_helmet_basic",
     "prob": 2
+   },
+   {
+    "group": "o6_cbms",
+    "prob": 12
+   },
+   {
+    "group": "o6_mutagens",
+    "prob": 12
+   },
+   {
+    "item": "anesthetic_kit",
+    "prob": 5
+   },
+   {
+    "item": "autodoc_couch",
+    "prob": 4
+   },
+   {
+    "item": "autodoc",
+    "prob": 3
+   },
+   {
+    "item": "chemistry_set",
+    "prob": 6
    }
   ]
  },
@@ -729,6 +765,10 @@
    {
     "item": "glasses_eye",
     "prob": 6
+   },
+   {
+    "group": "o6_cbms",
+    "prob": 5
    }
   ]
  },

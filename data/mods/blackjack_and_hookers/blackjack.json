@@ -1,0 +1,179 @@
+[
+  {
+    "//": "The table: built like any furniture (Building menu), and used on breaks through o6_recreation below.",
+    "type": "furniture",
+    "id": "f_blackjack_table",
+    "name": "blackjack table",
+    "description": "A half-round card table with a felt top and a dealer's shoe full of cards cut from cardboard.  Up to four can play on their breaks, and each walks away having either won or lost.  The house usually wins; here there is no house.",
+    "symbol": "#",
+    "color": "green",
+    "move_cost_mod": -1,
+    "required_str": -1,
+    "looks_like": "f_roulette_table",
+    "flags": [
+      "TRANSPARENT",
+      "FLAMMABLE",
+      "FLAT_SURF",
+      "MOUNTABLE"
+    ],
+    "coverage": 50,
+    "bash": {
+      "str_min": 12,
+      "str_max": 50,
+      "sound": "smash!",
+      "sound_fail": "thump.",
+      "items": [
+        {
+          "item": "2x4",
+          "count": [
+            2,
+            4
+          ]
+        },
+        {
+          "item": "nail",
+          "count": [
+            4,
+            8
+          ]
+        },
+        {
+          "item": "splinter",
+          "count": [
+            2,
+            5
+          ]
+        }
+      ]
+    },
+    "deconstruct": {
+      "items": [
+        {
+          "item": "2x4",
+          "count": [
+            6,
+            6
+          ]
+        },
+        {
+          "item": "nail",
+          "count": [
+            10,
+            10
+          ]
+        },
+        {
+          "item": "rag",
+          "count": [
+            4,
+            4
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "construction",
+    "id": "constr_blackjack_table",
+    "group": "build_blackjack_table",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "1 h",
+    "components": [
+      [
+        [
+          "2x4",
+          6
+        ]
+      ],
+      [
+        [
+          "nail",
+          12
+        ]
+      ],
+      [
+        [
+          "rag",
+          4
+        ]
+      ],
+      [
+        [
+          "cardboard",
+          2
+        ],
+        [
+          "paper",
+          10
+        ]
+      ]
+    ],
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_furniture": "f_blackjack_table"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_blackjack_table",
+    "name": "Build Blackjack Table"
+  },
+  {
+    "type": "morale_type",
+    "id": "o6_morale_won_blackjack",
+    "text": "Won at blackjack"
+  },
+  {
+    "type": "morale_type",
+    "id": "o6_morale_lost_blackjack",
+    "text": "Lost at blackjack"
+  },
+  {
+    "//": "What the table is for: four to a table, no fun of its own (fun 0): a coin toss for each player when they're done, a good mood or a bad one for six hours.",
+    "type": "o6_recreation",
+    "id": "default",
+    "extend": {
+      "furniture": {
+        "f_blackjack_table": {
+          "players": 4,
+          "fun": 0,
+          "label": "Playing blackjack",
+          "outcomes": [
+            {
+              "chance": 0.5,
+              "morale": 10,
+              "morale_type": "o6_morale_won_blackjack",
+              "morale_hours": 6,
+              "note": "%s won at blackjack."
+            },
+            {
+              "chance": 0.5,
+              "morale": -10,
+              "morale_type": "o6_morale_lost_blackjack",
+              "morale_hours": 6,
+              "note": "%s lost at blackjack."
+            }
+          ]
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "blackjack_and_hookers",
+    "name": "Blackjack and hookers",
+    "authors": [
+      "Outpost 6"
+    ],
+    "description": "Build your own outpost with blackjack and hookers.",
+    "category": "content",
+    "dependencies": [
+      "outpost6"
+    ],
+    "//": "Works with Outpost 6's base content and with Cataclysm's. See README.md."
+  }
+]

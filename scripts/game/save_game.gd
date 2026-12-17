@@ -17,7 +17,7 @@ const SURVIVOR_PROPS := ["sname", "male", "archetype", "profession", "descriptio
 	"base_stats", "stat_mods", "kcal_deficit", "thirst", "fatigue", "vit", "effects", "morale_events", "morale",
 	"schedule", "bed", "death_cause", "on_expedition", "hostile", "painkiller", "hp", "max_hp", "speed",
 	"faction", "alive", "feels_like", "radius", "stance", "auto_grenade", "npc_kind", "npc", "list_order",
-	"traits", "appearance", "trait_t"]
+	"traits", "appearance", "trait_t", "bionics", "bio_wield", "bio_power", "bio_fuel", "mutated", "mut_levels", "mut_active", "ui_order"]
 const MONSTER_PROPS := ["anger", "morale", "leave_at", "hp", "max_hp", "speed", "horde", "alert_cell", "wander_goal", "specials", "stun_t", "slow_t", "dmg_mult"]
 
 
@@ -358,7 +358,8 @@ static func make_survivor(w, o: Dictionary):
 			var v = o[k]
 			s.set(k, v.duplicate(true) if typeof(v) in [TYPE_DICTIONARY, TYPE_ARRAY] else v)
 	s.position = pos
-	s.wield = clampi(s.wield, -1, s.inventory.size() - 1)
+	if s.wield != -2 or s.bio_wield.is_empty():   # (-2: a bionic weapon out)
+		s.wield = clampi(s.wield, -1, s.inventory.size() - 1)
 	for tk in ["farm", "mechanic"]:
 		if not s.priorities.has(tk):
 			s.priorities[tk] = 3   # (saves from before these tasks)

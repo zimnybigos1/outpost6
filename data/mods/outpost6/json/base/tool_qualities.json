@@ -208,5 +208,12 @@
   "name": {
    "str": "fire starting"
   }
+ },
+ {
+  "type": "tool_quality",
+  "id": "HOSE",
+  "name": {
+   "str": "siphoning"
+  }
  }
 ]

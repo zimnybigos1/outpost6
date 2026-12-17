@@ -13,7 +13,11 @@ var detail: Label
 var checks := {}
 var picked := -1
 var away_box: VBoxContainer
-var scout_h := 8.0
+var scout_km := 4.6        # the scouting range (km)
+var scout_h: float:          # the same as hours on foot
+	get:
+		return Exploration.scout_hours_for_km(scout_km)
+var scout_time: Label
 var manual_cb: CheckBox
 static var manual_supplies := false   # remembered while the game runs
 var scout_info: Label
@@ -94,42 +98,45 @@ func _ready() -> void:
 	right.add_child(UI.label(tr("Who goes"), 14, UI.ACCENT))
 	who_box = UI.vbox(2)
 	right.add_child(who_box)
-	# scouting trip length: longer goes further and finds more
+	# scouting range: further finds more, and takes longer (less in a vehicle)
 	var st: Dictionary = Content.balance().get("exploration", {}).get("scout_trip", {})
 	var sh := UI.hbox(6)
-	sh.add_child(UI.label(tr("Scouting trip"), 12))
+	sh.add_child(UI.label(tr("Scouting range"), 12))
 	var sl := HSlider.new()
-	sl.min_value = float(st.get("min_hours", 4))
-	sl.max_value = float(st.get("max_hours", 48))
-	sl.step = 2.0
-	sl.value = scout_h
+	sl.min_value = snappedf(Exploration.scout_km_for_hours(float(st.get("min_hours", 4))), 0.5)
+	sl.max_value = snappedf(Exploration.scout_km_for_hours(float(st.get("max_hours", 48))), 0.5)
+	sl.step = 0.5
+	sl.value = scout_km
 	sl.custom_minimum_size.x = 170
 	sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	sl.tooltip_text = tr("Longer trips reach locations farther away.")
+	sl.tooltip_text = tr("Further trips find more places, and take longer.")
 	sh.add_child(sl)
-	# (the slider's range, or any length typed in here)
+	# (the slider's range, or any range typed in here)
 	var hl := SpinBox.new()
 	hl.min_value = sl.min_value
-	hl.max_value = float(st.get("custom_max_hours", 720))
-	hl.step = 1.0
-	hl.suffix = "h"
-	hl.value = scout_h
-	hl.tooltip_text = tr("Trip length in hours. Type a value for a longer trip.")
+	hl.max_value = float(st.get("cap_km", 40.0))
+	hl.step = 0.5
+	hl.suffix = "km"
+	hl.value = scout_km
+	hl.tooltip_text = tr("Scouting range in km. Type a value for a longer trip.")
 	sh.add_child(hl)
+	scout_time = UI.label("", 12, UI.DIM)
+	scout_time.custom_minimum_size.x = 44
+	sh.add_child(scout_time)
 	right.add_child(sh)
 	scout_info = UI.label("", 11, UI.DIM)
 	scout_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	scout_info.custom_minimum_size.x = 390
 	right.add_child(scout_info)
 	sl.value_changed.connect(func(x):
-		if absf(x - scout_h) < 0.01 or (x >= sl.max_value and scout_h > sl.max_value):
+		if absf(x - scout_km) < 0.01 or (x >= sl.max_value and scout_km > sl.max_value):
 			return
-		scout_h = x
+		scout_km = x
 		hl.set_value_no_signal(x)
 		_scout_info())
 	hl.value_changed.connect(func(x):
-		scout_h = x
+		scout_km = x
 		sl.set_value_no_signal(minf(x, sl.max_value))
 		_scout_info())
 	var vh_row := UI.hbox(6)
@@ -139,7 +146,9 @@ func _ready() -> void:
 	veh_opt.custom_minimum_size.x = 260
 	veh_opt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	veh_opt.tooltip_text = tr("Pick a vehicle for the trip")
-	veh_opt.item_selected.connect(func(_i): _veh_info())
+	veh_opt.item_selected.connect(func(_i):
+		_veh_info()
+		_scout_info())
 	vh_row.add_child(veh_opt)
 	right.add_child(vh_row)
 	veh_info = UI.label("", 11, UI.DIM)
@@ -435,13 +444,13 @@ func _scout() -> void:
 	var vh = _picked_vehicle()
 	if vh != null:
 		if world.expl.scout_trip_info(vh, scout_h, who.size()).is_empty():
-			var inf: Dictionary = VehicleTrips.info(vh, float(world.expl.cfg().get("scout_drive_km_per_hour", 8.0)) * scout_h * 0.5, who.size())
+			var inf: Dictionary = VehicleTrips.info(vh, scout_km * float(world.expl.cfg().get("scout_drive_km_per_range", 3.0)) * 0.5, who.size())
 			Game.note("events", tr("Cannot scout with the %s: %s.") % [vh.vname, tr("carts cannot be used for scouting") if inf.mode == "drag" else (inf.why if inf.why != "" else tr("it cannot be driven"))], Color(1, 0.6, 0.5))
 			Sound.ui("menu_error")
 			return
 	# food and water for half rate (the rest is scavenged on the way)
 	var mult: float = TravelFood.scout_mult()
-	var hrs: float = scout_h * 0.5   # "one way": need_each counts there and back
+	var hrs: float = _scout_trip_h(who, vh) * 0.5   # "one way": need_each counts there and back
 	if manual_supplies:
 		open_supplies(tr("Supplies for scouting"), who, hrs, mult, func(start): world.expl.send_scouts(who, scout_h, start, vh), vh)
 		return
@@ -454,14 +463,22 @@ func _scout() -> void:
 		for sv in who:
 			Exploration.unpack_extras(sv, start[sv], func(inst, _id): sv.world.map.add_item(sv.cell(), inst))
 		_unload_new(vh, cargo0)
-		Game.note("events", tr("Not enough supplies for %.0f h of scouting. Missing: %s.") % [scout_h, miss], Color(1, 0.6, 0.5))
+		Game.note("events", tr("Not enough supplies for %.0f h of scouting. Missing: %s.") % [hrs * 2.0, miss], Color(1, 0.6, 0.5))
 		Sound.ui("menu_error")
 		return
 	world.expl.send_scouts(who, scout_h, start, vh)
 	_fill()
 
 
+## How long the scouts will be out: the range's hours on foot, less in a vehicle.
+func _scout_trip_h(who: Array, vh) -> float:
+	var trip: Dictionary = world.expl.scout_trip_info(vh, scout_h, max(1, who.size())) if vh != null else {}
+	return scout_h / world.expl.scout_speedup(who, trip)
+
+
 func _scout_info() -> void:
+	if scout_time != null:
+		scout_time.text = tr("~%.0f h") % _scout_trip_h(_chosen(), _picked_vehicle())
 	if scout_info == null:
 		return
 	scout_info.visible = Settings.debug_mode   # the odds are for debugging only

@@ -1,0 +1,32 @@
+[
+  {
+    "//": "A zombie made from the ordinary one (copy-from): a little quicker and a little frailer.",
+    "type": "MONSTER",
+    "id": "mon_zombie_hooker",
+    "copy-from": "mon_zombie",
+    "name": {
+      "str": "zombie hooker"
+    },
+    "description": "Smeared lipstick, a torn red dress, one heel snapped off and still walking the same street it walked before the end.  It's no longer interested in your money.",
+    "color": "pink",
+    "looks_like": "mon_zombie",
+    "proportional": {
+      "hp": 0.85
+    },
+    "relative": {
+      "speed": 10
+    }
+  },
+  {
+    "//": "Added to the base game's (and Cataclysm's) ordinary zombies: towns, raids and hordes.",
+    "type": "monstergroup",
+    "name": "GROUP_ZOMBIE",
+    "monsters": [
+      {
+        "monster": "mon_zombie_hooker",
+        "freq": 20,
+        "cost_multiplier": 1
+      }
+    ]
+  }
+]

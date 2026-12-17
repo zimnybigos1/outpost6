@@ -39,19 +39,20 @@ const TYPE_NS := {
 	"ammo_effect": "ammo_effect", "npc_class": "npc_class",
 	"vehicle_part": "vehicle_part", "vehicle": "vehicle", "vehicle_group": "vehicle_group",
 	"harvest": "harvest", "mutation": "mutation", "map_extra": "map_extra",
-	"named_color": "named_color",
+	"named_color": "named_color", "bionic": "bionic", "mutation_category": "mutation_category",
+	"enchantment": "enchantment",
 }
 ## Known CBN types that are planned for later tiers. Counted, not stored.
 const DEFERRED_TYPES := ["npc", "trait_group", "scenario", "start_location",
 	"overmap_location", "overmap_connection", "MIGRATION",
 	"json_flag", "emit", "MONSTER_FACTION",
 	"weapon_category", "anatomy"]
-const NOT_PLANNED_TYPES := ["bionic", "martial_art", "technique", "SPELL", "artifact", "item_action",
+const NOT_PLANNED_TYPES := ["martial_art", "technique", "SPELL", "artifact", "item_action",
 	"talk_topic", "speech", "mission_definition", "dream", "achievement", "event_statistic",
 	"event_transformation", "score", "snippet", "ascii_art", "named_color", "OPTION",
-	"EXTERNAL_OPTION", "LOOT_ZONE", "activity_type", "enchantment", "enchantment_value",
+	"EXTERNAL_OPTION", "LOOT_ZONE", "activity_type", "enchantment_value",
 	"enchantment_flag", "mutation_flag", "clothing_mod",
-	"overmap_land_use_code", "mutation_category", "rotatable_symbol", "skill_display_type",
+	"overmap_land_use_code", "rotatable_symbol", "skill_display_type",
 	"scent_type", "construction_category", "recipe_group", "disease_type",
 	"hit_range", "game_balance", "obsolete_terrain", "BIONIC", "perk", "palette_color", "SCENARIO_BLACKLIST"]
 
@@ -130,6 +131,9 @@ var uncrafts := {}
 var map_extras := {}   # CBN map extras (names; Outpost 6 builds them as places: map_extras.gd)
 var mutations := {}    # CBN traits and mutations (Outpost 6 uses the starting traits: traits.gd)
 var harvests := {}     # CBN harvest lists (what butchering a corpse gives)
+var bionics := {}      # CBN bionics (bionics.gd): installed from their BIONIC_ITEM on an Autodoc
+var mutation_categories := {}   # CBN mutation lines (FELINE, URSINE...: mutations.gd)
+var enchantments := {} # CBN enchantments by id (enchant.gd)
 var materials := {}
 var field_types := {}
 var traps := {}
@@ -180,6 +184,7 @@ func load_all() -> void:
 	raw["item"] = {}
 	mod_tilesets.clear()
 	mod_sounds.clear()
+	overlay_order.clear()
 	origin.clear()
 	mon_black = {"monsters": {}, "categories": {}}
 	mon_white = {"monsters": {}, "categories": {}, "exclusive": false}
@@ -230,6 +235,7 @@ func load_all() -> void:
 
 var mod_tilesets: Array = []   # CBN "mod_tileset" objects from the loaded mods (+ "_root": their mod's folder)
 var mod_sounds: Array = []     # "sound_effect" / "playlist" objects from the loaded mods (+ "_root")
+var overlay_order := {}        # CBN overlay_order: mutation / bionic id -> where its sprite goes in the stack (low: under)
 var _cur_root := ""            # (loading) the folder of the mod a file belongs to
 var _cur_mod := ""             # (loading) the name of the mod a file belongs to
 var origin := {}               # "ns:id" -> [the mod that made it, the mods that changed it after…] (debug info)
@@ -237,6 +243,45 @@ var mon_black := {"monsters": {}, "categories": {}}                     # CBN MO
 var mon_white := {"monsters": {}, "categories": {}, "exclusive": false}  # CBN MONSTER_WHITELIST
 var _cur_fallback := false     # (loading) the file is base content, replaced by later mods
 var _fallback := {}            # "ns:id" (and "mapgen:key") from base content, not yet replaced
+
+
+## o6_* "extend": dictionaries are merged into (key by key, all the way
+## down), lists added to, anything else set.
+static func _o6_extend(into: Dictionary, add) -> void:
+	if typeof(add) != TYPE_DICTIONARY:
+		return
+	for k in add:
+		var v = add[k]
+		if typeof(v) == TYPE_DICTIONARY and typeof(into.get(k)) == TYPE_DICTIONARY:
+			_o6_extend(into[k], v)
+		elif typeof(v) == TYPE_ARRAY and typeof(into.get(k)) == TYPE_ARRAY:
+			for x in v:
+				if not x in into[k]:
+					into[k].append(x)
+		else:
+			into[k] = v
+
+
+## o6_* "delete": a key's value of true removes it; a dictionary goes down
+## into it; a list removes those entries (from a list) or keys (from a
+## dictionary).
+static func _o6_delete(from: Dictionary, del) -> void:
+	if typeof(del) != TYPE_DICTIONARY:
+		return
+	for k in del:
+		var v = del[k]
+		if not from.has(k):
+			continue
+		if typeof(v) == TYPE_BOOL and v:
+			from.erase(k)
+		elif typeof(v) == TYPE_DICTIONARY and typeof(from[k]) == TYPE_DICTIONARY:
+			_o6_delete(from[k], v)
+		elif typeof(v) == TYPE_ARRAY:
+			for x in v:
+				if typeof(from[k]) == TYPE_ARRAY:
+					from[k].erase(x)
+				elif typeof(from[k]) == TYPE_DICTIONARY:
+					from[k].erase(x)
 
 
 ## The folders a kind of content ("mods", "tilesets", "soundpacks") is found
@@ -528,9 +573,26 @@ func _register(o: Dictionary, source: String, path: String = "", pos: int = -1) 
 	elif type.begins_with("o6_"):
 		if not o6.has(type):
 			o6[type] = {}
-		o6[type][str(o.get("id", "default"))] = o
+		var oid := str(o.get("id", "default"))
+		if (o.has("extend") or o.has("delete")) and o6[type].has(oid):
+			# (a later mod adding to it - Cataclysm's rules adding its traits,
+			# its map extras - rather than replacing it)
+			var merged: Dictionary = o6[type][oid].duplicate(true)
+			_o6_delete(merged, o.get("delete", {}))
+			_o6_extend(merged, o.get("extend", {}))
+			o6[type][oid] = merged
+		else:
+			o6[type][oid] = o
 		_bal_cache = {}
 		_scen_cache = {}
+		_count(report.types_loaded, type)
+		return
+	elif type == "overlay_order":
+		# (the order mutation and bionic sprites are drawn in; a later mod's wins)
+		for e in _as_array(o.get("overlay_ordering", [])):
+			if typeof(e) == TYPE_DICTIONARY:
+				for oid in _as_array(e.get("id", [])):
+					overlay_order[str(oid)] = int(e.get("order", 9999))
 		_count(report.types_loaded, type)
 		return
 	elif type == "MONSTER_BLACKLIST" or type == "MONSTER_WHITELIST":
@@ -833,7 +895,8 @@ func _finalize() -> void:
 		"ammo_effect": ammo_effects, "npc_class": npc_classes,
 		"vehicle_part": vehicle_parts, "vehicle": vehicle_protos, "vehicle_group": vehicle_groups,
 		"harvest": harvests, "mutation": mutations, "map_extra": map_extras,
-		"named_color": named_colors,
+		"named_color": named_colors, "bionic": bionics, "mutation_category": mutation_categories,
+		"enchantment": enchantments,
 	}
 	# (loading again, with other mods: nothing left over from the last time)
 	for ns in targets:
@@ -854,6 +917,8 @@ func _finalize() -> void:
 	# that shape's symbol. Abstract ones too (their copies inherit shapes).
 	if raw.has("vehicle_part"):
 		for id in raw["vehicle_part"]:
+			if str(id).contains("#"):
+				continue   # (a mod's earlier version of a part it overrides)
 			var o := _resolve("vehicle_part", id)
 			var shapes = o.get("shapes", [])
 			if typeof(shapes) != TYPE_ARRAY or shapes.is_empty():
@@ -1080,6 +1145,8 @@ func _mk_info(o: Dictionary, is_furn: bool) -> Dictionary:
 		# BN: a tile holds 1000 L unless the terrain or furniture says otherwise
 		"max_volume_ml": Units.volume_ml(o.get("max_volume", "1000 L")) if o.has("max_volume") else 1000000.0,
 		"storage": flags.has("PLACE_ITEM") or flags.has("CONTAINER"),
+		# CBN: shut away inside it, not seen till looted (an open safe or crate shows them)
+		"hides_items": flags.has("CONTAINER") and not str(o.get("id", "")).ends_with("_o") and not o.has("close"),
 		"table": flags.has("FLAT_SURF"),
 	}
 	if is_furn:

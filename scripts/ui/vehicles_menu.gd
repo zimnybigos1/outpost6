@@ -358,9 +358,15 @@ func _fill_parts() -> void:
 			sb.text = tr("Shape")
 			sb.flat = false
 			sb.tooltip_text = _shape_name(str(p.id))
+			var spm := sb.get_popup()
 			for vid in shapes:
-				sb.get_popup().add_radio_check_item(_shape_name(vid))
-				sb.get_popup().set_item_checked(sb.get_popup().item_count - 1, vid == str(p.id))
+				var ic = _shape_icon(vid)
+				if ic != null:
+					spm.add_icon_radio_check_item(ic, _shape_name(vid))
+					spm.set_item_icon_max_width(spm.item_count - 1, 20)
+				else:
+					spm.add_radio_check_item(_shape_name(vid))
+				spm.set_item_checked(spm.item_count - 1, vid == str(p.id))
 			sb.get_popup().index_pressed.connect(func(k): _set_shape(p, shapes[k]))
 			h.add_child(sb)
 		var pb := UI.button(tr("Repair"), func(): _queue_repair(p))
@@ -382,13 +388,28 @@ func _fill_parts() -> void:
 ## as variant ids, the default first; [] for a part with one look.
 func _shapes_of(pid: String) -> Array:
 	var base := str(V.info(pid).get("base_part", pid))
-	return Content.vehicle_part_shapes.get(base, [])
+	var out: Array = Content.vehicle_part_shapes.get(base, []).duplicate()
+	if not out.is_empty() and Content.vehicle_parts.has(base):
+		out.push_front(base)   # (the part as it is, unshaped: a ram on its own)
+	return out
 
 
 ## "left", "vertical 2"... (the part of a shape variant's id after its base).
 func _shape_name(pid: String) -> String:
 	var base := str(V.info(pid).get("base_part", ""))
-	return pid.substr(base.length() + 1).replace("_", " ") if base != "" else pid
+	return pid.substr(base.length() + 1).replace("_", " ") if base != "" else tr("plain")
+
+
+## A shape's sprite, small, for the Shape list (null in ASCII or if the
+## tileset doesn't draw it).
+func _shape_icon(vid: String) -> Texture2D:
+	var ts = Content.tileset
+	if ts == null or ts.ascii:
+		return null
+	for cand in veh._sprite_ids(vid):
+		if ts.has_tile(cand):
+			return ts.icon(cand, 20)
+	return null
 
 
 ## Turns an installed part to another of its shapes (same part, same
@@ -1250,7 +1271,7 @@ class MountGrid extends Control:
 	var _tcmds: Array = []
 	var _tl: Control = null
 
-	## Painted parts drawn with the vehicle's tint blend (made outside _draw).
+	## Painted parts drawn with the vehicles' paint shader (made outside _draw).
 	func _make_tint_layer() -> void:
 		if _tl != null:
 			return
@@ -1291,11 +1312,15 @@ class MountGrid extends Control:
 			var drawn := false
 			var tint = Paint.tint_of(p)
 			if ts != null and not ts.ascii:
-				for cand in vh._sprite_ids(str(p.id)):
+				var cands: Array = vh._sprite_ids(str(p.id))
+				var auto: String = vh._ram_shape(p, m)
+				if auto != "":
+					cands = vh.ram_ids(str(p.id), auto) + cands
+				for cand in cands:
 					if ts.has_tile(cand):
 						if tint != null:
 							# painted: on the tint layer, as on the map
-							_tcmds.append([cand, r.position, m.x * 7 + m.y * 13, Color(tint.r * mod.r, tint.g * mod.g, tint.b * mod.b)])
+							_tcmds.append([cand, r.position, m.x * 7 + m.y * 13, Vehicle.paint_vertex(ts, cand, tint, mod)])
 							drawn = true
 						else:
 							drawn = ts.draw(self, cand, r.position, -1, m.x * 7 + m.y * 13, mod, 0)

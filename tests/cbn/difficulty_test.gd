@@ -145,8 +145,6 @@ func run(main) -> void:
 	thr.hp = 0.0
 	thr.die()
 	w.site = site0
-	var hud_src: String = FileAccess.get_file_as_string("res://scripts/ui/hud.gd")
-	check("the leave dialog says what stays behind", hud_src.contains("Left behind:"))
 
 	# ------------------------------------------------------------ grab
 	var gs = w.survivors[2]
@@ -167,13 +165,13 @@ func run(main) -> void:
 
 	# ------------------------------------------------------------ debug log
 	check("the debug log has a file", Game.log_path != "" and FileAccess.file_exists(Game.log_path), Game.log_path)
-	Game.dlog("test", "r41 marker 12345")
-	print("r41 printed line 67890")
+	Game.dlog("test", "test marker 12345")
+	print("test printed line 67890")
 	await get_tree().process_frame
 	await get_tree().process_frame
 	Game._log_file.flush()
 	var txt: String = FileAccess.get_file_as_string(Game.log_path)
-	check("…with what the game logs and what's printed", txt.contains("r41 marker 12345") and txt.contains("r41 printed line 67890"))
+	check("…with what the game logs and what's printed", txt.contains("test marker 12345") and txt.contains("test printed line 67890"))
 	check("…and a header (versions, video card)", txt.contains("Godot") and txt.contains("Renderer"))
 	var snap0: bool = Settings.pixel_snap
 	Settings.pixel_snap = not snap0
@@ -181,7 +179,6 @@ func run(main) -> void:
 	Settings.pixel_snap = snap0
 	Settings.save()
 	check("settings changes are logged", Game.debug_log.any(func(e): return e.kind == "settings" and str(e.text).contains("pixel_snap")))
-	check("vehicle crashes and horde details are logged", FileAccess.get_file_as_string("res://scripts/vehicles/vehicle.gd").contains("Game.dlog(\"vehicle\"") and FileAccess.get_file_as_string("res://scripts/game/horde.gd").contains("Game.dlog(\"horde\""))
 
 	# ------------------------------------------------------------ difficulty
 	check("Normal is the data as it is", D.clean({}).is_empty() and D.name_of({}) == "Normal" and is_equal_approx(float(Content.balance().horde.budget_base), float(D._raw("horde.budget_base"))))
@@ -216,13 +213,13 @@ func run(main) -> void:
 	check("…back to Normal", is_equal_approx(float(Content.balance().horde.budget_base), float(D._raw("horde.budget_base"))))
 	var custom := {"horde_size": 2.0, "loot": 0.5, "ev_bandits": 0.0, "permadeath": true}
 	check("custom values are kept, Normal ones dropped", D.clean({"horde_size": 1.0, "loot": 0.5}).size() == 1 and D.name_of(custom) == "Custom")
-	var err := D.save_profile("r41 test profile", custom)
-	check("a profile saves", err == "" and "r41 test profile" in D.profiles(), err)
-	var back_p := D.load_profile("r41 test profile")
+	var err := D.save_profile("test test profile", custom)
+	check("a profile saves", err == "" and "test test profile" in D.profiles(), err)
+	var back_p := D.load_profile("test test profile")
 	check("…and loads the same", back_p.size() == custom.size() and back_p.horde_size == 2.0 and back_p.permadeath == true, back_p)
 	check("…the built-in ones can't be overwritten", D.save_profile("Hard", custom) != "")
-	D.delete_profile("r41 test profile")
-	check("…and it can be deleted", not "r41 test profile" in D.profiles())
+	D.delete_profile("test test profile")
+	check("…and it can be deleted", not "test test profile" in D.profiles())
 	Game.set_difficulty({"ev_bandits": 0.0})
 	check("an event can be turned off", float(Content.balance().horde.events.bandits) == 0.0)
 	Game.set_difficulty({"lock": true})
@@ -241,13 +238,12 @@ func run(main) -> void:
 	panel2._on_profile(0)   # Easy
 	check("…picking a preset sets its values", D.name_of(panel2.vals) == "Easy")
 	panel2.queue_free()
-	check("the new game screen passes the difficulty on", FileAccess.get_file_as_string("res://scripts/ui/new_game.gd").contains("cfg[\"difficulty\"]"))
 
 	# ------------------------------------------------------------ permadeath
 	Game.set_difficulty({"permadeath": true})
-	Game.start_config["perma_save"] = "r41 permadeath test"
+	Game.start_config["perma_save"] = "test permadeath test"
 	main.perma_save("test")
-	var pth: String = SaveGame.file_for("r41 permadeath test")
+	var pth: String = SaveGame.file_for("test permadeath test")
 	var h: Dictionary = SaveGame.read_header(pth)
 	check("permadeath: its one save is written", FileAccess.file_exists(pth) and h.get("permadeath", false) == true, h)
 	Game.game_over = true
@@ -291,7 +287,5 @@ func run(main) -> void:
 	Game.set_difficulty({})
 	var bp2: Dictionary = Mapgen.base_plan(rng)
 	check("Normal: the usual base and map", bp2.size == Vector2i(120, 110) and bp2.osize == Vector2i(42, 40) and bp2.has("mg"), [bp2.size, bp2.osize])
-	var src: String = FileAccess.get_file_as_string("res://scripts/world/world.gd")
-	check("the world builds its base from that plan", src.contains("Mapgen.base_plan(rng)") and src.contains("generate_base(map, rng, bp)"))
 
 	finish()

@@ -26,6 +26,11 @@
     "drop": "bone",
     "type": "bone",
     "mass_ratio": 0.05
+   },
+   {
+    "drop": "meat_tainted",
+    "type": "flesh",
+    "mass_ratio": 0.01
    }
   ]
  },

@@ -61,6 +61,10 @@ msgid "%s grabs the %s. Press %s to let go."
 msgstr "%s grabs the %s. Press %s to let go."
 
 #. Survivor text
+msgid "The %s is locked."
+msgstr "The %s is locked."
+
+#. Survivor text
 msgid "No free seat in the %s."
 msgstr "No free seat in the %s."
 
@@ -261,6 +265,10 @@ msgstr "%s cannot use the %s: %s."
 #. Survivor message
 msgid "%s uses the %s."
 msgstr "%s uses the %s."
+
+#. Survivor message
+msgid "%s cannot stomach the %s."
+msgstr "%s cannot stomach the %s."
 
 #. Survivor message
 msgid "%s opens the %s."
@@ -1506,6 +1514,130 @@ msgstr "Legs"
 msgid "Feet"
 msgstr "Feet"
 
+#. Bionics text
+msgid "not a bionic"
+msgstr "not a bionic"
+
+#. Bionics text
+msgid "it does nothing here yet (%s)"
+msgstr "it does nothing here yet (%s)"
+
+#. Bionics text
+msgid "already installed"
+msgstr "already installed"
+
+#. Bionics text
+msgid "needs %s first"
+msgstr "needs %s first"
+
+#. Bionics text
+msgid "not installed"
+msgstr "not installed"
+
+#. Bionics text
+msgid "it is part of the %s"
+msgstr "it is part of the %s"
+
+#. Bionics text
+msgid "cannot be switched"
+msgstr "cannot be switched"
+
+#. Bionics text
+msgid "not enough bionic power"
+msgstr "not enough bionic power"
+
+#. Bionics message
+msgid "%s brings out their %s."
+msgstr "%s brings out their %s."
+
+#. Bionics message
+msgid "%s puts away their %s."
+msgstr "%s puts away their %s."
+
+#. Bionics message
+msgid "%s switches on their %s."
+msgstr "%s switches on their %s."
+
+#. Bionics message
+msgid "%s switches off their %s."
+msgstr "%s switches off their %s."
+
+#. Bionics message
+msgid "%s's %s shuts down: out of bionic power."
+msgstr "%s's %s shuts down: out of bionic power."
+
+#. Bionics text
+msgid "%s: not enough bionic power for the %s."
+msgstr "%s: not enough bionic power for the %s."
+
+#. Bionics text
+msgid "%s's blood analysis: %s."
+msgstr "%s's blood analysis: %s."
+
+#. Bionics text
+msgid "nothing wrong"
+msgstr "nothing wrong"
+
+#. Bionics text
+msgid "does nothing here yet: %s"
+msgstr "does nothing here yet: %s"
+
+#. Bionics text
+msgid "Strength"
+msgstr "Strength"
+
+#. Bionics text
+msgid "Dexterity"
+msgstr "Dexterity"
+
+#. Bionics text
+msgid "Intelligence"
+msgstr "Intelligence"
+
+#. Bionics text
+msgid "Perception"
+msgstr "Perception"
+
+#. Bionics text
+msgid "armour %d"
+msgstr "armour %d"
+
+#. Bionics text
+msgid "holds %d kJ of power"
+msgstr "holds %d kJ of power"
+
+#. Bionics text
+msgid "makes power from %s"
+msgstr "makes power from %s"
+
+#. Bionics text
+msgid "charges from the power grid"
+msgstr "charges from the power grid"
+
+#. Bionics text
+msgid "a weapon: %s"
+msgstr "a weapon: %s"
+
+#. Bionics text
+msgid "a gun: %s a shot"
+msgstr "a gun: %s a shot"
+
+#. Bionics text
+msgid "tools: %s"
+msgstr "tools: %s"
+
+#. Bionics text
+msgid "uses %s W while on"
+msgstr "uses %s W while on"
+
+#. Bionics text
+msgid "%s a use"
+msgstr "%s a use"
+
+#. Bionics text
+msgid "no effect here yet"
+msgstr "no effect here yet"
+
 #. Books text
 msgid "a book: "
 msgstr "a book: "
@@ -1542,6 +1674,10 @@ msgstr "%s was hit by friendly fire!"
 msgid "grabbed!"
 msgstr "grabbed!"
 
+#. Combat text
+msgid "zap!"
+msgstr "zap!"
+
 #. Construction message
 msgid "An alarm goes off!"
 msgstr "An alarm goes off!"
@@ -1575,8 +1711,8 @@ msgid "%s picks the lock."
 msgstr "%s picks the lock."
 
 #. Devices text
-msgid "The nearby doors are already open."
-msgstr "The nearby doors are already open."
+msgid "The nearby doors are already unlocked."
+msgstr "The nearby doors are already unlocked."
 
 #. Devices text
 msgid "%s swipes the %s."
@@ -1595,8 +1731,8 @@ msgid "It needs a %s (or an electrohack)."
 msgstr "It needs a %s (or an electrohack)."
 
 #. Devices text
-msgid "The nearby doors unlock."
-msgstr "The nearby doors unlock."
+msgid "The nearby doors unlock and slide open."
+msgstr "The nearby doors unlock and slide open."
 
 #. Disassembly text
 msgid "%d+ %s (more with fabrication), %s"
@@ -1605,6 +1741,54 @@ msgstr "%d+ %s (more with fabrication), %s"
 #. Disassembly text
 msgid "%d min"
 msgstr "%d min"
+
+#. Enchant text
+msgid "light"
+msgstr "light"
+
+#. Enchant text
+msgid "night vision"
+msgstr "night vision"
+
+#. Enchant text
+msgid "aim spread"
+msgstr "aim spread"
+
+#. Enchant text
+msgid "carries (ml)"
+msgstr "carries (ml)"
+
+#. Enchant text
+msgid "move cost"
+msgstr "move cost"
+
+#. Enchant text
+msgid "speed"
+msgstr "speed"
+
+#. Enchant text
+msgid "reading speed"
+msgstr "reading speed"
+
+#. Enchant text
+msgid "bash damage taken"
+msgstr "bash damage taken"
+
+#. Enchant text
+msgid "cut damage taken"
+msgstr "cut damage taken"
+
+#. Enchant text
+msgid "stab damage taken"
+msgstr "stab damage taken"
+
+#. Enchant text
+msgid "bullet damage taken"
+msgstr "bullet damage taken"
+
+#. Enchant text
+msgid " while on"
+msgstr " while on"
 
 #. Event message
 msgid "Someone watches the base from the treeline, then disappears."
@@ -2183,6 +2367,10 @@ msgid "Using the %s (%d%%)"
 msgstr "Using the %s (%d%%)"
 
 #. Job status
+msgid "Fetching the %s"
+msgstr "Fetching the %s"
+
+#. Job status
 msgid "Butchering a %s"
 msgstr "Butchering a %s"
 
@@ -2700,6 +2888,58 @@ msgstr "Sleeping on the floor"
 msgid "On a break"
 msgstr "On a break"
 
+#. Job message
+msgid "%s's %s has run out of power."
+msgstr "%s's %s has run out of power."
+
+#. Job status
+msgid "%s with %s"
+msgstr "%s with %s"
+
+#. Job status
+msgid "Joining %s's game"
+msgstr "Joining %s's game"
+
+#. Job status
+msgid "Going to the Autodoc"
+msgstr "Going to the Autodoc"
+
+#. Job message
+msgid "%s: no anesthesia kit with enough left for the operation."
+msgstr "%s: no anesthesia kit with enough left for the operation."
+
+#. Job status
+msgid "Fetching anesthetic"
+msgstr "Fetching anesthetic"
+
+#. Job status
+msgid "Waiting for the operator"
+msgstr "Waiting for the operator"
+
+#. Job status
+msgid "Under the Autodoc (%d%%)"
+msgstr "Under the Autodoc (%d%%)"
+
+#. Job message
+msgid "The operation on %s stops: no one is running the Autodoc."
+msgstr "The operation on %s stops: no one is running the Autodoc."
+
+#. Job status
+msgid "Fuelling the %s"
+msgstr "Fuelling the %s"
+
+#. Job message
+msgid "%s charges their %s from a %s (%d charges)."
+msgstr "%s charges their %s from a %s (%d charges)."
+
+#. Job message
+msgid "%s puts %d %s into their %s."
+msgstr "%s puts %d %s into their %s."
+
+#. Job status
+msgid "Running the Autodoc for %s"
+msgstr "Running the Autodoc for %s"
+
 #. Job status
 msgid "Lighting a fire"
 msgstr "Lighting a fire"
@@ -2895,10 +3135,6 @@ msgstr "The %s is gone."
 #. Job message
 msgid "%s has no gun this %s fits."
 msgstr "%s has no gun this %s fits."
-
-#. Job message
-msgid "The %s is locked."
-msgstr "The %s is locked."
 
 #. Job message
 msgid "%s cannot carry the %s."
@@ -3104,13 +3340,141 @@ msgstr "%s freezes in terror at the sight of the %s."
 msgid "The %s yanks the %s out of %s's hands!"
 msgstr "The %s yanks the %s out of %s's hands!"
 
-#. Monster Specials text
-msgid "zap!"
-msgstr "zap!"
-
 #. Monster Specials message
 msgid "The boomer bursts, spraying bile everywhere!"
 msgstr "The boomer bursts, spraying bile everywhere!"
+
+#. Mutations text
+msgid " %s has crossed a threshold: there is no going back now (%s)."
+msgstr " %s has crossed a threshold: there is no going back now (%s)."
+
+#. Mutations text
+msgid " Lost: %s."
+msgstr " Lost: %s."
+
+#. Mutations text
+msgid "%s feels strange, but nothing changes."
+msgstr "%s feels strange, but nothing changes."
+
+#. Mutations text
+msgid "%s feels strange."
+msgstr "%s feels strange."
+
+#. Mutations text
+msgid "%s mutates: %s."
+msgstr "%s mutates: %s."
+
+#. Mutations text
+msgid "%s feels cleansed, but nothing changes."
+msgstr "%s feels cleansed, but nothing changes."
+
+#. Mutations text
+msgid "%s feels cleansed: %s gone."
+msgstr "%s feels cleansed: %s gone."
+
+#. Mutations text
+msgid "does nothing here yet"
+msgstr "does nothing here yet"
+
+#. Mutations text
+msgid "%s makes a %s."
+msgstr "%s makes a %s."
+
+#. Mutations message
+msgid "%s cannot keep up their %s any longer."
+msgstr "%s cannot keep up their %s any longer."
+
+#. Mutations message
+msgid "%s lets out a loud shout."
+msgstr "%s lets out a loud shout."
+
+#. Mutations message
+msgid "%s throws up."
+msgstr "%s throws up."
+
+#. Mutations text
+msgid "past the threshold: the line's strongest mutations can come"
+msgstr "past the threshold: the line's strongest mutations can come"
+
+#. Mutations text
+msgid "health %+d%%"
+msgstr "health %+d%%"
+
+#. Mutations text
+msgid "speed ×%.2f"
+msgstr "speed ×%.2f"
+
+#. Mutations text
+msgid "walks ×%.2f"
+msgstr "walks ×%.2f"
+
+#. Mutations text
+msgid "dodge %+d"
+msgstr "dodge %+d"
+
+#. Mutations text
+msgid "heals faster"
+msgstr "heals faster"
+
+#. Mutations text
+msgid "heals slower"
+msgstr "heals slower"
+
+#. Mutations text
+msgid "armour %+d"
+msgstr "armour %+d"
+
+#. Mutations text
+msgid "hits harder unarmed"
+msgstr "hits harder unarmed"
+
+#. Mutations text
+msgid "1 in %d melee hits does %d more damage"
+msgstr "1 in %d melee hits does %d more damage"
+
+#. Mutations text
+msgid "sees in the dark"
+msgstr "sees in the dark"
+
+#. Mutations text
+msgid "hears better"
+msgstr "hears better"
+
+#. Mutations text
+msgid "hears worse"
+msgstr "hears worse"
+
+#. Mutations text
+msgid "carries ×%.2f"
+msgstr "carries ×%.2f"
+
+#. Mutations text
+msgid "eats ×%.2f"
+msgstr "eats ×%.2f"
+
+#. Mutations text
+msgid "drinks ×%.2f"
+msgstr "drinks ×%.2f"
+
+#. Mutations text
+msgid "tires ×%.2f"
+msgstr "tires ×%.2f"
+
+#. Mutations text
+msgid "cannot wear some clothes"
+msgstr "cannot wear some clothes"
+
+#. Mutations text
+msgid "can be switched on"
+msgstr "can be switched on"
+
+#. Mutations text
+msgid "visual only"
+msgstr "visual only"
+
+#. Mutations text
+msgid "no effect in Outpost 6 yet"
+msgstr "no effect in Outpost 6 yet"
 
 #. Needs text
 msgid "%s has a deep bite. Disinfect it within %d hours to prevent infection."
@@ -3141,8 +3505,20 @@ msgid "low morale"
 msgstr "low morale"
 
 #. Needs text
+msgid "sunlight"
+msgstr "sunlight"
+
+#. Needs text
 msgid "vitamin A deficiency"
 msgstr "vitamin A deficiency"
+
+#. Needs text
+msgid "bionics and mutations"
+msgstr "bionics and mutations"
+
+#. Needs text
+msgid "out of the sun"
+msgstr "out of the sun"
 
 #. Needs text
 msgid "leg and foot encumbrance"
@@ -3151,6 +3527,10 @@ msgstr "leg and foot encumbrance"
 #. Needs text
 msgid "carrying too much"
 msgstr "carrying too much"
+
+#. Needs text
+msgid "joint servo"
+msgstr "joint servo"
 
 #. Needs text
 msgid "dexterity %d"
@@ -3268,6 +3648,74 @@ msgstr "Keeping out of sight"
 msgid " (no battery)"
 msgstr " (no battery)"
 
+#. Recreation text
+msgid "needs %s %d"
+msgstr "needs %s %d"
+
+#. Recreation text
+msgid "nothing more to learn from it"
+msgstr "nothing more to learn from it"
+
+#. Recreation text
+msgid "too tired"
+msgstr "too tired"
+
+#. Recreation text
+msgid "no power"
+msgstr "no power"
+
+#. Recreation text
+msgid "in use"
+msgstr "in use"
+
+#. Recreation text
+msgid "still feels the last time"
+msgstr "still feels the last time"
+
+#. Recreation text
+msgid "On breaks: practise %s (from %d to %d)"
+msgstr "On breaks: practise %s (from %d to %d)"
+
+#. Recreation text
+msgid "On breaks: music for everyone nearby"
+msgstr "On breaks: music for everyone nearby"
+
+#. Recreation text
+msgid "On breaks: a gamble for up to %d"
+msgstr "On breaks: a gamble for up to %d"
+
+#. Recreation text
+msgid "On breaks: a gamble"
+msgstr "On breaks: a gamble"
+
+#. Recreation text
+msgid "On breaks: a game for up to %d"
+msgstr "On breaks: a game for up to %d"
+
+#. Recreation text
+msgid "On breaks: a game"
+msgstr "On breaks: a game"
+
+#. Recreation text
+msgid " (needs power)"
+msgstr " (needs power)"
+
+#. Recreation text
+msgid "Practising %s at the %s"
+msgstr "Practising %s at the %s"
+
+#. Recreation text
+msgid "Playing the %s"
+msgstr "Playing the %s"
+
+#. Recreation text
+msgid "Playing at the %s"
+msgstr "Playing at the %s"
+
+#. Recreation text
+msgid "Playing a game (%s)"
+msgstr "Playing a game (%s)"
+
 #. Saves text
 msgid "No game running."
 msgstr "No game running."
@@ -3337,6 +3785,46 @@ msgstr "%s ate rotten %s and feels sick."
 #. Supplies message
 msgid "The %s is ready: %s."
 msgstr "The %s is ready: %s."
+
+#. Surgery text
+msgid "there is no Autodoc with a couch beside it"
+msgstr "there is no Autodoc with a couch beside it"
+
+#. Surgery text
+msgid "no anesthesia kit with %d charges"
+msgstr "no anesthesia kit with %d charges"
+
+#. Surgery text
+msgid "The Autodoc removes the %s from %s (run by %s)."
+msgstr "The Autodoc removes the %s from %s (run by %s)."
+
+#. Surgery text
+msgid "The removal fails: the %s stays in, but %s is unharmed."
+msgstr "The removal fails: the %s stays in, but %s is unharmed."
+
+#. Surgery text
+msgid "The removal fails: the %s stays in, and %s is hurt."
+msgstr "The removal fails: the %s stays in, and %s is hurt."
+
+#. Surgery text
+msgid "The Autodoc installs the %s in %s (run by %s)."
+msgstr "The Autodoc installs the %s in %s (run by %s)."
+
+#. Surgery text
+msgid "The installation fails without harm, but the %s is ruined."
+msgstr "The installation fails without harm, but the %s is ruined."
+
+#. Surgery text
+msgid "The installation fails: the %s is ruined and %s is hurt."
+msgstr "The installation fails: the %s is ruined and %s is hurt."
+
+#. Surgery text
+msgid "The installation goes badly wrong: %s is hurt, and left with a faulty bionic (%s)."
+msgstr "The installation goes badly wrong: %s is hurt, and left with a faulty bionic (%s)."
+
+#. Surgery text
+msgid "The installation goes badly wrong: %s is badly hurt."
+msgstr "The installation goes badly wrong: %s is badly hurt."
 
 #. Throwing message
 msgid "%s throws %s."
@@ -3485,6 +3973,10 @@ msgstr "%s refuses to use guns"
 #. Traits text
 msgid "%s only uses real guns"
 msgstr "%s only uses real guns"
+
+#. Traits text
+msgid "%s's %s leave no room for it"
+msgstr "%s's %s leave no room for it"
 
 #. Traits text
 msgid "%s is allergic to wool"
@@ -4509,16 +5001,16 @@ msgid "Who goes"
 msgstr "Who goes"
 
 #. Exploration label
-msgid "Scouting trip"
-msgstr "Scouting trip"
+msgid "Scouting range"
+msgstr "Scouting range"
 
 #. Exploration tooltip
-msgid "Longer trips reach locations farther away."
-msgstr "Longer trips reach locations farther away."
+msgid "Further trips find more places, and take longer."
+msgstr "Further trips find more places, and take longer."
 
 #. Exploration tooltip
-msgid "Trip length in hours. Type a value for a longer trip."
-msgstr "Trip length in hours. Type a value for a longer trip."
+msgid "Scouting range in km. Type a value for a longer trip."
+msgstr "Scouting range in km. Type a value for a longer trip."
 
 #. Exploration label
 msgid "Vehicle"
@@ -4697,6 +5189,10 @@ msgstr "Supplies for scouting"
 #. Exploration message
 msgid "Not enough supplies for %.0f h of scouting. Missing: %s."
 msgstr "Not enough supplies for %.0f h of scouting. Missing: %s."
+
+#. Exploration text
+msgid "~%.0f h"
+msgstr "~%.0f h"
 
 #. Exploration text
 msgid "Range %.1f-%.1f km · %d search · ~%d%% chance to find something per search · %d%% injury risk"
@@ -4954,6 +5450,14 @@ msgstr "Items"
 msgid "Details"
 msgstr "Details"
 
+#. HUD button
+msgid "Bionics"
+msgstr "Bionics"
+
+#. HUD button
+msgid "Mutations"
+msgstr "Mutations"
+
 #. HUD label
 msgid "STR %d   DEX %d   INT %d   PER %d"
 msgstr "STR %d   DEX %d   INT %d   PER %d"
@@ -4995,28 +5499,16 @@ msgid "Unarmed"
 msgstr "Unarmed"
 
 #. HUD text
+msgid "  (%d shots)"
+msgstr "  (%d shots)"
+
+#. HUD text
 msgid "  (%d loaded, %d spare; %s)"
 msgstr "  (%d loaded, %d spare; %s)"
 
 #. HUD label
 msgid "Wielding: "
 msgstr "Wielding: "
-
-#. HUD text
-msgid "Strength"
-msgstr "Strength"
-
-#. HUD text
-msgid "Dexterity"
-msgstr "Dexterity"
-
-#. HUD text
-msgid "Intelligence"
-msgstr "Intelligence"
-
-#. HUD text
-msgid "Perception"
-msgstr "Perception"
 
 #. HUD text
 msgid "Affects melee damage, carrying capacity, health and bashing."
@@ -5113,6 +5605,86 @@ msgstr "  %+.0f  strength %d"
 #. HUD text
 msgid "Healing from traits: ×%.2f asleep, ×%.2f awake. Beds, bandages and first aid skill improve healing."
 msgstr "Healing from traits: ×%.2f asleep, ×%.2f awake. Beds, bandages and first aid skill improve healing."
+
+#. HUD title
+msgid "%s — Bionics"
+msgstr "%s — Bionics"
+
+#. HUD text
+msgid "Power"
+msgstr "Power"
+
+#. HUD text
+msgid "%d / %d kJ"
+msgstr "%d / %d kJ"
+
+#. HUD text
+msgid "%d kJ"
+msgstr "%d kJ"
+
+#. HUD text
+msgid "%d / %d %s"
+msgstr "%d / %d %s"
+
+#. HUD text
+msgid "charges"
+msgstr "charges"
+
+#. HUD text
+msgid "pieces of fuel"
+msgstr "pieces of fuel"
+
+#. HUD button
+msgid "Recharge"
+msgstr "Recharge"
+
+#. HUD button
+msgid "Refuel"
+msgstr "Refuel"
+
+#. HUD message
+msgid "%s: no charged battery cells in reach for the %s."
+msgstr "%s: no charged battery cells in reach for the %s."
+
+#. HUD message
+msgid "%s: nothing in the stores to put in the %s."
+msgstr "%s: nothing in the stores to put in the %s."
+
+#. HUD button
+msgid "Put away"
+msgstr "Put away"
+
+#. HUD button
+msgid "Wield"
+msgstr "Wield"
+
+#. HUD button
+msgid "Switch off"
+msgstr "Switch off"
+
+#. HUD button
+msgid "Switch on"
+msgstr "Switch on"
+
+#. HUD message
+msgid "%s cannot have the %s removed: %s."
+msgstr "%s cannot have the %s removed: %s."
+
+#. HUD tooltip
+msgid "Cannot be removed: %s."
+msgstr "Cannot be removed: %s."
+
+#. HUD tooltip
+msgid "Taken out on the Autodoc: %d%% chance, %s operating. The module comes back."
+msgstr "Taken out on the Autodoc: %d%% chance, %s operating. The module comes back."
+
+#. HUD title
+msgid "%s — Mutations"
+msgstr "%s — Mutations"
+
+#. HUD label
+msgid "profession"
+msgstr "profession"
 
 #. HUD label
 msgid "Scenario"
@@ -5295,10 +5867,6 @@ msgid "bash %.1f · cut %.1f · bullet %.1f"
 msgstr "bash %.1f · cut %.1f · bullet %.1f"
 
 #. HUD button
-msgid "Wield"
-msgstr "Wield"
-
-#. HUD button
 msgid "Draw the %s"
 msgstr "Draw the %s"
 
@@ -5337,10 +5905,6 @@ msgstr "%.1f kg %.2f L"
 #. HUD button
 msgid "Wear"
 msgstr "Wear"
-
-#. HUD button
-msgid "Put away"
-msgstr "Put away"
 
 #. HUD button
 msgid "Fit"
@@ -5531,16 +6095,28 @@ msgid "Read"
 msgstr "Read"
 
 #. HUD menu
+msgid "Play"
+msgstr "Play"
+
+#. HUD text
+msgid "Install on the Autodoc"
+msgstr "Install on the Autodoc"
+
+#. HUD text
+msgid " (%d%% chance, %s operating)"
+msgstr " (%d%% chance, %s operating)"
+
+#. HUD menu
+msgid "Charge %s's %s"
+msgstr "Charge %s's %s"
+
+#. HUD menu
 msgid "Fit to a gun:"
 msgstr "Fit to a gun:"
 
 #. HUD menu
 msgid "Deploy:"
 msgstr "Deploy:"
-
-#. HUD menu
-msgid "Switch on"
-msgstr "Switch on"
 
 #. HUD message
 msgid "No one is available."
@@ -6064,6 +6640,14 @@ msgstr "The %s will be kept burning."
 msgid "That is too far to throw."
 msgstr "That is too far to throw."
 
+#. HUD message
+msgid "That battery cell is flat."
+msgstr "That battery cell is flat."
+
+#. HUD message
+msgid "%s cannot have the %s installed: %s."
+msgstr "%s cannot have the %s installed: %s."
+
 #. HUD text
 msgid "Follow me"
 msgstr "Follow me"
@@ -6471,10 +7055,6 @@ msgid "Moves per attack"
 msgstr "Moves per attack"
 
 #. Item info text
-msgid "Power"
-msgstr "Power"
-
-#. Item info text
 msgid "Runs on"
 msgstr "Runs on"
 
@@ -6485,10 +7065,6 @@ msgstr "the power grid"
 #. Item info text
 msgid "Capacity"
 msgstr "Capacity"
-
-#. Item info text
-msgid "%d kJ"
-msgstr "%d kJ"
 
 #. Item info text
 msgid "Charge"
@@ -7122,6 +7698,10 @@ msgstr "Outpost 6 on itch.io"
 msgid "Outpost 6 on GitHub"
 msgstr "Outpost 6 on GitHub"
 
+#. Main menu text
+msgid "News on X"
+msgstr "News on X"
+
 #. Menu Radio text
 msgid "This is an automated Old Guard transmission from Outpost 6. If you can hear this, proceed to the attached coordinates. We can offer you food and shelter. This message will repeat in sixty seconds."
 msgstr "This is an automated Old Guard transmission from Outpost 6. If you can hear this, proceed to the attached coordinates. We can offer you food and shelter. This message will repeat in sixty seconds."
@@ -7447,6 +8027,10 @@ msgstr ""
 "%s\n"
 "\n"
 "Granted by profession."
+
+#. New game label
+msgid " (bionic)"
+msgstr " (bionic)"
 
 #. New game text
 msgid "+ Add a trait"
@@ -8359,10 +8943,6 @@ msgid "Vehicle name"
 msgstr "Vehicle name"
 
 #. Vehicles button
-msgid "Refuel"
-msgstr "Refuel"
-
-#. Vehicles button
 msgid "Cargo list"
 msgstr "Cargo list"
 
@@ -8441,6 +9021,10 @@ msgstr "Shape"
 #. Vehicles tooltip
 msgid "Broken: it will be replaced with a new one from storage."
 msgstr "Broken: it will be replaced with a new one from storage."
+
+#. Vehicles text
+msgid "plain"
+msgstr "plain"
 
 #. Vehicles text
 msgid "Select a part."
@@ -8919,6 +9503,10 @@ msgstr "front"
 #. Vehicles text
 msgid "rear"
 msgstr "rear"
+
+#. Paint text
+msgid "grey"
+msgstr "grey"
 
 #. Paint text
 msgid "%s (Off-Brand)"
@@ -9571,6 +10159,176 @@ msgstr "a dozen or more"
 #. World text
 msgid "about a hundred"
 msgstr "about a hundred"
+
+#. Item name
+msgid "Bionic Power Cell"
+msgid_plural "Bionic Power Cells"
+msgstr[0] "Bionic Power Cell"
+msgstr[1] "Bionic Power Cells"
+
+#. Item description
+msgid "A bionic module, sealed in its sterile pack.  Installed on an Autodoc, by someone at its console."
+msgstr "A bionic module, sealed in its sterile pack.  Installed on an Autodoc, by someone at its console."
+
+#. Item name
+msgid "Bionic Metabolic Converter"
+msgid_plural "Bionic Metabolic Converters"
+msgstr[0] "Bionic Metabolic Converter"
+msgstr[1] "Bionic Metabolic Converters"
+
+#. Item name
+msgid "Bionic Battery Socket"
+msgid_plural "Bionic Battery Sockets"
+msgstr[0] "Bionic Battery Socket"
+msgstr[1] "Bionic Battery Sockets"
+
+#. Item name
+msgid "Bionic Solar Skin"
+msgid_plural "Bionic Solar Skins"
+msgstr[0] "Bionic Solar Skin"
+msgstr[1] "Bionic Solar Skins"
+
+#. Item name
+msgid "Bionic Furnace"
+msgid_plural "Bionic Furnaces"
+msgstr[0] "Bionic Furnace"
+msgstr[1] "Bionic Furnaces"
+
+#. Item name
+msgid "Bionic Fuel Cell"
+msgid_plural "Bionic Fuel Cells"
+msgstr[0] "Bionic Fuel Cell"
+msgstr[1] "Bionic Fuel Cells"
+
+#. Item name
+msgid "Bionic Charging Cable"
+msgid_plural "Bionic Charging Cables"
+msgstr[0] "Bionic Charging Cable"
+msgstr[1] "Bionic Charging Cables"
+
+#. Item name
+msgid "Bionic Subdermal Plating"
+msgid_plural "Bionic Subdermal Platings"
+msgstr[0] "Bionic Subdermal Plating"
+msgstr[1] "Bionic Subdermal Platings"
+
+#. Item name
+msgid "Bionic Muscle Fibres"
+msgid_plural "Bionic Muscle Fibress"
+msgstr[0] "Bionic Muscle Fibres"
+msgstr[1] "Bionic Muscle Fibress"
+
+#. Item name
+msgid "Bionic Reflex Wiring"
+msgid_plural "Bionic Reflex Wirings"
+msgstr[0] "Bionic Reflex Wiring"
+msgstr[1] "Bionic Reflex Wirings"
+
+#. Item name
+msgid "Bionic Bone Bracing"
+msgid_plural "Bionic Bone Bracings"
+msgstr[0] "Bionic Bone Bracing"
+msgstr[1] "Bionic Bone Bracings"
+
+#. Item name
+msgid "Bionic Eye Lamp"
+msgid_plural "Bionic Eye Lamps"
+msgstr[0] "Bionic Eye Lamp"
+msgstr[1] "Bionic Eye Lamps"
+
+#. Item name
+msgid "Bionic Night Eyes"
+msgid_plural "Bionic Night Eyess"
+msgstr[0] "Bionic Night Eyes"
+msgstr[1] "Bionic Night Eyess"
+
+#. Item name
+msgid "Bionic Climate Control"
+msgid_plural "Bionic Climate Controls"
+msgstr[0] "Bionic Climate Control"
+msgstr[1] "Bionic Climate Controls"
+
+#. Item name
+msgid "Bionic Blades"
+msgid_plural "Bionic Bladess"
+msgstr[0] "Bionic Blades"
+msgstr[1] "Bionic Bladess"
+
+#. Item name
+msgid "Bionic Laser"
+msgid_plural "Bionic Lasers"
+msgstr[0] "Bionic Laser"
+msgstr[1] "Bionic Lasers"
+
+#. Item name
+msgid "Bionic Repair Nanites"
+msgid_plural "Bionic Repair Nanitess"
+msgstr[0] "Bionic Repair Nanites"
+msgstr[1] "Bionic Repair Nanitess"
+
+#. Item name
+msgid "Bionic Toolkit"
+msgid_plural "Bionic Toolkits"
+msgstr[0] "Bionic Toolkit"
+msgstr[1] "Bionic Toolkits"
+
+#. Item name
+msgid "bionic blades"
+msgstr "bionic blades"
+
+#. Item description
+msgid "Blades out from under the knuckles."
+msgstr "Blades out from under the knuckles."
+
+#. Item name
+msgid "bionic laser"
+msgid_plural "bionic lasers"
+msgstr[0] "bionic laser"
+msgstr[1] "bionic lasers"
+
+#. Item description
+msgid "The laser in the forearm."
+msgstr "The laser in the forearm."
+
+#. Item name
+msgid "bionic toolkit"
+msgid_plural "bionic toolkits"
+msgstr[0] "bionic toolkit"
+msgstr[1] "bionic toolkits"
+
+#. Item description
+msgid "Tools that fold out of the hands."
+msgstr "Tools that fold out of the hands."
+
+#. Item name
+msgid "Autodoc (packed)"
+msgid_plural "Autodoc (packed)s"
+msgstr[0] "Autodoc (packed)"
+msgstr[1] "Autodoc (packed)s"
+
+#. Item description
+msgid "An Autodoc taken apart for moving.  Set it up again from the Building menu (Electronics 3), with its couch beside it."
+msgstr "An Autodoc taken apart for moving.  Set it up again from the Building menu (Electronics 3), with its couch beside it."
+
+#. Item name
+msgid "Autodoc couch (packed)"
+msgid_plural "Autodoc couch (packed)s"
+msgstr[0] "Autodoc couch (packed)"
+msgstr[1] "Autodoc couch (packed)s"
+
+#. Item description
+msgid "An Autodoc's couch, ready to be set up again."
+msgstr "An Autodoc's couch, ready to be set up again."
+
+#. Item name
+msgid "anesthesia kit"
+msgid_plural "anesthesia kits"
+msgstr[0] "anesthesia kit"
+msgstr[1] "anesthesia kits"
+
+#. Item description
+msgid "Canisters of anesthetic for an Autodoc: an operation takes a share of it, the harder the longer."
+msgstr "Canisters of anesthetic for an Autodoc: an operation takes a share of it, the harder the longer."
 
 #. Item name
 msgid "Backwoods Monthly"
@@ -11831,6 +12589,30 @@ msgid "What is left of someone, or something."
 msgstr "What is left of someone, or something."
 
 #. Item name
+msgid "punching bag"
+msgid_plural "punching bags"
+msgstr[0] "punching bag"
+msgstr[1] "punching bags"
+
+#. Item name
+msgid "training dummy"
+msgid_plural "training dummys"
+msgstr[0] "training dummy"
+msgstr[1] "training dummys"
+
+#. Item name
+msgid "dartboard"
+msgid_plural "dartboards"
+msgstr[0] "dartboard"
+msgstr[1] "dartboards"
+
+#. Item name
+msgid "pool table"
+msgid_plural "pool tables"
+msgstr[0] "pool table"
+msgstr[1] "pool tables"
+
+#. Item name
 msgid "hammer"
 msgid_plural "hammers"
 msgstr[0] "hammer"
@@ -12237,6 +13019,56 @@ msgstr[1] "bear traps"
 #. Item description
 msgid "A spring-loaded steel trap with toothed jaws. Whatever steps in it is held there."
 msgstr "A spring-loaded steel trap with toothed jaws. Whatever steps in it is held there."
+
+#. Item name
+msgid "deck of cards"
+msgid_plural "decks of cards"
+msgstr[0] "deck of cards"
+msgstr[1] "decks of cards"
+
+#. Item description
+msgid "A dog-eared deck of playing cards, a few of them marked.  Survivors take it out on their breaks; others can join in."
+msgstr "A dog-eared deck of playing cards, a few of them marked.  Survivors take it out on their breaks; others can join in."
+
+#. Item name
+msgid "chess set"
+msgid_plural "chess sets"
+msgstr[0] "chess set"
+msgstr[1] "chess sets"
+
+#. Item description
+msgid "A wooden box of chess pieces with the board painted on its lid.  A game for two, played on breaks."
+msgstr "A wooden box of chess pieces with the board painted on its lid.  A game for two, played on breaks."
+
+#. Item name
+msgid "acoustic guitar"
+msgid_plural "acoustic guitars"
+msgstr[0] "acoustic guitar"
+msgstr[1] "acoustic guitars"
+
+#. Item description
+msgid "A battered acoustic guitar that still holds its tune.  Play it (right-click with a survivor who has it, or from their inventory): everyone in earshot cheers up, and so does everything else that can hear it."
+msgstr "A battered acoustic guitar that still holds its tune.  Play it (right-click with a survivor who has it, or from their inventory): everyone in earshot cheers up, and so does everything else that can hear it."
+
+#. Item name
+msgid "jumper cable"
+msgid_plural "jumper cables"
+msgstr[0] "jumper cable"
+msgstr[1] "jumper cables"
+
+#. Item description
+msgid "A short copper cable with clamps at both ends. It connects a vehicle's batteries to the outpost's power grid, or to another vehicle's."
+msgstr "A short copper cable with clamps at both ends. It connects a vehicle's batteries to the outpost's power grid, or to another vehicle's."
+
+#. Item name
+msgid "rubber hose"
+msgid_plural "rubber hoses"
+msgstr[0] "rubber hose"
+msgstr[1] "rubber hoses"
+
+#. Item description
+msgid "A length of flexible rubber hose. With it, fuel can be siphoned from one vehicle into another."
+msgstr "A length of flexible rubber hose. With it, fuel can be siphoned from one vehicle into another."
 
 #. Item name
 msgid "steel frame"
@@ -12977,6 +13809,40 @@ msgstr[1] "rifle scopes"
 #. Item description
 msgid "A long telescopic sight for a rifle: slow to aim, but dead on at range."
 msgstr "A long telescopic sight for a rifle: slow to aim, but dead on at range."
+
+#. Item name
+msgid "mutagen"
+msgstr "mutagen"
+
+#. Item description
+msgid "A thick, faintly glowing green liquid.  Each drink changes the body at random, for better or worse, and is hard on it: hunger and thirst."
+msgstr "A thick, faintly glowing green liquid.  Each drink changes the body at random, for better or worse, and is hard on it: hunger and thirst."
+
+#. Item name
+msgid "purifier"
+msgstr "purifier"
+
+#. Item description
+msgid "A clear liquid that undoes mutations: a drink takes one or two away, never the traits someone was born with."
+msgstr "A clear liquid that undoes mutations: a drink takes one or two away, never the traits someone was born with."
+
+#. Item name
+msgid "tainted meat"
+msgstr "tainted meat"
+
+#. Item description
+msgid "Grey, sour-smelling meat cut from a zombie.  Not food, but it's what mutagen is made from."
+msgstr "Grey, sour-smelling meat cut from a zombie.  Not food, but it's what mutagen is made from."
+
+#. Item name
+msgid "chemistry set"
+msgid_plural "chemistry sets"
+msgstr[0] "chemistry set"
+msgstr[1] "chemistry sets"
+
+#. Item description
+msgid "A case of glassware, burners and reagents from a lab: flasks, a condenser, tubing.  What chemistry at the base needs."
+msgstr "A case of glassware, burners and reagents from a lab: flasks, a condenser, tubing.  What chemistry at the base needs."
 
 #. Item name
 msgid "dead scientist corpse"
@@ -13867,6 +14733,22 @@ msgid "Steel plates welded and bolted into a wall. Very hard to get through."
 msgstr "Steel plates welded and bolted into a wall. Very hard to get through."
 
 #. Furniture name
+msgid "Autodoc"
+msgstr "Autodoc"
+
+#. Furniture description
+msgid "A surgical machine that installs and removes bionics: a console, arms and a rack of instruments.  It needs its couch beside it, an anesthesia kit, and someone who knows what they're doing at the console."
+msgstr "A surgical machine that installs and removes bionics: a console, arms and a rack of instruments.  It needs its couch beside it, an anesthesia kit, and someone who knows what they're doing at the console."
+
+#. Furniture name
+msgid "Autodoc couch"
+msgstr "Autodoc couch"
+
+#. Furniture description
+msgid "A padded couch with straps, set under the Autodoc's arms.  Patients lie here for their operation."
+msgstr "A padded couch with straps, set under the Autodoc's arms.  Patients lie here for their operation."
+
+#. Furniture name
 msgid "mounted solar panel"
 msgstr "mounted solar panel"
 
@@ -13881,6 +14763,14 @@ msgstr "mounted storage battery"
 #. Furniture description
 msgid "A storage battery wired into the building. It stores what the solar panels make."
 msgstr "A storage battery wired into the building. It stores what the solar panels make."
+
+#. Furniture name
+msgid "jumper cable connector"
+msgstr "jumper cable connector"
+
+#. Furniture description
+msgid "A power outlet on the outpost's grid for vehicles: a jumper cable from a vehicle to it charges the vehicle's batteries from the grid, or the grid from them."
+msgstr "A power outlet on the outpost's grid for vehicles: a jumper cable from a vehicle to it charges the vehicle's batteries from the grid, or the grid from them."
 
 #. Furniture name
 msgid "floor lamp (off)"
@@ -14297,6 +15187,26 @@ msgstr "harvestable plant"
 #. Furniture description
 msgid "A plant ready to harvest."
 msgstr "A plant ready to harvest."
+
+#. Furniture name
+msgid "heavy punching bag"
+msgstr "heavy punching bag"
+
+#. Furniture description
+msgid "A heavy leather bag stuffed with rags and sand, hung from a chain.  Hitting it on a break keeps the hands quick: it trains Unarmed combat up to 3."
+msgstr "A heavy leather bag stuffed with rags and sand, hung from a chain.  Hitting it on a break keeps the hands quick: it trains Unarmed combat up to 3."
+
+#. Furniture description
+msgid "A post with crossbars, wrapped in rags, to swing a weapon at.  On a break it trains Melee up to 3."
+msgstr "A post with crossbars, wrapped in rags, to swing a weapon at.  On a break it trains Melee up to 3."
+
+#. Furniture description
+msgid "A board with rings painted on, and a handful of nails filed into darts.  Throwing at it on a break trains Throwing up to 3."
+msgstr "A board with rings painted on, and a handful of nails filed into darts.  Throwing at it on a break trains Throwing up to 3."
+
+#. Furniture description
+msgid "A pool table knocked together from planks and rags, with chipped balls and a crooked cue.  Two can play: a game on a break lifts the mood, more so with company."
+msgstr "A pool table knocked together from planks and rags, with chipped balls and a crooked cue.  Two can play: a game on a break lifts the mood, more so with company."
 
 #. Effect name
 msgid "Heavy bleeding"
@@ -14734,6 +15644,14 @@ msgstr "Bad flu"
 msgid "Fever, aches and a cough. It spreads to people nearby."
 msgstr "Fever, aches and a cough. It spreads to people nearby."
 
+#. Effect name
+msgid "Mutagen sickness"
+msgstr "Mutagen sickness"
+
+#. Effect description
+msgid "The body fights what the mutagen is doing to it: weak, clumsy and foggy."
+msgstr "The body fights what the mutagen is doing to it: weak, clumsy and foggy."
+
 #. Mood text
 msgid "Ate fruit"
 msgstr "Ate fruit"
@@ -14827,6 +15745,14 @@ msgid "Comfortable"
 msgstr "Comfortable"
 
 #. Mood text
+msgid "Faulty bionic: %s"
+msgstr "Faulty bionic: %s"
+
+#. Mood text
+msgid "Enjoyed the %s"
+msgstr "Enjoyed the %s"
+
+#. Mood text
 msgid "Slept in a bed"
 msgstr "Slept in a bed"
 
@@ -14866,6 +15792,10 @@ msgstr "Shut in"
 msgid "Out in the open"
 msgstr "Out in the open"
 
+#. Mood text
+msgid "Mutagen!"
+msgstr "Mutagen!"
+
 #. Profession name
 msgctxt "profession_male"
 msgid "Survivor"
@@ -15125,6 +16055,338 @@ msgstr "Wiring, fuses, generators."
 msgctxt "profession_female"
 msgid "Wiring, fuses, generators."
 msgstr "Wiring, fuses, generators."
+
+#. Profession name
+msgctxt "profession_male"
+msgid "Bionic Soldier"
+msgstr "Bionic Soldier"
+
+#. Profession name
+msgctxt "profession_female"
+msgid "Bionic Soldier"
+msgstr "Bionic Soldier"
+
+#. Profession description
+msgctxt "profession_male"
+msgid "Part of a programme to build a better soldier, finished just before the world ended.  Plated under the skin, eyes that see in the dark, and a converter that runs it all on food."
+msgstr "Part of a programme to build a better soldier, finished just before the world ended.  Plated under the skin, eyes that see in the dark, and a converter that runs it all on food."
+
+#. Profession description
+msgctxt "profession_female"
+msgid "Part of a programme to build a better soldier, finished just before the world ended.  Plated under the skin, eyes that see in the dark, and a converter that runs it all on food."
+msgstr "Part of a programme to build a better soldier, finished just before the world ended.  Plated under the skin, eyes that see in the dark, and a converter that runs it all on food."
+
+#. Profession name
+msgctxt "profession_male"
+msgid "Bionic Patient"
+msgstr "Bionic Patient"
+
+#. Profession name
+msgctxt "profession_female"
+msgid "Bionic Patient"
+msgstr "Bionic Patient"
+
+#. Profession description
+msgctxt "profession_male"
+msgid "A hospital fitted you with an experimental healing system before the power went out.  The nanites still work, as long as you eat."
+msgstr "A hospital fitted you with an experimental healing system before the power went out.  The nanites still work, as long as you eat."
+
+#. Profession description
+msgctxt "profession_female"
+msgid "A hospital fitted you with an experimental healing system before the power went out.  The nanites still work, as long as you eat."
+msgstr "A hospital fitted you with an experimental healing system before the power went out.  The nanites still work, as long as you eat."
+
+#. Profession name
+msgctxt "profession_male"
+msgid "Lab Test Subject"
+msgstr "Lab Test Subject"
+
+#. Profession name
+msgctxt "profession_female"
+msgid "Lab Test Subject"
+msgstr "Lab Test Subject"
+
+#. Profession description
+msgctxt "profession_male"
+msgid "You volunteered for a drug trial in a basement lab.  Whatever was in it, it changed you: tough, glowing-eyed skin, and always hungry."
+msgstr "You volunteered for a drug trial in a basement lab.  Whatever was in it, it changed you: tough, glowing-eyed skin, and always hungry."
+
+#. Profession description
+msgctxt "profession_female"
+msgid "You volunteered for a drug trial in a basement lab.  Whatever was in it, it changed you: tough, glowing-eyed skin, and always hungry."
+msgstr "You volunteered for a drug trial in a basement lab.  Whatever was in it, it changed you: tough, glowing-eyed skin, and always hungry."
+
+#. Trait name
+msgid "Stronger"
+msgstr "Stronger"
+
+#. Trait description
+msgid "The muscles have thickened and hardened."
+msgstr "The muscles have thickened and hardened."
+
+#. Trait name
+msgid "Much Stronger"
+msgstr "Much Stronger"
+
+#. Trait description
+msgid "Dense, corded muscle all over, far beyond what any training gives."
+msgstr "Dense, corded muscle all over, far beyond what any training gives."
+
+#. Trait name
+msgid "Nimble"
+msgstr "Nimble"
+
+#. Trait description
+msgid "Hands and feet move with a new, easy precision."
+msgstr "Hands and feet move with a new, easy precision."
+
+#. Trait name
+msgid "Sharper Mind"
+msgstr "Sharper Mind"
+
+#. Trait description
+msgid "Thoughts come quicker and clearer than they used to."
+msgstr "Thoughts come quicker and clearer than they used to."
+
+#. Trait name
+msgid "Keen Senses"
+msgstr "Keen Senses"
+
+#. Trait description
+msgid "Everything is a little sharper: sounds, smells, the edge of the eye."
+msgstr "Everything is a little sharper: sounds, smells, the edge of the eye."
+
+#. Trait name
+msgid "Tough Hide"
+msgstr "Tough Hide"
+
+#. Trait description
+msgid "The skin has thickened into something like leather.  Blows and cuts do a little less harm."
+msgstr "The skin has thickened into something like leather.  Blows and cuts do a little less harm."
+
+#. Trait name
+msgid "Glowing Eyes"
+msgstr "Glowing Eyes"
+
+#. Trait description
+msgid "The eyes catch the faintest light and shine with it in the dark."
+msgstr "The eyes catch the faintest light and shine with it in the dark."
+
+#. Trait name
+msgid "Rapid Healing"
+msgstr "Rapid Healing"
+
+#. Trait description
+msgid "Wounds close in hours, bruises in minutes."
+msgstr "Wounds close in hours, bruises in minutes."
+
+#. Trait name
+msgid "Light Step"
+msgstr "Light Step"
+
+#. Trait description
+msgid "Soft, careful footfalls: zombies notice them later."
+msgstr "Soft, careful footfalls: zombies notice them later."
+
+#. Trait name
+msgid "Quick Reflexes"
+msgstr "Quick Reflexes"
+
+#. Trait description
+msgid "Twitchy, instant reactions: easier to get out of the way of a blow."
+msgstr "Twitchy, instant reactions: easier to get out of the way of a blow."
+
+#. Trait name
+msgid "Quick"
+msgstr "Quick"
+
+#. Trait description
+msgid "Everything they do, they do a little faster."
+msgstr "Everything they do, they do a little faster."
+
+#. Trait name
+msgid "Sharp Ears"
+msgstr "Sharp Ears"
+
+#. Trait description
+msgid "Faint sounds carry to them from much farther off."
+msgstr "Faint sounds carry to them from much farther off."
+
+#. Trait name
+msgid "Resilient"
+msgstr "Resilient"
+
+#. Trait description
+msgid "A body that shrugs off what would put others down."
+msgstr "A body that shrugs off what would put others down."
+
+#. Trait name
+msgid "Big"
+msgstr "Big"
+
+#. Trait description
+msgid "Bigger in every direction: stronger and harder to put down, and hungrier."
+msgstr "Bigger in every direction: stronger and harder to put down, and hungrier."
+
+#. Trait name
+msgid "Stable Genes"
+msgstr "Stable Genes"
+
+#. Trait description
+msgid "The body settles into its changes: when mutagen would bring a bad one, it brings a good one instead."
+msgstr "The body settles into its changes: when mutagen would bring a bad one, it brings a good one instead."
+
+#. Trait name
+msgid "Metabolic Healing"
+msgstr "Metabolic Healing"
+
+#. Trait description
+msgid "Can burn food to close wounds.  Switched on, it heals while they have something in their stomach, and makes them very hungry."
+msgstr "Can burn food to close wounds.  Switched on, it heals while they have something in their stomach, and makes them very hungry."
+
+#. Trait name
+msgid "Glowing Skin"
+msgstr "Glowing Skin"
+
+#. Trait description
+msgid "Patches of skin that can glow a soft blue-green on command: light in the dark, paid for with a little hunger."
+msgstr "Patches of skin that can glow a soft blue-green on command: light in the dark, paid for with a little hunger."
+
+#. Trait name
+msgid "Rooting Feet"
+msgstr "Rooting Feet"
+
+#. Trait description
+msgid "Fine roots grow from the soles of their feet.  Standing still on bare earth, barefoot, they draw a little food and water from the soil."
+msgstr "Fine roots grow from the soles of their feet.  Standing still on bare earth, barefoot, they draw a little food and water from the soil."
+
+#. Trait name
+msgid "Green Skin"
+msgstr "Green Skin"
+
+#. Trait description
+msgid "Their skin has taken on a green tinge and makes food from sunlight, a little at a time."
+msgstr "Their skin has taken on a green tinge and makes food from sunlight, a little at a time."
+
+#. Trait name
+msgid "Adrenal Surge"
+msgstr "Adrenal Surge"
+
+#. Trait description
+msgid "They can flood their body with adrenaline on command: faster and stronger while it lasts, and very hungry after."
+msgstr "They can flood their body with adrenaline on command: faster and stronger while it lasts, and very hungry after."
+
+#. Trait name
+msgid "Hardening Skin"
+msgstr "Hardening Skin"
+
+#. Trait description
+msgid "Their skin can stiffen into a hard crust on command: blows glance off it, but they move stiffly while it lasts."
+msgstr "Their skin can stiffen into a hard crust on command: blows glance off it, but they move stiffly while it lasts."
+
+#. Trait name
+msgid "Thin Skin"
+msgstr "Thin Skin"
+
+#. Trait description
+msgid "The skin has gone thin and papery: every scrape draws blood."
+msgstr "The skin has gone thin and papery: every scrape draws blood."
+
+#. Trait name
+msgid "Always Thirsty"
+msgstr "Always Thirsty"
+
+#. Trait description
+msgid "The body loses water fast and asks for it constantly."
+msgstr "The body loses water fast and asks for it constantly."
+
+#. Trait name
+msgid "Clumsy"
+msgstr "Clumsy"
+
+#. Trait description
+msgid "Clumsy, noisy feet: zombies notice them sooner."
+msgstr "Clumsy, noisy feet: zombies notice them sooner."
+
+#. Trait name
+msgid "Slow Feet"
+msgstr "Slow Feet"
+
+#. Trait description
+msgid "Something in the legs has gone stiff and slow."
+msgstr "Something in the legs has gone stiff and slow."
+
+#. Trait name
+msgid "Sleepy"
+msgstr "Sleepy"
+
+#. Trait description
+msgid "Always tired, however long the sleep."
+msgstr "Always tired, however long the sleep."
+
+#. Trait name
+msgid "Queasy"
+msgstr "Queasy"
+
+#. Trait description
+msgid "A stomach that turns at nothing: now and then they throw up what they ate."
+msgstr "A stomach that turns at nothing: now and then they throw up what they ate."
+
+#. Trait name
+msgid "Dull Ears"
+msgstr "Dull Ears"
+
+#. Trait description
+msgid "Sounds come muffled, as if through a wall."
+msgstr "Sounds come muffled, as if through a wall."
+
+#. Trait name
+msgid "Brittle"
+msgstr "Brittle"
+
+#. Trait description
+msgid "Bones gone light and brittle: a bad hit does a lot more harm."
+msgstr "Bones gone light and brittle: a bad hit does a lot more harm."
+
+#. Trait name
+msgid "Ponderous"
+msgstr "Ponderous"
+
+#. Trait description
+msgid "Heavy, deliberate movements: a little slower at everything."
+msgstr "Heavy, deliberate movements: a little slower at everything."
+
+#. Trait name
+msgid "Head Bumps"
+msgstr "Head Bumps"
+
+#. Trait description
+msgid "A few hard bumps have come up on the scalp."
+msgstr "A few hard bumps have come up on the scalp."
+
+#. Trait name
+msgid "Blotchy Skin"
+msgstr "Blotchy Skin"
+
+#. Trait description
+msgid "Dark blotches have spread over the skin."
+msgstr "Dark blotches have spread over the skin."
+
+#. Trait name
+msgid "Rough Skin"
+msgstr "Rough Skin"
+
+#. Trait description
+msgid "The skin has gone coarse and grainy, like sandpaper."
+msgstr "The skin has gone coarse and grainy, like sandpaper."
+
+#. Trait name
+msgid "Bulging Eyes"
+msgstr "Bulging Eyes"
+
+#. Trait description
+msgid "The eyes have grown and bulge out of their sockets."
+msgstr "The eyes have grown and bulge out of their sockets."
 
 #. Trait name
 msgid "Quick Study"
@@ -15703,6 +16965,10 @@ msgid "Handling weapons in general."
 msgstr "Handling weapons in general."
 
 #. Tool quality name
+msgid "anesthesia"
+msgstr "anesthesia"
+
+#. Tool quality name
 msgid "cutting"
 msgstr "cutting"
 
@@ -15823,8 +17089,20 @@ msgid "fire starting"
 msgstr "fire starting"
 
 #. Tool quality name
+msgid "siphoning"
+msgstr "siphoning"
+
+#. Tool quality name
 msgid "mining"
 msgstr "mining"
+
+#. Construction name
+msgid "Set Up Autodoc"
+msgstr "Set Up Autodoc"
+
+#. Construction name
+msgid "Set Up Autodoc Couch"
+msgstr "Set Up Autodoc Couch"
 
 #. Construction name
 msgid "Board Up Window"
@@ -16015,6 +17293,10 @@ msgid "Install Storage Battery"
 msgstr "Install Storage Battery"
 
 #. Construction name
+msgid "Build Jumper Cable Connector"
+msgstr "Build Jumper Cable Connector"
+
+#. Construction name
 msgid "Install Solar Panel"
 msgstr "Install Solar Panel"
 
@@ -16033,6 +17315,22 @@ msgstr "Build Spiked Pit"
 #. Construction name
 msgid "Build Metal Wall"
 msgstr "Build Metal Wall"
+
+#. Construction name
+msgid "Build Punching Bag"
+msgstr "Build Punching Bag"
+
+#. Construction name
+msgid "Build Training Dummy"
+msgstr "Build Training Dummy"
+
+#. Construction name
+msgid "Build Dartboard"
+msgstr "Build Dartboard"
+
+#. Construction name
+msgid "Build Pool Table"
+msgstr "Build Pool Table"
 
 #. Vehicle part description
 msgid "A steel frame. Everything else on a vehicle is bolted to one."
@@ -16978,6 +18276,94 @@ msgstr "Drifter"
 msgid "I keep moving."
 msgstr "I keep moving."
 
+#. Bionic description
+msgid "A capacitor bank in the chest that stores bionic power: 100 kJ.  Every powered bionic draws on it, and more than one can be installed."
+msgstr "A capacitor bank in the chest that stores bionic power: 100 kJ.  Every powered bionic draws on it, and more than one can be installed."
+
+#. Bionic description
+msgid "Burns the body's stored calories for bionic power while it is switched on: power for food."
+msgstr "Burns the body's stored calories for bionic power while it is switched on: power for food."
+
+#. Bionic description
+msgid "A port under the ribs that drains battery cells into bionic power.  The survivor charges it from charged battery cells in storage when the power runs low, or when you tell them to."
+msgstr "A port under the ribs that drains battery cells into bionic power.  The survivor charges it from charged battery cells in storage when the power runs low, or when you tell them to."
+
+#. Bionic description
+msgid "Photovoltaic patches grown into the skin of the back and arms: a trickle of bionic power while outdoors in daylight."
+msgstr "Photovoltaic patches grown into the skin of the back and arms: a trickle of bionic power while outdoors in daylight."
+
+#. Bionic description
+msgid "A small furnace in the gut burns wood, sticks, paper and the like for bionic power while it is switched on.  It is filled from the stores like a stove."
+msgstr "A small furnace in the gut burns wood, sticks, paper and the like for bionic power while it is switched on.  It is filled from the stores like a stove."
+
+#. Bionic description
+msgid "Turns gasoline into bionic power while it is switched on.  It is filled from the stores."
+msgstr "Turns gasoline into bionic power while it is switched on.  It is filled from the stores."
+
+#. Bionic description
+msgid "A cable in the wrist charges bionic power while it is switched on: from the outpost's power grid, or from a vehicle's batteries close by."
+msgstr "A cable in the wrist charges bionic power while it is switched on: from the outpost's power grid, or from a vehicle's batteries close by."
+
+#. Bionic description
+msgid "A mesh of armoured plates under the skin of the whole body.  Blows, cuts and bullets are blunted wherever they land."
+msgstr "A mesh of armoured plates under the skin of the whole body.  Blows, cuts and bullets are blunted wherever they land."
+
+#. Bionic description
+msgid "Synthetic fibres woven through the major muscles: permanently stronger."
+msgstr "Synthetic fibres woven through the major muscles: permanently stronger."
+
+#. Bionic description
+msgid "Fast signal lines laid along the nerves: permanently quicker and more agile."
+msgstr "Fast signal lines laid along the nerves: permanently quicker and more agile."
+
+#. Bionic description
+msgid "Struts bonded to the spine and the long bones: carries 20 kg more without slowing down."
+msgstr "Struts bonded to the spine and the long bones: carries 20 kg more without slowing down."
+
+#. Bionic description
+msgid "A small, bright lamp behind one eye.  Lights the way in the dark while it is on."
+msgstr "A small, bright lamp behind one eye.  Lights the way in the dark while it is on."
+
+#. Bionic description
+msgid "Light-amplifying implants in the eyes: sees in the dark while they are on.  The eyes glow faintly green."
+msgstr "Light-amplifying implants in the eyes: sees in the dark while they are on.  The eyes glow faintly green."
+
+#. Bionic description
+msgid "A web of heating and cooling lines under the skin: comfortable in any heat or cold while it is on."
+msgstr "A web of heating and cooling lines under the skin: comfortable in any heat or cold while it is on."
+
+#. Bionic description
+msgid "Blades that slide out from under the knuckles for a fight.  They cut deep, but nothing else can be held while they are out."
+msgstr "Blades that slide out from under the knuckles for a fight.  They cut deep, but nothing else can be held while they are out."
+
+#. Bionic description
+msgid "A laser emitter in the forearm, fired through the palm.  Each shot burns a good deal of bionic power."
+msgstr "A laser emitter in the forearm, fired through the palm.  Each shot burns a good deal of bionic power."
+
+#. Bionic description
+msgid "Machines in the blood that close wounds while they are on, at a cost of power and a few calories."
+msgstr "Machines in the blood that close wounds while they are on, at a cost of power and a few calories."
+
+#. Bionic description
+msgid "A hammer, screwdriver, wrench, saw and pry bar that fold out of the hands whenever a job needs them."
+msgstr "A hammer, screwdriver, wrench, saw and pry bar that fold out of the hands whenever a job needs them."
+
+#. Bionic name
+msgid "Itchy Bionic Remnant"
+msgstr "Itchy Bionic Remnant"
+
+#. Bionic description
+msgid "Something left inside after a botched operation.  It itches, all the time."
+msgstr "Something left inside after a botched operation.  It itches, all the time."
+
+#. Bionic name
+msgid "Screeching Bionic Remnant"
+msgstr "Screeching Bionic Remnant"
+
+#. Bionic description
+msgid "A part that never seated properly: now and then it lets out a loud screech."
+msgstr "A part that never seated properly: now and then it lets out a loud screech."
+
 #. Recipe category
 msgid "Bashing"
 msgstr "Bashing"
@@ -17035,20 +18421,8 @@ msgid "Parts"
 msgstr "Parts"
 
 #. Trait effect
-msgid "+10% speed."
-msgstr "+10% speed."
-
-#. Trait effect
 msgid "Learns skills 50% faster."
 msgstr "Learns skills 50% faster."
-
-#. Trait effect
-msgid "+15% speed on foot."
-msgstr "+15% speed on foot."
-
-#. Trait effect
-msgid "Climbs over obstacles twice as fast; a third less damage from falls."
-msgstr "Climbs over obstacles twice as fast; a third less damage from falls."
 
 #. Trait effect
 msgid "Tires 20% slower while working or walking."
@@ -17063,10 +18437,6 @@ msgid "Heals 50% faster asleep, 20% faster awake."
 msgstr "Heals 50% faster asleep, 20% faster awake."
 
 #. Trait effect
-msgid "Being hurt costs a third less morale."
-msgstr "Being hurt costs a third less morale."
-
-#. Trait effect
 msgid "Sees in dimmer light."
 msgstr "Sees in dimmer light."
 
@@ -17075,12 +18445,444 @@ msgid "+20% HP."
 msgstr "+20% HP."
 
 #. Trait effect
-msgid "+40% carrying volume."
-msgstr "+40% carrying volume."
-
-#. Trait effect
 msgid "+35% carrying weight."
 msgstr "+35% carrying weight."
+
+#. Trait effect
+msgid "Needs a third less food."
+msgstr "Needs a third less food."
+
+#. Trait effect
+msgid "Needs 15% less sleep."
+msgstr "Needs 15% less sleep."
+
+#. Trait effect
+msgid "Sees 10 tiles further."
+msgstr "Sees 10 tiles further."
+
+#. Trait effect
+msgid "Sees only 12 tiles without glasses (starts with a pair)."
+msgstr "Sees only 12 tiles without glasses (starts with a pair)."
+
+#. Trait effect
+msgid "Heals at 75% of the usual rate."
+msgstr "Heals at 75% of the usual rate."
+
+#. Trait effect
+msgid "-6 morale."
+msgstr "-6 morale."
+
+#. Trait effect
+msgid "Sleep rests them 25% less."
+msgstr "Sleep rests them 25% less."
+
+#. Trait effect
+msgid "-35% carrying weight."
+msgstr "-35% carrying weight."
+
+#. Trait effect
+msgid "Learns skills a third slower."
+msgstr "Learns skills a third slower."
+
+#. Trait effect
+msgid "Needs 50% more food; feels 3 °C warmer."
+msgstr "Needs 50% more food; feels 3 °C warmer."
+
+#. Trait effect
+msgid "-25% HP."
+msgstr "-25% HP."
+
+#. Trait effect
+msgid "Some food and water from the soil while standing still on bare earth, feet bare."
+msgstr "Some food and water from the soil while standing still on bare earth, feet bare."
+
+#. Trait effect
+msgid "Some food from sunlight outdoors."
+msgstr "Some food from sunlight outdoors."
+
+#. Trait effect
+msgid "Switched on: +15 speed, +2 Strength; costs hunger."
+msgstr "Switched on: +15 speed, +2 Strength; costs hunger."
+
+#. Trait effect
+msgid "Switched on: 4 less damage from every hit, -15 speed; costs hunger."
+msgstr "Switched on: 4 less damage from every hit, -15 speed; costs hunger."
+
+#. Recreation status: f_blackjack_table
+msgid "Playing blackjack"
+msgstr "Playing blackjack"
+
+#. Recreation log line: f_blackjack_table
+msgid "%s won at blackjack."
+msgstr "%s won at blackjack."
+
+#. Recreation log line: f_blackjack_table
+msgid "%s lost at blackjack."
+msgstr "%s lost at blackjack."
+
+#. Bionic effects: bio_leukocyte
+msgid "heals faster while on"
+msgstr "heals faster while on"
+
+#. Bionic effects: bio_painkiller
+msgid "no pain while on"
+msgstr "no pain while on"
+
+#. Bionic effects: bio_alarm
+msgid "wakes them when something comes near"
+msgstr "wakes them when something comes near"
+
+#. Bionic effects: bio_ears
+msgid "hears twice as far while on"
+msgstr "hears twice as far while on"
+
+#. Bionic effects: bio_eye_optic
+msgid "sees 10 tiles farther"
+msgstr "sees 10 tiles farther"
+
+#. Bionic effects: bio_ads
+msgid "halves bullet damage while on"
+msgstr "halves bullet damage while on"
+
+#. Bionic effects: bio_ods
+msgid "shocks whoever hits them while on"
+msgstr "shocks whoever hits them while on"
+
+#. Bionic effects: bio_shock
+msgid "shocks what they hit bare-handed while on"
+msgstr "shocks what they hit bare-handed while on"
+
+#. Bionic effects: bio_shock_absorber
+msgid "less hurt by blows while on"
+msgstr "less hurt by blows while on"
+
+#. Bionic effects: bio_uncanny_dodge
+msgid "dodges much better while on"
+msgstr "dodges much better while on"
+
+#. Bionic effects: bio_cloak
+msgid "hard to notice while on"
+msgstr "hard to notice while on"
+
+#. Bionic effects: bio_scent_mask
+msgid "zombies notice them later while on"
+msgstr "zombies notice them later while on"
+
+#. Bionic effects: bio_jointservo
+msgid "faster while on"
+msgstr "faster while on"
+
+#. Bionic effects: bio_climate
+msgid "keeps them comfortable in heat and cold while on"
+msgstr "keeps them comfortable in heat and cold while on"
+
+#. Bionic effects: bio_heatsink
+msgid "keeps them cool while on"
+msgstr "keeps them cool while on"
+
+#. Bionic effects: bio_evap
+msgid "water from the air while on"
+msgstr "water from the air while on"
+
+#. Bionic effects: bio_synaptic_regen
+msgid "needs less sleep while on"
+msgstr "needs less sleep while on"
+
+#. Bionic effects: afs_bio_dopamine_stimulators
+msgid "a good mood while on"
+msgstr "a good mood while on"
+
+#. Bionic effects: bio_recycler
+msgid "needs less food and water"
+msgstr "needs less food and water"
+
+#. Bionic effects: bio_digestion
+msgid "no food poisoning"
+msgstr "no food poisoning"
+
+#. Bionic effects: bio_adrenaline
+msgid "a burst of adrenaline"
+msgstr "a burst of adrenaline"
+
+#. Bionic effects: bio_blood_filter
+msgid "cleans drugs and poisons from the blood"
+msgstr "cleans drugs and poisons from the blood"
+
+#. Bionic effects: bio_blood_anal
+msgid "tells what's in their blood"
+msgstr "tells what's in their blood"
+
+#. Bionic effects: bio_flashbang
+msgid "stuns everything around them (used when surrounded)"
+msgstr "stuns everything around them (used when surrounded)"
+
+#. Bionic effects: bio_shockwave
+msgid "throws back and hurts everything around them (used when surrounded)"
+msgstr "throws back and hurts everything around them (used when surrounded)"
+
+#. Bionic effects: bio_resonator
+msgid "a sonic blast around them (used when surrounded)"
+msgstr "a sonic blast around them (used when surrounded)"
+
+#. Bionic effects: bio_razors
+msgid "cutting tools at the fingertips"
+msgstr "cutting tools at the fingertips"
+
+#. Bionic effects: bio_surgical_razor
+msgid "fine cutting tools at the fingertips"
+msgstr "fine cutting tools at the fingertips"
+
+#. Bionic effects: bio_lockpick
+msgid "picks locks"
+msgstr "picks locks"
+
+#. Bionic effects: bio_tools
+msgid "hammer, screwdriver, wrench and saw built in"
+msgstr "hammer, screwdriver, wrench and saw built in"
+
+#. Bionic effects: bio_hydraulics
+msgid "much stronger while on"
+msgstr "much stronger while on"
+
+#. Bionic not working: bio_wings
+msgid "there's no flying in Outpost 6"
+msgstr "there's no flying in Outpost 6"
+
+#. Bionic not working: bio_ups
+msgid "tools run on their own batteries here"
+msgstr "tools run on their own batteries here"
+
+#. Bionic not working: bio_blindfold
+msgid "nothing to shut out yet"
+msgstr "nothing to shut out yet"
+
+#. Bionic not working: bio_cqb
+msgid "there are no martial arts in Outpost 6"
+msgstr "there are no martial arts in Outpost 6"
+
+#. Bionic not working: bio_fingerhack
+msgid "there are no computers to hack"
+msgstr "there are no computers to hack"
+
+#. Bionic not working: bio_geiger
+msgid "there's no radiation in Outpost 6 yet"
+msgstr "there's no radiation in Outpost 6 yet"
+
+#. Bionic not working: bio_ground_sonar
+msgid "not in Outpost 6 yet"
+msgstr "not in Outpost 6 yet"
+
+#. Bionic not working: bio_infolink
+msgid "nothing it does is in Outpost 6"
+msgstr "nothing it does is in Outpost 6"
+
+#. Bionic not working: bio_minirose
+msgid "just a toy"
+msgstr "just a toy"
+
+#. Bionic not working: bio_memory
+msgid "skills don't fade in Outpost 6"
+msgstr "skills don't fade in Outpost 6"
+
+#. Bionic not working: bio_power_armor_interface
+msgid "power armour needs no interface here"
+msgstr "power armour needs no interface here"
+
+#. Bionic not working: bio_remote
+msgid "there are no remote-controlled toys"
+msgstr "there are no remote-controlled toys"
+
+#. Bionic not working: bio_gills
+msgid "nothing to breathe through yet"
+msgstr "nothing to breathe through yet"
+
+#. Bionic not working: bio_purifier
+msgid "no gas harms survivors yet"
+msgstr "no gas harms survivors yet"
+
+#. Bionic not working: bio_portal_tap
+msgid "not in Outpost 6"
+msgstr "not in Outpost 6"
+
+#. Bionic not working: bio_perpetual_test
+msgid "a test item"
+msgstr "a test item"
+
+#. Bionic not working: bio_lighter
+msgid "fires are lit with a lighter or matches here"
+msgstr "fires are lit with a lighter or matches here"
+
+#. Bionic not working: bio_sunglasses
+msgid "nothing glares here yet"
+msgstr "nothing glares here yet"
+
+#. Bionic not working: bio_emp
+msgid "there are no robots or electronics for it to knock out yet"
+msgstr "there are no robots or electronics for it to knock out yet"
+
+#. Bionic not working: bio_infrared
+msgid "infrared sight isn't in Outpost 6 yet"
+msgstr "infrared sight isn't in Outpost 6 yet"
+
+#. Bionic not working: bio_meteorologist
+msgid "an obsolete bionic"
+msgstr "an obsolete bionic"
+
+#. Bionic not working: bio_scent_vision
+msgid "nothing tracks scent in Outpost 6"
+msgstr "nothing tracks scent in Outpost 6"
+
+#. Bionic not working: bio_underwater_propellers
+msgid "there's no swimming in Outpost 6"
+msgstr "there's no swimming in Outpost 6"
+
+#. Faulty bionic log line: bio_ankles
+msgid "%s's ankles squeak."
+msgstr "%s's ankles squeak."
+
+#. Faulty bionic log line: bio_dis_acid
+msgid "%s's faulty bionic leaks acid."
+msgstr "%s's faulty bionic leaks acid."
+
+#. Faulty bionic log line: bio_dis_shock
+msgid "%s gets a shock from a faulty bionic."
+msgstr "%s gets a shock from a faulty bionic."
+
+#. Faulty bionic log line: bio_leaky
+msgid "%s's faulty bionic leaks."
+msgstr "%s's faulty bionic leaks."
+
+#. Faulty bionic log line: bio_noise
+msgid "%s's noisemaker lets out a screech."
+msgstr "%s's noisemaker lets out a screech."
+
+#. Faulty bionic log line: bio_shakes
+msgid "%s shakes uncontrollably for a moment."
+msgstr "%s shakes uncontrollably for a moment."
+
+#. Faulty bionic log line: bio_spasm
+msgid "%s's muscles spasm."
+msgstr "%s's muscles spasm."
+
+#. Morale
+msgid "Won at gambling"
+msgstr "Won at gambling"
+
+#. Morale
+msgid "Lost at gambling"
+msgstr "Lost at gambling"
+
+#. Mutation not working: SEESLEEP
+msgid "nothing to switch here"
+msgstr "nothing to switch here"
+
+#. Recreation status: battleship
+msgid "Playing Battleship"
+msgstr "Playing Battleship"
+
+#. Recreation status: cards_magic
+msgid "Playing a card game"
+msgstr "Playing a card game"
+
+#. Recreation status: g_warhammer
+msgid "Playing a wargame"
+msgstr "Playing a wargame"
+
+#. Recreation status: monopoly
+msgid "Playing Monopoly"
+msgstr "Playing Monopoly"
+
+#. Recreation status: catan
+msgid "Playing a board game"
+msgstr "Playing a board game"
+
+#. Recreation status: dnd
+msgid "Playing a role-playing game"
+msgstr "Playing a role-playing game"
+
+#. Recreation status: clue
+msgid "Playing a murder mystery game"
+msgstr "Playing a murder mystery game"
+
+#. Recreation status: pictionary
+msgid "Playing a drawing game"
+msgstr "Playing a drawing game"
+
+#. Recreation status: portable_game
+msgid "Playing on the handheld"
+msgstr "Playing on the handheld"
+
+#. Recreation status: f_exercise
+msgid "Working out on the exercise machine"
+msgstr "Working out on the exercise machine"
+
+#. Recreation status: f_treadmill
+msgid "Running on the treadmill"
+msgstr "Running on the treadmill"
+
+#. Recreation status: f_ergometer
+msgid "Rowing on the ergometer"
+msgstr "Rowing on the ergometer"
+
+#. Recreation status: f_ball_mach
+msgid "Dodging balls from the ball machine"
+msgstr "Dodging balls from the ball machine"
+
+#. Recreation status: f_bigmirror
+msgid "Practising speeches at the mirror"
+msgstr "Practising speeches at the mirror"
+
+#. Recreation status: f_mannequin
+msgid "Practising small talk on the mannequin"
+msgstr "Practising small talk on the mannequin"
+
+#. Recreation status: f_piano
+msgid "Playing the piano"
+msgstr "Playing the piano"
+
+#. Recreation status: f_organ
+msgid "Playing the organ"
+msgstr "Playing the organ"
+
+#. Recreation status: f_roulette_table
+msgid "Playing roulette"
+msgstr "Playing roulette"
+
+#. Recreation log line: f_roulette_table
+msgid "%s won at roulette."
+msgstr "%s won at roulette."
+
+#. Recreation log line: f_roulette_table
+msgid "%s lost at roulette."
+msgstr "%s lost at roulette."
+
+#. Recreation status: t_slot_machine
+msgid "Playing the slot machine"
+msgstr "Playing the slot machine"
+
+#. Recreation log line: t_slot_machine
+msgid "%s won on the slot machine."
+msgstr "%s won on the slot machine."
+
+#. Trait effect
+msgid "+10% speed."
+msgstr "+10% speed."
+
+#. Trait effect
+msgid "+15% speed on foot."
+msgstr "+15% speed on foot."
+
+#. Trait effect
+msgid "Climbs over obstacles twice as fast; a third less damage from falls."
+msgstr "Climbs over obstacles twice as fast; a third less damage from falls."
+
+#. Trait effect
+msgid "Being hurt costs a third less morale."
+msgstr "Being hurt costs a third less morale."
+
+#. Trait effect
+msgid "+40% carrying volume."
+msgstr "+40% carrying volume."
 
 #. Trait effect
 msgid "Melee attacks 10% faster."
@@ -17105,10 +18907,6 @@ msgstr "+3 dodge."
 #. Trait effect
 msgid "Hears unseen zombies 50% further away."
 msgstr "Hears unseen zombies 50% further away."
-
-#. Trait effect
-msgid "Needs a third less food."
-msgstr "Needs a third less food."
 
 #. Trait effect
 msgid "Sleep rests them 20% more."
@@ -17155,20 +18953,12 @@ msgid "Badly hurt in a fight: an adrenaline rush (faster, stronger) once every f
 msgstr "Badly hurt in a fight: an adrenaline rush (faster, stronger) once every few hours."
 
 #. Trait effect
-msgid "Needs 15% less sleep."
-msgstr "Needs 15% less sleep."
-
-#. Trait effect
 msgid "Being hurt gives a little morale instead of costing it."
 msgstr "Being hurt gives a little morale instead of costing it."
 
 #. Trait effect
 msgid "Zombies notice them close by from 2 tiles instead of 4."
 msgstr "Zombies notice them close by from 2 tiles instead of 4."
-
-#. Trait effect
-msgid "Sees 10 tiles further."
-msgstr "Sees 10 tiles further."
 
 #. Trait effect
 msgid "+10% chance to talk a stranger into joining."
@@ -17189,10 +18979,6 @@ msgstr "Wounds never get infected."
 #. Trait effect
 msgid "Feels 2 °C warmer."
 msgstr "Feels 2 °C warmer."
-
-#. Trait effect
-msgid "Sees only 12 tiles without glasses (starts with a pair)."
-msgstr "Sees only 12 tiles without glasses (starts with a pair)."
 
 #. Trait effect
 msgid "Without reading glasses: reads at half speed and crafts 25% slower (starts with a pair)."
@@ -17247,6 +19033,82 @@ msgid "Outdoors in daylight without much covering: sunburn (a little damage) and
 msgstr "Outdoors in daylight without much covering: sunburn (a little damage) and a bad mood."
 
 #. Trait effect
+msgid "Outdoors in daylight without much covering: bad burns and a very bad mood."
+msgstr "Outdoors in daylight without much covering: bad burns and a very bad mood."
+
+#. Trait effect
+msgid "-1 to all stats outdoors when the sun is out."
+msgstr "-1 to all stats outdoors when the sun is out."
+
+#. Trait effect
+msgid "-1 to all stats outdoors by day, -2 when the sun is out."
+msgstr "-1 to all stats outdoors by day, -2 when the sun is out."
+
+#. Trait effect
+msgid "-3 to all stats outdoors by day, -4 when the sun is out."
+msgstr "-3 to all stats outdoors by day, -4 when the sun is out."
+
+#. Trait effect
+msgid "5% slower out of the sun, 10% in the dark."
+msgstr "5% slower out of the sun, 10% in the dark."
+
+#. Trait effect
+msgid "A little food and water from the soil while standing still on bare earth, feet bare."
+msgstr "A little food and water from the soil while standing still on bare earth, feet bare."
+
+#. Trait effect
+msgid "Plenty of food and water from the soil while standing still on bare earth, feet bare."
+msgstr "Plenty of food and water from the soil while standing still on bare earth, feet bare."
+
+#. Trait effect
+msgid "A little food from sunlight outdoors."
+msgstr "A little food from sunlight outdoors."
+
+#. Trait effect
+msgid "Plenty of food from sunlight outdoors."
+msgstr "Plenty of food from sunlight outdoors."
+
+#. Trait effect
+msgid "Shouts now and then, drawing zombies."
+msgstr "Shouts now and then, drawing zombies."
+
+#. Trait effect
+msgid "Shouts loudly now and then, drawing zombies."
+msgstr "Shouts loudly now and then, drawing zombies."
+
+#. Trait effect
+msgid "Roars now and then, drawing zombies from far away."
+msgstr "Roars now and then, drawing zombies from far away."
+
+#. Trait effect
+msgid "Eats only meat, eggs and dairy: no vegetables, fruit, grain or nuts."
+msgstr "Eats only meat, eggs and dairy: no vegetables, fruit, grain or nuts."
+
+#. Trait effect
+msgid "Cannot eat meat or eggs."
+msgstr "Cannot eat meat or eggs."
+
+#. Trait effect
+msgid "Eats rotten food without getting sick."
+msgstr "Eats rotten food without getting sick."
+
+#. Trait effect
+msgid "With no food about, eats the shrubs and underbrush nearby."
+msgstr "With no food about, eats the shrubs and underbrush nearby."
+
+#. Trait effect
+msgid "With no food about, eats the grass, shrubs and underbrush nearby."
+msgstr "With no food about, eats the grass, shrubs and underbrush nearby."
+
+#. Trait effect
+msgid "A big morale boost from junk food."
+msgstr "A big morale boost from junk food."
+
+#. Trait effect
+msgid "Enjoys mutagen instead of hating it (still feels ill after)."
+msgstr "Enjoys mutagen instead of hating it (still feels ill after)."
+
+#. Trait effect
 msgid "Needs 50% more water."
 msgstr "Needs 50% more water."
 
@@ -17259,10 +19121,6 @@ msgid "Climbing over obstacles takes 25% longer."
 msgstr "Climbing over obstacles takes 25% longer."
 
 #. Trait effect
-msgid "Heals at 75% of the usual rate."
-msgstr "Heals at 75% of the usual rate."
-
-#. Trait effect
 msgid "Heals at a third of the usual rate."
 msgstr "Heals at a third of the usual rate."
 
@@ -17273,14 +19131,6 @@ msgstr "Heals at a tenth of the usual rate."
 #. Trait effect
 msgid "Needs a third more sleep (but sleep also rests them a third faster)."
 msgstr "Needs a third more sleep (but sleep also rests them a third faster)."
-
-#. Trait effect
-msgid "-6 morale."
-msgstr "-6 morale."
-
-#. Trait effect
-msgid "Sleep rests them 25% less."
-msgstr "Sleep rests them 25% less."
 
 #. Trait effect
 msgid "Meat upsets them (morale)."
@@ -17319,16 +19169,8 @@ msgid "Fighting can bring on an asthma attack (weaker, slower) unless they carry
 msgstr "Fighting can bring on an asthma attack (weaker, slower) unless they carry an inhaler (starts with one)."
 
 #. Trait effect
-msgid "-35% carrying weight."
-msgstr "-35% carrying weight."
-
-#. Trait effect
 msgid "-40% carrying volume."
 msgstr "-40% carrying volume."
-
-#. Trait effect
-msgid "Learns skills a third slower."
-msgstr "Learns skills a third slower."
 
 #. Trait effect
 msgid "In the dark: a bad mood and shaky (-2 dexterity and perception)."
@@ -17345,10 +19187,6 @@ msgstr "Hungry: shaking hands (-4 dexterity)."
 #. Trait effect
 msgid "-15% speed on foot."
 msgstr "-15% speed on foot."
-
-#. Trait effect
-msgid "Needs 50% more food; feels 3 °C warmer."
-msgstr "Needs 50% more food; feels 3 °C warmer."
 
 #. Trait effect
 msgid "Tires 25% faster while working or walking."
@@ -17387,10 +19225,6 @@ msgid "Now and then sees and hears things that aren't there (and gets shaken by 
 msgstr "Now and then sees and hears things that aren't there (and gets shaken by it)."
 
 #. Trait effect
-msgid "-25% HP."
-msgstr "-25% HP."
-
-#. Trait effect
 msgid "-50% HP."
 msgstr "-50% HP."
 
@@ -17401,3 +19235,83 @@ msgstr "-75% HP."
 #. Trait effect
 msgid "Won't use guns, bows or crossbows."
 msgstr "Won't use guns, bows or crossbows."
+
+#. Bionic effects: bio_nanobots
+msgid "heals wounds while on (1 HP each 30 s, 3 kJ)"
+msgstr "heals wounds while on (1 HP each 30 s, 3 kJ)"
+
+#. Bionic effects: bio_noise
+msgid "screeches now and then (zombies hear it)"
+msgstr "screeches now and then (zombies hear it)"
+
+#. Bionic effects: bio_itchy
+msgid "itches: a bad mood"
+msgstr "itches: a bad mood"
+
+#. Bionic effects: bio_furnace
+msgid "burns firewood, sticks or paper from the stores for power while on"
+msgstr "burns firewood, sticks or paper from the stores for power while on"
+
+#. Bionic effects: bio_cable
+msgid "charges while on: from the power grid at the outpost, or a vehicle's batteries next to them"
+msgstr "charges while on: from the power grid at the outpost, or a vehicle's batteries next to them"
+
+#. Bionic effects: bio_cable_mkII
+msgid "charges fast while on: from the power grid at the outpost, or a vehicle's batteries next to them"
+msgstr "charges fast while on: from the power grid at the outpost, or a vehicle's batteries next to them"
+
+#. Mutation effects: LIGHTSTEP
+msgid "zombies notice them later"
+msgstr "zombies notice them later"
+
+#. Mutation effects: CLUMSY
+msgid "zombies notice them sooner"
+msgstr "zombies notice them sooner"
+
+#. Mutation effects: ROBUST
+msgid "mutagen's bad changes become good ones"
+msgstr "mutagen's bad changes become good ones"
+
+#. Mutation effects: NAUSEA
+msgid "throws up now and then"
+msgstr "throws up now and then"
+
+#. Mutation effects: VOMITOUS
+msgid "throws up often"
+msgstr "throws up often"
+
+#. Mutation effects: EATHEALTH
+msgid "switched on: heals from food, and very hungry while healing"
+msgstr "switched on: heals from food, and very hungry while healing"
+
+#. Mutation effects: BIOLUM1
+msgid "switched on: glows (light in the dark), a little hunger"
+msgstr "switched on: glows (light in the dark), a little hunger"
+
+#. Recreation status: deck_of_cards
+msgid "Playing cards"
+msgstr "Playing cards"
+
+#. Recreation status: chess
+msgid "Playing chess"
+msgstr "Playing chess"
+
+#. Recreation status: checkers
+msgid "Playing checkers"
+msgstr "Playing checkers"
+
+#. Recreation status: f_pool_table
+msgid "Playing pool"
+msgstr "Playing pool"
+
+#. Recreation status: f_punching_bag
+msgid "Hitting the punching bag"
+msgstr "Hitting the punching bag"
+
+#. Recreation status: f_training_dummy
+msgid "Sparring with the training dummy"
+msgstr "Sparring with the training dummy"
+
+#. Recreation status: f_dartboard
+msgid "Throwing darts"
+msgstr "Throwing darts"

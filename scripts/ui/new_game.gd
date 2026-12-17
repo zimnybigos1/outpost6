@@ -459,9 +459,15 @@ func _traits_box(s: Dictionary) -> Control:
 	v.add_child(flow)
 	for t in pt:
 		var pl := UI.label(Traits.name_of(t) + tr(" (profession)"), 11, Color(0.6, 0.95, 0.6) if Traits.points(t) > 0 else (Color(1, 0.6, 0.5) if Traits.points(t) < 0 else UI.TEXT))
-		pl.tooltip_text = tr("%s\n\n%s\n\nGranted by profession.") % [Traits.description(t), Traits.effect_text(t)]
+		pl.tooltip_text = tr("%s\n\n%s\n\nGranted by profession.") % [Traits.description(t), Traits.effect_text(t) if Traits.effect_text(t) != "" else load("res://scripts/game/mutations.gd").effect_text(t)]
 		pl.mouse_filter = Control.MOUSE_FILTER_PASS
 		flow.add_child(pl)
+	var Bio = load("res://scripts/game/bionics.gd")
+	for b in s.get("cbms", []):
+		var bl := UI.label(Bio.name_of(str(b)) + tr(" (bionic)"), 11, Color(0.65, 0.85, 1.0))
+		bl.tooltip_text = "%s\n\n%s" % [Bio.description(str(b)), Bio.effect_text(str(b))]
+		bl.mouse_filter = Control.MOUSE_FILTER_PASS
+		flow.add_child(bl)
 	for t in tl:
 		var b := UI.button("%s (%+d) ×" % [Traits.name_of(t), Traits.points(t)], func():
 			tl.erase(t)

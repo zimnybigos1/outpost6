@@ -3622,5 +3622,263 @@
    }
   ],
   "//": "As in CBN: you can put a welder together, and you need one to weld vehicle frames and armour on."
+ },
+ {
+  "type": "recipe",
+  "result": "mutagen",
+  "category": "CC_CHEM",
+  "subcategory": "CSC_CHEM_DRUGS",
+  "skill_used": "cooking",
+  "difficulty": 4,
+  "time": "35 m",
+  "skills_required": [
+   [
+    "firstaid",
+    2
+   ]
+  ],
+  "autolearn": [
+   [
+    "cooking",
+    4
+   ]
+  ],
+  "components": [
+   [
+    [
+     "meat_tainted",
+     3
+    ]
+   ],
+   [
+    [
+     "chem_ethanol",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "CHEM",
+    "level": 1
+   }
+  ],
+  "tools": [
+   [
+    [
+     "fire",
+     -1
+    ]
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "purifier",
+  "category": "CC_CHEM",
+  "subcategory": "CSC_CHEM_DRUGS",
+  "skill_used": "cooking",
+  "difficulty": 6,
+  "time": "50 m",
+  "skills_required": [
+   [
+    "firstaid",
+    3
+   ]
+  ],
+  "autolearn": [
+   [
+    "cooking",
+    6
+   ]
+  ],
+  "components": [
+   [
+    [
+     "mutagen",
+     2
+    ]
+   ],
+   [
+    [
+     "chem_ethanol",
+     2
+    ]
+   ],
+   [
+    [
+     "water_clean",
+     1
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "CHEM",
+    "level": 1
+   }
+  ],
+  "tools": [
+   [
+    [
+     "fire",
+     -1
+    ]
+   ]
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "autodoc_couch",
+  "category": "CC_ELECTRONIC",
+  "subcategory": "CSC_ELECTRONIC_TOOLS",
+  "skill_used": "electronics",
+  "difficulty": 6,
+  "time": "8 h",
+  "skills_required": [
+   [
+    "firstaid",
+    2
+   ],
+   [
+    "fabrication",
+    4
+   ]
+  ],
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "steel_plate",
+     4
+    ]
+   ],
+   [
+    [
+     "pipe",
+     8
+    ]
+   ],
+   [
+    [
+     "leather",
+     6
+    ],
+    [
+     "rag",
+     20
+    ]
+   ],
+   [
+    [
+     "motor",
+     2
+    ]
+   ],
+   [
+    [
+     "e_scrap",
+     20
+    ]
+   ],
+   [
+    [
+     "cable",
+     40
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "SCREW",
+    "level": 1
+   },
+   {
+    "id": "WRENCH",
+    "level": 2
+   },
+   {
+    "id": "WELD",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "type": "recipe",
+  "result": "autodoc",
+  "category": "CC_ELECTRONIC",
+  "subcategory": "CSC_ELECTRONIC_TOOLS",
+  "skill_used": "electronics",
+  "difficulty": 8,
+  "time": "16 h",
+  "skills_required": [
+   [
+    "firstaid",
+    4
+   ],
+   [
+    "computer",
+    3
+   ]
+  ],
+  "autolearn": true,
+  "components": [
+   [
+    [
+     "steel_plate",
+     6
+    ]
+   ],
+   [
+    [
+     "pipe",
+     10
+    ]
+   ],
+   [
+    [
+     "motor",
+     4
+    ]
+   ],
+   [
+    [
+     "e_scrap",
+     60
+    ]
+   ],
+   [
+    [
+     "cable",
+     100
+    ]
+   ],
+   [
+    [
+     "glass_shard",
+     10
+    ]
+   ],
+   [
+    [
+     "medium_battery_cell",
+     2
+    ]
+   ]
+  ],
+  "qualities": [
+   {
+    "id": "SCREW",
+    "level": 1
+   },
+   {
+    "id": "WRENCH",
+    "level": 2
+   },
+   {
+    "id": "WELD",
+    "level": 1
+   }
+  ]
  }
 ]

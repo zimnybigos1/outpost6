@@ -113,15 +113,19 @@ the jobs can check and fetch, and `game/disassembly.gd` takes items apart.
 | Exploration | `game/exploration.gd`, `game/locations.gd`, `world/expedition_map.gd`, `world/mapgen.gd`, `world/lab_gen.gd` | Scouting finds places from CBN's overmap data; a raid builds the place from its CBN JSON mapgen. CBN's classic underground labs are laid out by CBN's overmap generator and built by Lua there: `lab_gen.gd` lays out a smaller one from CBN's JSON lab rooms. Other "mutable" specials (anthills, the slime pit) and Lua/C++ mapgen aren't supported. |
 | Vehicles | `vehicles/` | Vehicles are CBN parts on a grid of mounts with real-time physics. `vehicles.gd` is the data, `vehicle.gd` the vehicle itself, `vehicle_systems.gd` everything electrical and mechanical, `vehicle_trips.gd` vehicles on raids. |
 | Power | `game/power.gd`, `game/grid.gd` | Battery tools, cells, and the base's power grid. |
+| Traits, mutations and bionics | `game/traits.gd`, `game/mutations.gd`, `game/bionics.gd`, `game/enchant.gd`, `game/surgery.gd` | CBN starting traits, and mutations gained from mutagen, live in a survivor's `traits`. Bionics are installed on an Autodoc (`surgery.gd`, CBN's odds) and run on bionic power. What CBN keeps as data (stat bonuses, armour, enchantments) is read from it (`enchant.gd` adds the enchantments up); what CBN does in C++ is coded by id. The patch mod lists those that do nothing here. |
+| Recreation | `game/recreation.gd` | Break-time furniture (training, games, music) and portable games, from CBN's pseudo items and the game's own settings. |
 | Farming | `game/farming.gd` | Planting, growth by season, wild plants growing back. |
 | Saving | `game/save_game.gd` | See above. |
 | Difficulty | `core/difficulty.gd` | Every difficulty option is a path into the balance data and a way to change it (set, scale...). The difficulty window is generated from that list. |
 
 ## The interface
 
-`ui/hud.gd` is the in-game interface: the top bar, the survivor list and details, the five menus
-(Building, Crafting, Orders, Tasks, Storage, each its own script), the log, the right-click menu and
-popups. Panels can be dragged and resized; their positions are remembered in the settings.
+`ui/hud.gd` is the in-game interface: the top bar, the survivor list and details, the menus along
+the bottom (Building, Crafting, Orders, Tasks, Storage, Vehicles, Exploration, each its own script),
+the log, the right-click menu and popups. Panels can be dragged and resized; their positions are remembered in the settings.
+Lists that can be rearranged by drag and drop (the survivor list, the crafting queue, a survivor's bionics and
+mutations) use `ui/reorder.gd`: the dragged row stays in the list, darker, where it would land.
 
 Keys are actions in Godot's InputMap, defined and bound in `core/keybinds.gd` and rebindable in
 Settings. Any text that names a key asks `Keybinds` for it, so it always shows the player's binding.

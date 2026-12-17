@@ -184,11 +184,11 @@ func _card_reader(main) -> void:
 	check("card reader: no card, no electrohack: it says what it needs", msg.contains(Content.item_name("id_science")) and map.ter_id(doors[0]) == "t_door_metal_locked", msg)
 	s.inventory.append({"id": "id_science", "n": 1})
 	msg = Devices.card_reader(w, s, c0)
-	check("card reader: the science ID card unlocks the doors round it", map.ter_id(doors[0]) == "t_door_metal_c" and map.ter_id(doors[1]) == "t_door_metal_c", msg)
+	check("card reader: the science ID card unlocks (and opens) the doors round it", map.ter_id(doors[0]) == "t_door_metal_o" and map.ter_id(doors[1]) == "t_door_metal_o", msg)
 	check("card reader: not the one further off", map.ter_id(far) == "t_door_metal_locked")
 	check("card reader: the card is used up", not s.has_item("id_science"))
 	msg = Devices.card_reader(w, s, c0)
-	check("card reader: nothing more to unlock", msg == Lang.t("The nearby doors are already open."), msg)
+	check("card reader: nothing more to unlock", msg == Lang.t("The nearby doors are already unlocked."), msg)
 	for d in doors + [far, c0]:
 		map.set_ter(d, "t_floor")
 

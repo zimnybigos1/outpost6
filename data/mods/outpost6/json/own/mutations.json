@@ -1,0 +1,51 @@
+[
+  {
+    "type": "o6_mutations",
+    "id": "default",
+    "//": "Mutations (scripts/game/mutations.gd). A dose of mutagen: one mutation of its line (is_strong: maybe two, strong_extra_chance; is_weak: maybe none, weak_nothing_chance) and level_per_dose along the line; a serum: the line's iv_min_mutations and more (CBN mutation_category), level_per_iv, and - with threshold_mutations of the line already - a threshold_chance (+5% each more) to cross its threshold. Each costs kcal_cost and thirst_cost (twice for a serum) and a serum tires (iv_fatigue). Purifier: purify (+ maybe one) mutations taken away, a serum purify_iv, and purify_level off each line. Mutagen gives a bad change (points 0 or less) bad_chance of the time (CBN: one in three) and a good one otherwise; Stable Genes (ROBUST) makes every one good. Active mutations: their CBN cost x cost_scale (calories; thirst a fifth, tiredness a tenth) when switched on and each 'time' x time_scale game seconds while on. glow: light from an active mutation (photophores). eathealth_*: Hyper-Metabolism's healing. vomit_chance_per_hour: Nausea and Vomitous. never: mutations not given by mutagen here. not_working: active ones that do nothing here (shown). effects: words for what one does where its data says too little (its effect is in the code).",
+    "level_per_dose": 8,
+    "level_per_iv": 25,
+    "strong_extra_chance": 0.5,
+    "weak_nothing_chance": 0.5,
+    "iv_min": 2,
+    "iv_extra": 2,
+    "threshold_mutations": 4,
+    "threshold_chance": 0.35,
+    "kcal_cost": 200,
+    "thirst_cost": 60,
+    "iv_fatigue": 20,
+    "purify": 1,
+    "purify_iv": 3,
+    "purify_level": 10,
+    "cost_scale": 9,
+    "time_scale": 1.0,
+    "glow": {
+      "BIOLUM1": 50
+    },
+    "eathealth_hp_per_hour": 12,
+    "eathealth_kcal_per_hp": 25,
+    "vomit_chance_per_hour": {
+      "NAUSEA": 0.05,
+      "VOMITOUS": 0.1
+    },
+    "never": {},
+    "not_working": {},
+    "effects": {
+      "LIGHTSTEP": "zombies notice them later",
+      "CLUMSY": "zombies notice them sooner",
+      "ROBUST": "mutagen's bad changes become good ones",
+      "NAUSEA": "throws up now and then",
+      "VOMITOUS": "throws up often",
+      "EATHEALTH": "switched on: heals from food, and very hungry while healing",
+      "BIOLUM1": "switched on: glows (light in the dark), a little hunger"
+    },
+    "bad_chance": 0.333,
+    "//sickness": "Drinking or injecting mutagen makes them ill for sickness_hours (x2 for a serum): the effect o6_mutagen_sick (stats down), and sickness_morale to the mood.",
+    "sickness_hours": 8.0,
+    "sickness_morale": -25,
+    "//plants": "roots: kcal and quench an hour standing still on bare earth with bare feet; leaves: kcal an hour in the sun (half when cloudy); shout: chance an hour of a shout and how far it carries (tiles).",
+    "roots": {"ROOTS1": [10, 5], "ROOTS2": [40, 15], "ROOTS3": [80, 30]},
+    "leaves": {"LEAVES": 10, "LEAVES2": 25, "LEAVES3": 50},
+    "shout": {"SHOUT1": [0.4, 10], "SHOUT2": [0.8, 18], "SHOUT3": [1.5, 30]}
+  }
+]

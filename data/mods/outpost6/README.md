@@ -32,6 +32,7 @@ week, hunters after two, brutes after four); a dozen kinds of building in town.
 | `json/base/furniture.json`, `constructions.json` (power) | a building's power grid: mounted solar panels charge mounted storage batteries, and floor lamps draw from them |
 | `json/base/item_groups.json` | what's found where (buildings, the wild, the dead, map extras); rare finds in the harder places: ballistic armour (the army bunker, the lab), a gas mask (the lab, the bunker), which keeps out poison and tear gas, and power armour (a suit and a helmet: CBN's medium plating and basic helmet, with no power to find); gun sights and a suppressor with the guns |
 | `json/base/professions.json`, `npc_classes.json`, `mutations.json` | people: jobs, strangers, Outpost 6's own short list of traits (under CBN's ids, so CBN's list replaces it when imported) and looks |
+| `json/base/bionics.json`, `mutagens.json` | eighteen generic bionics under CBN's ids, each with "Bionic" in its name (power cell, metabolic converter, battery socket, solar skin, furnace, fuel cell, charging cable, subdermal plating, muscle fibres, reflex wiring, bone bracing, eye lamp, night eyes, climate control, blades, laser, repair nanites, toolkit, and two faulty remnants), their modules, the Autodoc and its couch, an anesthesia kit; thirty-four generic mutations (good, bad and a few looks; two to switch on, Adrenal Surge and Hardening Skin), the mutagen and a purifier. Found in the lab, where an Autodoc stands; scientists carry bionic modules |
 | `json/base/region_settings.json` | the land: grass, trees, bushes, forests |
 | the rest | skills, body parts, materials, effects, moods, fields, weather and other building blocks |
 | `names/en.json` (outside json/) | names for survivors and strangers |
@@ -46,6 +47,8 @@ week, hunters after two, brutes after four); a dozen kinds of building in town.
 | `effects.json` | Outpost 6's own effects (`o6_flu`, a contagious flu) and moods (`o6_morale_*`). |
 | `tool_qualities.json` | The `MINE` quality (breaking rock), used by the Mine order. |
 | `map_extras.json` | Map extras (supply drops, crashed helicopters, roadblocks) as places to visit for a while. |
+| `recreation.json` | `o6_recreation`: what survivors do on their breaks (furniture, games and how many can play, how often they just sit). |
+| `bionics.json`, `mutations.json` | `o6_bionics`, `o6_mutations`: Outpost 6's numbers for bionics (surgery, power, when survivors switch them on, faulty bionics) and mutations (thresholds, glowing), and what doesn't work here yet. |
 | `traits.json` | Which starting traits can be picked, why some can't, and what each does in Outpost 6. |
 
 Changes to tilesets or soundpacks can go in a mod too, as separate files: CBN `mod_tileset` objects (sprite

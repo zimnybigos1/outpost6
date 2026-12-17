@@ -264,7 +264,7 @@ static func speed_mult(s) -> float:
 
 
 static func hp_mult(s) -> float:
-	return maxf(0.2, _num(s, "hp_modifier", "add", 1.0))
+	return maxf(0.2, _num(s, "hp_modifier", "add", 1.0) + _num(s, "hp_modifier_secondary", "add", 0.0))
 
 
 static func carry_mult(s) -> float:
@@ -276,7 +276,10 @@ static func volume_mult(s) -> float:
 
 
 static func dodge_bonus(s) -> float:
-	return _num(s, "dodge_modifier", "add", 0.0)
+	var d := _num(s, "dodge_modifier", "add", 0.0)
+	if s.get("bionics") != null and load("res://scripts/game/bionics.gd").is_on(s, "bio_uncanny_dodge"):
+		d += 4.0
+	return d
 
 
 static func melee_speed_mult(s) -> float:
@@ -298,15 +301,21 @@ static func armor(s) -> float:
 
 static func heal_mult(s, asleep: bool) -> float:
 	var m := 1.0 + _num(s, "healing_resting" if asleep else "healing_awake", "add", 0.0)
+	if s.get("bionics") != null and load("res://scripts/game/bionics.gd").is_on(s, "bio_leukocyte"):
+		m *= 1.5
 	return maxf(0.05, m)
 
 
 static func kcal_mult(s) -> float:
-	return maxf(0.2, 1.0 + _num(s, "metabolism_modifier", "add", 0.0))
+	return maxf(0.2, 1.0 + _num(s, "metabolism_modifier", "add", 0.0)) * _recycler(s)
 
 
 static func thirst_mult(s) -> float:
-	return maxf(0.2, 1.0 + _num(s, "thirst_modifier", "add", 0.0))
+	return maxf(0.2, 1.0 + _num(s, "thirst_modifier", "add", 0.0)) * _recycler(s)
+
+
+static func _recycler(s) -> float:
+	return 0.8 if s.get("bionics") != null and load("res://scripts/game/bionics.gd").installed(s, "bio_recycler") else 1.0
 
 
 ## Tiring while awake (WAKEFUL, SLEEPY; GOODCARDIO, BADCARDIO while working).
@@ -359,6 +368,8 @@ static func learn_mult(s, skill: String) -> float:
 ## Reading time (FASTREADER 0.8, SLOWREADER 1.3; far-sighted without reading glasses 2).
 static func read_time_mult(s) -> float:
 	var m := _num(s, "reading_speed_multiplier")
+	if s.get("ench_ver") != null:
+		m /= maxf(0.2, load("res://scripts/game/enchant.gd").mult(s, "READING_SPEED"))
 	if has(s, "HYPEROPIC") and not _wears_flag(s, "FIX_FARSIGHT"):
 		m *= 2.0
 	return m
@@ -384,6 +395,8 @@ static func sight(s, base: int) -> int:
 	var r := base
 	if has(s, "EAGLEEYED"):
 		r += 10
+	if s.get("bionics") != null and load("res://scripts/game/bionics.gd").installed(s, "bio_eye_optic"):
+		r += 10   # (telescopic lenses)
 	if has(s, "MYOPIC") and not _wears_flag(s, "FIX_NEARSIGHT"):
 		r = mini(r, 12)
 	return r
@@ -391,17 +404,35 @@ static func sight(s, base: int) -> int:
 
 ## Light needed to see by (the fog's DIM): night vision makes do with less.
 static func dim(s, base: float) -> float:
-	var nv := _num(s, "night_vision_range", "add", 0.0)
+	var nv := night_range(s) * 0.5
 	return base / (1.0 + nv * 0.5) if nv > 0.0 else base
+
+
+## Tiles they see even in the pitch dark (CBN night_vision_range; night
+## vision bionics, glowing eyes...: enchantment NIGHT_VISION).
+static func night_range(s) -> float:
+	var nv := _num(s, "night_vision_range", "add", 0.0)
+	if s.get("ench_ver") != null:
+		nv += load("res://scripts/game/enchant.gd").add(s, "NIGHT_VISION")
+	return nv
 
 
 ## Unseen monsters this close are heard.
 static func hear(s, base: float) -> float:
-	return base * _num(s, "hearing_modifier")
+	var m := _num(s, "hearing_modifier")
+	if s.get("bionics") != null and load("res://scripts/game/bionics.gd").is_on(s, "bio_ears"):
+		m *= 2.0   # (enhanced hearing)
+	return base * m
 
 
 ## Zombies notice them this close even without seeing them (footsteps).
 static func noticed_within(s, base: float) -> float:
+	if s.get("bionics") != null:
+		var B = load("res://scripts/game/bionics.gd")
+		if B.is_on(s, "bio_cloak"):
+			return base * 0.15
+		if B.is_on(s, "bio_scent_mask"):
+			base *= 0.7
 	if has(s, "LIGHTSTEP"):
 		return base * 0.5
 	if has(s, "CLUMSY"):
@@ -421,6 +452,8 @@ static func fall_mult(s) -> float:
 ## Social: talking strangers into joining.
 static func recruit_bonus(s) -> float:
 	var b := 0.0
+	if s.get("ench_ver") != null:
+		b += load("res://scripts/game/enchant.gd").add(s, "PERSUADE") / 100.0
 	if has(s, "LIAR"):
 		b += 0.1
 	if has(s, "PRETTY"):
@@ -447,6 +480,37 @@ static func refuses_weapon(s, id: String) -> String:
 
 ## Would they wear this? "" if yes.
 static func refuses_wear(s, id: String) -> String:
+	# mutations that leave no room for some clothes (claws and gloves, a
+	# shell and a shirt): CBN restricts_gear, unless the item allows it
+	# (allowed_items flags, or soft gear where allow_soft_gear)
+	var covers: Array = []
+	for c in Content.as_array(Content.item(id).get("covers", [])):
+		covers.append(str(c))
+	for p in Content.as_array(Content.item(id).get("armor", [])):
+		if typeof(p) == TYPE_DICTIONARY:
+			for c2 in Content.as_array(p.get("covers", [])):
+				covers.append(str(c2))
+	if not covers.is_empty() and s.get("traits") != null:
+		var iflags: Array = Content.as_array(Content.item(id).get("flags", []))
+		for t in s.traits:
+			var o := data(str(t))
+			var rg: Array = Content.as_array(o.get("restricts_gear", []))
+			if rg.is_empty():
+				continue
+			var hit := false
+			for c3 in covers:
+				if rg.has(c3) or (c3 == "hands" and (rg.has("hand_l") or rg.has("hand_r"))) or (c3 == "feet" and (rg.has("foot_l") or rg.has("foot_r"))) or (c3 == "arms" and (rg.has("arm_l") or rg.has("arm_r"))) or (c3 == "legs" and (rg.has("leg_l") or rg.has("leg_r"))):
+					hit = true
+			if not hit:
+				continue
+			var ok := false
+			for af in Content.as_array(o.get("allowed_items", [])):
+				if iflags.has(str(af)):
+					ok = true
+			if o.get("allow_soft_gear", false) and iflags.has("SOFT"):
+				ok = true
+			if not ok:
+				return Lang.t("%s's %s leave no room for it") % [s.sname, name_of(str(t))]
 	if has(s, "WOOLALLERGY"):
 		for m in Content.as_array(Content.item(id).get("material", [])):
 			if str(m) == "wool" or (typeof(m) == TYPE_DICTIONARY and str(m.get("type", "")) == "wool"):
@@ -456,11 +520,13 @@ static func refuses_wear(s, id: String) -> String:
 
 ## Effects they're spared or that hit them differently.
 static func filter_effect(s, id: String, duration_h: float) -> float:
-	if id == "foodpoison" and has(s, "POISRESIST"):
+	if id == "foodpoison" and (has(s, "POISRESIST") or eats_rotten(s)):
 		return 0.0
 	if id == "foodpoison" and has(s, "STRONGSTOMACH") and duration_h > 0.0:
 		return duration_h * 0.5
 	if id == "infected" and has(s, "INFRESIST"):
+		return 0.0
+	if id == "foodpoison" and s.get("bionics") != null and load("res://scripts/game/bionics.gd").installed(s, "bio_digestion"):
 		return 0.0
 	return duration_h if duration_h != 0.0 else -1.0
 
@@ -473,6 +539,56 @@ static func effect_decay_mult(s, id: String) -> float:
 
 
 # ---------------------------------------------------------------- food
+
+## What a food is made of: meat (flesh, eggs), plant (vegetables, fruit,
+## grain, nuts), junk (CBN materials and allergen flags).
+static var _kinds := {}
+
+
+static func food_kind(id: String) -> Dictionary:
+	if _kinds.has(id):
+		return _kinds[id]
+	var o := Content.item(id)
+	var mats: Array = []
+	for m in Content.as_array(o.get("material", [])):
+		mats.append(str(m.get("type", "")) if typeof(m) == TYPE_DICTIONARY else str(m))
+	var flags: Array = Content.as_array(o.get("flags", []))
+	var k := {
+		"meat": mats.has("flesh") or mats.has("hflesh") or mats.has("iflesh") or mats.has("egg") or flags.has("ALLERGEN_MEAT") or flags.has("ALLERGEN_EGG"),
+		"plant": mats.has("veggy") or mats.has("fruit") or mats.has("wheat") or mats.has("nut") or flags.has("ALLERGEN_VEGGY") or flags.has("ALLERGEN_FRUIT") or flags.has("ALLERGEN_WHEAT") or flags.has("ALLERGEN_NUT"),
+		"junk": mats.has("junk") or flags.has("ALLERGEN_JUNK"),
+		"carnivore_ok": flags.has("CARNIVORE_OK"),
+	}
+	_kinds[id] = k
+	return k
+
+
+## Can their stomach take it at all (CBN Carnivore: no plants; Herbivore: no
+## meat; rotten food only for a Saprovore or Saprophage)?
+static func diet_ok(s, id: String, rotten := false) -> bool:
+	if rotten and not eats_rotten(s):
+		return false
+	var k := food_kind(id)
+	if has(s, "CARNIVORE") and k.plant and not k.carnivore_ok:
+		return false
+	if has(s, "HERBIVORE") and k.meat:
+		return false
+	return true
+
+
+static func eats_rotten(s) -> bool:
+	return has(s, "SAPROVORE") or has(s, "SAPROPHAGE")
+
+
+## Ruminant and Grazer: plants growing here make a meal (shrubs and
+## underbrush; grass too for a grazer).
+static func can_graze_on(s, ter_or_furn: String) -> bool:
+	if not (has(s, "RUMINANT") or has(s, "GRAZER")):
+		return false
+	if ter_or_furn.contains("underbrush") or ter_or_furn.contains("shrub"):
+		return true
+	return has(s, "GRAZER") and ter_or_furn.contains("grass")
+
 
 ## Morale from eating it, for their traits: [[morale type, value]].
 static func food_morale(s, id: String) -> Array:
@@ -500,7 +616,9 @@ static func food_morale(s, id: String) -> Array:
 		out.append(["morale_lactose", -15.0])
 	if has(s, "ANTIJUNK") and junk:
 		out.append(["morale_antijunk", -10.0])
-	if has(s, "PROJUNK") and junk:
+	if has(s, "PROJUNK2") and junk:
+		out.append(["morale_sweettooth", 12.0])
+	elif has(s, "PROJUNK") and junk:
 		out.append(["morale_sweettooth", 6.0])
 	return out
 
@@ -552,8 +670,8 @@ static func morale_parts(s) -> Array:
 		out.append([Content.morale_text("o6_morale_outdoors"), -8.0])
 	if has(s, "NYCTOPHOBIA") and is_dark(s):
 		out.append([Content.morale_text("o6_morale_dark"), -10.0])
-	if has(s, "ALBINO") and sunburn(s):
-		out.append([Content.morale_text("o6_morale_sunburn"), -6.0])
+	if (has(s, "ALBINO") or has(s, "SUNBURN")) and sunburn(s):
+		out.append([Content.morale_text("o6_morale_sunburn"), -12.0 if has(s, "SUNBURN") else -6.0])
 	if has(s, "NOMAD") and world.mode == "base":
 		var days: float = (Game.time - float(s.trait_t.get("last_raid", Game.time))) / 86400.0
 		if days >= 2.0:
@@ -577,6 +695,41 @@ static func morale_parts(s) -> Array:
 
 static func is_dark(s) -> bool:
 	return s.world.light_at(s.cell()) < 3.5
+
+
+## How much sun is on them: 0 none (indoors, night), 1 outdoors by day,
+## 2 outdoors with the sun out (sunny or clear).
+static func sun_level(s) -> int:
+	var world = s.world
+	if world == null or world.lighting == null or world.lighting.daylight() < 50.0 or bool(s.get("on_expedition")):
+		return 0
+	if load("res://scripts/game/needs.gd").is_indoors(world, s.cell()):
+		return 0
+	var wx: String = str(world.env.weather) if world.get("env") != null and world.env != null else "sunny"
+	return 2 if wx in ["sunny", "clear"] else 1
+
+
+## Light-sensitive mutations (CBN Light Sensitive, Very Light Sensitive,
+## Troglobite): all stats down by this much in the sun.
+static func sun_penalty(s) -> int:
+	var lv := sun_level(s)
+	if lv == 0:
+		return 0
+	if has(s, "TROGLO3"):
+		return 4 if lv == 2 else 3
+	if has(s, "TROGLO2"):
+		return lv
+	if has(s, "TROGLO"):
+		return 1 if lv == 2 else 0
+	return 0
+
+
+## Sunlight Dependent: slower out of the sun (a little in the shade, more
+## in the dark). 1.0 for everyone else.
+static func sun_speed(s) -> float:
+	if not has(s, "SUNLIGHT_DEPENDENT") or s.world == null or sun_level(s) > 0:
+		return 1.0
+	return 0.9 if is_dark(s) else 0.95
 
 
 static func near_fire(s) -> bool:
@@ -629,8 +782,8 @@ static func tick(s, gdt: float) -> void:
 		s.trait_t["last_raid"] = Game.time
 	if has(s, "PYROMANIA") and near_fire(s):
 		s.trait_t["saw_fire"] = Game.time
-	if has(s, "ALBINO") and sunburn(s):
-		s.hp = maxf(1.0, s.hp - 0.5 * h)
+	if (has(s, "ALBINO") or has(s, "SUNBURN")) and sunburn(s):
+		s.hp = maxf(1.0, s.hp - (3.0 if has(s, "SUNBURN") else 0.5) * h)   # (Solar Sensitivity: it really burns)
 	if has(s, "JITTERY"):
 		if Needs.hunger_level(s) >= 1:
 			Needs.add_effect(s, "shakes", 1, 0.25)

@@ -256,6 +256,8 @@ func run(main) -> void:
 		hud._ctx.hide()
 		# ("Connect the … to the grid", any cable, or to another vehicle)
 		check("context menu: start it, plug it in, refuel it", labels.any(func(t): return t.begins_with("Start the")) and labels.any(func(t): return t.begins_with("Connect the") and t.contains("the grid")) and labels.any(func(t): return t.begins_with("Refuel the")), labels)
+		for c in w.grid.cables():
+			gen.cargo_take(c, 99)   # (CBN's generator sometimes comes with a cable in it)
 		var noc: bool = Jobs.VehicleActJob.do_act(s, gen, gen.parts[0], "plug", null)
 		check("…no jumper cable, no plugging in", not noc)
 		s.inventory.append(IG.make("jumper_cable", 1))

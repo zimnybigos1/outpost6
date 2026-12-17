@@ -624,7 +624,8 @@ func _add_survivor() -> void:
 
 
 ## A one-man army for testing: power armour, a sword, an M249 and a
-## thousand rounds, every skill maxed. He's called what he's called.
+## thousand rounds, every skill maxed, a body full of bionics, and Tough as
+## Nails. He's called what he's called.
 func _add_marbo() -> void:
 	var ev = world.events if world.events != null else Game.base_world.events   # (a raid site has none of its own)
 	var d: Dictionary = ev.make_joiner()
@@ -639,6 +640,11 @@ func _add_marbo() -> void:
 		d.skills[sk] = 10
 	d.kit = []
 	d.tasks = Professions.tasks_for(d.skills)
+	d.traits = ["TOUGH"]   # (always the same: not a roll)
+	d.prof_traits = []
+	# bionics to test with (those this content has)
+	d.cbms = ["bio_power_storage", "bio_power_storage", "bio_power_storage", "bio_metabolics", "bio_carbon", "bio_str_enhancer", "bio_weight",
+		"bio_night_vision", "bio_flashlight", "bio_claws", "bio_laser", "bio_nanobots", "bio_tools"].filter(func(b): return Content.bionics.has(b))
 	var s
 	if world.mode == "base":
 		s = world.add_survivor(d)
@@ -665,15 +671,20 @@ func _add_marbo() -> void:
 		var ups: Dictionary = ItemGroups.make("UPS_off", 1)
 		load("res://scripts/game/power.gd").init_full(ups)
 		s.inventory_add(ups)
-	for id in ["katana" if Content.items.has("katana") else "longsword", "556"]:
-		if Content.items.has(id):
-			s.inventory_add(ItemGroups.make(id, 1000 if id == "556" else 1))
+	var sword := "katana" if Content.items.has("katana") else "longsword"
+	if Content.items.has(sword):
+		s.inventory_add(ItemGroups.make(sword, 1))
 	if Content.items.has("m249"):
 		var g := ItemGroups.make("m249", 1)
 		ItemGroups._load_gun(g)
-		if Content.items.has("556"):
-			g["ammo"] = "556"
-			g["loaded"] = max(int(g.get("loaded", 0)), 200)
+		# its ammo (5.56 where there is some, else what it takes): loaded, and
+		# thousands more
+		var ammo: Array = Content.ammo_items_for(load("res://scripts/game/gunmods.gd").ammo_types(g))
+		var aid: String = "556" if ammo.has("556") else (str(ammo[0]) if not ammo.is_empty() else "")
+		if aid != "":
+			g["ammo"] = aid
+			g["loaded"] = maxi(load("res://scripts/game/gunmods.gd").capacity(g), 200)
+			s.inventory_add(ItemGroups.make(aid, 3000))
 		s.inventory_add(g)
 		s.wield_item(s.inventory.find(g))
 	s.hp = s.max_hp

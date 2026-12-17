@@ -1,0 +1,48 @@
+[
+  {
+    "type": "mod_tileset",
+    "compatibility": [
+      "outpost6"
+    ],
+    "tiles-new": [
+      {
+        "file": "gfx/blackjack_and_hookers_x16.png",
+        "sprite_width": 16,
+        "sprite_height": 16,
+        "tiles": [
+          {
+            "id": "f_blackjack_table",
+            "fg": 0
+          },
+          {
+            "id": "mon_zombie_hooker",
+            "fg": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "mod_tileset",
+    "compatibility": [
+      "outpost6_x8"
+    ],
+    "tiles-new": [
+      {
+        "file": "gfx/blackjack_and_hookers_x8.png",
+        "sprite_width": 8,
+        "sprite_height": 8,
+        "tiles": [
+          {
+            "id": "f_blackjack_table",
+            "fg": 0
+          },
+          {
+            "id": "mon_zombie_hooker",
+            "fg": 1
+          }
+        ]
+      }
+    ]
+  }
+]

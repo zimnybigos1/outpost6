@@ -1,4 +1,5 @@
-## The order context menu (cancel, do this now) and combat stances.
+## The order context menu (cancel, do this now), combat stances, and the
+## Hold fire / Fire at will team orders.
 extends "res://tests/lib/test_case.gd"
 const Jobs = preload("res://scripts/game/jobs.gd")
 
@@ -127,7 +128,8 @@ func run(main) -> void:
 		s._auto_wield()
 		var home: Vector2i = map.nearest_passable(w.base_center + Vector2i(0, 2))
 		s.position = map.center(home)
-		var mc: Vector2i = map.nearest_passable(home + Vector2i(9, 0))
+		# (the fleeing run from what's within 8 tiles: 7 for them, 9 for the others)
+		var mc: Vector2i = map.nearest_passable(home + Vector2i(7 if st == "flee" else 9, 0))
 		var m = w.spawn_monster(mid, mc, false)
 		m.speed = 0.0
 		m.position = map.center(mc)
@@ -151,4 +153,49 @@ func run(main) -> void:
 				# (the furthest it got: once out of danger it may wander back to the base for a break)
 				# (how far depends on what's in the way round the base: walls, the fence)
 				check("flee: runs from it", texts.has("Fleeing") and dmax > d0 + map.T * 0.4, [texts.keys(), d0 / map.T, dmax / map.T, d1 / map.T])
+	_hold_fire(main)
 	finish()
+
+
+func _arm(w) -> void:
+	for s in w.survivors:
+		s.inventory = []
+		s.inventory.append({"id": "m4a1", "n": 1, "loaded": 30, "ammo": "556", "mods": []})
+		s.wield = 0
+
+
+## Runs the game for a while and counts the rounds fired.
+func _shots(w, n_ticks: int) -> int:
+	var n := 0
+	for i in n_ticks:
+		w._tick(1.0 / 30.0)
+		for s in w.survivors:
+			var g: Dictionary = s.wielded()
+			if int(g.get("loaded", 30)) < 30:
+				n += 30 - int(g.loaded)
+				g.loaded = 30
+	return n
+
+
+## Hold fire: survivors with loaded guns fight hand to hand instead of
+## shooting, even with zombies right next to them; Fire at will lets them
+## shoot again.
+func _hold_fire(main) -> void:
+	var w = main.world
+	w.horde.next_time = Game.time + 1e9
+	for m in w.monsters.duplicate():
+		m.hp = 0.0
+		m.die()
+	for s in w.survivors:
+		s.stance = "defensive"
+		s._cancel_job()
+	_arm(w)
+	w.team_order("defend")
+	w.team_order("hold_fire")
+	var s0 = w.survivors[0]
+	for k in [6, 3, 1]:
+		var m = w.spawn_monster("mon_zombie", w.map.nearest_passable(s0.cell() + Vector2i(k, 0)), false)
+		m.hp = 5000.0
+	check("on Hold fire nobody shoots, even with zombies close", _shots(w, 450) == 0)
+	w.team_order("fire_at_will")
+	check("on Fire at will they shoot again", _shots(w, 450) > 0)

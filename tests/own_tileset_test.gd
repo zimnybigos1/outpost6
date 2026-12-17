@@ -1,5 +1,5 @@
 ## Outpost 6's own tilesets (data/tilesets/Outpostx16, the default, and
-## Outpostx8): they draw the base game's content (base_content_test checks
+## Outpostx8, 8x8 symbols at 4x with clothes on people): they draw the base game's content (base_content_test checks
 ## all of it) and Cataclysm: Bright Nights' too, so with Cataclysm added
 ## nothing shows as ASCII; without it, its sprites just aren't used.
 extends "res://tests/lib/test_case.gd"
@@ -86,5 +86,83 @@ func run(main) -> void:
 			and tsw.resolve("t_floor", false) == "t_floor")
 	tsw.set_season("spring")
 	check("…and in spring the plain one", tsw.resolve("t_tree", false) == "t_tree")
+	_rams_and_paint(main)
+	_x8(main)
 	Content.load_tileset(Settings.tileset)
 	finish()
+
+
+## Rams joined to the body in every shape, and how paint goes on.
+func _rams_and_paint(main) -> void:
+	var Vehicle = load("res://scripts/vehicles/vehicle.gd")
+	Content.load_tileset("Outpostx16")
+	var ts = Content.tileset
+	var shapes := ["", "_horizontal_front", "_nw", "_ne", "_horizontal_rear", "_sw", "_se", "_vertical_left", "_vertical_right"]
+	var rams := ["ram_steel", "ram_spiked", "ram_wood", "ram_alloy", "ram_bone", "ram_mattress"]
+	var miss: Array = []
+	for r in rams:
+		for sh in shapes:
+			for v in ["", "_broken"]:
+				if not ts.has_tile("vp_" + r + sh + v):
+					miss.append(r + sh + v)
+	check("Outpostx16 draws rams in every shape (and broken)", miss.is_empty(), miss)
+	check("…a shape's sprite makes a small picture for the Shape list", ts.icon("vp_ram_steel_nw", 20) != null and ts.icon("vp_ram_steel_nw", 20).get_width() == 20)
+	var w = main.world
+	var hv = w.spawn_vehicle("humvee" if not cbn() else "pickup_technical", w.base_center + Vector2i(-24, 34), 0.0, 0, 100)
+	if hv != null:
+		var front: Array = hv.parts.filter(func(p): return str(p.id).begins_with("ram_")).map(func(p): return str(p.id))
+		if not cbn():
+			check("the base humvee's ram is a row along the front, its ends bending back", front.has("ram_steel_nw") and front.has("ram_steel_ne") and front.has("ram_steel_horizontal_front"), front)
+		# a ram of one shape (as Cataclysm's) is drawn in the shape its place calls for
+		var got: Array = []
+		for p in hv.parts:
+			if str(p.id).begins_with("ram_"):
+				p.id = "ram_steel"
+		hv.dirty()
+		for p in hv.parts:
+			if str(p.id) == "ram_steel":
+				got.append([p.mount.y, hv._ram_shape(p, p.mount)])
+		got.sort()
+		var sh: Array = got.map(func(e): return e[1])
+		check("…and a plain ram in a row is drawn as one", sh.size() >= 2 and sh[0] == "nw" and sh[-1] == "ne" and sh.slice(1, sh.size() - 1).all(func(x): return x == "horizontal_front"), got)
+		w.remove_vehicle(hv)
+	# paint: the body's own colour goes, outline, glass and lamps stay
+	check("paint covers the panels, not the outline, glass or lamps", ts.paintable(Color8(161, 163, 167)) and not ts.paintable(Color8(20, 20, 24))
+		and not ts.paintable(Color8(150, 200, 220)) and not ts.paintable(Color8(230, 40, 30)))
+	var pv: Color = Vehicle.paint_vertex(ts, "vp_halfboard_horizontal_front", Color(0.8, 0.1, 0.1), Color.WHITE)
+	check("…a painted sprite carries its own brightness for the shader", absf(pv.a - ts.paint_ref("vp_halfboard_horizontal_front")) < 0.01 and pv.a > 0.3, pv)
+	Content.load_tileset("Outpostx8")
+	var t8 = Content.tileset
+	var miss8: Array = ["", "_horizontal_front", "_nw", "_ne", "_horizontal_rear", "_sw", "_se", "_vertical_left", "_vertical_right"].filter(func(sh): return not t8.has_tile("vp_ram_steel" + sh))
+	check("Outpostx8 draws the steel ram in every shape", miss8.is_empty(), miss8)
+
+
+## Outpostx8: 8x8 symbols at 4x on a dark ground, with clothes on people.
+func _x8(main) -> void:
+	check("it's shipped", Content.available_tilesets().has("Outpostx8") and str(Content.available_tilesets()["Outpostx8"].path).begins_with("res://"))
+	Content.load_tileset("Outpostx8")
+	var ts = Content.tileset
+	check("8x8 sprites drawn at 4x: tiles the same size as the default's (32 px)", ts.tile_w == 8 and ts.tile_h == 8 and ts.pixelscale == 4 and ts.T == 32, [ts.tile_w, ts.pixelscale, ts.T])
+	check("it draws only some content on purpose (no note for each Cataclysm sprite it lacks)", ts.partial)
+	var shared := ["t_grass", "t_dirt", "t_wall_wood", "t_concrete_wall", "t_door_c", "t_window", "t_tree", "t_water_sh", "f_bed", "f_table",
+		"mon_zombie", "mon_deer", "hammer", "glock_19", "9mm", "tshirt", "can_beans", "bandages", "fd_fire", "fd_blood"]
+	var undrawn: Array = shared.filter(func(i): return ts.resolve(i, false) == "")
+	check("the base game's things are drawn", undrawn.is_empty(), undrawn)
+	check("grass and dirt vary from tile to tile", ts.tiles.has("t_grass") and str(ts.tiles["t_grass"]).contains("\"w\""), str(ts.tiles.get("t_grass", {})).left(200))
+	check("vehicles: frames by shape, doors open and shut", ts.has_tile("vp_frame_vertical") and ts.has_tile("vp_frame_cover") and ts.has_tile("vp_door_front_left")
+		and ts.has_tile("vp_door_front_left_open") and ts.has_tile("vp_wheel"))
+	for g in ["male", "female"]:
+		check("the %s figure, as a survivor and a stranger" % g, ts.has_tile("player_" + g) and ts.has_tile("npc_" + g))
+	check("what they hold shows", ts.has_tile("overlay_wielded_bat") and ts.has_tile("overlay_wielded_glock_19"))
+	check("clothes, each for the male and the female figure", ts.has_tile("overlay_male_worn_jeans") and ts.has_tile("overlay_female_worn_jeans") and ts.has_tile("overlay_male_worn_helmet_army")
+		and ts.has_tile("overlay_male_worn_tshirt") and ts.has_tile("overlay_male_worn_boots"))
+	check("no hair or skin over the figure", not ts.has_tile("overlay_mutation_hair_black_short") and not ts.has_tile("overlay_mutation_SKIN_DARK"))
+	var s = main.world.survivors[0]
+	var ov: Array = s.overlay_ids()
+	check("survivors are drawn dressed: what they wear, then what they hold", ov.any(func(o): return str(o).contains("_worn_")) and ov.all(func(o): return str(o).contains("_worn_") or str(o).begins_with("overlay_wielded_")), ov)
+	# switching back and forth keeps the map's tile size
+	Content.load_tileset("Outpostx16")
+	var t16: int = Content.tileset.T
+	Content.load_tileset("Outpostx8")
+	check("switching between the two keeps the tile size", Content.tileset.T == t16)
+

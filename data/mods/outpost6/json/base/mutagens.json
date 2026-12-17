@@ -1,0 +1,549 @@
+[
+ {
+  "type": "mutation",
+  "id": "STR_UP",
+  "name": {
+   "str": "Stronger"
+  },
+  "description": "The muscles have thickened and hardened.",
+  "points": 1,
+  "passive_mods": {
+   "str_mod": 1
+  },
+  "changes_to": [
+   "STR_UP_2"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "STR_UP_2",
+  "name": {
+   "str": "Much Stronger"
+  },
+  "description": "Dense, corded muscle all over, far beyond what any training gives.",
+  "points": 2,
+  "prereqs": [
+   "STR_UP"
+  ],
+  "passive_mods": {
+   "str_mod": 2
+  }
+ },
+ {
+  "type": "mutation",
+  "id": "DEX_UP",
+  "name": {
+   "str": "Nimble"
+  },
+  "description": "Hands and feet move with a new, easy precision.",
+  "points": 1,
+  "passive_mods": {
+   "dex_mod": 1
+  }
+ },
+ {
+  "type": "mutation",
+  "id": "INT_UP",
+  "name": {
+   "str": "Sharper Mind"
+  },
+  "description": "Thoughts come quicker and clearer than they used to.",
+  "points": 1,
+  "passive_mods": {
+   "int_mod": 1
+  }
+ },
+ {
+  "type": "mutation",
+  "id": "PER_UP",
+  "name": {
+   "str": "Keen Senses"
+  },
+  "description": "Everything is a little sharper: sounds, smells, the edge of the eye.",
+  "points": 1,
+  "passive_mods": {
+   "per_mod": 1
+  }
+ },
+ {
+  "type": "mutation",
+  "id": "THICKSKIN",
+  "name": {
+   "str": "Tough Hide"
+  },
+  "description": "The skin has thickened into something like leather.  Blows and cuts do a little less harm.",
+  "points": 1,
+  "armor": [
+   {
+    "parts": "ALL",
+    "bash": 2,
+    "cut": 2
+   }
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "NIGHTVISION2",
+  "name": {
+   "str": "Glowing Eyes"
+  },
+  "description": "The eyes catch the faintest light and shine with it in the dark.",
+  "points": 3,
+  "prereqs": [
+   "NIGHTVISION"
+  ],
+  "night_vision_range": 6
+ },
+ {
+  "type": "mutation",
+  "id": "FASTHEALER2",
+  "name": {
+   "str": "Rapid Healing"
+  },
+  "description": "Wounds close in hours, bruises in minutes.",
+  "points": 3,
+  "prereqs": [
+   "FASTHEALER"
+  ],
+  "healing_resting": 1.0,
+  "healing_awake": 0.6,
+  "types": [
+   "o6_healing"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "LIGHTSTEP",
+  "name": {
+   "str": "Light Step"
+  },
+  "description": "Soft, careful footfalls: zombies notice them later.",
+  "points": 1
+ },
+ {
+  "type": "mutation",
+  "id": "FAST_REFLEXES",
+  "name": {
+   "str": "Quick Reflexes"
+  },
+  "description": "Twitchy, instant reactions: easier to get out of the way of a blow.",
+  "points": 2,
+  "dodge_modifier": 2
+ },
+ {
+  "type": "mutation",
+  "id": "QUICK",
+  "name": {
+   "str": "Quick"
+  },
+  "description": "Everything they do, they do a little faster.",
+  "points": 3,
+  "speed_modifier": 1.1
+ },
+ {
+  "type": "mutation",
+  "id": "GOODHEARING",
+  "name": {
+   "str": "Sharp Ears"
+  },
+  "description": "Faint sounds carry to them from much farther off.",
+  "points": 1,
+  "hearing_modifier": 1.5,
+  "cancels": [
+   "BADHEARING"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MUT_TOUGH",
+  "name": {
+   "str": "Resilient"
+  },
+  "description": "A body that shrugs off what would put others down.",
+  "points": 2,
+  "hp_modifier": 0.15
+ },
+ {
+  "type": "mutation",
+  "id": "LARGE",
+  "name": {
+   "str": "Big"
+  },
+  "description": "Bigger in every direction: stronger and harder to put down, and hungrier.",
+  "points": 1,
+  "types": [
+   "SIZE"
+  ],
+  "passive_mods": {
+   "str_mod": 2
+  },
+  "hp_modifier": 0.1,
+  "weight_capacity_modifier": 1.05,
+  "metabolism_modifier": 0.15,
+  "body_size": "LARGE"
+ },
+ {
+  "type": "mutation",
+  "id": "ROBUST",
+  "name": {
+   "str": "Stable Genes"
+  },
+  "description": "The body settles into its changes: when mutagen would bring a bad one, it brings a good one instead.",
+  "points": 2
+ },
+ {
+  "type": "mutation",
+  "id": "EATHEALTH",
+  "name": {
+   "str": "Metabolic Healing"
+  },
+  "description": "Can burn food to close wounds.  Switched on, it heals while they have something in their stomach, and makes them very hungry.",
+  "points": 2,
+  "active": true,
+  "hunger": true,
+  "cost": 0,
+  "time": 0
+ },
+ {
+  "type": "mutation",
+  "id": "BIOLUM1",
+  "name": {
+   "str": "Glowing Skin"
+  },
+  "description": "Patches of skin that can glow a soft blue-green on command: light in the dark, paid for with a little hunger.",
+  "points": 1,
+  "active": true,
+  "hunger": true,
+  "cost": 1,
+  "time": 100
+ },
+ {
+  "type": "mutation",
+  "id": "ROOTS2",
+  "name": {
+   "str": "Rooting Feet"
+  },
+  "description": "Fine roots grow from the soles of their feet.  Standing still on bare earth, barefoot, they draw a little food and water from the soil.",
+  "points": 1
+ },
+ {
+  "type": "mutation",
+  "id": "LEAVES2",
+  "name": {
+   "str": "Green Skin"
+  },
+  "description": "Their skin has taken on a green tinge and makes food from sunlight, a little at a time.",
+  "points": 1
+ },
+ {
+  "type": "mutation",
+  "id": "o6_SURGE",
+  "name": {
+   "str": "Adrenal Surge"
+  },
+  "description": "They can flood their body with adrenaline on command: faster and stronger while it lasts, and very hungry after.",
+  "points": 2,
+  "active": true,
+  "hunger": true,
+  "cost": 2,
+  "time": 50,
+  "enchantments": [
+   {
+    "condition": "ACTIVE",
+    "values": [
+     {
+      "value": "SPEED",
+      "add": 15
+     },
+     {
+      "value": "STRENGTH",
+      "add": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "o6_HARDSKIN",
+  "name": {
+   "str": "Hardening Skin"
+  },
+  "description": "Their skin can stiffen into a hard crust on command: blows glance off it, but they move stiffly while it lasts.",
+  "points": 2,
+  "active": true,
+  "hunger": true,
+  "cost": 1,
+  "time": 100,
+  "enchantments": [
+   {
+    "condition": "ACTIVE",
+    "values": [
+     {
+      "value": "ARMOR_BASH",
+      "add": -4
+     },
+     {
+      "value": "ARMOR_CUT",
+      "add": -4
+     },
+     {
+      "value": "ARMOR_STAB",
+      "add": -4
+     },
+     {
+      "value": "SPEED",
+      "add": -15
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "THINSKIN",
+  "name": {
+   "str": "Thin Skin"
+  },
+  "description": "The skin has gone thin and papery: every scrape draws blood.",
+  "points": -1,
+  "armor": [
+   {
+    "parts": "ALL",
+    "bash": -2,
+    "cut": -2
+   }
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "THIRST",
+  "name": {
+   "str": "Always Thirsty"
+  },
+  "description": "The body loses water fast and asks for it constantly.",
+  "points": -1,
+  "thirst_modifier": 0.5
+ },
+ {
+  "type": "mutation",
+  "id": "CLUMSY",
+  "name": {
+   "str": "Clumsy"
+  },
+  "description": "Clumsy, noisy feet: zombies notice them sooner.",
+  "points": -1
+ },
+ {
+  "type": "mutation",
+  "id": "SLOWRUNNER",
+  "name": {
+   "str": "Slow Feet"
+  },
+  "description": "Something in the legs has gone stiff and slow.",
+  "points": -2,
+  "movecost_flatground_modifier": 1.15
+ },
+ {
+  "type": "mutation",
+  "id": "SLEEPY",
+  "name": {
+   "str": "Sleepy"
+  },
+  "description": "Always tired, however long the sleep.",
+  "points": -2,
+  "fatigue_modifier": 0.33
+ },
+ {
+  "type": "mutation",
+  "id": "NAUSEA",
+  "name": {
+   "str": "Queasy"
+  },
+  "description": "A stomach that turns at nothing: now and then they throw up what they ate.",
+  "points": -2
+ },
+ {
+  "type": "mutation",
+  "id": "BADHEARING",
+  "name": {
+   "str": "Dull Ears"
+  },
+  "description": "Sounds come muffled, as if through a wall.",
+  "points": -1,
+  "hearing_modifier": 0.6,
+  "cancels": [
+   "GOODHEARING"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "FLIMSY2",
+  "name": {
+   "str": "Brittle"
+  },
+  "description": "Bones gone light and brittle: a bad hit does a lot more harm.",
+  "points": -2,
+  "hp_modifier": -0.25,
+  "types": [
+   "o6_hp"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "PONDEROUS1",
+  "name": {
+   "str": "Ponderous"
+  },
+  "description": "Heavy, deliberate movements: a little slower at everything.",
+  "points": -2,
+  "movecost_modifier": 1.1
+ },
+ {
+  "type": "mutation",
+  "id": "HEADBUMPS",
+  "name": {
+   "str": "Head Bumps"
+  },
+  "description": "A few hard bumps have come up on the scalp.",
+  "points": 0
+ },
+ {
+  "type": "mutation",
+  "id": "SPOTS",
+  "name": {
+   "str": "Blotchy Skin"
+  },
+  "description": "Dark blotches have spread over the skin.",
+  "points": 0
+ },
+ {
+  "type": "mutation",
+  "id": "SKIN_ROUGH",
+  "name": {
+   "str": "Rough Skin"
+  },
+  "description": "The skin has gone coarse and grainy, like sandpaper.",
+  "points": 0
+ },
+ {
+  "type": "mutation",
+  "id": "EYEBULGE",
+  "name": {
+   "str": "Bulging Eyes"
+  },
+  "description": "The eyes have grown and bulge out of their sockets.",
+  "points": 0
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "mutagen",
+  "name": {
+   "str_sp": "mutagen"
+  },
+  "description": "A thick, faintly glowing green liquid.  Each drink changes the body at random, for better or worse, and is hard on it: hunger and thirst.",
+  "comestible_type": "DRINK",
+  "category": "mutagen",
+  "symbol": "~",
+  "color": "light_green",
+  "weight": "250 g",
+  "volume": "250 ml",
+  "price": 10000,
+  "price_postapoc": 2500,
+  "charges": 1,
+  "flags": [
+   "NUTRIENT_OVERRIDE"
+  ],
+  "use_action": {
+   "type": "mutagen",
+   "is_strong": true
+  }
+ },
+ {
+  "type": "COMESTIBLE",
+  "id": "purifier",
+  "name": {
+   "str_sp": "purifier"
+  },
+  "description": "A clear liquid that undoes mutations: a drink takes one or two away, never the traits someone was born with.",
+  "comestible_type": "DRINK",
+  "category": "mutagen",
+  "symbol": "~",
+  "color": "white",
+  "weight": "250 g",
+  "volume": "250 ml",
+  "price": 10000,
+  "price_postapoc": 2500,
+  "charges": 1,
+  "flags": [
+   "NUTRIENT_OVERRIDE"
+  ],
+  "use_action": "PURIFIER"
+ },
+ {
+  "type": "item_group",
+  "id": "o6_mutagens",
+  "subtype": "distribution",
+  "entries": [
+   {
+    "item": "mutagen",
+    "prob": 60
+   },
+   {
+    "item": "purifier",
+    "prob": 40
+   }
+  ]
+ },
+ {
+  "type": "GENERIC",
+  "id": "meat_tainted",
+  "name": {
+   "str_sp": "tainted meat"
+  },
+  "description": "Grey, sour-smelling meat cut from a zombie.  Not food, but it's what mutagen is made from.",
+  "symbol": "%",
+  "color": "light_gray",
+  "weight": "200 g",
+  "volume": "250 ml",
+  "material": [
+   "flesh"
+  ],
+  "category": "other",
+  "price": 0,
+  "price_postapoc": 0
+ },
+ {
+  "type": "TOOL",
+  "id": "chemistry_set",
+  "name": {
+   "str": "chemistry set"
+  },
+  "description": "A case of glassware, burners and reagents from a lab: flasks, a condenser, tubing.  What chemistry at the base needs.",
+  "symbol": ";",
+  "color": "white",
+  "weight": "2 kg",
+  "volume": "3 L",
+  "material": [
+   "glass",
+   "plastic"
+  ],
+  "category": "tools",
+  "price": 40000,
+  "price_postapoc": 4000,
+  "qualities": [
+   [
+    "CHEM",
+    2
+   ],
+   [
+    "BOIL",
+    1
+   ],
+   [
+    "CONTAIN",
+    1
+   ]
+  ]
+ }
+]

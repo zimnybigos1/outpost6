@@ -1,0 +1,49 @@
+[
+  {
+    "type": "o6_recreation",
+    "id": "default",
+    "//": "Recreation: furniture survivors use on their breaks (scripts/game/recreation.gd). What a piece is for comes from its crafting_pseudo_item (Cataclysm's train_skill or PLAY_GAME use action) and from 'furniture' here, by id (skill, min_level, max_level, xp_per_hour, fatigue_per_hour; fun, morale_type, morale_hours; outcomes: [{chance, morale, morale_type, morale_hours, note}]; players; power_kj_per_hour; music: tiles it's heard; label: the status, %s the furniture; note: the log line when done, %s the survivor; disabled). Mods add to it with \"extend\". break_chance: a break goes to recreation, when there's some free. range_tiles: from the middle of the base. session_hours: how long a go lasts. fun_morale (morale_hours) for a game, social_morale more for each other player (up to 3), music_listen_morale for those who hear music. No practice from no_training_at_fatigue_level on (1: tired). Under min_minutes_for_morale of play gives no morale. Games: items with Cataclysm's PLAY_GAME use action (cards, chess) or PORTABLE_GAME (a handheld, on its battery) are taken from the stores on breaks; others on a break can join, up to game_players (or 'games': {id: {players}}; a handheld is for one). Each break picks at random among a book, each kind of recreation furniture, each game, someone's game to join, and sitting down (sit_weight); whatever gives a mood the survivor already has from it is left until the mood wears off.",
+    "break_chance": 0.6,
+    "range_tiles": 30,
+    "session_hours": [
+      0.75,
+      1.5
+    ],
+    "fun_morale": 6,
+    "morale_hours": 3,
+    "social_morale": 2,
+    "music_listen_morale": 3,
+    "no_training_at_fatigue_level": 1,
+    "min_minutes_for_morale": 10,
+    "furniture": {
+      "f_pool_table": {
+        "players": 2,
+        "label": "Playing pool"
+      },
+      "f_punching_bag": {
+        "label": "Hitting the punching bag"
+      },
+      "f_training_dummy": {
+        "label": "Sparring with the training dummy"
+      },
+      "f_dartboard": {
+        "label": "Throwing darts"
+      }
+    },
+    "games": {
+      "deck_of_cards": {
+        "label": "Playing cards"
+      },
+      "chess": {
+        "players": 2,
+        "label": "Playing chess"
+      },
+      "checkers": {
+        "players": 2,
+        "label": "Playing checkers"
+      }
+    },
+    "game_players": 4,
+    "sit_weight": 0.6
+  }
+]

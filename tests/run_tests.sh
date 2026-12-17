@@ -53,7 +53,7 @@ if [ $needs_cbn = 1 ]; then
 	fi
 fi
 
-total_pass=0; total_fail=0; broken=()
+total_pass=0; total_fail=0; broken=(); start=$SECONDS
 for r in "${runs[@]}"; do
 	t="${r% *}"; content="${r##* }"
 	file="tests/$t.gd"
@@ -74,7 +74,9 @@ for r in "${runs[@]}"; do
 		cmd=("$GODOT" --path . --fixed-fps 60 -- --autostart $seed $extra --test="$t")
 		if command -v xvfb-run > /dev/null; then cmd=(xvfb-run -a "${cmd[@]}"); fi
 	fi
+	t0=$SECONDS
 	timeout "$TIMEOUT" "${cmd[@]}" > "$log" 2>&1
+	secs=$((SECONDS - t0))
 	result=$(grep -m1 '^RESULT ' "$log")
 	errors=$(grep -c 'SCRIPT ERROR' "$log")
 	if [ -z "$result" ]; then
@@ -83,7 +85,7 @@ for r in "${runs[@]}"; do
 	p=$(sed -n 's/.*passed=\([0-9]*\).*/\1/p' <<< "$result")
 	f=$(sed -n 's/.*failed=\([0-9]*\).*/\1/p' <<< "$result")
 	total_pass=$((total_pass + p)); total_fail=$((total_fail + f))
-	line="$name: $p passed, $f failed"
+	line="$name: $p passed, $f failed ($secs s)"
 	[ "$errors" -gt 0 ] && line="$line, $errors script errors"
 	echo "$line"
 	if [ "$f" -gt 0 ] || [ "$errors" -gt 0 ]; then
@@ -93,7 +95,7 @@ for r in "${runs[@]}"; do
 done
 
 echo
-echo "$total_pass checks passed, $total_fail failed, in ${#runs[@]} tests."
+echo "$total_pass checks passed, $total_fail failed, in ${#runs[@]} tests ($(( (SECONDS - start) / 60 )) min)."
 if [ ${#broken[@]} -gt 0 ]; then
 	echo "Needs a look: ${broken[*]}"
 	exit 1

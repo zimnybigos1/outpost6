@@ -79,6 +79,11 @@ func run(main) -> void:
 	p1 = h.chance_per_day()
 	check("quiet camp after the grace period: the base chance of an event (any kind)", p0 > 0.0 and p0 <= float(Content.balance().horde.base_chance_per_day) + 0.001 and l0 == "Low", [p0, l0])
 	check("loud camp: much more likely", p1 > 0.4 and h.level_name() in ["High", "Very high"], [p1, h.level_name()])
+	h.attention = 20.0
+	var pq: float = h.chance_per_day()
+	h.attention = 250.0
+	var pl: float = h.chance_per_day()
+	check("attention matters: a quiet camp gets an event every few days at most, a loud one most days", pq < 0.2 and pl > 0.7, [pq, pl])
 	h.attention = 2000.0
 	h.next_time = 1e18
 	# (only hordes in the event pool here: the roll could pick a stranger,

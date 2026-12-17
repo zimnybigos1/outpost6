@@ -1,0 +1,12 @@
+[
+  {
+    "type": "morale_type",
+    "id": "o6_morale_won_gambling",
+    "text": "Won at gambling"
+  },
+  {
+    "type": "morale_type",
+    "id": "o6_morale_lost_gambling",
+    "text": "Lost at gambling"
+  }
+]

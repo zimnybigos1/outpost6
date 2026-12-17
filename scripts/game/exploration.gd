@@ -152,27 +152,47 @@ func scout_injury_chance(hours: float) -> float:
 	return min(float(sc.get("injury_max", 0.6)), float(sc.get("injury_base", 0.2)) + float(sc.get("injury_per_hour", 0.018)) * hours)
 
 
+## The scouting range (the far edge of the ground searched, km) as hours of
+## scouting on foot, and back.
+static func scout_hours_for_km(km: float) -> float:
+	var sc: Dictionary = Content.balance().get("exploration", {}).get("scout_trip", {})
+	return maxf(1.0, (km - float(sc.get("far_base_km", 1.0))) / maxf(0.01, float(sc.get("km_per_hour_far", 0.45))))
+
+
+static func scout_km_for_hours(hours: float) -> float:
+	return float(Locations.trip_band(hours)[1])
+
+
+## How much quicker scouting in this vehicle is than on foot: by its speed
+## (up to scout_drive_speedup_max: they still stop and look round), and the
+## driver.
+func scout_speedup(members: Array, trip: Dictionary) -> float:
+	if trip.is_empty():
+		return 1.0
+	var by_speed: float = clampf(float(trip.get("kmh", 0.0)) / maxf(0.1, float(cfg().get("walk_kmh", 4.0))), 1.0, float(cfg().get("scout_drive_speedup_max", 4.0)))
+	return by_speed * drive_mult(members, trip)
+
+
 ## Scouts eat and drink from their packs too, at half rate (TravelFood.scout_mult):
 ## the rest they scavenge on the way. start: as for send_expedition.
-## vh: a vehicle to scout in (drivable, fuel for scout_drive_km_per_hour
-## of driving an hour): the same hours cover scout_drive_mult times the
-## ground (further, more searches), more with a good driver. A cart doesn't
-## help scouting.
+## hours: the ground to cover, as hours on foot (scout_hours_for_km).
+## vh: a vehicle to scout in (drivable, fuel for the driving): the same
+## ground in less time (scout_speedup). A cart doesn't help scouting.
 func send_scouts(members: Array, hours: float = 8.0, start: Dictionary = {}, vh = null) -> void:
 	if members.is_empty():
 		return
-	var g := {"kind": "scout", "members": members, "hours": hours, "until": Game.time + hours * rng.randf_range(0.9, 1.1) * 3600.0, "left": Game.time, "walking_out": true,
-		"start_inv": {}, "food_mult": TravelFood.scout_mult()}
 	var trip := scout_trip_info(vh, hours, members.size())
 	if not trip.is_empty() and not vh.can_drive_to(world.arrival_cell()):
 		Game.note("events", tr("The %s cannot leave the base. The scouts go on foot.") % vh.vname, Color(1, 0.6, 0.5))
 		trip = {}
+	var out_h: float = hours / scout_speedup(members, trip)
+	var g := {"kind": "scout", "members": members, "hours": out_h, "search_hours": hours, "until": Game.time + out_h * rng.randf_range(0.9, 1.1) * 3600.0, "left": Game.time, "walking_out": true,
+		"start_inv": {}, "food_mult": TravelFood.scout_mult()}
 	for s in members:
 		g.start_inv[s] = start.get(s, pack_counts(s))
 	if not trip.is_empty():
 		g["trip"] = trip
 		g["veh"] = vh
-		g["search_hours"] = hours * float(cfg().get("scout_drive_mult", 2.0)) * drive_mult(members, trip)
 		world.depart_with_vehicle(members, vh, "drive")
 	else:
 		for s in members:
@@ -295,7 +315,8 @@ func recall(g: Dictionary) -> void:
 func scout_trip_info(vh, hours: float, party: int) -> Dictionary:
 	if vh == null or not is_instance_valid(vh):
 		return {}
-	var km: float = float(cfg().get("scout_drive_km_per_hour", 8.0)) * hours
+	# (out to the far edge, round it and back: scout_drive_km_per_range km of road a km of range)
+	var km: float = scout_km_for_hours(hours) * float(cfg().get("scout_drive_km_per_range", 3.0))
 	var inf: Dictionary = VehicleTrips.info(vh, km * 0.5, party)   # (it checks for "there and back")
 	if inf.mode != "drive" or not inf.ok:
 		return {}
@@ -471,7 +492,7 @@ func _scouts_back(g: Dictionary) -> void:
 		back.append(s)
 	if back.is_empty():
 		return
-	# (in a vehicle they cover more ground in the same hours)
+	# (the ground they covered: in a vehicle, in fewer hours)
 	var trip_h: float = float(g.get("search_hours", g.get("hours", 8.0)))
 	var found := Locations.scout_trip(rng, trip_h, back.size(), known_keys, known)
 	var band := Locations.trip_band(trip_h)
@@ -582,7 +603,7 @@ static func pack_counts(s) -> Dictionary:
 ## Takes out of the pack whatever goes beyond `start` ({id: n}) and hands
 ## each stack to `put(inst, id)` (id: what it came out with). The wielded weapon stays. Returns the stacks moved.
 static func unpack_extras(s, start: Dictionary, put: Callable) -> int:
-	var w: Dictionary = s.wielded()
+	var w: Dictionary = s.wielded() if s.wield >= 0 else {}   # (a bionic weapon isn't in the pack)
 	var wn := 0
 	if not w.is_empty():
 		wn = 1 if w.has("loaded") else int(w.n)
@@ -606,7 +627,7 @@ static func unpack_extras(s, start: Dictionary, put: Callable) -> int:
 	if not w.is_empty():
 		s.inventory.append(w)
 		s.wield = s.inventory.size() - 1
-	elif s.wield < 0:
+	elif s.wield == -1:
 		s._auto_wield()
 	return moved
 

@@ -34,6 +34,8 @@ static func fire(world, shooter, angle: float) -> bool:
 	var gun: Dictionary = shooter.active_gun() if shooter.has_method("active_gun") else shooter.wielded()
 	if gun.is_empty() or not load("res://scripts/game/gunmods.gd").is_gun(gun) or int(gun.loaded) <= 0:
 		return false
+	if gun.has("bionic"):
+		return load("res://scripts/game/bionics.gd").fire_angle(shooter, angle, gun)   # (a bionic gun: paid in power)
 	var gi: Dictionary = load("res://scripts/game/gunmods.gd").stats(gun)
 	var ai: Dictionary = Content.ammo_info(str(gun.get("ammo", "")))
 	var T: float = world.map.T
@@ -331,6 +333,11 @@ static func melee(world, s, target) -> bool:
 	var o: Dictionary = Content.item(w.id) if not w.is_empty() else {}
 	var bash: float = float(o.get("bashing", 0)) if not o.is_empty() else 2.0 + s.st / 4.0
 	var cut := float(o.get("cutting", 0))
+	# bare hands (or bionic claws): what mutations add (claws, fangs...)
+	if (w.is_empty() or w.has("bionic")) and s.get("mutated") != null:
+		var Mut = load("res://scripts/game/mutations.gd")
+		cut += Mut.unarmed_cut(s)
+		bash += Mut.unarmed_bash(s)
 	var to_hit := float(o.get("to_hit", 0))
 	# anything held can be swung: things with no melee stats hit by weight
 	if not o.is_empty() and not o.has("bashing") and not o.has("cutting"):
@@ -363,7 +370,19 @@ static func melee(world, s, target) -> bool:
 		# people (bandits, or one of yours hit by one): their clothing absorbs it
 		dmg = Armor.absorb(target, dmg, "bash")
 		dmg_cut = Armor.absorb(target, dmg_cut, "cut") if dmg_cut > 0.0 else 0.0
-	target.take_damage(max(1.0, dmg + dmg_cut), s)
+	# extra blows: mutations' attacks (horns, a tail...), and the
+	# electroshock unit while it's on
+	var extra := 0.0
+	if s.get("mutated") != null and not s.traits.is_empty():
+		for a in load("res://scripts/game/mutations.gd").attack_damage(s):
+			extra += float(a[1])
+		if s.get("bionics") != null and not s.bionics.is_empty():
+			var B = load("res://scripts/game/bionics.gd")
+			var shock_j: float = maxf(B.trigger_cost("bio_shock"), 1000.0)
+			if B.is_on(s, "bio_shock") and (w.is_empty() or w.has("bionic")) and s.bio_power >= shock_j:
+				s.bio_power -= shock_j
+				extra += randf_range(4.0, 8.0) * float(B.cfg().get("shock_mult", 1.0))
+	target.take_damage(max(1.0, dmg + dmg_cut + extra), s)
 	if target.faction == "survivor" and target.alive:
 		Needs.on_wounded(target, max(1.0, dmg + dmg_cut), "cut" if dmg_cut > dmg else "bash")
 	Sfx.melee_hit(target, o, variant)
@@ -418,6 +437,12 @@ static func monster_attack(world, m, target) -> void:
 	if target.alive:
 		var kind := "bite" if special == "bite" else ("cut" if float(mt.get("melee_cut", 0)) > 0.0 or special == "scratch" else "bash")
 		Needs.on_wounded(target, dmg, kind)
+	# the offensive defence system: whoever hits them gets a shock
+	if target.get("bionics") != null and not target.bionics.is_empty() and m.alive:
+		var B = load("res://scripts/game/bionics.gd")
+		if B.is_on(target, "bio_ods"):
+			m.take_damage(randf_range(6.0, 12.0) * float(B.cfg().get("ods_mult", 1.0)), target)
+			world.effects.float_text(m.position + Vector2(0, -world.map.T * 0.6), Lang.t("zap!"), Color(0.6, 0.85, 1.0))
 
 
 ## A monster against a monster (a bot of yours and a zombie): to-hit by

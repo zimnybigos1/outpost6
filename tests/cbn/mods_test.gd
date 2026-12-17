@@ -60,7 +60,7 @@ func run(_main) -> void:
 		var d = JSON.parse_string(FileAccess.get_file_as_string("res://data/mods/o6_bn_rules/" + f))
 		notes = notes and typeof(d) == TYPE_ARRAY and d[0].has("//") and d.all(func(o): return o.get("copy-from", "") == o.get("id", "-"))
 	check("…each a copy-from of the CBN object with a note saying why", notes)
-	check("a hammer doesn't mine any more (that was code, not data)", not Content.item_qualities("hammer").has("MINE") and not Content.item_qualities("rock").has("MINE"), Content.item_qualities("hammer"))
+	check("a hammer doesn't mine (mining comes from data, not code)", not Content.item_qualities("hammer").has("MINE") and not Content.item_qualities("rock").has("MINE"), Content.item_qualities("hammer"))
 	check("…the tools that do say so in the mod: pickaxe 3, jackhammer 4, sledgehammer 2", Content.item_qualities("pickaxe").get("MINE", 0) == 3 and Content.item_qualities("jackhammer").get("MINE", 0) == 4 and Content.item_qualities("hammer_sledge").get("MINE", 0) == 2)
 	check("…and the mining quality is defined there", Content.qualities.has("MINE"))
 	var sh: Dictionary = Content.ter_info[Content.tidx("t_shrub")]
@@ -126,7 +126,7 @@ func run(_main) -> void:
 	check("…Outpost 6 and CBN listed as core, ticked, and can be unticked", core.size() == 2 and core.all(func(c): return c.button_pressed and not c.disabled) \
 			and core.any(func(c): return c.text.begins_with("Cataclysm")) and core.any(func(c): return c.text.begins_with("Outpost 6")), core.map(func(c): return [c.text, c.disabled]))
 	check("…one Outpost 6 mod (no separate base content)", not _all(mp.list).any(func(c): return c is CheckBox and c.text.contains("base content")))
-	check("…no 'base content' dropdown any more", _all(mp.tabs.get_child(0)).filter(func(c): return c is OptionButton).is_empty())
+	check("…and no 'base content' dropdown", _all(mp.tabs.get_child(0)).filter(func(c): return c is OptionButton).is_empty())
 	var ups: Array = _all(mp.list).filter(func(c): return c is Button and c.text == "▲")
 	var cur: Array = mp.current_order().map(func(m): return m.id)
 	check("every loaded mod in load order, numbered, each with up and down", ups.size() == cur.size() and cur.slice(0, 2) == ["outpost6", "bn"] and ups[0].disabled, cur)

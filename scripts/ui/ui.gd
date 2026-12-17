@@ -138,5 +138,7 @@ static func panel() -> PanelContainer:
 
 static func clear(n: Node) -> void:
 	for c in n.get_children():
+		if c.has_meta("o6_keep"):
+			continue   # (a list's helper, as Reorder: kept while it's rebuilt)
 		n.remove_child(c)
 		c.queue_free()

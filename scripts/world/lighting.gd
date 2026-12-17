@@ -13,6 +13,7 @@ const DIM := 3.5
 const MAX_R := 12
 
 const VSys = preload("res://scripts/vehicles/vehicle_systems.gd")
+const Traits = preload("res://scripts/game/traits.gd")
 
 var world
 var map
@@ -251,6 +252,11 @@ static func carried_lum(s) -> float:
 	var best := 0.0
 	for it in s.inventory + s.worn:
 		best = max(best, item_lum(str(it.id)))
+	# a cranial flashlight, a glowing mutation (enchantment LUMINATION)
+	if s.get("ench_ver") != null and (not s.bionics.is_empty() or not s.mut_active.is_empty()):
+		best = maxf(best, load("res://scripts/game/enchant.gd").add(s, "LUMINATION"))
+		for m in s.mut_active:
+			best = maxf(best, float(load("res://scripts/game/mutations.gd").cfg().get("glow", {}).get(str(m), 0.0)))
 	return best
 
 
@@ -329,7 +335,7 @@ func tick(dt: float) -> void:
 			for k in world.fields.cells:
 				if world.fields.cells[k].has("fd_fire"):
 					nfire += k
-		var sk := "%d|%d|%d|%.2f" % [int(daylight() / 1.5), nfire, int(world.view_z) if "view_z" in world else 0, Settings.night_brightness]
+		var sk := "%d|%d|%d|%.2f|%s" % [int(daylight() / 1.5), nfire, int(world.view_z) if "view_z" in world else 0, Settings.night_brightness, night_vision()]
 		if sk == _state_key:
 			_t = 0.5
 			return
@@ -382,6 +388,18 @@ func _recompute() -> void:
 	_draw_level()
 
 
+## The survivor under control sees with night vision in the dark here: the
+## dark is lifted a lot and the view goes green.
+var _nv := false
+
+
+func night_vision() -> bool:
+	var s = Game.controlled
+	if s == null or not is_instance_valid(s) or not world.survivors.has(s) or Traits.night_range(s) <= 0.0:
+		return false
+	return src_light.size() == map.w * map.h and light_at(s.cell()) < LIT
+
+
 ## Darkness over the floor in view: alpha by how far below "dim" each tile is.
 ## Underground, with no sky, only lamps and fires light anything.
 func _draw_level() -> void:
@@ -393,6 +411,9 @@ func _draw_level() -> void:
 	var deep: bool = z < 0
 	var cap: float = 0.88 if not deep else 0.8
 	var bright: float = (1.0 - 0.8 * Settings.night_brightness) * 255.0
+	_nv = night_vision()
+	if _nv:
+		bright *= 0.3
 	var amb_out: float = 0.0 if deep else day
 	var amb_in: float = 0.0 if deep else day * 0.35
 	var trn: int = int(0.02 * 255)
@@ -505,3 +526,5 @@ func _draw() -> void:
 func _prof_draw() -> void:
 	if _tex != null:
 		draw_texture_rect(_tex, Rect2(Vector2(map.origin(_drawn_z) * map.T), Vector2(map.lw, map.lh) * map.T), false)
+		if _nv:
+			draw_rect(Rect2(Vector2(map.origin(_drawn_z) * map.T), Vector2(map.lw, map.lh) * map.T), Color(0.1, 0.85, 0.2, 0.16))

@@ -22,7 +22,7 @@ from their own repositories; they are credited below, and in the game once they 
 |---|---|---|
 | Outpost 6's code | `scripts/`, `tests/`, `main.tscn`, `project.godot`, `.github/` | MIT (`LICENSE`) |
 | Outpost 6's art | `art/`, `icon.svg`, `icon.png` | MIT (`LICENSE`), except the two logos below |
-| itch.io and GitHub logos | `art/logo_itchio.png`, `art/logo_github.png` | trademarks of their owners; shapes from Simple Icons (CC0) |
+| itch.io, GitHub and X logos | `art/logo_itchio.png`, `art/logo_github.png`, `art/logo_x.png` | trademarks of their owners; shapes from Simple Icons (CC0) |
 | Outpost 6's content | `data/mods/outpost6/`, `data/mods/o6_bn_rules/`, `data/mods/example_mod/` | MIT (`LICENSE`) |
 | Outpost 6's tilesets | `data/tilesets/Outpostx16/`, `data/tilesets/Outpostx8/` | MIT (`LICENSE`) |
 | Outpost 6's sounds | `data/soundpacks/OutpostBasic/` | MIT (`LICENSE`) |
@@ -87,8 +87,8 @@ Decent Software, with Claude (Anthropic). MIT, like the rest of the game.
 
 ## Logos
 
-The main menu's corner buttons link to the game's pages on itch.io and GitHub. Their logos are trademarks
-of itch.io and GitHub, used only to point to those pages; the shapes are from **Simple Icons**
+The main menu's corner buttons link to the game's pages on itch.io and GitHub and to its news on X. Their
+logos are trademarks of itch.io, GitHub and X Corp., used only to point to those pages; the shapes are from **Simple Icons**
 (https://simpleicons.org), released under CC0.
 
 ## Godot Engine

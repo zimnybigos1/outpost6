@@ -585,4 +585,11 @@ func run(main) -> void:
 	eater._cancel_job()
 	eater.tick(1.0 / 30.0)
 	check("…and not when idle", not eater.busy_anim())
+	# the CBN patch adds Cataclysm's traits, map extras and bandit vehicles to
+	# Outpost 6's own settings
+	var tcfg: Dictionary = Content.o6.get("o6_traits", {}).get("default", {})
+	check("Cataclysm's traits are added to Outpost 6's own (blacklist, effects)", tcfg.get("blacklist", {}).has("MARTIAL_ARTS") and tcfg.get("effects", {}).size() > 80 and tcfg.has("max_traits"), tcfg.get("effects", {}).size())
+	var mxx: Dictionary = Content.o6.get("o6_map_extras", {}).get("default", {}).get("extras", {})
+	check("…its map extras too", mxx.has("mx_military") and mxx.has("mx_supplydrop"))
+	check("…and its bandit vehicles", Content.balance().npcs.bandit_vehicles.protos.has("surv_car") and Content.balance().npcs.bandit_vehicles.protos.has("pickup"))
 	finish()

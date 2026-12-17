@@ -14,6 +14,18 @@
   },
   {
     "type": "morale_type",
+    "id": "o6_morale_faulty_bionic",
+    "text": "Faulty bionic: %s",
+    "//": "What a faulty bionic (a botched install) does to the mood (o6_bionics faulty)."
+  },
+  {
+    "type": "morale_type",
+    "id": "o6_morale_fun",
+    "text": "Enjoyed the %s",
+    "//": "A break spent at recreation furniture or with a game (recreation.gd): one for each thing, and not again until it wears off."
+  },
+  {
+    "type": "morale_type",
     "id": "o6_morale_slept_bed",
     "text": "Slept in a bed"
   },
@@ -76,5 +88,46 @@
     "type": "morale_type",
     "id": "o6_morale_outdoors",
     "text": "Out in the open"
+  },
+  {
+    "type": "effect_type",
+    "id": "o6_mutagen_sick",
+    "name": [
+      "Mutagen sickness"
+    ],
+    "desc": [
+      "The body fights what the mutagen is doing to it: weak, clumsy and foggy."
+    ],
+    "rating": "bad",
+    "base_mods": {
+      "str_mod": [
+        -2
+      ],
+      "dex_mod": [
+        -2
+      ],
+      "int_mod": [
+        -2
+      ],
+      "per_mod": [
+        -2
+      ],
+      "speed_mod": [
+        -10
+      ]
+    },
+    "//": "After drinking or injecting mutagen (o6_mutations sickness_hours)."
+  },
+  {
+    "type": "morale_type",
+    "id": "o6_morale_mutagen",
+    "text": "Mutagen sickness",
+    "//": "After drinking or injecting mutagen (o6_mutations sickness_morale)."
+  },
+  {
+    "type": "morale_type",
+    "id": "o6_morale_mutagen_joy",
+    "text": "Mutagen!",
+    "//": "Metallassomaiphile (MUT_JUNKIE) after drinking or injecting mutagen."
   }
 ]

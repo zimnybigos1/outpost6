@@ -315,7 +315,7 @@ func _prof_draw() -> void:
 			ts.draw_ascii(self, sym_id, -Vector2(T(), T()) * 0.5, true, mod)
 		else:
 			draw_string(ts.ascii_font, Vector2(-T() * 0.3, T() * 0.3), "%", HORIZONTAL_ALIGNMENT_LEFT, -1, int(T() * 0.95), Color(0.75, 0.25, 0.25, mod.a))
-	elif not ts.draw_actor(self, display_id(), center, ang, facing_left, mod):
+	elif not ts.draw_actor(self, display_id(), center, ang, facing_left, mod, body_size()):
 		draw_set_transform(center, ang, Vector2.ONE)
 		ts.draw_ascii(self, display_id(), -Vector2(T(), T()) * 0.5)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
@@ -327,6 +327,11 @@ func _prof_draw() -> void:
 	if heard_only and not ts.ascii and ts.has_tile("footstep"):
 		ts.draw_actor(self, "footstep", Vector2(0, T() * 0.25), 0.0, false, Color(1, 1, 1, 0.9))
 	_draw_extra()
+
+
+## How big they're drawn (1 a tile; a Large mutant bigger).
+func body_size() -> float:
+	return 1.0
 
 
 func _draw_overlays(_center: Vector2, _mod: Color) -> void:

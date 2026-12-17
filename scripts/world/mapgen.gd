@@ -103,7 +103,7 @@ static func _merge_palette(dst: Dictionary, pal: Dictionary, depth: int = 0, rng
 				dst[key][sym] = pal[key][sym]
 	# CBN "mapping": the same, by symbol ({"c": {"furniture": .., "items": [..]}}).
 	# (The classic labs' rooms and finales keep their loot this way, and some
-	# shops, the motel, the power plant...: it used to be skipped.)
+	# shops, the motel, the power plant...)
 	var mp = pal.get("mapping", null)
 	if typeof(mp) == TYPE_DICTIONARY:
 		for sym in mp:
@@ -396,7 +396,7 @@ static func apply(map, mg: Dictionary, origin: Vector2i, rng: RandomNumberGenera
 		if _ok(map, pfc, ctx):
 			map.set_furn(pfc, _pick_value(e.get("furn", ""), rng, ctx))
 	# CBN's place_* forms of the palette's toilets, vending machines, gas
-	# pumps and computers, and rubble (they used to be skipped)
+	# pumps and computers, and rubble
 	for e in obj.get("place_toilets", []):
 		var c := origin + Vector2i(_range_val(e.get("x", 0), rng), _range_val(e.get("y", 0), rng))
 		if _ok(map, c, ctx):

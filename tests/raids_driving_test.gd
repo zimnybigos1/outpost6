@@ -86,6 +86,7 @@ func run(main) -> void:
 		check("…the driver learns Driving on the road (not the passengers)", (float(crew[1].xp.get("driving", 0.0)) > xp0 or crew[1].skill("driving") > lv0) and float(crew[0].xp.get("driving", 0.0)) == other0)
 		var sc: Dictionary = w.expl.scout_trip_info(car, 4.0, 2)
 		check("scouts can take a vehicle", str(sc.get("mode", "")) == "drive", sc)
+		check("…and get round the same ground quicker", w.expl.scout_speedup(crew, sc) > 1.5 and w.expl.scout_speedup(crew, {}) == 1.0, w.expl.scout_speedup(crew, sc))
 		w.remove_vehicle(car)
 
 	# ------------------------------------------------------------ young trees
@@ -307,15 +308,15 @@ func run(main) -> void:
 	var b1 = w.batches[1]
 	cm._refresh_queue()
 	var has_plus := false
-	for c in cm.queue_box.get_child(0).find_children("*", "Button", true, false):
+	for c in cm.queue_box.get_children().filter(func(x): return x is Control)[0].find_children("*", "Button", true, false):
 		if c.text == "+":
 			has_plus = true
 	check("crafting queue: + and − for the amount", has_plus)
 	cm._amount(b0, 1)
 	cm._amount(b1, -1)
 	check("…they change it", b0.target == 4 and b1.target == 2, [b0.target, b1.target])
-	cm._batch_drop(b1, b0)
-	check("…and a batch dragged onto another takes its place", w.batches[0] == b1 and w.batches[1] == b0)
+	cm._batches_reordered([b1, b0])
+	check("…and a batch dragged above another takes its place", w.batches[0] == b1 and w.batches[1] == b0)
 	w.batches.clear()
 	hud.toggle_menu("Crafting")
 

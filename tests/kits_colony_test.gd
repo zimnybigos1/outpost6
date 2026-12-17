@@ -5,6 +5,7 @@
 ## Attack / Defend, log tabs, the game-over screen, text size, trip length.
 ## suites: core cbn (the checks marked "if cbn()" are on Cataclysm's own content)
 extends "res://tests/lib/test_case.gd"
+const Locations = preload("res://scripts/game/locations.gd")
 const P = preload("res://scripts/game/professions.gd")
 const IG = preload("res://scripts/core/itemgroups.gd")
 const V = preload("res://scripts/vehicles/vehicles.gd")
@@ -414,7 +415,7 @@ func run(main) -> void:
 			srcs += txt.count("Game.msg(")
 		calls += txt.count("Game.note(\"")
 	check("every message says which log tab it goes to (Game.note(category, …))", srcs == 0 and calls > 300, [srcs, calls])
-	Game.note("combat", "r45 combat line")
+	Game.note("combat", "test combat line")
 	check("…and lands there", Game.log[Game.log.size() - 1].cat == "combat")
 
 	# ------------------------------------------------------------ texts
@@ -425,10 +426,11 @@ func run(main) -> void:
 	var btxt: Array = em.find_children("*", "Button", true, false).map(func(b): return b.text)
 	check("the raid button says Send raid", btxt.has("Send raid") and not btxt.has("Send expedition"), btxt)
 	var spins: Array = em.find_children("*", "SpinBox", true, false)
-	check("a box next to the scouting slider takes a longer trip", not spins.is_empty() and spins[0].max_value >= 240.0)
+	check("a box next to the scouting slider takes a longer range (km)", not spins.is_empty() and spins[0].max_value >= 30.0 and spins[0].suffix == "km")
 	if not spins.is_empty():
-		spins[0].value = 120.0
-		check("…typed in, the trip is that long", absf(em.scout_h - 120.0) < 0.1, em.scout_h)
+		spins[0].value = 30.0
+		check("…typed in, the trip goes that far", absf(em.scout_km - 30.0) < 0.1 and absf(Locations.trip_band(em.scout_h)[1] - 30.0) < 0.2, [em.scout_km, em.scout_h])
+		check("…and the time it takes is shown", em.scout_time.text.contains("h"), em.scout_time.text)
 	hud.toggle_menu("Exploration")
 
 	# ------------------------------------------------------------ text size

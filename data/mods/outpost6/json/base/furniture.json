@@ -148,6 +148,56 @@
  },
  {
   "type": "furniture",
+  "id": "f_cable_connector",
+  "name": "jumper cable connector",
+  "description": "A power outlet on the outpost's grid for vehicles: a jumper cable from a vehicle to it charges the vehicle's batteries from the grid, or the grid from them.",
+  "symbol": "*",
+  "color": "blue_white",
+  "move_cost_mod": 2,
+  "required_str": -1,
+  "flags": [
+   "TRANSPARENT"
+  ],
+  "active": [
+   "vehicle_connector",
+   {}
+  ],
+  "deconstruct": {
+   "items": [
+    {
+     "item": "cable",
+     "count": [
+      4,
+      6
+     ]
+    }
+   ]
+  },
+  "bash": {
+   "str_min": 4,
+   "str_max": 30,
+   "sound": "metal screeching!",
+   "sound_fail": "clang!",
+   "items": [
+    {
+     "item": "cable",
+     "count": [
+      1,
+      4
+     ]
+    },
+    {
+     "item": "scrap",
+     "count": [
+      0,
+      2
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
   "id": "f_floor_lamp_off",
   "name": "floor lamp (off)",
   "description": "A standing lamp wired into the building's power. Switched off.",
@@ -2241,5 +2291,298 @@
    "SEALED",
    "NOITEM"
   ]
+ },
+ {
+  "type": "furniture",
+  "id": "f_punching_bag",
+  "name": "heavy punching bag",
+  "description": "A heavy leather bag stuffed with rags and sand, hung from a chain.  Hitting it on a break keeps the hands quick: it trains Unarmed combat up to 3.",
+  "symbol": "0",
+  "color": "red",
+  "move_cost_mod": -1,
+  "required_str": -1,
+  "flags": [
+   "BASHABLE",
+   "BLOCKSDOOR"
+  ],
+  "coverage": 40,
+  "crafting_pseudo_item": "fake_training_punching_bag",
+  "bash": {
+   "str_min": 10,
+   "str_max": 40,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "leather",
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "rag",
+     "count": [
+      2,
+      5
+     ]
+    },
+    {
+     "item": "material_sand",
+     "count": [
+      2,
+      6
+     ]
+    },
+    {
+     "item": "chain",
+     "count": [
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  "deconstruct": {
+   "items": [
+    {
+     "item": "leather",
+     "count": [
+      3,
+      3
+     ]
+    },
+    {
+     "item": "rag",
+     "count": [
+      6,
+      6
+     ]
+    },
+    {
+     "item": "chain",
+     "count": [
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_training_dummy",
+  "name": "training dummy",
+  "description": "A post with crossbars, wrapped in rags, to swing a weapon at.  On a break it trains Melee up to 3.",
+  "symbol": "&",
+  "color": "brown",
+  "move_cost_mod": -1,
+  "required_str": -1,
+  "flags": [
+   "TRANSPARENT",
+   "FLAMMABLE",
+   "BASHABLE"
+  ],
+  "coverage": 30,
+  "crafting_pseudo_item": "fake_training_dummy",
+  "looks_like": "f_mannequin",
+  "bash": {
+   "str_min": 8,
+   "str_max": 30,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "rag",
+     "count": [
+      1,
+      4
+     ]
+    },
+    {
+     "item": "splinter",
+     "count": [
+      2,
+      5
+     ]
+    }
+   ]
+  },
+  "deconstruct": {
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      3,
+      3
+     ]
+    },
+    {
+     "item": "rag",
+     "count": [
+      6,
+      6
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      4,
+      4
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_dartboard",
+  "name": "dartboard",
+  "description": "A board with rings painted on, and a handful of nails filed into darts.  Throwing at it on a break trains Throwing up to 3.",
+  "symbol": "o",
+  "color": "light_red",
+  "move_cost_mod": -1,
+  "required_str": -1,
+  "flags": [
+   "TRANSPARENT",
+   "FLAMMABLE",
+   "BASHABLE"
+  ],
+  "coverage": 20,
+  "crafting_pseudo_item": "fake_training_dartboard",
+  "looks_like": "f_target",
+  "bash": {
+   "str_min": 4,
+   "str_max": 20,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "splinter",
+     "count": [
+      2,
+      4
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      0,
+      3
+     ]
+    }
+   ]
+  },
+  "deconstruct": {
+   "items": [
+    {
+     "item": "wood_panel",
+     "count": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      6,
+      6
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "furniture",
+  "id": "f_pool_table",
+  "name": "pool table",
+  "description": "A pool table knocked together from planks and rags, with chipped balls and a crooked cue.  Two can play: a game on a break lifts the mood, more so with company.",
+  "symbol": "#",
+  "color": "green",
+  "move_cost_mod": -1,
+  "required_str": -1,
+  "flags": [
+   "TRANSPARENT",
+   "FLAMMABLE",
+   "FLAT_SURF",
+   "MOUNTABLE"
+  ],
+  "coverage": 50,
+  "crafting_pseudo_item": "fake_pool_table",
+  "bash": {
+   "str_min": 12,
+   "str_max": 50,
+   "sound": "smash!",
+   "sound_fail": "thump.",
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      2,
+      5
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      4,
+      8
+     ]
+    },
+    {
+     "item": "rag",
+     "count": [
+      0,
+      3
+     ]
+    },
+    {
+     "item": "splinter",
+     "count": [
+      3,
+      6
+     ]
+    }
+   ]
+  },
+  "deconstruct": {
+   "items": [
+    {
+     "item": "2x4",
+     "count": [
+      8,
+      8
+     ]
+    },
+    {
+     "item": "nail",
+     "count": [
+      12,
+      12
+     ]
+    },
+    {
+     "item": "wood_panel",
+     "count": [
+      2,
+      2
+     ]
+    },
+    {
+     "item": "rag",
+     "count": [
+      4,
+      4
+     ]
+    }
+   ]
+  }
  }
 ]

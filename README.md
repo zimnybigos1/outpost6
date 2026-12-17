@@ -19,15 +19,15 @@ This is a personal project - feel free to submit any issues or feedback, fork th
 
 ## Running it
 
-###Godot
+### Godot
 
-1. Install **Godot 4.5** or newer (the standard build; .NET isn't needed).
+1. Install **Godot 4.8** or newer (the standard build; .NET isn't needed).
 2. Open `project.godot` in Godot. The first import takes a minute.
 3. Press **Play** (F5).
 
-###Releases
+### Releases
 
-1. Download a build from the "releases" page that matches your OS, unzip and play
+1. Download a build from the "releases" page that matches your OS, unzip and play.
 
 ## Forking
 
@@ -44,7 +44,7 @@ can tell it apart from Outpost 6:
 
 - the game's name: `config/name` in `project.godot` (it also names the save folder);
 - the studio's name and page, and the game's pages behind the main menu's corner buttons: `STUDIO`,
-  `STUDIO_URL`, `ITCH_URL` and `GITHUB_URL` in `scripts/ui/credits_panel.gd`;
+  `STUDIO_URL`, `ITCH_URL`, `GITHUB_URL` and `X_URL` in `scripts/ui/credits_panel.gd`;
 - the icon (`icon.png`, drawn from `icon.svg`) and the title-screen art (`art/`).
 
 Keep the game's copyright notice (`LICENSE`), and anything a fork bundles credited and under its license:
@@ -56,7 +56,7 @@ in place.
 All of Outpost 6 is licensed under MIT, © 2026 Somewhat Decent Software (see `LICENSE`): the code, the art, its own tileset and
 sounds, its content and its translations.
 
-The itch.io and GitHub logos in `art/`, are their owners' trademarks and not covered by the MIT license.
+The itch.io and GitHub logos in `art/` are their owners' trademarks and not covered by the MIT license.
 
 The game is not shipped with, but a built-in mod manager has download links for:
 

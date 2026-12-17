@@ -1,0 +1,24 @@
+[
+  {
+    "type": "o6_balance",
+    "id": "default",
+    "//": "Outpost 6's balance settings (outpost6/json/own/scenario.json) for Cataclysm's content: its items and vehicles added where Outpost 6's own are listed.",
+    "extend": {
+      "fire": {
+        "fuel_items": [
+          "stick_long"
+        ]
+      },
+      "npcs": {
+        "bandit_vehicles": {
+          "protos": [
+            "pickup_technical",
+            "surv_car",
+            "4x4_car",
+            "tractor_bandit"
+          ]
+        }
+      }
+    }
+  }
+]

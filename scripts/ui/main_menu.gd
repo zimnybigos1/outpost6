@@ -13,6 +13,7 @@ const CreditsPanel = preload("res://scripts/ui/credits_panel.gd")
 const MenuRadio = preload("res://scripts/ui/menu_radio.gd")
 const LOGO_ITCH = preload("res://art/logo_itchio.png")
 const LOGO_GITHUB = preload("res://art/logo_github.png")
+const LOGO_X = preload("res://art/logo_x.png")
 
 var main
 var side: PanelContainer
@@ -84,14 +85,15 @@ func _ready() -> void:
 	_add_links()
 
 
-## Small logo buttons in the lower right corner: the game's pages.
+## Small logo buttons in the lower right corner: the game's pages and the
+## author's news.
 func _add_links() -> void:
 	var box := UI.hbox(10)
 	box.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 16)
 	box.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	box.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	add_child(box)
-	for l in [[LOGO_ITCH, CreditsPanel.ITCH_URL, tr("Outpost 6 on itch.io")], [LOGO_GITHUB, CreditsPanel.GITHUB_URL, tr("Outpost 6 on GitHub")]]:
+	for l in [[LOGO_ITCH, CreditsPanel.ITCH_URL, tr("Outpost 6 on itch.io")], [LOGO_GITHUB, CreditsPanel.GITHUB_URL, tr("Outpost 6 on GitHub")], [LOGO_X, CreditsPanel.X_URL, tr("News on X")]]:
 		var b := TextureButton.new()
 		b.texture_normal = l[0]
 		b.ignore_texture_size = true

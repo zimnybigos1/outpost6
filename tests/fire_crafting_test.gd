@@ -94,6 +94,8 @@ func run(main) -> void:
 	check("cooked meat over the fire", b.done >= 1, [b.status, a.job_text])
 	check("cooked at the fire", spot.c == fc, [spot.c, fc])
 	check("…standing beside it, never in it", spot.burnt == 0 and a.hp >= a.max_hp - 0.5, [spot.burnt, a.hp])
+	var made: Array = map.find_item(str(Content.recipes[rid].result))
+	check("what's made goes down next to the fire, not in it (it would burn)", not made.is_empty() and made.all(func(e): return e[0] != fc and e[0].distance_to(fc) < 3.0), made)
 	# a sorting zone that takes everything: the firewood stays in the fire,
 	# and the sorter keeps out of it
 	var srt = w.survivors[1]

@@ -17,6 +17,7 @@ const STUDIO := "Somewhat Decent Software"
 const STUDIO_URL := "https://somewhatdecentsoftware.itch.io/"   # (forks: put your own page here)
 const ITCH_URL := "https://somewhatdecentsoftware.itch.io/outpost-6"   # the game's pages (the main menu's
 const GITHUB_URL := "https://github.com/zimnybigos1/outpost6"           # corner buttons; forks: your own)
+const X_URL := "https://x.com/decentupdates"
 const CC_BY_SA_3 := "https://creativecommons.org/licenses/by-sa/3.0/"
 const CC_BY_SA_4 := "https://creativecommons.org/licenses/by-sa/4.0/"
 const AUTHOR := "ZimnyBigos1"
@@ -73,7 +74,7 @@ static func main_text() -> String:
 	var ver := str(ProjectSettings.get_setting("application/config/version", ""))
 	if ver != "":
 		t += "\n" + Lang.t("Version %s") % ver
-	t += "\n" + _url(ITCH_URL, "itch.io") + "  ·  " + _url(GITHUB_URL, "GitHub")
+	t += "\n" + _url(ITCH_URL, "itch.io") + "  ·  " + _url(GITHUB_URL, "GitHub") + "  ·  " + _url(X_URL, "X")
 	t += "[/center]\n"
 
 	t += _h(Lang.t("About the game"))

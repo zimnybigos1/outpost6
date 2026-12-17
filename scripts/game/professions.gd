@@ -5,11 +5,11 @@ extends RefCounted
 const ItemGroups = preload("res://scripts/core/itemgroups.gd")
 const Power = preload("res://scripts/game/power.gd")
 
-const EXCLUDE := ["cyborg", "bionic", "mutant", "debug", "chimera", "zombie", "unemployed_dlc", "_dlc"]
+const EXCLUDE := ["debug", "zombie", "unemployed_dlc", "_dlc"]
 
 
 static func ok(p: Dictionary) -> bool:
-	if p.is_empty() or p.has("CBMs") or p.has("abstract"):
+	if p.is_empty() or p.has("abstract"):
 		return false
 	var low := str(p.get("id", "")).to_lower()
 	for k in EXCLUDE:
@@ -105,13 +105,25 @@ static func build(p: Dictionary, male: bool, rng: RandomNumberGenerator) -> Dict
 		if fb.size() > 0:
 			kit.append({"item": str(fb[rng.randi() % fb.size()])})
 	# the traits it comes with (CBN profession "traits"), those Outpost 6 has
+	# and its mutations (a mutant's), those that do something here or are a look
 	var Traits = load("res://scripts/game/traits.gd")
+	var Mut = load("res://scripts/game/mutations.gd")
 	var pt: Array = []
 	for t in Content.as_array(p.get("traits", [])):
-		if Traits.all().has(str(t)):
-			pt.append(str(t))
+		var tid := str(t)
+		if Traits.all().has(tid):
+			pt.append(tid)
+		elif Content.mutations.has(tid) and not Content.mutations[tid].get("starting_trait", false) and not Content.mutations[tid].get("profession", false) \
+				and Traits.blacklist_reason(tid) == "" and not Mut.cfg().get("never", {}).has(tid):
+			pt.append(tid)
+	# its bionics (CBN "CBMs"), those that work here
+	var cbms: Array = []
+	var Bio = load("res://scripts/game/bionics.gd")
+	for b in Content.as_array(p.get("CBMs", [])):
+		if Content.bionics.has(str(b)) and Bio.not_working(str(b)) == "":
+			cbms.append(str(b))
 	return {"profession_id": str(p.get("id", "")), "profession": name_of(p, male), "description": desc_of(p, male),
-		"skills": skills, "kit": kit, "worn": worn, "tasks": tasks_for(skills), "prof_traits": pt}
+		"skills": skills, "kit": kit, "worn": worn, "tasks": tasks_for(skills), "prof_traits": pt, "cbms": cbms}
 
 
 ## An entry's "count": a number or a [min, max] range.

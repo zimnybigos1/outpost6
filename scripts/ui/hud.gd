@@ -1,6 +1,10 @@
 ## In-game HUD: clock and speed, survivor list, survivor details, the five
 ## menus, message log, direct-control readout and popups.
 extends Control
+const Bionics = preload("res://scripts/game/bionics.gd")
+const Surgery = preload("res://scripts/game/surgery.gd")
+const Mutations = preload("res://scripts/game/mutations.gd")
+const Recreation = preload("res://scripts/game/recreation.gd")
 const Prof = preload("res://scripts/core/prof.gd")
 
 const Holsters = preload("res://scripts/game/holsters.gd")
@@ -11,6 +15,7 @@ const Butchery = preload("res://scripts/game/butchery.gd")
 const Power = preload("res://scripts/game/power.gd")
 
 const Portrait = preload("res://scripts/ui/portrait.gd")
+const Reorder = preload("res://scripts/ui/reorder.gd")
 const Keybinds = preload("res://scripts/core/keybinds.gd")
 const UI = preload("res://scripts/ui/ui.gd")
 const SettingsPanel = preload("res://scripts/ui/settings_panel.gd")
@@ -104,9 +109,19 @@ func setup(w, m) -> void:
 		_refresh_survivors()
 		# an open sheet or inventory follows the selection
 		var s = world.selected
-		if s != null and is_instance_valid(s) and popup != null and _popup_key in ["sheet", "inventory"] and _popup_who != s:
+		if s != null and is_instance_valid(s) and popup != null and _popup_key in ["sheet", "inventory", "bionics", "mutations"] and _popup_who != s:
 			if _popup_key == "sheet":
 				open_survivor_sheet(s)
+			elif _popup_key == "bionics":
+				if s.bionics.is_empty():
+					close_popup()
+				else:
+					open_bionics(s)
+			elif _popup_key == "mutations":
+				if Mutations.shown(s).is_empty():
+					close_popup()
+				else:
+					open_mutations(s)
 			else:
 				open_inventory(s))
 	_rebuild_survivors()
@@ -204,6 +219,7 @@ var _perf_t := 0.0
 var _perf_ticks := 0
 var _perf_frames := 0
 var _perf_us := 0
+var _perf_sim := 0.0
 
 
 func _add_debug_btn(h: Control) -> void:
@@ -431,6 +447,9 @@ func on_tool_cancelled() -> void:
 func _rebuild_survivors() -> void:
 	UI.clear(surv_box)
 	surv_rows.clear()
+	var ro = Reorder.attach(surv_box, func(_s, order: Array): _survivors_reordered(order), func(_s):
+		_press_t = -1.0   # (a drag, not a hold: no taking control)
+		_press_id += 1)
 	for idx in world.survivors.size():
 		var s = world.survivors[idx]
 		var p := PanelContainer.new()
@@ -478,8 +497,6 @@ func _rebuild_survivors() -> void:
 			nv.add_child(pl)
 		nb.add_child(nh)
 		nb.custom_minimum_size.y = 40 if two or por != null else 28
-		var who = s
-		nb.set_drag_forwarding(func(_at): return _surv_drag(who, nb), func(_at, d): return _surv_can_drop(d), func(_at, d): _surv_drop(who, d))
 		h.add_child(nb)
 		h.add_child(UI.button(tr("Control"), func(): Game.set_controlled(null if Game.controlled == s else s)))
 		v.add_child(h)
@@ -493,6 +510,7 @@ func _rebuild_survivors() -> void:
 		job.custom_minimum_size.x = 150
 		v.add_child(job)
 		surv_box.add_child(p)
+		ro.add_row(p, s, nb)
 		surv_rows[s] = {"hp": hp, "job": job, "name": nl, "style": sb, "portrait": por}
 	# until the player resizes it, the list is as tall as its contents
 	if not Settings.ui_sizes.has("survivors") and surv_scroll != null and surv_scroll.visible:
@@ -585,25 +603,16 @@ func _surv_click(s, ev: InputEvent) -> void:
 			_click_n = 0
 
 
-## Dragging a survivor's name button to another place in the list.
-func _surv_drag(s, _from: Control):
-	_press_t = -1.0   # (not a hold: no taking control)
-	_press_id += 1
-	var pv := UI.label(s.sname, 14, UI.ACCENT)
-	set_drag_preview(pv)
-	return {"o6_survivor": s}
-
-
-func _surv_can_drop(d) -> bool:
-	return typeof(d) == TYPE_DICTIONARY and d.has("o6_survivor")
-
-
-## Dropped on someone's row: takes that place.
-func _surv_drop(onto, d) -> void:
-	var s = d.get("o6_survivor")
-	if s == null or s == onto:
-		return
-	_move_survivor(s, world.survivors.find(onto) - world.survivors.find(s))
+## A survivor dragged (by their name) to another place in the list.
+func _survivors_reordered(order: Array) -> void:
+	var now: Array = order.filter(func(x): return x in world.survivors)
+	for x in world.survivors:
+		if not x in now:
+			now.append(x)
+	world.survivors.assign(now)
+	world.renumber_survivors()
+	_rebuild_survivors()
+	Game.survivors_changed.emit()
 
 
 func _move_survivor(s, d: int) -> void:
@@ -652,6 +661,15 @@ func _refresh_info(force: bool = false) -> void:
 	h.add_child(UI.button(tr("Items"), func(): open_inventory(s)))
 	h.add_child(UI.button(tr("Details"), func(): open_survivor_sheet(s)))
 	info_box.add_child(h)
+	# bionics, mutations: a window each, for those who have any
+	var mshown: Array = Mutations.shown(s)
+	if not s.bionics.is_empty() or not mshown.is_empty():
+		var h2 := UI.hbox(4)
+		if not s.bionics.is_empty():
+			h2.add_child(UI.button(tr("Bionics"), func(): open_bionics(s)))
+		if not mshown.is_empty():
+			h2.add_child(UI.button(tr("Mutations"), func(): open_mutations(s)))
+		info_box.add_child(h2)
 	var stl := UI.label(tr("STR %d   DEX %d   INT %d   PER %d") % [s.st, s.dx, s.iq, s.pe], 13, UI.TEXT if s.stat_mods.values().min() >= 0 else Color(1, 0.6, 0.5))
 	stl.tooltip_text = "\n\n".join([_stat_tip(s, "str"), _stat_tip(s, "dex"), _stat_tip(s, "int"), _stat_tip(s, "per")])
 	stl.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -676,7 +694,9 @@ func _refresh_info(force: bool = false) -> void:
 	var wtxt := tr("Unarmed")
 	if not w.is_empty():
 		wtxt = Content.item_name(w.id)
-		if Gunmods.is_gun(w):
+		if w.has("bionic"):
+			wtxt += (tr("  (%d shots)") % int(w.get("loaded", 0))) if Gunmods.is_gun(w) else ""
+		elif Gunmods.is_gun(w):
 			wtxt += tr("  (%d loaded, %d spare; %s)") % [int(w.loaded), s.ammo_carried(), Gunmods.mode_label(s.gun_mode())]
 	info_box.add_child(UI.label(tr("Wielding: ") + wtxt, 12))
 	_fit_info.call_deferred()
@@ -699,7 +719,10 @@ func _traits_flow(s, width: int) -> Control:
 	var flow := HFlowContainer.new()
 	flow.custom_minimum_size.x = width
 	flow.add_theme_constant_override("h_separation", 8)
+	var muts: Array = Mutations.shown(s)
 	for t in s.traits:
+		if muts.has(t):
+			continue   # (in their Mutations window)
 		var p: int = Traits.points(t)
 		var l := UI.label(Traits.name_of(t), 12, Color(0.6, 0.95, 0.6) if p > 0 else (Color(1, 0.62, 0.5) if p < 0 else UI.TEXT))
 		l.tooltip_text = "%s (%+d)\n%s\n\n%s" % [Traits.name_of(t), p, Traits.description(t), Traits.effect_text(t)]
@@ -789,6 +812,167 @@ func _hp_tip(s) -> String:
 	return "\n".join(lines)
 
 
+## A survivor's bionics: power, and each one by name (what it does in its
+## tooltip), with the power it holds or the fuel in it for power ones, a
+## switch for those that switch (left to the survivor unless switched by
+## hand), a button for those used once, and taking it out on the Autodoc.
+func open_bionics(s) -> void:
+	var v := _open_popup(tr("%s — Bionics") % s.sname, "bionics")
+	_popup_who = s
+	var sc := ScrollContainer.new()
+	sc.custom_minimum_size = Vector2(580, 420)
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(sc)
+	var b := UI.vbox(4)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.add_child(b)
+	var cap: float = Bionics.max_power(s)
+	if cap > 0.0:
+		b.add_child(_need_bar(tr("Power"), tr("%d / %d kJ") % [int(s.bio_power / 1000.0), int(cap / 1000.0)] + "   %+d W" % int(round(Bionics.net_w(s))), s.bio_power / cap))
+	var ids: Array = []
+	for e in s.bionics:
+		if not str(e.id) in ids:
+			ids.append(str(e.id))   # (several of one, as power cells: one line, ×n)
+	var ro = Reorder.attach(b, func(_id, order: Array):
+		s.ui_order["bionics"] = order
+		open_bionics(s))
+	for bid in list_order(s, "bionics", ids, func(x): return Bionics.toggled(x) or Bionics.is_weapon(x) or (Bionics.data(x).has("act_cost") and not Bionics.has_flag(x, "BIONIC_GUN"))):
+		var e: Dictionary = s.bionics.filter(func(x): return str(x.id) == bid)[0]
+		var many: int = s.bionics.filter(func(x): return str(x.id) == bid).size()
+		var row := UI.hbox(6)
+		row.custom_minimum_size.y = UI.fs(30)   # (every line as tall as one with a button)
+		b.add_child(row)
+		ro.add_row(row, bid)
+		var faulty: bool = Bionics.has_flag(bid, "BIONIC_FAULTY")
+		var nw: String = Bionics.not_working(bid)
+		var l := UI.label(Bionics.name_of(bid) + (" ×%d" % many if many > 1 else ""), 13, Color(1, 0.62, 0.5) if faulty else (UI.DIM if nw != "" else UI.TEXT))
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		l.tooltip_text = "%s\n\n%s" % [Bionics.description(bid), Bionics.effect_text(bid)]
+		l.mouse_filter = Control.MOUSE_FILTER_STOP
+		row.add_child(l)
+		# power: what it holds, or the fuel in it
+		var ptxt := ""
+		var pcap: float = Bionics._energy(Bionics.data(bid).get("capacity", 0)) * many
+		if pcap > 0.0:
+			ptxt = tr("%d kJ") % int(pcap / 1000.0)
+		var fuel: Array = Bionics.fuel_items(bid)
+		if not fuel.is_empty():
+			var have := 0.0
+			for f in s.bio_fuel.get(bid, {}):
+				have += float(s.bio_fuel[bid][f])
+			var fcap := Bionics.fuel_capacity(bid)
+			ptxt = tr("%d / %d %s") % [int(have), int(fcap), tr("charges") if str(fuel[0]) == "battery" else (tr("pieces of fuel") if not Bionics.burner(bid).is_empty() else Content.item_name(str(fuel[0])))]
+		var dw: float = Bionics.drain_w(bid) * many
+		if dw > 0.0:
+			ptxt = (ptxt + "  " if ptxt != "" else "") + "-%s W" % (str(int(round(dw))) if dw >= 1.0 else "%.1f" % dw)
+		if ptxt != "":
+			row.add_child(UI.label(ptxt, 12, UI.DIM if not bool(e.get("on", false)) else UI.TEXT))
+		if nw != "" or faulty:
+			_bio_remove_btn(s, bid, row)
+			continue
+		if not fuel.is_empty():
+			var bat: bool = fuel.has("battery")
+			var rb := UI.button(tr("Recharge") if bat else tr("Refuel"), func():
+				var j = world.needs.bionic_fuel_job(s, true, bid)
+				if j == null:
+					Game.note("other", (tr("%s: no charged battery cells in reach for the %s.") if bat else tr("%s: nothing in the stores to put in the %s.")) % [s.sname, Bionics.name_of(bid)], Color(1, 0.75, 0.5))
+				else:
+					s.give_order(j)
+				open_bionics(s))
+			row.add_child(rb)
+		if Bionics.toggled(bid) or Bionics.is_weapon(bid):
+			var on: bool = bool(e.get("on", false))
+			var weap: bool = Bionics.is_weapon(bid)
+			var btn := UI.button((tr("Put away") if on else tr("Wield")) if weap else (tr("Switch off") if on else tr("Switch on")), func():
+				var why: String = Bionics.set_on(s, bid, not on)
+				if why != "":
+					Game.note("other", "%s: %s." % [s.sname, why], Color(1, 0.75, 0.5))
+				else:
+					e["manual"] = true   # (their choice now: left alone)
+				open_bionics(s))
+			row.add_child(btn)
+		elif Bionics.data(bid).has("act_cost") and not Bionics.has_flag(bid, "BIONIC_GUN"):
+			row.add_child(UI.button(tr("Use"), func():
+				var m: String = Bionics.activate(s, bid)
+				if m != "":
+					Game.note("other", m, Color(0.75, 0.9, 1.0))
+				open_bionics(s)))
+		_bio_remove_btn(s, bid, row)
+
+
+## A list's ids in the order shown: as the player arranged them (dragged,
+## kept in s.ui_order[key]), those they haven't after; by default the active
+## ones (switched or used: they have a button) at the top.
+static func list_order(s, key: String, ids: Array, active: Callable) -> Array:
+	var saved: Array = s.ui_order.get(key, [])
+	var rank := {}
+	for i in ids.size():
+		var k: int = saved.find(ids[i])
+		rank[ids[i]] = k if k >= 0 else saved.size() + (0 if active.call(ids[i]) else ids.size()) + i
+	var out: Array = ids.duplicate()
+	out.sort_custom(func(a, b): return rank[a] < rank[b])
+	return out
+
+
+## The Remove button of a bionic's row: taken out on the Autodoc.
+func _bio_remove_btn(s, bid: String, row: Control) -> void:
+	var plan: Dictionary = Surgery.plan_removal(world, s, bid)
+	var rm := UI.button(tr("Remove"), func():
+		var p2: Dictionary = Surgery.plan_removal(world, s, bid)
+		if str(p2.why) != "":
+			Game.note("other", tr("%s cannot have the %s removed: %s.") % [s.sname, Bionics.name_of(bid), p2.why], Color(1, 0.75, 0.5))
+			return
+		s.give_order(Jobs.SurgeryJob.new(s.cell(), "", p2, Surgery.find(world), bid))
+		close_popup())
+	rm.disabled = str(plan.why) != ""
+	rm.tooltip_text = (tr("Cannot be removed: %s.") % plan.why) if rm.disabled else tr("Taken out on the Autodoc: %d%% chance, %s operating. The module comes back.") % [int(plan.chance), plan.operator.sname if plan.operator != null else s.sname]
+	row.add_child(rm)
+
+
+## A survivor's mutations: each by name (green for good, red for bad, white
+## for those that only change how they look; what it does in its tooltip),
+## and a switch for active ones.
+func open_mutations(s) -> void:
+	var v := _open_popup(tr("%s — Mutations") % s.sname, "mutations")
+	_popup_who = s
+	var sc := ScrollContainer.new()
+	sc.custom_minimum_size = Vector2(480, 320)
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(sc)
+	var b := UI.vbox(4)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.add_child(b)
+	var ro = Reorder.attach(b, func(_m, order: Array):
+		s.ui_order["mutations"] = order
+		open_mutations(s))
+	for t in list_order(s, "mutations", Mutations.shown(s).map(func(x): return str(x)), func(x): return Mutations.is_active_kind(x)):
+		var row := UI.hbox(6)
+		row.custom_minimum_size.y = UI.fs(30)   # (every line as tall as one with a button)
+		b.add_child(row)
+		ro.add_row(row, t)
+		var p: int = Traits.points(str(t))
+		var vis: bool = Mutations.is_visual_only(str(t))
+		var l := UI.label(Traits.name_of(str(t)), 13, Color.WHITE if vis else (Color(0.6, 0.95, 0.6) if p > 0 else (Color(1, 0.62, 0.5) if p < 0 else UI.TEXT)))
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		l.tooltip_text = "%s\n\n%s" % [Traits.description(str(t)), Mutations.effect_text(str(t))]
+		l.mouse_filter = Control.MOUSE_FILTER_STOP
+		row.add_child(l)
+		if not s.mutated.has(t):
+			row.add_child(UI.label(tr("profession"), 11, UI.DIM))
+		if Mutations.is_active_kind(str(t)) and Mutations.not_working(str(t)) == "":
+			var on: bool = s.mut_active.has(t)
+			var spawns: bool = Mutations.data(str(t)).has("spawn_item")
+			row.add_child(UI.button(tr("Use") if spawns else (tr("Switch off") if on else tr("Switch on")), func():
+				var m: String = Mutations.set_active(s, str(t), true if spawns else not on)
+				if m != "":
+					Game.note("other", m, Color(0.85, 0.7, 1.0))
+				open_mutations(s)))
+
+
 ## Everything about a survivor, in a popup.
 func open_survivor_sheet(s) -> void:
 	var v := _open_popup("%s — %s" % [s.sname, s.profession], "sheet")
@@ -876,9 +1060,10 @@ func open_survivor_sheet(s) -> void:
 		drow.add_child(dl)
 	# traits, and their look
 	b.add_child(UI.label(tr("Traits"), 14, UI.ACCENT))
-	if s.traits.is_empty():
+	var own_traits: Array = s.traits.filter(func(t): return not Mutations.shown(s).has(t))
+	if own_traits.is_empty():
 		wrap.call(tr("None."), 12, UI.DIM)
-	for t in s.traits:
+	for t in own_traits:
 		var p: int = Traits.points(t)
 		var tl: Label = wrap.call("• %s (%+d): %s" % [Traits.name_of(t), p, Traits.effect_text(t)], 12, Color(0.6, 0.95, 0.6) if p > 0 else (Color(1, 0.62, 0.5) if p < 0 else UI.TEXT))
 		tl.tooltip_text = Traits.description(t)
@@ -1039,14 +1224,15 @@ func _hovered(c) -> bool:
 
 
 func _refresh_popup() -> void:
-	if popup == null or not is_instance_valid(popup) or not _popup_key in ["sheet", "inventory"]:
+	if popup == null or not is_instance_valid(popup) or not _popup_key in ["sheet", "inventory", "bionics", "mutations"]:
 		_popup_sig = null
 		return
 	var s = _popup_who
 	if s == null or not is_instance_valid(s):
 		return
 	var sig := [int(s.hp), s.inventory.size(), s.worn.size(), s.wield, s.wielded().get("id", ""), int(s.morale), s.effects.size(),
-		int(s.kcal_deficit / 100.0), int(s.thirst / 10.0), int(s.fatigue / 10.0), int(s.carried_weight_g() / 100.0)]
+		int(s.kcal_deficit / 100.0), int(s.thirst / 10.0), int(s.fatigue / 10.0), int(s.carried_weight_g() / 100.0),
+		int(s.bio_power / 2000.0), s.bionics.size(), s.bionics.map(func(x): return x.get("on", false)), s.traits.size(), s.mut_active.size(), JSON.stringify(s.bio_fuel).hash()]
 	if _popup_sig == null:
 		_popup_sig = sig
 		return
@@ -1056,6 +1242,10 @@ func _refresh_popup() -> void:
 	var scrolls: Array = popup.find_children("*", "ScrollContainer", true, false).map(func(sc): return sc.scroll_vertical)
 	if _popup_key == "sheet":
 		open_survivor_sheet(s)
+	elif _popup_key == "bionics":
+		open_bionics(s)
+	elif _popup_key == "mutations":
+		open_mutations(s)
 	else:
 		open_inventory(s)
 	_popup_sig = sig
@@ -1682,7 +1872,7 @@ static func a_is_map(id: String) -> bool:
 	return load("res://scripts/actors/survivor.gd").is_map_item(id)
 
 
-func item_actions(id: String, at := Vector2i(-1, -1)) -> Array:
+func item_actions(id: String, at := Vector2i(-1, -1), who = null) -> Array:
 	var acts: Array = [[tr("Pick up"), "pickup"]]
 	if Butchery.can(id):
 		acts.append([tr("Butcher"), "butcher"])
@@ -1707,6 +1897,21 @@ func item_actions(id: String, at := Vector2i(-1, -1)) -> Array:
 		acts.append([tr("Study"), "use"])
 	elif str(Content.item(id).get("type", "")) == "BOOK":
 		acts.append([tr("Read"), "read"])
+	if Jobs.PlayFromJob.instrument_idx(id) >= 0 or Recreation.is_game(id):
+		acts.append([tr("Play"), "play"])
+	if Bionics.of_item(id) != "":
+		# (the odds, with who'd run the Autodoc, or what's missing)
+		var pl: Dictionary = Surgery.plan(world, who, id) if who != null else {}
+		var lbl: String = tr("Install on the Autodoc")
+		if not pl.is_empty():
+			lbl += (tr(" (%d%% chance, %s operating)") % [int(pl.chance), pl.operator.sname.get_slice(" ", 0)]) if str(pl.why) == "" else " (%s)" % str(pl.why)
+		acts.append([lbl, "install_cbm"])
+	if who != null and Power.is_cell(id) and at.x >= 0:
+		# a bionic battery socket: this cell's charge into it
+		for b in who.bionics:
+			if Bionics.fuel_items(str(b.id)).has("battery") and Bionics.fuel_room(who, str(b.id)) >= 1.0:
+				acts.append([tr("Charge %s's %s") % [who.sname.get_slice(" ", 0), Bionics.name_of(str(b.id))], "bio_charge:" + str(b.id)])
+				break
 	if Gunmods.is_mod(id):
 		acts.append([tr("Fit to a gun:"), "fitmod"])
 	if TileActions.deploys(id) != "":
@@ -1745,11 +1950,13 @@ func open_item_context(id: String, cells: Array) -> void:
 	if _ctx != null:
 		_ctx.queue_free()
 	_ctx = PopupMenu.new()
+	_ctx.window_input.connect(_ctx_wheel)
+	_ctx.popup_hide.connect(func(): _ctx_shut = Engine.get_process_frames())
 	_ctx_actions.clear()
 	add_child(_ctx)
 	var n: int = world.map.count_at(c, id)
 	_ctx.add_separator("%s → %s%s" % [s.sname.get_slice(" ", 0), Content.item_name(id, n), " ×%d" % n if n > 1 else ""])
-	for a in item_actions(id, c):
+	for a in item_actions(id, c, s):
 		if a[1] in ["settrap", "deploy", "fitmod"]:
 			continue   # those need a place picked on the map
 		_ctx_add_any(_ctx, a[0], s, a[1], c, id)
@@ -1804,11 +2011,92 @@ func _enemy_name(e) -> String:
 	return e.sname if e.get("sname") != null else Content.tr_name(e.mtype.get("name", "monster"))
 
 
+## F under direct control: when the tile offers more than one thing to do,
+## the menu comes up (the mouse wheel picks, a middle or left click does it);
+## false when there's one thing or none (F just does it).
+const _NOT_A_USE := ["throw", "smash", "goto", "inspect", "cancel_order", "force", "force_veh", "attack_enemy"]
+
+
+func interact_menu(s, c: Vector2i) -> bool:
+	open_context(s, c)
+	var uses: Array = []
+	var pickup := false
+	for i in _ctx.item_count:
+		if _ctx.is_item_separator(i) or _ctx.is_item_disabled(i):
+			continue
+		if _ctx.get_item_submenu_node(i) != null:
+			uses.append([i, "submenu"])   # (one kind of thing of several here)
+			continue
+		var id: int = _ctx.get_item_id(i)
+		if id < 0 or id >= _ctx_actions.size():
+			continue
+		var act: String = str(_ctx_actions[id][1])
+		if act in _NOT_A_USE or act.begins_with("mark:"):
+			continue
+		pickup = pickup or act.begins_with("pickup")
+		uses.append([i, act])
+	if pickup:
+		uses = uses.filter(func(u): return u[1] != "wield")   # (picking it up is the one meant)
+	if uses.size() < 2:
+		_ctx.hide()
+		_ctx.queue_free()
+		_ctx = null
+		return false
+	_ctx.set_focused_item(uses[0][0])
+	return true
+
+
+## The open menu: the wheel moves the highlight, a middle click does it.
+func _ctx_wheel(ev: InputEvent) -> void:
+	if _ctx == null or not (ev is InputEventMouseButton) or not ev.pressed:
+		return
+	var step := 0
+	match ev.button_index:
+		MOUSE_BUTTON_WHEEL_DOWN:
+			step = 1
+		MOUSE_BUTTON_WHEEL_UP:
+			step = -1
+		MOUSE_BUTTON_MIDDLE:
+			var f: int = _ctx.get_focused_item()
+			if f >= 0 and not _ctx.is_item_separator(f) and not _ctx.is_item_disabled(f):
+				var id: int = _ctx.get_item_id(f)
+				_ctx.hide()
+				_on_ctx(id)
+			_handled()
+			return
+	if step == 0:
+		return
+	var n: int = _ctx.item_count
+	var f2: int = _ctx.get_focused_item()
+	for k in n:
+		f2 = (f2 + step + n) % n
+		if not _ctx.is_item_separator(f2) and not _ctx.is_item_disabled(f2):
+			_ctx.set_focused_item(f2)
+			break
+	_handled()
+
+
+var _ctx_shut := -10
+
+
+## A click that just closed a menu (outside it): not a swing or a shot too.
+func menu_just_closed() -> bool:
+	return Engine.get_process_frames() - _ctx_shut <= 1 or (_ctx != null and is_instance_valid(_ctx) and _ctx.visible)
+
+
+func _handled() -> void:
+	if _ctx != null and is_instance_valid(_ctx) and _ctx.visible:
+		_ctx.set_input_as_handled()
+	get_viewport().set_input_as_handled()
+
+
 func open_context(s, c: Vector2i) -> void:
 	_ctx_group = []
 	if _ctx != null:
 		_ctx.queue_free()
 	_ctx = PopupMenu.new()
+	_ctx.window_input.connect(_ctx_wheel)
+	_ctx.popup_hide.connect(func(): _ctx_shut = Engine.get_process_frames())
 	_ctx_actions.clear()
 	add_child(_ctx)
 	var map = world.map
@@ -1872,14 +2160,14 @@ func _tile_entries(s, c: Vector2i, dz) -> void:
 	var distinct: Array = tally.keys()
 	if distinct.size() == 1:
 		var id: String = distinct[0]
-		for a in item_actions(id, c):
+		for a in item_actions(id, c, s):
 			if locked_in and a[1] != "inspect":
 				continue
 			_ctx_add(_ctx, "%s %s" % [a[0], _tally_name(id, tally[id])], s, a[1], c, id)
 	elif distinct.size() > 1:
 		for id in distinct:
 			var sub := PopupMenu.new()
-			for a in item_actions(id, c):
+			for a in item_actions(id, c, s):
 				if locked_in and a[1] != "inspect":
 					continue
 				_ctx_add(sub, a[0], s, a[1], c, id)
@@ -1891,6 +2179,14 @@ func _tile_entries(s, c: Vector2i, dz) -> void:
 		_ctx.add_separator()
 	if not locked_in:
 		_liquid_ctx(s, c)
+	if c == s.cell():
+		# (their own instruments: a song for everyone in earshot)
+		var played := {}
+		for it in s.inventory + s.worn:
+			var iid := str(it.id)
+			if not played.has(iid) and Jobs.PlayFromJob.instrument_idx(iid) >= 0:
+				played[iid] = true
+				_ctx_add(_ctx, tr("Play the %s") % Content.item_name(iid), s, "play_carried", c, iid)
 	var tw: String = Throwing.wielded_id(s)
 	if tw != "" and c != s.cell():
 		var _rng: float = Throwing.max_range(s, tw)
@@ -2090,6 +2386,8 @@ func open_group_context(group: Array, c: Vector2i) -> void:
 	if _ctx != null:
 		_ctx.queue_free()
 	_ctx = PopupMenu.new()
+	_ctx.window_input.connect(_ctx_wheel)
+	_ctx.popup_hide.connect(func(): _ctx_shut = Engine.get_process_frames())
 	_ctx_actions.clear()
 	add_child(_ctx)
 	var map = world.map
@@ -2999,6 +3297,43 @@ func _ctx_do(a: Array) -> void:
 		rj.kind = "order"
 		a[0].give_order(rj)
 		return
+	if a[1] == "play":
+		# an instrument: played for everyone in earshot; a game: taken out
+		# and played, and others on a break can join in
+		if Jobs.PlayFromJob.instrument_idx(a[3]) >= 0:
+			a[0].give_order(Jobs.PlayFromJob.new(a[2], a[3]))
+		else:
+			var gj = Jobs.GameJob.new({"cell": a[2], "id": a[3]})
+			gj.kind = "order"
+			a[0].give_order(gj)
+		return
+	if str(a[1]).begins_with("bio_charge:"):
+		var cell_it = null
+		for it in world.map.items.get(world.map.idx(a[2]), []):
+			if str(it.id) == a[3] and int(it.get("loaded", 0)) > 0:
+				cell_it = it
+				break
+		if cell_it == null:
+			Game.note("other", tr("That battery cell is flat."), Color(1, 0.75, 0.5))
+			return
+		var fj = Jobs.BionicFuelJob.new(str(a[1]).substr(11), "battery", a[2])
+		fj.cell_item = cell_it
+		fj.kind = "order"
+		a[0].give_order(fj)
+		return
+	if a[1] == "install_cbm":
+		var pl: Dictionary = Surgery.plan(world, a[0], a[3])
+		if str(pl.why) != "":
+			Game.note("other", tr("%s cannot have the %s installed: %s.") % [a[0].sname, Content.item_name(a[3]), str(pl.why)], Color(1, 0.75, 0.5))
+			return
+		a[0].give_order(Jobs.SurgeryJob.new(a[2], a[3], pl, Surgery.find(world)))
+		return
+	if a[1] == "play_carried":
+		for it in a[0].inventory + a[0].worn:
+			if str(it.id) == a[3]:
+				load("res://scripts/game/use_actions.gd").use(a[0], it, Jobs.PlayFromJob.instrument_idx(a[3]), a[0].worn.has(it))
+				return
+		return
 	if a[1] == "throw":
 		a[0].give_order(Jobs.ThrowJob.new(a[2]))
 	elif a[1] == "fill":
@@ -3081,7 +3416,8 @@ func open_help() -> void:
 
 
 ## FPS: frames drawn a second. TPS: world ticks (simulation steps) a second;
-## at higher game speeds there are up to 4 a frame. Then the average tick.
+## at higher game speeds there are up to 4 a frame (8x makes each one longer).
+## Then how fast game time really runs, and the average tick.
 func _perf_tick(dt: float) -> void:
 	if perf_label == null or not Settings.debug_mode or world == null or not is_instance_valid(world):
 		return
@@ -3094,7 +3430,11 @@ func _perf_tick(dt: float) -> void:
 	if ticks < 0 or us < 0:   # (another world: off to a raid or back)
 		ticks = 0
 		us = 0
-	perf_label.text = "FPS %d · TPS %d · tick %.1f ms" % [roundi(_perf_frames / _perf_t), roundi(ticks / _perf_t), (us / 1000.0 / ticks) if ticks > 0 else 0.0]
+	var sim: float = world.sim_t - _perf_sim
+	if ticks == 0 or sim < 0.0:
+		sim = 0.0
+	perf_label.text = "FPS %d · TPS %d · x%.1f · tick %.1f ms" % [roundi(_perf_frames / _perf_t), roundi(ticks / _perf_t), sim / _perf_t, (us / 1000.0 / ticks) if ticks > 0 else 0.0]
+	_perf_sim = world.sim_t
 	_perf_ticks = world.tick_count
 	_perf_us = world.tick_usec
 	_perf_frames = 0
@@ -3419,6 +3759,9 @@ func _update_hover(dt: float) -> void:
 		if map.has_furn(c):
 			head = tr("%s on %s") % [map.fi(c).name, map.ti(c).name]
 		lines.append(head)
+		var rec: Dictionary = Recreation.of("f", map.furn_id(c)) if map.has_furn(c) else Recreation.of("t", map.ter_id(c))
+		if not rec.is_empty():
+			lines.append(Recreation.describe(rec))
 		for a in world.all_actors():
 			if a.alive and a.cell() == c:
 				var an: String = a.sname if a.get("sname") != null else Content.tr_name(a.mtype.get("name", "monster"))
@@ -3429,7 +3772,9 @@ func _update_hover(dt: float) -> void:
 		if hbp != null:
 			var bst: String = world.jobs.bp_status(hbp)
 			lines.append(tr("Planned: %s") % hbp.label() + ((" — " + bst) if bst != "" else ""))
-		var tally := _tile_view(map.items_at(c))   # (a filled container as what's in it)
+		# (a filled container as what's in it; what's shut in a safe or crate on a
+		# raid isn't known till someone looks)
+		var tally := {} if not world.site.is_empty() and world.renderer.hides_items(c) else _tile_view(map.items_at(c))
 		var order: Array = tally.keys()
 		for id in order.slice(0, 14):
 			lines.append("  " + _tally_name(id, tally[id]))
@@ -3655,7 +4000,10 @@ func _prof_process(dt: float) -> void:
 		var wt := tr("Unarmed")
 		if not w.is_empty():
 			wt = Content.item_name(w.id)
-			if Gunmods.is_gun(w):
+			if w.has("bionic"):
+				# a bionic weapon out: its power (shots, for a gun)
+				wt += ("   %d / %d kJ" % [int(s.bio_power / 1000.0), int(Bionics.max_power(s) / 1000.0)]) + ((tr("  (%d shots)") % int(w.get("loaded", 0))) if Gunmods.is_gun(w) else "")
+			elif Gunmods.is_gun(w):
 				var gm: Dictionary = s.gun_mode()
 				var ag: Dictionary = s.active_gun()
 				if gm.melee:

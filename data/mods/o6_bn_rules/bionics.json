@@ -1,0 +1,226 @@
+[
+  {
+    "type": "o6_bionics",
+    "id": "default",
+    "//": "Bright Nights' bionics in Outpost 6, added to Outpost 6's own settings (outpost6/json/own/bionics.json, where the fields are explained): which do nothing here yet, what the faulty ones (a botched install) do, which go on in a fight, the area ones, and words for what Bright Nights writes in its own code.",
+    "extend": {
+      "not_working": {
+        "bio_wings": "there's no flying in Outpost 6",
+        "bio_ups": "tools run on their own batteries here",
+        "bio_blindfold": "nothing to shut out yet",
+        "bio_earplugs": "nothing to shut out yet",
+        "bio_cqb": "there are no martial arts in Outpost 6",
+        "bio_fingerhack": "there are no computers to hack",
+        "bio_geiger": "there's no radiation in Outpost 6 yet",
+        "bio_radscrubber": "there's no radiation in Outpost 6 yet",
+        "bio_ground_sonar": "not in Outpost 6 yet",
+        "bio_electrosense": "not in Outpost 6 yet",
+        "bio_electrosense_voltmeter": "not in Outpost 6 yet",
+        "bio_electrosense_bscanner": "not in Outpost 6 yet",
+        "bio_infolink": "nothing it does is in Outpost 6",
+        "bio_magnet": "not in Outpost 6 yet",
+        "bio_minirose": "just a toy",
+        "bio_memory": "skills don't fade in Outpost 6",
+        "bio_night": "not in Outpost 6 yet",
+        "bio_power_armor_interface": "power armour needs no interface here",
+        "bio_power_armor_interface_mkII": "power armour needs no interface here",
+        "bio_probability_travel": "not in Outpost 6 yet",
+        "bio_teleport": "not in Outpost 6 yet",
+        "bio_time_freeze": "not in Outpost 6 yet",
+        "bio_railgun": "not in Outpost 6 yet",
+        "bio_remote": "there are no remote-controlled toys",
+        "bio_shotgun": "not in Outpost 6 yet",
+        "afs_bio_missiles": "not in Outpost 6 yet",
+        "bio_water_extractor": "not in Outpost 6 yet",
+        "bio_gills": "nothing to breathe through yet",
+        "bio_purifier": "no gas harms survivors yet",
+        "bio_purifier_active": "no gas harms survivors yet",
+        "bio_gas_remover": "no gas harms survivors yet",
+        "bio_heat_absorb": "not in Outpost 6 yet",
+        "bio_faraday": "not in Outpost 6 yet",
+        "bio_portal_tap": "not in Outpost 6",
+        "bio_perpetual_test": "a test item",
+        "debug_bio_fuel_cell": "a test item",
+        "bio_reactoroverride": "not in Outpost 6 yet",
+        "bio_syringe": "not in Outpost 6 yet",
+        "bio_lighter": "fires are lit with a lighter or matches here",
+        "bio_sunglasses": "nothing glares here yet",
+        "bio_membrane": "nothing glares here yet",
+        "bio_armor_eyes": "nothing glares here yet",
+        "bio_soporific": "not in Outpost 6 yet",
+        "bio_taste_blocker": "not in Outpost 6 yet",
+        "bio_face_mask": "not in Outpost 6 yet",
+        "bio_emp": "there are no robots or electronics for it to knock out yet",
+        "bio_infrared": "infrared sight isn't in Outpost 6 yet",
+        "bio_meteorologist": "an obsolete bionic",
+        "bio_watch": "an obsolete bionic",
+        "bio_scent_vision": "nothing tracks scent in Outpost 6",
+        "bio_underwater_propellers": "there's no swimming in Outpost 6"
+      },
+      "faulty": {
+        "bio_ankles": {
+          "chance_per_hour": 3,
+          "noise": 8,
+          "note": "%s's ankles squeak."
+        },
+        "bio_deformity": {
+          "morale": -4
+        },
+        "bio_dis_acid": {
+          "chance_per_hour": 0.5,
+          "damage": 3,
+          "field": "fd_acid",
+          "note": "%s's faulty bionic leaks acid."
+        },
+        "bio_dis_shock": {
+          "chance_per_hour": 1,
+          "damage": 2,
+          "stun": 1.0,
+          "power_loss": "5 kJ",
+          "note": "%s gets a shock from a faulty bionic."
+        },
+        "bio_drain": {
+          "drain_w": 2
+        },
+        "bio_glowy": {
+          "morale": -1
+        },
+        "bio_grossfood": {
+          "morale": -3
+        },
+        "bio_itchy": {
+          "morale": -5
+        },
+        "bio_leaky": {
+          "chance_per_hour": 0.5,
+          "damage": 1,
+          "note": "%s's faulty bionic leaks."
+        },
+        "bio_noise": {
+          "chance_per_hour": 2,
+          "noise": 20,
+          "note": "%s's noisemaker lets out a screech."
+        },
+        "bio_nostril": {
+          "morale": -2
+        },
+        "bio_pokedeye": {
+          "morale": -3
+        },
+        "bio_power_weakness": {
+          "drain_w": 1
+        },
+        "bio_shakes": {
+          "chance_per_hour": 1,
+          "stun": 1.5,
+          "note": "%s shakes uncontrollably for a moment."
+        },
+        "bio_sleepy": {
+          "fatigue_per_hour": 4
+        },
+        "bio_sleep_shutdown": {
+          "fatigue_per_hour": 2
+        },
+        "bio_spasm": {
+          "chance_per_hour": 1,
+          "stun": 2.0,
+          "note": "%s's muscles spasm."
+        },
+        "bio_stiff": {
+          "morale": -2
+        },
+        "bio_thumbs": {
+          "morale": -2
+        },
+        "bio_trip": {
+          "chance_per_hour": 0.5,
+          "stun": 1.0
+        },
+        "bio_voice": {
+          "morale": -2
+        }
+      },
+      "effects": {
+        "bio_leukocyte": "heals faster while on",
+        "bio_painkiller": "no pain while on",
+        "bio_alarm": "wakes them when something comes near",
+        "bio_ears": "hears twice as far while on",
+        "bio_eye_optic": "sees 10 tiles farther",
+        "bio_ads": "halves bullet damage while on",
+        "bio_ods": "shocks whoever hits them while on",
+        "bio_shock": "shocks what they hit bare-handed while on",
+        "bio_shock_absorber": "less hurt by blows while on",
+        "bio_uncanny_dodge": "dodges much better while on",
+        "bio_cloak": "hard to notice while on",
+        "bio_scent_mask": "zombies notice them later while on",
+        "bio_jointservo": "faster while on",
+        "bio_climate": "keeps them comfortable in heat and cold while on",
+        "bio_heatsink": "keeps them cool while on",
+        "bio_evap": "water from the air while on",
+        "bio_synaptic_regen": "needs less sleep while on",
+        "afs_bio_dopamine_stimulators": "a good mood while on",
+        "bio_recycler": "needs less food and water",
+        "bio_digestion": "no food poisoning",
+        "bio_adrenaline": "a burst of adrenaline",
+        "bio_blood_filter": "cleans drugs and poisons from the blood",
+        "bio_blood_anal": "tells what's in their blood",
+        "bio_flashbang": "stuns everything around them (used when surrounded)",
+        "bio_shockwave": "throws back and hurts everything around them (used when surrounded)",
+        "bio_resonator": "a sonic blast around them (used when surrounded)",
+        "bio_razors": "cutting tools at the fingertips",
+        "bio_surgical_razor": "fine cutting tools at the fingertips",
+        "bio_lockpick": "picks locks",
+        "bio_tools": "hammer, screwdriver, wrench and saw built in",
+        "bio_hydraulics": "much stronger while on"
+      },
+      "combat_use": [
+        "bio_shock_absorber",
+        "bio_hydraulics",
+        "bio_shock"
+      ],
+      "always_on": [
+        "bio_jointservo",
+        "bio_climate",
+        "bio_ears",
+        "bio_evap",
+        "bio_synaptic_regen",
+        "bio_scent_mask",
+        "bio_tools"
+      ],
+      "bursts": {
+        "bio_flashbang": {
+          "radius": 4,
+          "stun": 4.0,
+          "noise": 30
+        },
+        "bio_shockwave": {
+          "radius": 3,
+          "damage": 12,
+          "push": 2,
+          "noise": 20
+        },
+        "bio_resonator": {
+          "radius": 4,
+          "damage": 18,
+          "noise": 30
+        }
+      },
+      "gun_cooldown_s": {
+        "bio_blaster": 5,
+        "bio_chain_lightning": 4,
+        "bio_emp_armgun": 4
+      },
+      "always_qualities": {
+        "bio_razors": {
+          "CUT": 1,
+          "BUTCHER": 15
+        },
+        "bio_surgical_razor": {
+          "CUT": 1,
+          "CUT_FINE": 5,
+          "BUTCHER": 50
+        }
+      }
+    }
+  }
+]

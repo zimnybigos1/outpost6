@@ -351,7 +351,7 @@ static func lockpick(world, s, c: Vector2i) -> String:
 
 
 ## CBN card readers (iexamine::cardreader): the right ID card (used up)
-## unlocks the locked metal doors within 3 tiles and switches off the
+## unlocks (and opens) the locked metal doors within 3 tiles and switches off the
 ## turrets round it (ID_CARD_DESPAWN); without one, an electrohack can try.
 const CARD_READERS := {"t_card_science": "id_science", "t_card_military": "id_military", "t_card_industrial": "id_industrial"}
 
@@ -371,7 +371,7 @@ static func card_reader(world, s, c: Vector2i) -> String:
 			if map.in_bounds(q) and map.ter_id(q) == "t_door_metal_locked":
 				doors.append(q)
 	if doors.is_empty():
-		return Lang.t("The nearby doors are already open.")
+		return Lang.t("The nearby doors are already unlocked.")
 	var how := ""
 	if card != "" and s.has_item(card):
 		s.inventory_take(card, 1)
@@ -385,12 +385,12 @@ static func card_reader(world, s, c: Vector2i) -> String:
 		how = Lang.t("%s hacks the card reader.") % s.sname
 	else:
 		return Lang.t("It needs a %s (or an electrohack).") % Content.item_name(card if card != "" else "id_science")
-	for q in doors:
-		_apply(world, q, "t_door_metal_c", "")
+	for q in doors:   # (unlocked and slid open: a locked door looks just like a shut one)
+		_apply(world, q, "t_door_metal_o" if Content.tidx("t_door_metal_o") >= 0 else "t_door_metal_c", "")
 	for m in world.monsters.duplicate():
 		if is_instance_valid(m) and m.flags.has("ID_CARD_DESPAWN") and map.level_of(m.cell()) == map.level_of(c) and Vector2(m.cell() - c).length() <= 24.0:
 			world.animal_left(m)   # (switched off: gone)
-	return how + " " + Lang.t("The nearby doors unlock.")
+	return how + " " + Lang.t("The nearby doors unlock and slide open.")
 
 
 static func _apply(world, c: Vector2i, ter: String, furn: String) -> void:

@@ -159,6 +159,15 @@ static func absorb(s, dmg: float, dtype: String) -> float:
 	# Thick-Skinned / Thin-Skinned: CBN armor 2 against physical harm
 	if dtype in ["bash", "cut", "stab", "bullet"] and s.get("traits") != null:
 		dmg = maxf(0.0, dmg - load("res://scripts/game/traits.gd").armor(s))
+	# bionics: alloy plating on that part, the defence systems while on
+	if s.get("bionics") != null and not s.bionics.is_empty() and dmg > 0.0:
+		var B = load("res://scripts/game/bionics.gd")
+		var bt: String = "cut" if dtype == "stab" else dtype
+		dmg = maxf(0.0, dmg - B.protection(s, part, bt) + load("res://scripts/game/enchant.gd").add(s, "ARMOR_" + dtype.to_upper()))
+		if dtype == "bullet" and B.is_on(s, "bio_ads"):
+			dmg *= float(B.cfg().get("ads_bullet_mult", 0.5))
+		if dtype == "bash" and B.is_on(s, "bio_shock_absorber"):
+			dmg *= float(B.cfg().get("shock_absorber_mult", 0.75))
 	return dmg
 
 

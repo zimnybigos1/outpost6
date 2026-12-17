@@ -152,7 +152,7 @@ func _draw_chunk_ascii(ci: CanvasItem, o: Vector2i, x1: int, y1: int, ts, T: flo
 				if map.ter[map.idx(c)] == map.void_t or (map.ti(c).flags.has("NO_FLOOR") and map.items_at(c).is_empty()):
 					continue
 				ci.draw_rect(Rect2(p, Vector2(T, T)), Color(0.02, 0.02, 0.02))
-			var its: Array = map.items_at(c)
+			var its: Array = [] if hides_items(c) else map.items_at(c)
 			var id: String
 			if not its.is_empty():
 				id = its[its.size() - 1].id
@@ -167,6 +167,12 @@ func _draw_chunk_ascii(ci: CanvasItem, o: Vector2i, x1: int, y1: int, ts, T: flo
 			ts.draw_ascii(ci, id, p, false, dim, sym)
 			if map.bash_hp.has(map.idx(c)):
 				ci.draw_rect(Rect2(p, Vector2(T, T)), Color(0.6, 0.1, 0.1, 0.25))
+
+
+## A closed container's things aren't drawn (a safe, a crate, a wardrobe:
+## CBN's CONTAINER furniture); a display case's are.
+func hides_items(c: Vector2i) -> bool:
+	return map.has_furn(c) and bool(map.fi(c).get("hides_items", false))
 
 
 ## CBN auto-connects LINE_ symbols: pick the box character from which
@@ -318,6 +324,8 @@ var _tc := {}
 
 ## One tile's draws, by layer (null where it has none).
 func _tile_entry(c: Vector2i, p: Vector2, ts, _T: float, its: Array) -> Array:
+	if not its.is_empty() and hides_items(c):
+		its = []
 	var ent: Array = [null, null, null, null, null, null, null, null, null]
 	var levels: bool = map.has_levels()
 	var i: int = map.idx(c)

@@ -1,0 +1,153 @@
+[
+ {
+  "//": "Paint colours for spray cans, a few of Cataclysm's named colours (RAL Classic); with Cataclysm imported, all of them.",
+  "type": "named_color",
+  "name": "Cataclysm Red",
+  "value": "#622625"
+ },
+ {
+  "type": "named_color",
+  "name": "Cataclysm Green",
+  "value": "#3f4535"
+ },
+ {
+  "type": "named_color",
+  "name": "Traffic yellow",
+  "value": "#F7B500"
+ },
+ {
+  "type": "named_color",
+  "name": "Sand yellow",
+  "value": "#D2AA6D"
+ },
+ {
+  "type": "named_color",
+  "name": "Pure orange",
+  "value": "#E75B12"
+ },
+ {
+  "type": "named_color",
+  "name": "Flame red",
+  "value": "#AB2524"
+ },
+ {
+  "type": "named_color",
+  "name": "Traffic red",
+  "value": "#C1121C"
+ },
+ {
+  "type": "named_color",
+  "name": "Wine red",
+  "value": "#5E2028"
+ },
+ {
+  "type": "named_color",
+  "name": "Telemagenta",
+  "value": "#C63678"
+ },
+ {
+  "type": "named_color",
+  "name": "Blue lilac",
+  "value": "#83639D"
+ },
+ {
+  "type": "named_color",
+  "name": "Signal blue",
+  "value": "#154889"
+ },
+ {
+  "type": "named_color",
+  "name": "Sapphire blue",
+  "value": "#2A3756"
+ },
+ {
+  "type": "named_color",
+  "name": "Sky blue",
+  "value": "#2874B2"
+ },
+ {
+  "type": "named_color",
+  "name": "Turquoise blue",
+  "value": "#21888F"
+ },
+ {
+  "type": "named_color",
+  "name": "Night blue",
+  "value": "#2F2A5A"
+ },
+ {
+  "type": "named_color",
+  "name": "Pastel turquoise",
+  "value": "#7FB0B2"
+ },
+ {
+  "type": "named_color",
+  "name": "Emerald green",
+  "value": "#28713E"
+ },
+ {
+  "type": "named_color",
+  "name": "Fir green",
+  "value": "#26392F"
+ },
+ {
+  "type": "named_color",
+  "name": "Reseda green",
+  "value": "#68825B"
+ },
+ {
+  "type": "named_color",
+  "name": "Olive-drab/brown olive",
+  "value": "#3E3C32"
+ },
+ {
+  "type": "named_color",
+  "name": "Beige",
+  "value": "#D0B084"
+ },
+ {
+  "type": "named_color",
+  "name": "Cream",
+  "value": "#EFEBDC"
+ },
+ {
+  "type": "named_color",
+  "name": "Copper brown",
+  "value": "#8F4E35"
+ },
+ {
+  "type": "named_color",
+  "name": "Nut brown",
+  "value": "#5A3A29"
+ },
+ {
+  "type": "named_color",
+  "name": "Traffic white",
+  "value": "#F7FBF5"
+ },
+ {
+  "type": "named_color",
+  "name": "White aluminium",
+  "value": "#A5A8A6"
+ },
+ {
+  "type": "named_color",
+  "name": "Silver grey",
+  "value": "#8F999F"
+ },
+ {
+  "type": "named_color",
+  "name": "Anthracite grey",
+  "value": "#373F43"
+ },
+ {
+  "type": "named_color",
+  "name": "Graphite black",
+  "value": "#1C1C1C"
+ },
+ {
+  "type": "named_color",
+  "name": "Jet black",
+  "value": "#0A0A0D"
+ }
+]

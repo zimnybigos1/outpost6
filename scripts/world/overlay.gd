@@ -199,10 +199,21 @@ func _draw_top() -> void:
 			var half := deg_to_rad(s.current_dispersion() / 60.0)
 			var rng_px: float = s.engage_range() * T
 			var a: float = s.aim_angle
-			var col := Color(1.0, 0.9, 0.5, 0.25 + 0.45 * s.aim_level)
-			draw_line(s.position, s.position + Vector2.from_angle(a - half) * rng_px, col, 1.0)
-			draw_line(s.position, s.position + Vector2.from_angle(a + half) * rng_px, col, 1.0)
-			draw_arc(s.position, rng_px, a - half, a + half, 12, col, 1.0)
+			# two faint lines for the spread, fading in and out: starting clear
+			# of the survivor, stopping short of the range (it's rougher out
+			# there than the lines say)
+			var alpha: float = 0.16 + 0.3 * s.aim_level
+			var r0: float = T * 0.9
+			var r1: float = maxf(r0 + T, rng_px * 0.85)
+			var cols := PackedColorArray()
+			for f in [0.0, 0.25, 0.7, 1.0]:
+				cols.append(Color(1.0, 0.9, 0.5, alpha if f > 0.0 and f < 1.0 else 0.0))
+			for side in [-1.0, 1.0]:
+				var dir := Vector2.from_angle(a + side * half)
+				var pts := PackedVector2Array()
+				for f in [0.0, 0.25, 0.7, 1.0]:
+					pts.append(s.position + dir * lerpf(r0, r1, f))
+				draw_polyline_colors(pts, cols, 1.0, true)
 		else:
 			draw_arc(s.position, T * 1.4, s.aim_angle - 0.9, s.aim_angle + 0.9, 10, Color(1, 1, 1, 0.3), 1.0)
 		# (no target marker at the mouse: the mouse pointer shows where they aim)

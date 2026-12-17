@@ -436,5 +436,103 @@
     ]
    }
   }
+ },
+ {
+  "type": "profession",
+  "id": "bio_soldier",
+  "name": "Bionic Soldier",
+  "description": "Part of a programme to build a better soldier, finished just before the world ended.  Plated under the skin, eyes that see in the dark, and a converter that runs it all on food.",
+  "points": 8,
+  "skills": [
+   {
+    "name": "gun",
+    "level": 3
+   },
+   {
+    "name": "rifle",
+    "level": 3
+   },
+   {
+    "name": "melee",
+    "level": 2
+   },
+   {
+    "name": "dodge",
+    "level": 2
+   }
+  ],
+  "CBMs": [
+   "bio_power_storage",
+   "bio_power_storage",
+   "bio_metabolics",
+   "bio_carbon",
+   "bio_night_vision"
+  ],
+  "items": {
+   "both": {
+    "items": [
+     "army_top",
+     "pants_army",
+     "boots_combat",
+     "socks",
+     "knife_hunting",
+     "canteen"
+    ]
+   }
+  }
+ },
+ {
+  "type": "profession",
+  "id": "bionic_patient",
+  "name": "Bionic Patient",
+  "description": "A hospital fitted you with an experimental healing system before the power went out.  The nanites still work, as long as you eat.",
+  "points": 3,
+  "skills": [
+   {
+    "name": "firstaid",
+    "level": 1
+   }
+  ],
+  "CBMs": [
+   "bio_power_storage",
+   "bio_metabolics",
+   "bio_nanobots"
+  ],
+  "items": {
+   "both": {
+    "items": [
+     "tshirt",
+     "pants",
+     "sneakers",
+     "socks",
+     "bandages"
+    ]
+   }
+  }
+ },
+ {
+  "type": "profession",
+  "id": "migo_experiment",
+  "name": "Lab Test Subject",
+  "description": "You volunteered for a drug trial in a basement lab.  Whatever was in it, it changed you: tough, glowing-eyed skin, and always hungry.",
+  "points": 2,
+  "skills": [],
+  "traits": [
+   "NIGHTVISION",
+   "NIGHTVISION2",
+   "THICKSKIN",
+   "SPOTS",
+   "HUNGER"
+  ],
+  "items": {
+   "both": {
+    "items": [
+     "tshirt",
+     "pants",
+     "sneakers",
+     "socks"
+    ]
+   }
+  }
  }
 ]

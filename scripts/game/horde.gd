@@ -86,13 +86,13 @@ func chance_per_day(ignore_grace: bool = false) -> float:
 	# only noise brings the next one
 	if last_beaten >= 0.0 and (Game.time - last_beaten) / 86400.0 < float(h.get("lull_days", 3.0)):
 		base = 0.0
-	return clamp(base + attention * float(h.get("chance_per_attention", 0.0016)), 0.0, float(h.get("max_chance_per_day", 0.9)))
+	return clamp(base + attention * float(h.get("chance_per_attention", 0.0025)), 0.0, float(h.get("max_chance_per_day", 0.9)))
 
 
 ## For the HUD: "Low", "Noticed", "High", "Very high".
 func level_name() -> String:
 	var p := chance_per_day(true)
-	var lv: Array = cfg().get("levels", [0.18, 0.3, 0.55])
+	var lv: Array = cfg().get("levels", [0.25, 0.5, 0.72])
 	if p < float(lv[0]):
 		return "Low"   # tr
 	if p < float(lv[1]):

@@ -118,6 +118,86 @@ Two numbers shape the whole game:
 (like `horde.grace_days`) and how it changes it (set it, or multiply it). The New Game difficulty window
 and the saved profiles come from that list. To make a number adjustable, add an option there.
 
+### Recreation furniture
+
+What survivors use on their breaks (`scripts/game/recreation.gd`): furniture (or terrain) whose
+`crafting_pseudo_item` has Cataclysm's `train_skill` use action is practised on, from its
+`training_skill_min_level` up to (not including) its `training_skill_max_level`, at its `training_skill_xp`
+each `training_skill_interval` minutes, tiring them by `training_skill_fatigue`; one with `PLAY_GAME` is
+played for morale. A `USES_GRID_POWER` item with `charges_per_use` needs the power grid. That's how
+Bright Nights' exercise machines, punching bags, pool tables and server stacks work as they are.
+`o6_recreation` (`json/own/recreation.json`) adds to that by furniture id: how many can play at once,
+pianos heard by everyone near, gambles with outcomes (the Blackjack and hookers mod's table: won or lost,
+even odds), what survivors are said to be doing there, and furniture Cataclysm has no use for. The base
+content has a punching bag (Unarmed), a training dummy (Melee), a dartboard (Throwing) and a pool table.
+
+On a break a survivor picks at random among everything in reach: a book, each kind of furniture, each
+game in storage, a game someone else has started, or just sitting (`sit_weight`). Whatever gave them a
+mood can't be used again until that mood has worn off; a gamble is blocked by either of its outcomes.
+Games are items with Cataclysm's `PLAY_GAME` or `PORTABLE_GAME` use action (handhelds use their batteries);
+`o6_recreation`'s `games` says how many can play each one and what they're said to be doing. Instruments
+(`musical_instrument`) are never picked on breaks: they're played when you order it from the right-click
+menu, and everyone in earshot gets the mood (and every zombie in earshot hears it).
+
+### Bionics and mutations
+
+Both use Cataclysm's own objects and rules, so CBN's are read as they are.
+
+**Bionics** (`scripts/game/bionics.gd`, `surgery.gd`): a `bionic` object, plus its CBM item
+(`BIONIC_ITEM`, with `difficulty`). CBMs are installed only on an Autodoc: furniture with the `AUTODOC` flag
+with an `AUTODOC_COUCH` beside it, an item with the `ANESTHESIA` quality holding enough charges, and the
+best survivor at the console. The chance and the anesthetic follow Cataclysm's formulas (Intelligence,
+First Aid, Computers and Electronics against the CBM's difficulty); a failure ruins the CBM and can hurt
+the patient or leave a faulty bionic. Bionics come out the same way (harder: the difficulty + 2), and the
+module comes back, unless the bionic says it can't (`can_uninstall`, `no_uninstall_reason`) or came with
+another one. Power sources burn what's put in them: a battery socket (`fuel_options` `battery`) is
+charged from battery cells in storage. Read from a bionic: `capacity`, the `act_cost`/`react_cost`/
+`trigger_cost` energies, `fuel_options` and `fuel_efficiency`, `PERPETUAL`/`METABOLIC` power sources,
+`remote_fuel_draw` (from the base's power grid), `protec`/`bash_protec`/`cut_protec`/`bullet_protec`,
+`stat_bonus`, `enchantments`, `fake_item` (a weapon, a gun or tools), `included_bionics`,
+`canceled_mutations`, `mutation_conflicts`, `occupied_bodyparts`, and the flags `BIONIC_TOGGLED`,
+`BIONIC_WEAPON`, `BIONIC_GUN`, `BIONIC_POWER_SOURCE`, `BIONIC_FAULTY` and `BIONIC_NPC_USABLE`.
+`o6_bionics` (`json/own/bionics.json`) has Outpost 6's numbers and lists: when survivors switch bionics
+on by themselves, area bursts, what faulty bionics do, and `not_working` (bionics that do nothing here,
+with why: they can't be installed). A survivor with bionics has a Bionics window (from their panel):
+power, each bionic with what it does in its tooltip, switches, fuel and removal. Bionics switched by hand
+there stay as you set them. A profession's `CBMs` are installed at the start, with full power.
+
+**Mutations** (`mutations.gd`): Cataclysm's `mutation` objects (traits are the same objects) and
+`mutation_category`. Drinking a mutagen (`mutagen` use action) or injecting a serum (`mutagen_iv`) gives a
+bad change (points 0 or less) one time in three and a good one otherwise, as CBN does (Stable Genes,
+`ROBUST`, makes every one good); the generic mutagen often grows what they have further and otherwise
+picks from everything, a line's mutagen picks from its category, prerequisites first (`prereqs`, `prereqs2`, `threshreq`, `types`, `cancels`,
+`changes_to`, `valid`), and a serum can carry someone across the category's threshold; a purifier
+(`PURIFIER`, `PURIFY_IV`) takes mutations away, never the ones they started with. Read from a mutation:
+stat mods (`passive_mods`), `hp_modifier`, speed and movement costs, `dodge_modifier`, healing, `armor`,
+`attacks` and unarmed `cut`/`bash`, `night_vision_range`, `hearing_modifier`, `restricts_gear`,
+`metabolism_modifier`, `thirst_modifier`, `fatigue_modifier`, `enchantments`, and `active` mutations
+(toggled with a cost, or `spawn_item`). `o6_mutations` (`json/own/mutations.json`) has what Outpost 6
+adds: `bad_chance`, `threshold_mutations` (how many of a line's mutations a serum needs to cross),
+mutations that glow, `never` (what mutagen never gives here, with why: what they do isn't in Outpost 6)
+and `not_working`. A mutation whose data only says how it looks is shown as "visual only". A survivor
+with mutations (gained, or from a mutant profession's `traits`) has a Mutations window.
+
+**Enchantments** (`enchant.gd`) are Cataclysm's `enchantment` objects on bionics and mutations, with
+`ALWAYS`/`ACTIVE` conditions and these values: the four stats, `SPEED`, `MOVE_COST`, `ARMOR_*`,
+`NIGHT_VISION`, `LUMINATION`, `CARRY_STORAGE`, `READING_SPEED`, `PERSUADE`, `CLIMATE_CONTROL`.
+
+The base content has its own, under CBN's ids (`json/base/bionics.json`, `mutagens.json`): fifteen
+bionics, each with "Bionic" in its name (a power cell, a metabolic converter, a battery socket, solar skin,
+subdermal plating over the whole body, muscle fibres, reflex wiring, bone bracing, an eye lamp, night
+eyes, climate control, blades, a laser, repair nanites and a toolkit, and two faulty remnants a botched
+operation leaves), the Autodoc and an anesthesia kit; thirty generic mutations, good and bad (and a few
+that are only a look), one mutagen and a purifier. They're found in labs (where the Autodoc is), and
+scientists carry bionic modules. Three professions start with some: the Bionic Soldier, the Bionic
+Patient and the Lab Test Subject.
+
+Mutations and bionics are drawn as tileset overlays, as Cataclysm does: `overlay_mutation_<id>` (and
+`overlay_mutation_active_<id>` while one is on), over a survivor's look and under their clothes, in the order
+of `overlay_order` objects. A bionic weapon or gun switched on is wielded (what they held stays in their
+pack; wielding anything else switches it off), drawn as `overlay_wielded_<its fake item>`, and fired like
+any gun, paid for in bionic power.
+
 ## Writing a mod
 
 1. Make a folder in `user://mods` (main menu → Mods → open your mods folder) with a `modinfo.json`:
@@ -143,8 +223,17 @@ CBN, play the id `outpost6` with these variants, for a soundpack that wants to a
 `horde_over` and the HUD's `alert_*` alerts. A pack without one of them plays its `outpost6` default, if any.
 
 A mod can also carry tileset changes (`mod_tileset`), sounds (`sound_effect`), and translations (a `lang/`
-folder, see `lang/README.txt`). It can replace Outpost 6's balance numbers with its own `o6_balance` object
-(id `default`); that replaces the whole object, so start from a copy of Outpost 6's.
+folder, see `lang/README.txt`). It can change Outpost 6's own settings (`o6_balance`, `o6_traits`, `o6_map_extras`...; id `default`): an
+object with the same type and id replaces the whole thing, while one with `"extend"` adds to it
+(dictionaries merged key by key, lists added to, other values set) and one with `"delete"` takes from it
+(`true` removes a key, a list removes those entries):
+
+```json
+[ { "type": "o6_balance", "id": "default", "extend": { "horde": { "grace_days": 5 } } } ]
+```
+
+That's how the CBN compatibility patch (`data/mods/o6_bn_rules/`) adds Cataclysm's traits and map extras
+to Outpost 6's own lists.
 
 ## Tilesets and soundpacks
 

@@ -155,7 +155,7 @@ static func spawn_bandit_vehicles(world, bandits: Array, force: bool = false) ->
 	if not force and (bandits.size() < int(vc.get("min_bandits", 5)) or Game.days_since_arrival() < float(vc.get("min_day", 21))):
 		return out
 	var n: int = clampi(1 + (bandits.size() - int(vc.get("min_bandits", 5))) / max(1, int(vc.get("per_bandits", 4))), 1, int(vc.get("max", 3)))
-	var protos: Array = Content.as_array(vc.get("protos", ["pickup_technical", "pickup_technical_m1919", "surv_car", "4x4_car", "pickup"])).filter(func(p): return Content.vehicle_protos.has(str(p)))
+	var protos: Array = Content.as_array(vc.get("protos", ["pickup"])).filter(func(p): return Content.vehicle_protos.has(str(p)))
 	# the bigger the gang, the bigger the vehicles: ones with room for a few
 	var roomy: Array = protos.filter(func(p): return _proto_seats(str(p)) >= 3)
 	if not roomy.is_empty() and bandits.size() >= 8:

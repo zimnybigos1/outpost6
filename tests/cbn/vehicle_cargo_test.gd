@@ -43,7 +43,7 @@ func run(main) -> void:
 		s.fatigue = 0.0
 		for k in s.priorities:
 			s.priorities[k] = 0
-	check("zombies climb at half the old speed", is_equal_approx(float(Content.balance().horde.climb_speed), 0.125))
+	check("zombies climb at the configured speed (0.125)", is_equal_approx(float(Content.balance().horde.climb_speed), 0.125))
 	check("no 'weapon' placeholder skill in the sheet", "contextual_skill" in Content.as_array(Content.skills.get("weapon", {}).get("tags", [])))
 	# ------------------------------------------------------------ jp8 in a diesel
 	var area: Vector2i = clear_area(w, w.base_center + Vector2i(0, 26), 40, 16)

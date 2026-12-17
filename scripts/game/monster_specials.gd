@@ -130,7 +130,7 @@ static func _ranged(world, m, target, k: String, d: float) -> bool:
 			return true
 		"PULL_METAL_WEAPON":
 			var w: Dictionary = target.wielded()
-			if w.is_empty() or not _metal(w.id):
+			if w.is_empty() or not _metal(w.id) or w.has("bionic") or target.wield < 0:
 				return false
 			if randf() < 0.5:
 				target.inventory.erase(w)

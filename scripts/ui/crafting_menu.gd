@@ -9,6 +9,7 @@ const Units = preload("res://scripts/core/units.gd")
 const Search = preload("res://scripts/game/search.gd")
 const ToolColors = preload("res://scripts/ui/tool_colors.gd")
 const Books = preload("res://scripts/game/books.gd")
+const Reorder = preload("res://scripts/ui/reorder.gd")
 
 const FEATURED := ["wood_beam_from logs", "2x4_from wooden beams", "wood_panel_from wooden beams", "wood_panel_from nailed planks"]
 ## BN's crafting tabs, in BN's order.
@@ -433,6 +434,7 @@ func _add() -> void:
 
 func _refresh_queue() -> void:
 	UI.clear(queue_box)
+	var ro = Reorder.attach(queue_box, func(_b, order: Array): _batches_reordered(order))
 	world.batches = world.batches.filter(func(b): return not (b.finished or (b.mode == "count" and b.satisfied(world))) or b.worker != null)
 	for i in world.batches.size():
 		var b = world.batches[i]
@@ -476,9 +478,8 @@ func _refresh_queue() -> void:
 		# drag a batch up or down the queue
 		p.tooltip_text = tr("Drag to reorder")
 		p.mouse_default_cursor_shape = Control.CURSOR_MOVE
-		p.set_drag_forwarding(func(_at): return _batch_drag(b, p), func(_at, d): return typeof(d) == TYPE_DICTIONARY and d.has("o6_batch"),
-			func(_at, d): _batch_drop(d.o6_batch, b))
 		queue_box.add_child(p)
+		ro.add_row(p, b)
 	if world.batches.is_empty():
 		queue_box.add_child(UI.label(tr("Nothing queued."), 12, UI.DIM))
 
@@ -490,20 +491,15 @@ func _amount(b, d: int) -> void:
 	_refresh_queue()
 
 
-func _batch_drag(b, _p: Control):
-	var prev := UI.label(b.describe(), 13)
-	prev.modulate.a = 0.8
-	set_drag_preview(prev)
-	return {"o6_batch": b}
-
-
-## Dropped on another batch: it goes in that one's place.
-func _batch_drop(b, onto) -> void:
-	if b == onto or not b in world.batches or not onto in world.batches:
-		return
-	var to: int = world.batches.find(onto)
-	world.batches.erase(b)
-	world.batches.insert(to, b)
+## A batch dragged to another place in the queue: the queue in that order
+## (any batch that came or went meanwhile kept where it was).
+func _batches_reordered(order: Array) -> void:
+	var listed: Array = order.filter(func(b): return b in world.batches)
+	var k := 0
+	for i in world.batches.size():
+		if world.batches[i] in listed:
+			world.batches[i] = listed[k]
+			k += 1
 	_refresh_queue()
 
 

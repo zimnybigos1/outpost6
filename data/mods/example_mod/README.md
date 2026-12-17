@@ -26,5 +26,8 @@ there. Defining anything else with an id the base game uses replaces it, unless 
 (`"copy-from"` the same id), which changes it instead.
 
 Things a mod can also carry, not shown here: tileset changes (`mod_tileset`, with its own images),
-sounds (`sound_effect`, with its own sound files), and its own balance numbers (`o6_balance`, which
-replaces the whole object: start from a copy of the base game's).
+sounds (`sound_effect`, with its own sound files), changes to Outpost 6's own settings (`o6_balance`,
+`o6_recreation`...: an object with `"extend"` adds to them, one without replaces them whole), and
+recreation furniture for survivors' breaks (a `crafting_pseudo_item` with Cataclysm's `train_skill` or
+`PLAY_GAME` use action, or an entry in `o6_recreation`). The Blackjack and hookers mod
+(`data/mods/blackjack_and_hookers/`) shows recreation furniture, a mod's own sprites and moods.

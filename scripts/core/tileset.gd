@@ -435,12 +435,13 @@ var _keyed_cache := {}
 var _mean_cache := {}
 
 
-## The average colour of a tile's sprite (its opaque pixels), for matching
-## a vehicle's roof to its paint. Black if there's none.
-func mean_color(id_: String) -> Color:
+## How bright the paintable part of a tile's sprite is on average (its
+## opaque pixels, less the dark outline, the glass and the lamps): what a
+## painted vehicle part's paint colour stands for. 0 if there's none.
+func paint_ref(id_: String) -> float:
 	if _mean_cache.has(id_):
 		return _mean_cache[id_]
-	var out := Color(0, 0, 0, 0)
+	var out := 0.0
 	var rid := resolve(id_)
 	if rid != "":
 		var def: Dictionary = tiles[rid]
@@ -448,24 +449,91 @@ func mean_color(id_: String) -> Color:
 		var rots: Array = _pick(lst, 0) if not lst.is_empty() else []
 		var sp = _sprite(rots[0]) if not rots.is_empty() else null
 		if sp != null:
-			var img: Image = (sp[0] as Texture2D).get_image()
-			if img != null:
-				if img.is_compressed():
+			var tex: Texture2D = sp[0]
+			var img: Image = _img_cache.get(tex.get_rid())
+			if img == null:
+				img = tex.get_image()
+				if img != null and img.is_compressed():
 					img.decompress()
+				_img_cache[tex.get_rid()] = img
+			if img != null:
 				var r: Rect2 = sp[1]
-				var acc := Vector3.ZERO
+				var acc := 0.0
 				var n := 0
-				for y in range(int(r.position.y), int(r.end.y), 2):
-					for x in range(int(r.position.x), int(r.end.x), 2):
+				var all := 0.0
+				var na := 0
+				for y in range(int(r.position.y), int(r.end.y)):
+					for x in range(int(r.position.x), int(r.end.x)):
 						var c: Color = img.get_pixel(x, y)
-						if c.a > 0.5:
-							acc += Vector3(c.r, c.g, c.b)
+						if c.a <= 0.5:
+							continue
+						var l := c.get_luminance()
+						all += l
+						na += 1
+						if paintable(c):
+							acc += l
 							n += 1
 				if n > 0:
-					acc /= n
-					out = Color(acc.x, acc.y, acc.z, 1.0)
+					out = acc / n
+				elif na > 0:
+					out = all / na
 	_mean_cache[id_] = out
 	return out
+
+
+## A tile's sprite as a small picture for a menu (its background under
+## it), `size` pixels square; null if the tileset doesn't draw it.
+func icon(id_: String, size: int = 16) -> Texture2D:
+	var key := "%s@%d" % [id_, size]
+	if _icon_cache.has(key):
+		return _icon_cache[key]
+	var out: Texture2D = null
+	var rid := resolve(id_, false)
+	if rid != "" and not ascii:
+		var def: Dictionary = tiles[rid]
+		var img: Image = null
+		for lst in [def.bg, def.fg]:
+			var rots: Array = _pick(lst, 0) if not lst.is_empty() else []
+			var sp = _sprite(rots[0]) if not rots.is_empty() else null
+			if sp == null:
+				continue
+			var tex: Texture2D = sp[0]
+			var sheet: Image = _img_cache.get(tex.get_rid())
+			if sheet == null:
+				sheet = tex.get_image()
+				if sheet != null and sheet.is_compressed():
+					sheet.decompress()
+				_img_cache[tex.get_rid()] = sheet
+			if sheet == null:
+				continue
+			var part := sheet.get_region(Rect2i(sp[1]))
+			part.convert(Image.FORMAT_RGBA8)
+			if img == null:
+				img = part
+			elif part.get_size() == img.get_size():
+				img.blend_rect(part, Rect2i(Vector2i.ZERO, part.get_size()), Vector2i.ZERO)
+		if img != null:
+			img.resize(size, size, Image.INTERPOLATE_NEAREST if img.get_width() <= size * 2 else Image.INTERPOLATE_BILINEAR)
+			out = ImageTexture.create_from_image(img)
+	_icon_cache[key] = out
+	return out
+
+
+var _icon_cache := {}
+
+
+## Whether paint covers this pixel of a vehicle sprite (the shader's test):
+## not the dark outline, the blue of glass or a lamp's bright colour.
+static func paintable(c: Color) -> bool:
+	var l := c.get_luminance()
+	if l < 0.1:
+		return false
+	var glass: bool = c.s > 0.24 and c.h > 0.5 and c.h < 0.62
+	var lamp: bool = c.s > 0.6 and c.v > 0.5
+	return not glass and not lamp
+
+
+var _img_cache := {}
 
 
 ## The sprite with its black pixels made transparent (its own small texture).
@@ -686,12 +754,15 @@ func _draw_sprite(ci: CanvasItem, rots: Array, pos: Vector2, rot: int, rotates: 
 ## Draws a sprite centred on `center` with a transform (used for actors:
 ## bobbing, mirroring, and the 90° fall when a zombie dies; and the
 ## effects: an animated one shows its frame for now).
-func draw_actor(ci: CanvasItem, id_: String, center: Vector2, angle: float, flip: bool, modulate: Color = Color.WHITE) -> bool:
+## size: bigger or smaller than a tile (a Large or Tiny mutant), feet where they were.
+func draw_actor(ci: CanvasItem, id_: String, center: Vector2, angle: float, flip: bool, modulate: Color = Color.WHITE, size: float = 1.0) -> bool:
 	var rid := resolve(id_)
 	if rid == "":
 		return false
 	var def: Dictionary = tiles[rid]
-	var sc := Vector2(-1 if flip else 1, 1)
+	var sc := Vector2((-1 if flip else 1) * size, size)
+	if size != 1.0:
+		center.y -= (size - 1.0) * T * 0.5
 	ci.draw_set_transform(center, angle, sc)
 	for layer in [def.bg, def.fg]:
 		var rots := _pick(layer, 0, def.animated)

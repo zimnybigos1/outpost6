@@ -1,0 +1,114 @@
+[
+  {
+    "type": "o6_bionics",
+    "id": "default",
+    "//": "Bionics (scripts/game/bionics.gd, surgery.gd). surgery: the Autodoc (minutes_per_difficulty x the CBM's difficulty; anesthetic_rate x patient_kg x minutes / 100 charges of an anesthesia kit; always_succeeds and no_anesthetic_needed for an easier game; failure.damage_mult). Power sources: burns_items (a furnace: what fire burns, by weight: kj_per_g x efficiency, capacity pieces), cable_reach (tiles to a vehicle whose batteries a charging cable draws on away from the grid), fuel_kj (kJ in one unit of a fuel: battery charges, ml of gasoline...), fuel_burn_w (how fast it burns, W), metabolism_w (W from calories), solar_w (W in full sun), muscle_w (W while walking), each x the bionic's fuel_efficiency. dark_light: light level under which lights and night vision go on. nanobots: nanobots_hp every nanobots_every_s. combat_use: bionics switched on in a fight (as well as CBN's COMBAT_NPC_USE); always_on: kept on while there's power. bursts: area bionics (radius tiles, damage, stun s, push tiles, noise), used when burst_when_crowded threats are within 2.5 tiles, every burst_cooldown_s. gun_cooldown_s by bionic (gun_cooldown_default_s), gun_attack_cd. faulty: what a faulty bionic (a botched install) does (morale, drain_w, fatigue_per_hour; chance_per_hour of noise, damage, stun, power_loss, a field, and a note, %s the survivor). use_action_qualities: tool qualities a bionic's fake item gives by its use actions (CBN's toolset hammers by HAMMER). always_qualities: by bionic, qualities always there (razors). not_working: bionics that do nothing here, with why (shown, and not installed). effects: words for what one does, where its data says too little.",
+    "surgery": {
+      "minutes_per_difficulty": 20,
+      "anesthetic_rate": 3,
+      "patient_kg": 70,
+      "always_succeeds": false,
+      "no_anesthetic_needed": false,
+      "failure": {
+        "damage_mult": 1.0
+      }
+    },
+    "fuel_kj": {
+      "battery": 1,
+      "gasoline": 34,
+      "diesel": 36,
+      "chem_ethanol": 21,
+      "chem_methanol": 16,
+      "denat_alcohol": 20,
+      "plut_cell": 50,
+      "c_atomic_battery_power": 5,
+      "c_hydrogen_gas": 300
+    },
+    "fuel_burn_w": {
+      "battery": 200,
+      "plut_cell": 10000,
+      "c_hydrogen_gas": 1000
+    },
+    "fuel_burn_w_default": 500,
+    "metabolism_w": 300,
+    "solar_w": 25,
+    "muscle_w": 40,
+    "dark_light": 3.5,
+    "nanobots_hp": 1,
+    "nanobots_every_s": 30,
+    "painkiller_level": 60,
+    "evap_quench_per_hour": 40,
+    "synaptic_fatigue_per_hour": 6,
+    "dopamine_morale": 10,
+    "adrenaline_hours": 0.3,
+    "ads_bullet_mult": 0.5,
+    "shock_absorber_mult": 0.75,
+    "ods_mult": 1.0,
+    "shock_mult": 1.0,
+    "blood_filter_removes": [
+      "poison",
+      "badpoison",
+      "drunk",
+      "high",
+      "stung",
+      "pkill1",
+      "pkill2",
+      "pkill3",
+      "foodpoison",
+      "nausea",
+      "bite_infection_minor"
+    ],
+    "combat_use": [],
+    "always_on": [],
+    "bursts": {},
+    "burst_when_crowded": 3,
+    "burst_cooldown_s": 30,
+    "gun_cooldown_s": {
+      "bio_laser": 1.0
+    },
+    "gun_cooldown_default_s": 1.2,
+    "gun_attack_cd": 1.0,
+    "faulty": {
+      "bio_itchy": {
+        "morale": -5
+      },
+      "bio_noise": {
+        "chance_per_hour": 2,
+        "noise": 20,
+        "note": "%s's noisemaker lets out a screech."
+      }
+    },
+    "use_action_qualities": {
+      "HAMMER": [
+        "HAMMER",
+        3
+      ],
+      "CROWBAR": [
+        "PRY",
+        2
+      ],
+      "HACKSAW": [
+        "SAW_M",
+        1
+      ]
+    },
+    "always_qualities": {},
+    "not_working": {},
+    "effects": {
+      "bio_nanobots": "heals wounds while on (1 HP each 30 s, 3 kJ)",
+      "bio_noise": "screeches now and then (zombies hear it)",
+      "bio_itchy": "itches: a bad mood",
+      "bio_furnace": "burns firewood, sticks or paper from the stores for power while on",
+      "bio_cable": "charges while on: from the power grid at the outpost, or a vehicle's batteries next to them",
+      "bio_cable_mkII": "charges fast while on: from the power grid at the outpost, or a vehicle's batteries next to them"
+    },
+    "burns_items": {
+      "bio_furnace": {
+        "capacity": 10,
+        "efficiency": 0.4,
+        "kj_per_g": 15.0
+      }
+    },
+    "cable_reach": 2
+  }
+]

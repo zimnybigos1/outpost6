@@ -437,6 +437,12 @@ func _take_to_vehicle(id: String, n: int, vh, quiet: bool = false, heavy_ok: boo
 			k = mini(k, int(floor(_cart_room_kg(vh) / unit_kg)))
 			if k <= 0:
 				break
+		# (no more than fits: a vehicle takes a stack whole or not at all)
+		var unit_l: float = Content.item_volume_ml(id, 1) / 1000.0 if Content.items.has(id) and not Supplies.is_liquid(id) else 0.0
+		if unit_l > 0.0:
+			k = mini(k, int(floor((vh.cargo_free_l() + 0.001) / unit_l)))
+			if k <= 0:
+				break
 		var got: Array = world.map.take(c, id, k)   # (a liquid: in its containers)
 		var back: Array = vh.cargo_add(got)
 		var put := 0
@@ -550,6 +556,6 @@ func _give_now(from, to, id: String, n: int) -> void:
 ## Removes n of `id` from a survivor's pack; returns the instances.
 static func _remove(s, id: String, n: int) -> Array:
 	var out: Array = s.pack_remove(id, n)
-	if s.wield < 0:
+	if s.wield == -1:
 		s._auto_wield()
 	return out

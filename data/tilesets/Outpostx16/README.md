@@ -8,11 +8,19 @@ neighbours (Cataclysm's multitile connections: a run of wall is one piece, with 
 ends or turns), and so do fences, palisades, counters and tables; doors and gates turn to stand across
 the wall or fence they're in. For a plainer look there's `../Outpostx8/`.
 
-People are one figure with clothes, hair, skin, beards and held items drawn over it.
+People are one figure with clothes, hair, skin, beards and held items drawn over it, and their mutations and
+bionics between their look and their clothes: ears, horns, tails, wings, fur, scales and chitin, muzzles and
+beaks, claws and tentacles, glowing eyes and skin, alloy plating, eye lamps, and bionic weapons in hand.
 
 Appliances and workshop gear are drawn as what they are: solar panels with their cells, batteries with
 terminals and a charge gauge, a welding rig with its gas bottle, forges and kilns with glowing coals,
-fridges, washers, lamps (lit when on), server racks, lab kits and more. Vehicle parts inside a vehicle sit
+fridges, washers, lamps (lit when on), server racks, lab kits and more. Vehicle bodies are drawn by
+shape (Cataclysm's `_nw`, `_horizontal_front`, `_vertical_left`... part variants): body panels, boards,
+windscreens and doors have their outline and highlight only on the vehicle's outside, with rounded corners,
+so a car reads as one body rather than a grid of plates; doors show their window, the gaps at their ends and
+a handle, and an open door the floor inside. Rams (steel, heavy steel, superalloy, military, spiked, wood,
+chitin, bone and mattress) are a bar with struts back to the body, in every shape: a row along the front,
+the back or a side, its ends bending back to the vehicle. Vehicle parts inside a vehicle sit
 on its floor plate, so the ground never shows through a seat or a box; parts on the outside (rams, plows,
 mirrors, a bare frame, a bicycle's bits) show the ground round them.
 

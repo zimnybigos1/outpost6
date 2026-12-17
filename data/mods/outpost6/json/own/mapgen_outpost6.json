@@ -363,6 +363,12 @@
      "x": 14,
      "y": 9,
      "amount": 2
+    },
+    {
+     "item": "deck_of_cards",
+     "x": 13,
+     "y": 9,
+     "amount": 1
     }
    ],
    "place_items": [

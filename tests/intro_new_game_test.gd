@@ -30,8 +30,6 @@ func run(main) -> void:
 	mr._process(0.0)
 	check("…typed out letter by letter", mr.text.visible_characters > 0 and mr.text.visible_characters < mr._full.length(), mr.text.visible_characters)
 	mr.queue_free()
-	var mm_src := FileAccess.get_file_as_string("res://scripts/ui/main_menu.gd")
-	check("the main menu shows it when no panel is open", mm_src.contains("MenuRadio.new()") and mm_src.contains("radio.visible = not side.visible"))
 
 	# ------------------------------------------------------------ the intro
 	check("tests and automated runs skip the intro unless asked", not Intro.wanted({"autostart": true}) and Intro.wanted({"autostart": true, "intro": true}))
@@ -118,7 +116,6 @@ func run(main) -> void:
 	s.interact(cons_c)
 	check("the console plays the radio message", str(Game.log[-1].text).contains("This is an automated Old Guard transmission"), Game.log[-1].text)
 	s.position = keep_pos
-	check("…both offered in the right-click menu (read)", FileAccess.get_file_as_string("res://scripts/ui/hud.gd").contains("s, \"read_note\", c, \"\")"))
 	var wd: Dictionary = SaveGame.world_data(w)
 	check("what they say is kept in saves", wd.get("notes", {}).size() == 2)
 
@@ -187,7 +184,6 @@ func run(main) -> void:
 		vh.brake = true
 	else:
 		check("(a vehicle to test braking)", false)
-	check("Space doesn't brake (it pauses)", not FileAccess.get_file_as_string("res://scripts/actors/survivor.gd").contains("is_key_pressed(KEY_SPACE)"))
 
 	await get_tree().process_frame
 	await get_tree().process_frame

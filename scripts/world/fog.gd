@@ -49,6 +49,7 @@ var _per := {}                       # survivor id -> {cell, tiles}
 var _day := 0.0                      # cached for the cast in progress
 var _sight := SIGHT                  # this survivor's sight (traits: Scout, Near-Sighted)
 var _dim := DIM                      # light they need (Night Vision)
+var _nv2 := 0                        # and how near (squared) they see with none
 var _src := PackedFloat32Array()
 var _indoor := PackedByteArray()
 var dirty := false                   # a tile changed (door, smashed wall)
@@ -101,7 +102,15 @@ uniform float memory_a = 0.55;
 uniform vec3 fog_rgb = vec3(0.024, 0.024, 0.04);
 void fragment() {
 	vec4 t = texture(TEXTURE, UV);
+	// the light mask is half resolution and filtered, so the dark inside an
+	// occluder bleeds a pixel or two past its edge: a thin black line along
+	// windows and trees next to it. A small dilation of the light covers it.
+	vec2 d = SCREEN_PIXEL_SIZE * 2.5;
 	vec4 m = texture(screen_mask, SCREEN_UV);
+	m = max(m, texture(screen_mask, SCREEN_UV + vec2(d.x, 0.0)));
+	m = max(m, texture(screen_mask, SCREEN_UV - vec2(d.x, 0.0)));
+	m = max(m, texture(screen_mask, SCREEN_UV + vec2(0.0, d.y)));
+	m = max(m, texture(screen_mask, SCREEN_UV - vec2(0.0, d.y)));
 	float now = max(m.r, m.g);
 	if (t.b > 0.5 && t.r > 0.5) { now = 1.0; }
 	vec4 mm = texture(mem_mask, UV);
@@ -219,10 +228,15 @@ func sees_monster(m) -> bool:
 			var fr: Vector2 = s.position / float(map.T)
 			var d: float = fr.distance_to(to)
 			# too dark there, unless close by or in their own light
-			var reach: float = max(NEAR, world.lighting.carried_reach(s) if world.lighting != null else 0.0)
+			var reach: float = max(NEAR, dark_reach(s))
 			if (lit or d <= reach) and d <= Traits.sight(s, SIGHT) and _clear_for(s, fr, to):
 				return true
 	return false
+
+
+## How far they see in the dark: their own light, or night vision.
+func dark_reach(s) -> float:
+	return maxf(world.lighting.carried_reach(s) if world.lighting != null else 0.0, Traits.night_range(s))
 
 
 ## _clear, but a turret gunner sees out over their own vehicle's armour.
@@ -272,7 +286,7 @@ func tick(dt: float) -> void:
 		_timg.set_data(map.w, map.h, false, Image.FORMAT_RGBA8, _tdata)
 		_ttex.update(_timg)
 	# (a full recast for light only when the light has changed,
-	# not every 2 s: on a big raid map that was a 10 ms hitch each time)
+	# not every 2 s: on a big raid map that's a 10 ms hitch each time)
 	var lv: int = world.lighting.version if world.lighting != null else 0
 	if (_since >= 2.0 and lv != _cast_lit_ver) or _since >= 15.0:
 		_cast_lit_ver = lv
@@ -297,7 +311,7 @@ func tile_changed(c: Vector2i) -> void:
 		_per.clear()
 	# smooth sight's fixed occluders only change with the map itself (a
 	# door, a smashed wall): a vehicle driving past moves its own occluders
-	# instead of rebuilding the map's (that was a rebuild every frame it moved)
+	# instead of rebuilding the map's (which would be every frame it moves)
 	var so: int = 0 if _static_clear(c) else 1
 	if _sopq[i] != so:
 		_sopq[i] = so
@@ -359,9 +373,11 @@ func update_now(full: bool = true) -> void:
 		var e = _per.get(id)
 		var tsight: int = Traits.sight(s, SIGHT)
 		var tdim: float = Traits.dim(s, DIM)
-		if e == null or e.cell != c or e.get("sight", SIGHT) != tsight:
+		var tnv: float = Traits.night_range(s)
+		if e == null or e.cell != c or e.get("sight", SIGHT) != tsight or e.get("dim", DIM) != tdim or e.get("nv", 0.0) != tnv:
 			_sight = tsight
 			_dim = tdim
+			_nv2 = int(tnv * tnv)
 			_cast_id += 1
 			_cur = PackedInt32Array()
 			# on a turret: looking out over the vehicle's own armour
@@ -374,9 +390,10 @@ func update_now(full: bool = true) -> void:
 			_cast_from(c)
 			for i in lifted:
 				_opq[i] = 1
-			e = {"cell": c, "tiles": _cur, "sight": tsight}
+			e = {"cell": c, "tiles": _cur, "sight": tsight, "dim": tdim, "nv": tnv}
 			_sight = SIGHT
 			_dim = DIM
+			_nv2 = 0
 		keep[id] = e
 		for i in e.tiles:
 			if vis[i] == 0:
@@ -439,7 +456,7 @@ func _mark(i: int, d2: int) -> void:
 			l = 0.0   # underground
 		if _src.size() > 0:
 			l += _src[i]
-		if l < _dim:
+		if l < _dim and d2 > _nv2:
 			return
 	_stamp[i] = _cast_id
 	_cur.append(i)
@@ -786,7 +803,7 @@ func _prof_process(dt: float) -> void:
 	while _carry.size() > everyone.size():
 		_carry.pop_back().queue_free()
 	for k in everyone.size():
-		var reach: float = world.lighting.carried_reach(everyone[k]) if world.lighting != null else 0.0
+		var reach: float = dark_reach(everyone[k])
 		_carry[k].enabled = reach > NEAR
 		if reach > NEAR:
 			_carry[k].texture_scale = reach * map.T * 2.0 / 512.0

@@ -62,6 +62,10 @@ msgid "%s grabs the %s. Press %s to let go."
 msgstr "%s chwyta %s. Naciśnij %s by puścić."
 
 #. Survivor text
+msgid "The %s is locked."
+msgstr "Zamknięte: %s."
+
+#. Survivor text
 msgid "No free seat in the %s."
 msgstr "Nie ma miejsca w %s."
 
@@ -263,6 +267,10 @@ msgstr "%s nie może użyć: %s: %s."
 #. Survivor message
 msgid "%s uses the %s."
 msgstr "%s używa %s."
+
+#. Survivor message
+msgid "%s cannot stomach the %s."
+msgstr "%s nie jest w stanie tego zjeść (%s)."
 
 #. Survivor message
 msgid "%s opens the %s."
@@ -1508,6 +1516,130 @@ msgstr "Nogi"
 msgid "Feet"
 msgstr "Stopy"
 
+#. Bionics text
+msgid "not a bionic"
+msgstr "to nie bionika"
+
+#. Bionics text
+msgid "it does nothing here yet (%s)"
+msgstr "na razie nic tu nie robi (%s)"
+
+#. Bionics text
+msgid "already installed"
+msgstr "już zainstalowana"
+
+#. Bionics text
+msgid "needs %s first"
+msgstr "najpierw wymaga: %s"
+
+#. Bionics text
+msgid "not installed"
+msgstr "nie jest zainstalowana"
+
+#. Bionics text
+msgid "it is part of the %s"
+msgstr "jest częścią: %s"
+
+#. Bionics text
+msgid "cannot be switched"
+msgstr "nie da się jej przełączyć"
+
+#. Bionics text
+msgid "not enough bionic power"
+msgstr "za mało energii bionicznej"
+
+#. Bionics message
+msgid "%s brings out their %s."
+msgstr "%s wysuwa: %s."
+
+#. Bionics message
+msgid "%s puts away their %s."
+msgstr "%s chowa: %s."
+
+#. Bionics message
+msgid "%s switches on their %s."
+msgstr "%s włącza: %s."
+
+#. Bionics message
+msgid "%s switches off their %s."
+msgstr "%s wyłącza: %s."
+
+#. Bionics message
+msgid "%s's %s shuts down: out of bionic power."
+msgstr "%s: %s wyłącza się, brak energii bionicznej."
+
+#. Bionics text
+msgid "%s: not enough bionic power for the %s."
+msgstr "%s: za mało energii bionicznej na: %s."
+
+#. Bionics text
+msgid "%s's blood analysis: %s."
+msgstr "%s, analiza krwi: %s."
+
+#. Bionics text
+msgid "nothing wrong"
+msgstr "wszystko w porządku"
+
+#. Bionics text
+msgid "does nothing here yet: %s"
+msgstr "na razie nic tu nie robi: %s"
+
+#. Bionics text
+msgid "Strength"
+msgstr "Siła"
+
+#. Bionics text
+msgid "Dexterity"
+msgstr "Zręczność"
+
+#. Bionics text
+msgid "Intelligence"
+msgstr "Inteligencja"
+
+#. Bionics text
+msgid "Perception"
+msgstr "Percepcja"
+
+#. Bionics text
+msgid "armour %d"
+msgstr "pancerz %d"
+
+#. Bionics text
+msgid "holds %d kJ of power"
+msgstr "mieści %d kJ energii"
+
+#. Bionics text
+msgid "makes power from %s"
+msgstr "wytwarza energię z: %s"
+
+#. Bionics text
+msgid "charges from the power grid"
+msgstr "ładuje się z sieci energetycznej"
+
+#. Bionics text
+msgid "a weapon: %s"
+msgstr "broń: %s"
+
+#. Bionics text
+msgid "a gun: %s a shot"
+msgstr "broń palna: %s na strzał"
+
+#. Bionics text
+msgid "tools: %s"
+msgstr "narzędzia: %s"
+
+#. Bionics text
+msgid "uses %s W while on"
+msgstr "zużywa %s W, gdy włączona"
+
+#. Bionics text
+msgid "%s a use"
+msgstr "%s na użycie"
+
+#. Bionics text
+msgid "no effect here yet"
+msgstr "na razie bez działania"
+
 #. Books text
 msgid "a book: "
 msgstr "książka: "
@@ -1544,6 +1676,10 @@ msgstr "%s dostaje ogniem od swoich!"
 msgid "grabbed!"
 msgstr "złapany!"
 
+#. Combat text
+msgid "zap!"
+msgstr "bzzt!"
+
 #. Construction message
 msgid "An alarm goes off!"
 msgstr "Włącza się alarm!"
@@ -1577,8 +1713,8 @@ msgid "%s picks the lock."
 msgstr "%s otwiera zamek wytrychem."
 
 #. Devices text
-msgid "The nearby doors are already open."
-msgstr "Pobliskie drzwi są już otwarte."
+msgid "The nearby doors are already unlocked."
+msgstr "Pobliskie drzwi są już odblokowane."
 
 #. Devices text
 msgid "%s swipes the %s."
@@ -1597,8 +1733,8 @@ msgid "It needs a %s (or an electrohack)."
 msgstr "Potrzebny jest przedmiot: %s (albo elektrowytrych)."
 
 #. Devices text
-msgid "The nearby doors unlock."
-msgstr "Pobliskie drzwi się odblokowują."
+msgid "The nearby doors unlock and slide open."
+msgstr "Pobliskie drzwi odblokowują się i rozsuwają."
 
 #. Disassembly text
 msgid "%d+ %s (more with fabrication), %s"
@@ -1607,6 +1743,54 @@ msgstr "%d+ × %s (więcej z umiejętnością wytwarzania), %s"
 #. Disassembly text
 msgid "%d min"
 msgstr "%d min"
+
+#. Enchant text
+msgid "light"
+msgstr "światło"
+
+#. Enchant text
+msgid "night vision"
+msgstr "widzenie w ciemności"
+
+#. Enchant text
+msgid "aim spread"
+msgstr "rozrzut celowania"
+
+#. Enchant text
+msgid "carries (ml)"
+msgstr "pojemność (ml)"
+
+#. Enchant text
+msgid "move cost"
+msgstr "koszt ruchu"
+
+#. Enchant text
+msgid "speed"
+msgstr "szybkość"
+
+#. Enchant text
+msgid "reading speed"
+msgstr "szybkość czytania"
+
+#. Enchant text
+msgid "bash damage taken"
+msgstr "otrzymywane obrażenia obuchowe"
+
+#. Enchant text
+msgid "cut damage taken"
+msgstr "otrzymywane obrażenia cięte"
+
+#. Enchant text
+msgid "stab damage taken"
+msgstr "otrzymywane obrażenia kłute"
+
+#. Enchant text
+msgid "bullet damage taken"
+msgstr "otrzymywane obrażenia od pocisków"
+
+#. Enchant text
+msgid " while on"
+msgstr ", gdy włączona"
 
 #. Event message
 msgid "Someone watches the base from the treeline, then disappears."
@@ -2193,6 +2377,10 @@ msgid "Using the %s (%d%%)"
 msgstr "Używa: %s (%d%%)"
 
 #. Job status
+msgid "Fetching the %s"
+msgstr "Przynosi: %s"
+
+#. Job status
 msgid "Butchering a %s"
 msgstr "Ćwiartuje: %s"
 
@@ -2711,6 +2899,58 @@ msgstr "Śpi na podłodze"
 msgid "On a break"
 msgstr "Na przerwie"
 
+#. Job message
+msgid "%s's %s has run out of power."
+msgstr "%s: %s się rozładował(a)."
+
+#. Job status
+msgid "%s with %s"
+msgstr "%s z: %s"
+
+#. Job status
+msgid "Joining %s's game"
+msgstr "Dołącza do gry: %s"
+
+#. Job status
+msgid "Going to the Autodoc"
+msgstr "Idzie do Autodoka"
+
+#. Job message
+msgid "%s: no anesthesia kit with enough left for the operation."
+msgstr "%s: brak zestawu do znieczulenia z wystarczającą ilością na operację."
+
+#. Job status
+msgid "Fetching anesthetic"
+msgstr "Przynosi środek znieczulający"
+
+#. Job status
+msgid "Waiting for the operator"
+msgstr "Czeka na operatora"
+
+#. Job status
+msgid "Under the Autodoc (%d%%)"
+msgstr "Pod Autodokiem (%d%%)"
+
+#. Job message
+msgid "The operation on %s stops: no one is running the Autodoc."
+msgstr "Operacja (%s) przerwana: nikt nie obsługuje Autodoka."
+
+#. Job status
+msgid "Fuelling the %s"
+msgstr "Uzupełnia paliwo: %s"
+
+#. Job message
+msgid "%s charges their %s from a %s (%d charges)."
+msgstr "%s ładuje: %s z: %s (%d ładunków)."
+
+#. Job message
+msgid "%s puts %d %s into their %s."
+msgstr "%s wkłada %d × %s do: %s."
+
+#. Job status
+msgid "Running the Autodoc for %s"
+msgstr "Obsługuje Autodoka dla: %s"
+
 #. Job status
 msgid "Lighting a fire"
 msgstr "Rozpala ogień"
@@ -2906,10 +3146,6 @@ msgstr "Już tego nie ma: %s."
 #. Job message
 msgid "%s has no gun this %s fits."
 msgstr "%s nie ma broni, do której pasuje: %s."
-
-#. Job message
-msgid "The %s is locked."
-msgstr "Zamknięte: %s."
 
 #. Job message
 msgid "%s cannot carry the %s."
@@ -3115,13 +3351,141 @@ msgstr "%s zamiera ze strachu na widok: %s."
 msgid "The %s yanks the %s out of %s's hands!"
 msgstr "%s wyrywa: %s z rąk: %s!"
 
-#. Monster Specials text
-msgid "zap!"
-msgstr "bzzt!"
-
 #. Monster Specials message
 msgid "The boomer bursts, spraying bile everywhere!"
 msgstr "Grubas pęka i rozbryzguje żółć na wszystkie strony!"
+
+#. Mutations text
+msgid " %s has crossed a threshold: there is no going back now (%s)."
+msgstr " %s przekracza próg: nie ma już odwrotu (%s)."
+
+#. Mutations text
+msgid " Lost: %s."
+msgstr " Utracone: %s."
+
+#. Mutations text
+msgid "%s feels strange, but nothing changes."
+msgstr "%s czuje się dziwnie, ale nic się nie zmienia."
+
+#. Mutations text
+msgid "%s feels strange."
+msgstr "%s czuje się dziwnie."
+
+#. Mutations text
+msgid "%s mutates: %s."
+msgstr "%s mutuje: %s."
+
+#. Mutations text
+msgid "%s feels cleansed, but nothing changes."
+msgstr "%s czuje się oczyszczony, ale nic się nie zmienia."
+
+#. Mutations text
+msgid "%s feels cleansed: %s gone."
+msgstr "%s czuje się oczyszczony: znika %s."
+
+#. Mutations text
+msgid "does nothing here yet"
+msgstr "na razie nic tu nie robi"
+
+#. Mutations text
+msgid "%s makes a %s."
+msgstr "%s wytwarza: %s."
+
+#. Mutations message
+msgid "%s cannot keep up their %s any longer."
+msgstr "%s nie jest w stanie dłużej utrzymać: %s."
+
+#. Mutations message
+msgid "%s lets out a loud shout."
+msgstr "%s wydaje z siebie głośny okrzyk."
+
+#. Mutations message
+msgid "%s throws up."
+msgstr "%s wymiotuje."
+
+#. Mutations text
+msgid "past the threshold: the line's strongest mutations can come"
+msgstr "za progiem: mogą przyjść najsilniejsze mutacje tej linii"
+
+#. Mutations text
+msgid "health %+d%%"
+msgstr "zdrowie %+d%%"
+
+#. Mutations text
+msgid "speed ×%.2f"
+msgstr "szybkość ×%.2f"
+
+#. Mutations text
+msgid "walks ×%.2f"
+msgstr "chodzi ×%.2f"
+
+#. Mutations text
+msgid "dodge %+d"
+msgstr "unik %+d"
+
+#. Mutations text
+msgid "heals faster"
+msgstr "szybciej się goi"
+
+#. Mutations text
+msgid "heals slower"
+msgstr "wolniej się goi"
+
+#. Mutations text
+msgid "armour %+d"
+msgstr "pancerz %+d"
+
+#. Mutations text
+msgid "hits harder unarmed"
+msgstr "mocniej bije bez broni"
+
+#. Mutations text
+msgid "1 in %d melee hits does %d more damage"
+msgstr "1 na %d ciosów wręcz zadaje %d obrażeń więcej"
+
+#. Mutations text
+msgid "sees in the dark"
+msgstr "widzi w ciemności"
+
+#. Mutations text
+msgid "hears better"
+msgstr "lepiej słyszy"
+
+#. Mutations text
+msgid "hears worse"
+msgstr "gorzej słyszy"
+
+#. Mutations text
+msgid "carries ×%.2f"
+msgstr "udźwig ×%.2f"
+
+#. Mutations text
+msgid "eats ×%.2f"
+msgstr "je ×%.2f"
+
+#. Mutations text
+msgid "drinks ×%.2f"
+msgstr "pije ×%.2f"
+
+#. Mutations text
+msgid "tires ×%.2f"
+msgstr "męczy się ×%.2f"
+
+#. Mutations text
+msgid "cannot wear some clothes"
+msgstr "nie może nosić niektórych ubrań"
+
+#. Mutations text
+msgid "can be switched on"
+msgstr "można włączyć"
+
+#. Mutations text
+msgid "visual only"
+msgstr "tylko wygląd"
+
+#. Mutations text
+msgid "no effect in Outpost 6 yet"
+msgstr "na razie bez działania w Outpost 6"
 
 #. Needs text
 msgid "%s has a deep bite. Disinfect it within %d hours to prevent infection."
@@ -3152,8 +3516,20 @@ msgid "low morale"
 msgstr "niskie morale"
 
 #. Needs text
+msgid "sunlight"
+msgstr "światło słoneczne"
+
+#. Needs text
 msgid "vitamin A deficiency"
 msgstr "niedobór witaminy A"
+
+#. Needs text
+msgid "bionics and mutations"
+msgstr "bioniki i mutacje"
+
+#. Needs text
+msgid "out of the sun"
+msgstr "z dala od słońca"
 
 #. Needs text
 msgid "leg and foot encumbrance"
@@ -3162,6 +3538,10 @@ msgstr "obciążenie nóg i stóp"
 #. Needs text
 msgid "carrying too much"
 msgstr "zbyt duży ciężar"
+
+#. Needs text
+msgid "joint servo"
+msgstr "serwo stawów"
 
 #. Needs text
 msgid "dexterity %d"
@@ -3279,6 +3659,74 @@ msgstr "Ukrywa się"
 msgid " (no battery)"
 msgstr " (brak akumulatora)"
 
+#. Recreation text
+msgid "needs %s %d"
+msgstr "wymaga: %s %d"
+
+#. Recreation text
+msgid "nothing more to learn from it"
+msgstr "nic więcej się z tego nie nauczy"
+
+#. Recreation text
+msgid "too tired"
+msgstr "zbyt zmęczony"
+
+#. Recreation text
+msgid "no power"
+msgstr "brak prądu"
+
+#. Recreation text
+msgid "in use"
+msgstr "zajęte"
+
+#. Recreation text
+msgid "still feels the last time"
+msgstr "jeszcze czuje poprzedni raz"
+
+#. Recreation text
+msgid "On breaks: practise %s (from %d to %d)"
+msgstr "W przerwach: ćwiczenie umiejętności %s (od %d do %d)"
+
+#. Recreation text
+msgid "On breaks: music for everyone nearby"
+msgstr "W przerwach: muzyka dla wszystkich w pobliżu"
+
+#. Recreation text
+msgid "On breaks: a gamble for up to %d"
+msgstr "W przerwach: gra hazardowa (do %d osób)"
+
+#. Recreation text
+msgid "On breaks: a gamble"
+msgstr "W przerwach: gra hazardowa"
+
+#. Recreation text
+msgid "On breaks: a game for up to %d"
+msgstr "W przerwach: gra (do %d osób)"
+
+#. Recreation text
+msgid "On breaks: a game"
+msgstr "W przerwach: gra"
+
+#. Recreation text
+msgid " (needs power)"
+msgstr " (wymaga prądu)"
+
+#. Recreation text
+msgid "Practising %s at the %s"
+msgstr "Ćwiczy: %s (%s)"
+
+#. Recreation text
+msgid "Playing the %s"
+msgstr "Gra: %s"
+
+#. Recreation text
+msgid "Playing at the %s"
+msgstr "Gra: %s"
+
+#. Recreation text
+msgid "Playing a game (%s)"
+msgstr "Gra (%s)"
+
 #. Saves text
 msgid "No game running."
 msgstr "Żadna gra nie jest uruchomiona."
@@ -3348,6 +3796,46 @@ msgstr "%s zjada zepsute jedzenie (%s) i źle się czuje."
 #. Supplies message
 msgid "The %s is ready: %s."
 msgstr "Gotowe: %s, zawartość: %s."
+
+#. Surgery text
+msgid "there is no Autodoc with a couch beside it"
+msgstr "nie ma Autodoka z leżanką obok"
+
+#. Surgery text
+msgid "no anesthesia kit with %d charges"
+msgstr "brak zestawu do znieczulenia z %d ładunkami"
+
+#. Surgery text
+msgid "The Autodoc removes the %s from %s (run by %s)."
+msgstr "Autodok usuwa: %s (pacjent: %s, obsługa: %s)."
+
+#. Surgery text
+msgid "The removal fails: the %s stays in, but %s is unharmed."
+msgstr "Usunięcie się nie udaje: %s zostaje, ale %s jest cały."
+
+#. Surgery text
+msgid "The removal fails: the %s stays in, and %s is hurt."
+msgstr "Usunięcie się nie udaje: %s zostaje, a %s jest ranny."
+
+#. Surgery text
+msgid "The Autodoc installs the %s in %s (run by %s)."
+msgstr "Autodok instaluje: %s (pacjent: %s, obsługa: %s)."
+
+#. Surgery text
+msgid "The installation fails without harm, but the %s is ruined."
+msgstr "Instalacja nie udaje się bez szkody dla pacjenta, ale %s jest zniszczony."
+
+#. Surgery text
+msgid "The installation fails: the %s is ruined and %s is hurt."
+msgstr "Instalacja nie udaje się: %s zniszczony, a %s jest ranny."
+
+#. Surgery text
+msgid "The installation goes badly wrong: %s is hurt, and left with a faulty bionic (%s)."
+msgstr "Instalacja kończy się źle: %s jest ranny i zostaje z wadliwą bioniką (%s)."
+
+#. Surgery text
+msgid "The installation goes badly wrong: %s is badly hurt."
+msgstr "Instalacja kończy się źle: %s jest ciężko ranny."
 
 #. Throwing message
 msgid "%s throws %s."
@@ -3496,6 +3984,10 @@ msgstr "%s odmawia używania broni palnej"
 #. Traits text
 msgid "%s only uses real guns"
 msgstr "%s używa tylko prawdziwej broni palnej"
+
+#. Traits text
+msgid "%s's %s leave no room for it"
+msgstr "%s: %s nie zostawiają na to miejsca"
 
 #. Traits text
 msgid "%s is allergic to wool"
@@ -4522,16 +5014,16 @@ msgid "Who goes"
 msgstr "Kto idzie"
 
 #. Exploration label
-msgid "Scouting trip"
-msgstr "Zwiad"
+msgid "Scouting range"
+msgstr "Zasięg zwiadu"
 
 #. Exploration tooltip
-msgid "Longer trips reach locations farther away."
-msgstr "Dłuższe wyprawy docierają do dalszych miejsc."
+msgid "Further trips find more places, and take longer."
+msgstr "Dalsze wyprawy znajdują więcej miejsc i trwają dłużej."
 
 #. Exploration tooltip
-msgid "Trip length in hours. Type a value for a longer trip."
-msgstr "Długość wyprawy w godzinach. Wpisz wartość, aby wyprawa była dłuższa."
+msgid "Scouting range in km. Type a value for a longer trip."
+msgstr "Zasięg zwiadu w km. Wpisz wartość, aby wyprawa była dłuższa."
 
 #. Exploration label
 msgid "Vehicle"
@@ -4711,6 +5203,10 @@ msgstr "Zapasy na zwiad"
 #. Exploration message
 msgid "Not enough supplies for %.0f h of scouting. Missing: %s."
 msgstr "Za mało zapasów na %.0f h zwiadu. Brakuje: %s."
+
+#. Exploration text
+msgid "~%.0f h"
+msgstr "~%.0f h"
 
 #. Exploration text
 msgid "Range %.1f-%.1f km · %d search · ~%d%% chance to find something per search · %d%% injury risk"
@@ -4969,6 +5465,14 @@ msgstr "Przedmioty"
 msgid "Details"
 msgstr "Szczegóły"
 
+#. HUD button
+msgid "Bionics"
+msgstr "Bioniki"
+
+#. HUD button
+msgid "Mutations"
+msgstr "Mutacje"
+
 #. HUD label
 msgid "STR %d   DEX %d   INT %d   PER %d"
 msgstr "SIŁ %d   ZRE %d   INT %d   PER %d"
@@ -5010,28 +5514,16 @@ msgid "Unarmed"
 msgstr "Bez broni"
 
 #. HUD text
+msgid "  (%d shots)"
+msgstr "  (%d strzałów)"
+
+#. HUD text
 msgid "  (%d loaded, %d spare; %s)"
 msgstr "  (załadowane: %d, zapas: %d; %s)"
 
 #. HUD label
 msgid "Wielding: "
 msgstr "W ręku: "
-
-#. HUD text
-msgid "Strength"
-msgstr "Siła"
-
-#. HUD text
-msgid "Dexterity"
-msgstr "Zręczność"
-
-#. HUD text
-msgid "Intelligence"
-msgstr "Inteligencja"
-
-#. HUD text
-msgid "Perception"
-msgstr "Percepcja"
 
 #. HUD text
 msgid "Affects melee damage, carrying capacity, health and bashing."
@@ -5128,6 +5620,86 @@ msgstr "  %+.0f  siła %d"
 #. HUD text
 msgid "Healing from traits: ×%.2f asleep, ×%.2f awake. Beds, bandages and first aid skill improve healing."
 msgstr "Leczenie z cech: ×%.2f we śnie, ×%.2f na jawie. Łóżka, opatrunki i umiejętność pierwszej pomocy przyspieszają leczenie."
+
+#. HUD title
+msgid "%s — Bionics"
+msgstr "%s — Bioniki"
+
+#. HUD text
+msgid "Power"
+msgstr "Zasilanie"
+
+#. HUD text
+msgid "%d / %d kJ"
+msgstr "%d / %d kJ"
+
+#. HUD text
+msgid "%d kJ"
+msgstr "%d kJ"
+
+#. HUD text
+msgid "%d / %d %s"
+msgstr "%d / %d %s"
+
+#. HUD text
+msgid "charges"
+msgstr "ładunków"
+
+#. HUD text
+msgid "pieces of fuel"
+msgstr "sztuk paliwa"
+
+#. HUD button
+msgid "Recharge"
+msgstr "Naładuj"
+
+#. HUD button
+msgid "Refuel"
+msgstr "Zatankuj"
+
+#. HUD message
+msgid "%s: no charged battery cells in reach for the %s."
+msgstr "%s: brak naładowanych ogniw w zasięgu dla: %s."
+
+#. HUD message
+msgid "%s: nothing in the stores to put in the %s."
+msgstr "%s: w magazynie nie ma czego włożyć do: %s."
+
+#. HUD button
+msgid "Put away"
+msgstr "Schowaj"
+
+#. HUD button
+msgid "Wield"
+msgstr "Weź do ręki"
+
+#. HUD button
+msgid "Switch off"
+msgstr "Wyłącz"
+
+#. HUD button
+msgid "Switch on"
+msgstr "Włącz"
+
+#. HUD message
+msgid "%s cannot have the %s removed: %s."
+msgstr "%s nie może mieć usuniętego: %s (%s)."
+
+#. HUD tooltip
+msgid "Cannot be removed: %s."
+msgstr "Nie da się usunąć: %s."
+
+#. HUD tooltip
+msgid "Taken out on the Autodoc: %d%% chance, %s operating. The module comes back."
+msgstr "Usunięcie na Autodoku: %d%% szans, obsługuje %s. Moduł wraca."
+
+#. HUD title
+msgid "%s — Mutations"
+msgstr "%s — Mutacje"
+
+#. HUD label
+msgid "profession"
+msgstr "zawód"
 
 #. HUD label
 msgid "Scenario"
@@ -5310,10 +5882,6 @@ msgid "bash %.1f · cut %.1f · bullet %.1f"
 msgstr "obuch %.1f · cięcie %.1f · pocisk %.1f"
 
 #. HUD button
-msgid "Wield"
-msgstr "Weź do ręki"
-
-#. HUD button
 msgid "Draw the %s"
 msgstr "Dobądź: %s"
 
@@ -5352,10 +5920,6 @@ msgstr "%.1f kg %.2f L"
 #. HUD button
 msgid "Wear"
 msgstr "Załóż"
-
-#. HUD button
-msgid "Put away"
-msgstr "Schowaj"
 
 #. HUD button
 msgid "Fit"
@@ -5546,16 +6110,28 @@ msgid "Read"
 msgstr "Przeczytaj"
 
 #. HUD menu
+msgid "Play"
+msgstr "Graj"
+
+#. HUD text
+msgid "Install on the Autodoc"
+msgstr "Zainstaluj na Autodoku"
+
+#. HUD text
+msgid " (%d%% chance, %s operating)"
+msgstr " (%d%% szans, obsługuje %s)"
+
+#. HUD menu
+msgid "Charge %s's %s"
+msgstr "Naładuj (%s): %s"
+
+#. HUD menu
 msgid "Fit to a gun:"
 msgstr "Zamontuj na broni:"
 
 #. HUD menu
 msgid "Deploy:"
 msgstr "Rozstaw:"
-
-#. HUD menu
-msgid "Switch on"
-msgstr "Włącz"
 
 #. HUD message
 msgid "No one is available."
@@ -6080,6 +6656,14 @@ msgstr "%s będzie podtrzymywany."
 msgid "That is too far to throw."
 msgstr "To za daleko, żeby rzucić."
 
+#. HUD message
+msgid "That battery cell is flat."
+msgstr "To ogniwo jest rozładowane."
+
+#. HUD message
+msgid "%s cannot have the %s installed: %s."
+msgstr "%s nie może mieć zainstalowanego: %s (%s)."
+
 #. HUD text
 msgid "Follow me"
 msgstr "Za mną"
@@ -6487,10 +7071,6 @@ msgid "Moves per attack"
 msgstr "Ruchy na atak"
 
 #. Item info text
-msgid "Power"
-msgstr "Zasilanie"
-
-#. Item info text
 msgid "Runs on"
 msgstr "Zasilanie"
 
@@ -6501,10 +7081,6 @@ msgstr "sieć elektryczna"
 #. Item info text
 msgid "Capacity"
 msgstr "Pojemność"
-
-#. Item info text
-msgid "%d kJ"
-msgstr "%d kJ"
 
 #. Item info text
 msgid "Charge"
@@ -7139,6 +7715,10 @@ msgstr "Outpost 6 na itch.io"
 msgid "Outpost 6 on GitHub"
 msgstr "Outpost 6 na GitHubie"
 
+#. Main menu text
+msgid "News on X"
+msgstr "Wieści na X"
+
 #. Menu Radio text
 msgid "This is an automated Old Guard transmission from Outpost 6. If you can hear this, proceed to the attached coordinates. We can offer you food and shelter. This message will repeat in sixty seconds."
 msgstr "To automatyczna transmisja Starej Gwardii z Posterunku 6. Jeśli to słyszysz, kieruj się do załączonych współrzędnych. Możemy zaoferować jedzenie i schronienie. Ta wiadomość zostanie powtórzona za sześćdziesiąt sekund."
@@ -7464,6 +8044,10 @@ msgstr ""
 "%s\n"
 "\n"
 "Z zawodu."
+
+#. New game label
+msgid " (bionic)"
+msgstr " (bionika)"
 
 #. New game text
 msgid "+ Add a trait"
@@ -8377,10 +8961,6 @@ msgid "Vehicle name"
 msgstr "Nazwa pojazdu"
 
 #. Vehicles button
-msgid "Refuel"
-msgstr "Zatankuj"
-
-#. Vehicles button
 msgid "Cargo list"
 msgstr "Lista ładunku"
 
@@ -8459,6 +9039,10 @@ msgstr "Kształt"
 #. Vehicles tooltip
 msgid "Broken: it will be replaced with a new one from storage."
 msgstr "Zepsuta: zostanie wymieniona na nową z magazynu."
+
+#. Vehicles text
+msgid "plain"
+msgstr "zwykły"
 
 #. Vehicles text
 msgid "Select a part."
@@ -8939,6 +9523,10 @@ msgstr "przód"
 #. Vehicles text
 msgid "rear"
 msgstr "tył"
+
+#. Paint text
+msgid "grey"
+msgstr "szary"
 
 #. Paint text
 msgid "%s (Off-Brand)"
@@ -9593,6 +10181,199 @@ msgstr "kilkanaście lub więcej"
 #. World text
 msgid "about a hundred"
 msgstr "około setki"
+
+#. Item name
+msgid "Bionic Power Cell"
+msgid_plural "Bionic Power Cells"
+msgstr[0] "Bioniczne ogniwo energii"
+msgstr[1] "Bioniczne ogniwa energii"
+msgstr[2] "Bionicznych ogniw energii"
+
+#. Item description
+msgid "A bionic module, sealed in its sterile pack.  Installed on an Autodoc, by someone at its console."
+msgstr "Moduł bioniczny zamknięty w sterylnym opakowaniu.  Instaluje go Autodok, z kimś przy konsoli."
+
+#. Item name
+msgid "Bionic Metabolic Converter"
+msgid_plural "Bionic Metabolic Converters"
+msgstr[0] "Bioniczny konwerter metaboliczny"
+msgstr[1] "Bioniczne konwertery metaboliczne"
+msgstr[2] "Bionicznych konwerterów metabolicznych"
+
+#. Item name
+msgid "Bionic Battery Socket"
+msgid_plural "Bionic Battery Sockets"
+msgstr[0] "Bioniczne gniazdo baterii"
+msgstr[1] "Bioniczne gniazda baterii"
+msgstr[2] "Bionicznych gniazd baterii"
+
+#. Item name
+msgid "Bionic Solar Skin"
+msgid_plural "Bionic Solar Skins"
+msgstr[0] "Bioniczna skóra słoneczna"
+msgstr[1] "Bioniczne skóry słoneczne"
+msgstr[2] "Bionicznych skór słonecznych"
+
+#. Item name
+msgid "Bionic Furnace"
+msgid_plural "Bionic Furnaces"
+msgstr[0] "Bioniczny piec"
+msgstr[1] "Bioniczne piece"
+msgstr[2] "Bionicznych pieców"
+
+#. Item name
+msgid "Bionic Fuel Cell"
+msgid_plural "Bionic Fuel Cells"
+msgstr[0] "Bioniczne ogniwo paliwowe"
+msgstr[1] "Bioniczne ogniwa paliwowe"
+msgstr[2] "Bionicznych ogniw paliwowych"
+
+#. Item name
+msgid "Bionic Charging Cable"
+msgid_plural "Bionic Charging Cables"
+msgstr[0] "Bioniczny kabel ładujący"
+msgstr[1] "Bioniczne kable ładujące"
+msgstr[2] "Bionicznych kabli ładujących"
+
+#. Item name
+msgid "Bionic Subdermal Plating"
+msgid_plural "Bionic Subdermal Platings"
+msgstr[0] "Bioniczne opancerzenie podskórne"
+msgstr[1] "Bioniczne opancerzenia podskórne"
+msgstr[2] "Bionicznych opancerzeń podskórnych"
+
+#. Item name
+msgid "Bionic Muscle Fibres"
+msgid_plural "Bionic Muscle Fibress"
+msgstr[0] "Bioniczne włókna mięśniowe"
+msgstr[1] "Bioniczne włókna mięśniowe"
+msgstr[2] "Bionicznych włókien mięśniowych"
+
+#. Item name
+msgid "Bionic Reflex Wiring"
+msgid_plural "Bionic Reflex Wirings"
+msgstr[0] "Bioniczne okablowanie odruchów"
+msgstr[1] "Bioniczne okablowania odruchów"
+msgstr[2] "Bionicznych okablowań odruchów"
+
+#. Item name
+msgid "Bionic Bone Bracing"
+msgid_plural "Bionic Bone Bracings"
+msgstr[0] "Bioniczne wzmocnienie kości"
+msgstr[1] "Bioniczne wzmocnienia kości"
+msgstr[2] "Bionicznych wzmocnień kości"
+
+#. Item name
+msgid "Bionic Eye Lamp"
+msgid_plural "Bionic Eye Lamps"
+msgstr[0] "Bioniczna lampka oczna"
+msgstr[1] "Bioniczne lampki oczne"
+msgstr[2] "Bionicznych lampek ocznych"
+
+#. Item name
+msgid "Bionic Night Eyes"
+msgid_plural "Bionic Night Eyess"
+msgstr[0] "Bioniczne nocne oczy"
+msgstr[1] "Bioniczne nocne oczy"
+msgstr[2] "Bionicznych nocnych oczu"
+
+#. Item name
+msgid "Bionic Climate Control"
+msgid_plural "Bionic Climate Controls"
+msgstr[0] "Bioniczna klimatyzacja"
+msgstr[1] "Bioniczne klimatyzacje"
+msgstr[2] "Bionicznych klimatyzacji"
+
+#. Item name
+msgid "Bionic Blades"
+msgid_plural "Bionic Bladess"
+msgstr[0] "Bioniczne ostrza"
+msgstr[1] "Bioniczne ostrza"
+msgstr[2] "Bionicznych ostrzy"
+
+#. Item name
+msgid "Bionic Laser"
+msgid_plural "Bionic Lasers"
+msgstr[0] "Bioniczny laser"
+msgstr[1] "Bioniczne lasery"
+msgstr[2] "Bionicznych laserów"
+
+#. Item name
+msgid "Bionic Repair Nanites"
+msgid_plural "Bionic Repair Nanitess"
+msgstr[0] "Bioniczne nanity naprawcze"
+msgstr[1] "Bioniczne nanity naprawcze"
+msgstr[2] "Bionicznych nanitów naprawczych"
+
+#. Item name
+msgid "Bionic Toolkit"
+msgid_plural "Bionic Toolkits"
+msgstr[0] "Bioniczny zestaw narzędzi"
+msgstr[1] "Bioniczne zestawy narzędzi"
+msgstr[2] "Bionicznych zestawów narzędzi"
+
+#. Item name
+msgid "bionic blades"
+msgstr "bioniczne ostrza"
+
+#. Item description
+msgid "Blades out from under the knuckles."
+msgstr "Ostrza wysunięte spod kłykci."
+
+#. Item name
+msgid "bionic laser"
+msgid_plural "bionic lasers"
+msgstr[0] "bioniczny laser"
+msgstr[1] "bioniczne lasery"
+msgstr[2] "bionicznych laserów"
+
+#. Item description
+msgid "The laser in the forearm."
+msgstr "Laser w przedramieniu."
+
+#. Item name
+msgid "bionic toolkit"
+msgid_plural "bionic toolkits"
+msgstr[0] "bioniczny zestaw narzędzi"
+msgstr[1] "bioniczne zestawy narzędzi"
+msgstr[2] "bionicznych zestawów narzędzi"
+
+#. Item description
+msgid "Tools that fold out of the hands."
+msgstr "Narzędzia wysuwane z dłoni."
+
+#. Item name
+msgid "Autodoc (packed)"
+msgid_plural "Autodoc (packed)s"
+msgstr[0] "Autodok (spakowany)"
+msgstr[1] "Autodoki (spakowane)"
+msgstr[2] "Autodoków (spakowanych)"
+
+#. Item description
+msgid "An Autodoc taken apart for moving.  Set it up again from the Building menu (Electronics 3), with its couch beside it."
+msgstr "Autodok rozebrany do przenosin.  Zmontuj go ponownie z menu Budowy (Elektronika 3), z leżanką obok."
+
+#. Item name
+msgid "Autodoc couch (packed)"
+msgid_plural "Autodoc couch (packed)s"
+msgstr[0] "leżanka Autodoka (spakowana)"
+msgstr[1] "leżanki Autodoka (spakowane)"
+msgstr[2] "leżanek Autodoka (spakowanych)"
+
+#. Item description
+msgid "An Autodoc's couch, ready to be set up again."
+msgstr "Leżanka Autodoka, gotowa do ponownego ustawienia."
+
+#. Item name
+msgid "anesthesia kit"
+msgid_plural "anesthesia kits"
+msgstr[0] "zestaw do znieczulenia"
+msgstr[1] "zestawy do znieczulenia"
+msgstr[2] "zestawów do znieczulenia"
+
+#. Item description
+msgid "Canisters of anesthetic for an Autodoc: an operation takes a share of it, the harder the longer."
+msgstr "Pojemniki ze środkiem znieczulającym dla Autodoka: każda operacja zużywa część, im trudniejsza, tym dłuższa."
 
 #. Item name
 msgid "Backwoods Monthly"
@@ -12076,6 +12857,34 @@ msgid "What is left of someone, or something."
 msgstr "To, co zostało z kogoś albo czegoś."
 
 #. Item name
+msgid "punching bag"
+msgid_plural "punching bags"
+msgstr[0] "worek treningowy"
+msgstr[1] "worki treningowe"
+msgstr[2] "worków treningowych"
+
+#. Item name
+msgid "training dummy"
+msgid_plural "training dummys"
+msgstr[0] "manekin treningowy"
+msgstr[1] "manekiny treningowe"
+msgstr[2] "manekinów treningowych"
+
+#. Item name
+msgid "dartboard"
+msgid_plural "dartboards"
+msgstr[0] "tarcza do rzutek"
+msgstr[1] "tarcze do rzutek"
+msgstr[2] "tarcz do rzutek"
+
+#. Item name
+msgid "pool table"
+msgid_plural "pool tables"
+msgstr[0] "stół bilardowy"
+msgstr[1] "stoły bilardowe"
+msgstr[2] "stołów bilardowych"
+
+#. Item name
 msgid "hammer"
 msgid_plural "hammers"
 msgstr[0] "młotek"
@@ -12522,6 +13331,61 @@ msgstr[2] "wnyków na niedźwiedzie"
 #. Item description
 msgid "A spring-loaded steel trap with toothed jaws. Whatever steps in it is held there."
 msgstr "Stalowa pułapka na sprężynie z zębatymi szczękami. Cokolwiek w nią wdepnie, zostaje uwięzione."
+
+#. Item name
+msgid "deck of cards"
+msgid_plural "decks of cards"
+msgstr[0] "talia kart"
+msgstr[1] "talie kart"
+msgstr[2] "talii kart"
+
+#. Item description
+msgid "A dog-eared deck of playing cards, a few of them marked.  Survivors take it out on their breaks; others can join in."
+msgstr "Wytarta talia kart, kilka z nich znaczonych.  Ocaleni wyciągają ją w przerwach; inni mogą się dołączyć."
+
+#. Item name
+msgid "chess set"
+msgid_plural "chess sets"
+msgstr[0] "komplet szachów"
+msgstr[1] "komplety szachów"
+msgstr[2] "kompletów szachów"
+
+#. Item description
+msgid "A wooden box of chess pieces with the board painted on its lid.  A game for two, played on breaks."
+msgstr "Drewniane pudełko z figurami szachowymi i szachownicą namalowaną na wieku.  Gra dla dwojga, w przerwach."
+
+#. Item name
+msgid "acoustic guitar"
+msgid_plural "acoustic guitars"
+msgstr[0] "gitara akustyczna"
+msgstr[1] "gitary akustyczne"
+msgstr[2] "gitar akustycznych"
+
+#. Item description
+msgid "A battered acoustic guitar that still holds its tune.  Play it (right-click with a survivor who has it, or from their inventory): everyone in earshot cheers up, and so does everything else that can hear it."
+msgstr "Poobijana gitara akustyczna, która wciąż trzyma strój.  Zagraj na niej (prawy przycisk z ocalałym, który ją ma, albo z jego ekwipunku): każdy w zasięgu słuchu się rozpogadza, i wszystko inne, co ją słyszy, też."
+
+#. Item name
+msgid "jumper cable"
+msgid_plural "jumper cables"
+msgstr[0] "kabel rozruchowy"
+msgstr[1] "kabel rozruchowy"
+msgstr[2] "kabel rozruchowy"
+
+#. Item description
+msgid "A short copper cable with clamps at both ends. It connects a vehicle's batteries to the outpost's power grid, or to another vehicle's."
+msgstr "Krótki miedziany kabel z zaciskami na obu końcach. Łączy akumulatory pojazdu z siecią elektryczną posterunku albo z akumulatorami innego pojazdu."
+
+#. Item name
+msgid "rubber hose"
+msgid_plural "rubber hoses"
+msgstr[0] "gumowy wąż"
+msgstr[1] "gumowy wąż"
+msgstr[2] "gumowy wąż"
+
+#. Item description
+msgid "A length of flexible rubber hose. With it, fuel can be siphoned from one vehicle into another."
+msgstr "Kawałek giętkiego gumowego węża. Można nim przelać paliwo z jednego pojazdu do drugiego."
 
 #. Item name
 msgid "steel frame"
@@ -13336,6 +14200,41 @@ msgstr[2] "lunet"
 #. Item description
 msgid "A long telescopic sight for a rifle: slow to aim, but dead on at range."
 msgstr "Długi celownik optyczny do karabinu: wolno się celuje, ale z daleka trafia idealnie."
+
+#. Item name
+msgid "mutagen"
+msgstr "mutagen"
+
+#. Item description
+msgid "A thick, faintly glowing green liquid.  Each drink changes the body at random, for better or worse, and is hard on it: hunger and thirst."
+msgstr "Gęsty, lekko świecący zielony płyn.  Każdy łyk zmienia ciało losowo, na lepsze lub gorsze, i ciężko je obciąża: głód i pragnienie."
+
+#. Item name
+msgid "purifier"
+msgstr "oczyszczacz"
+
+#. Item description
+msgid "A clear liquid that undoes mutations: a drink takes one or two away, never the traits someone was born with."
+msgstr "Przejrzysty płyn cofający mutacje: jedna dawka zabiera jedną lub dwie, nigdy cech wrodzonych."
+
+#. Item name
+msgid "tainted meat"
+msgstr "skażone mięso"
+
+#. Item description
+msgid "Grey, sour-smelling meat cut from a zombie.  Not food, but it's what mutagen is made from."
+msgstr "Szare, kwaśno pachnące mięso wycięte z zombie.  To nie jedzenie, ale z niego robi się mutagen."
+
+#. Item name
+msgid "chemistry set"
+msgid_plural "chemistry sets"
+msgstr[0] "zestaw chemiczny"
+msgstr[1] "zestawy chemiczne"
+msgstr[2] "zestawów chemicznych"
+
+#. Item description
+msgid "A case of glassware, burners and reagents from a lab: flasks, a condenser, tubing.  What chemistry at the base needs."
+msgstr "Skrzynka szkła laboratoryjnego, palników i odczynników: kolby, chłodnica, rurki.  Tego potrzebuje chemia w bazie."
 
 #. Item name
 msgid "dead scientist corpse"
@@ -14260,6 +15159,22 @@ msgid "Steel plates welded and bolted into a wall. Very hard to get through."
 msgstr "Stalowe płyty zespawane i skręcone w ścianę. Bardzo trudno się przez nią przebić."
 
 #. Furniture name
+msgid "Autodoc"
+msgstr "Autodok"
+
+#. Furniture description
+msgid "A surgical machine that installs and removes bionics: a console, arms and a rack of instruments.  It needs its couch beside it, an anesthesia kit, and someone who knows what they're doing at the console."
+msgstr "Maszyna chirurgiczna do instalowania i usuwania bioniki: konsola, ramiona i stojak z narzędziami.  Potrzebuje leżanki obok, zestawu do znieczulenia i kogoś, kto wie, co robi przy konsoli."
+
+#. Furniture name
+msgid "Autodoc couch"
+msgstr "leżanka Autodoka"
+
+#. Furniture description
+msgid "A padded couch with straps, set under the Autodoc's arms.  Patients lie here for their operation."
+msgstr "Wyściełana leżanka z pasami pod ramionami Autodoka.  Tu leżą pacjenci podczas operacji."
+
+#. Furniture name
 msgid "mounted solar panel"
 msgstr "zamontowany panel słoneczny"
 
@@ -14274,6 +15189,14 @@ msgstr "zamontowany akumulator"
 #. Furniture description
 msgid "A storage battery wired into the building. It stores what the solar panels make."
 msgstr "Akumulator podłączony do instalacji budynku. Gromadzi to, co wytworzą panele słoneczne."
+
+#. Furniture name
+msgid "jumper cable connector"
+msgstr "gniazdo kabla rozruchowego"
+
+#. Furniture description
+msgid "A power outlet on the outpost's grid for vehicles: a jumper cable from a vehicle to it charges the vehicle's batteries from the grid, or the grid from them."
+msgstr "Gniazdo zasilania sieci posterunku dla pojazdów: kabel rozruchowy od pojazdu do gniazda ładuje akumulatory pojazdu z sieci albo sieć z nich."
 
 #. Furniture name
 msgid "floor lamp (off)"
@@ -14690,6 +15613,26 @@ msgstr "roślina do zbioru"
 #. Furniture description
 msgid "A plant ready to harvest."
 msgstr "Roślina gotowa do zbioru."
+
+#. Furniture name
+msgid "heavy punching bag"
+msgstr "ciężki worek treningowy"
+
+#. Furniture description
+msgid "A heavy leather bag stuffed with rags and sand, hung from a chain.  Hitting it on a break keeps the hands quick: it trains Unarmed combat up to 3."
+msgstr "Ciężki skórzany worek wypchany szmatami i piaskiem, zawieszony na łańcuchu.  Okładanie go w przerwach utrzymuje ręce w formie: ćwiczy walkę wręcz bez broni do poziomu 3."
+
+#. Furniture description
+msgid "A post with crossbars, wrapped in rags, to swing a weapon at.  On a break it trains Melee up to 3."
+msgstr "Słup z poprzeczkami, owinięty szmatami, do machania przy nim bronią.  W przerwach ćwiczy walkę wręcz do poziomu 3."
+
+#. Furniture description
+msgid "A board with rings painted on, and a handful of nails filed into darts.  Throwing at it on a break trains Throwing up to 3."
+msgstr "Deska z namalowanymi pierścieniami i garść gwoździ spiłowanych na rzutki.  Rzucanie do niej w przerwach ćwiczy rzucanie do poziomu 3."
+
+#. Furniture description
+msgid "A pool table knocked together from planks and rags, with chipped balls and a crooked cue.  Two can play: a game on a break lifts the mood, more so with company."
+msgstr "Stół bilardowy sklecony z desek i szmat, z poobijanymi bilami i krzywym kijem.  Grają dwie osoby: partyjka w przerwie poprawia nastrój, a w towarzystwie jeszcze bardziej."
 
 #. Effect name
 msgid "Heavy bleeding"
@@ -15127,6 +16070,14 @@ msgstr "Ciężka grypa"
 msgid "Fever, aches and a cough. It spreads to people nearby."
 msgstr "Gorączka, bóle i kaszel. Przenosi się na ludzi w pobliżu."
 
+#. Effect name
+msgid "Mutagen sickness"
+msgstr "Choroba po mutagenie"
+
+#. Effect description
+msgid "The body fights what the mutagen is doing to it: weak, clumsy and foggy."
+msgstr "Ciało walczy z tym, co robi z nim mutagen: osłabienie, niezdarność i otępienie."
+
 #. Mood text
 msgid "Ate fruit"
 msgstr "Zjadł owoce"
@@ -15220,6 +16171,14 @@ msgid "Comfortable"
 msgstr "Wygodnie"
 
 #. Mood text
+msgid "Faulty bionic: %s"
+msgstr "Wadliwa bionika: %s"
+
+#. Mood text
+msgid "Enjoyed the %s"
+msgstr "Zadowolenie: %s"
+
+#. Mood text
 msgid "Slept in a bed"
 msgstr "Spał w łóżku"
 
@@ -15258,6 +16217,10 @@ msgstr "Zamknięty w czterech ścianach"
 #. Mood text
 msgid "Out in the open"
 msgstr "Na otwartej przestrzeni"
+
+#. Mood text
+msgid "Mutagen!"
+msgstr "Mutagen!"
 
 #. Profession name
 msgctxt "profession_male"
@@ -15518,6 +16481,338 @@ msgstr "Instalacje, bezpieczniki, generatory."
 msgctxt "profession_female"
 msgid "Wiring, fuses, generators."
 msgstr "Instalacje, bezpieczniki, generatory."
+
+#. Profession name
+msgctxt "profession_male"
+msgid "Bionic Soldier"
+msgstr "Bioniczny żołnierz"
+
+#. Profession name
+msgctxt "profession_female"
+msgid "Bionic Soldier"
+msgstr "Bioniczny żołnierz"
+
+#. Profession description
+msgctxt "profession_male"
+msgid "Part of a programme to build a better soldier, finished just before the world ended.  Plated under the skin, eyes that see in the dark, and a converter that runs it all on food."
+msgstr "Uczestnik programu budowy lepszego żołnierza, ukończonego tuż przed końcem świata.  Pancerz pod skórą, oczy widzące w ciemności i konwerter, który napędza to wszystko jedzeniem."
+
+#. Profession description
+msgctxt "profession_female"
+msgid "Part of a programme to build a better soldier, finished just before the world ended.  Plated under the skin, eyes that see in the dark, and a converter that runs it all on food."
+msgstr "Uczestnik programu budowy lepszego żołnierza, ukończonego tuż przed końcem świata.  Pancerz pod skórą, oczy widzące w ciemności i konwerter, który napędza to wszystko jedzeniem."
+
+#. Profession name
+msgctxt "profession_male"
+msgid "Bionic Patient"
+msgstr "Bioniczny pacjent"
+
+#. Profession name
+msgctxt "profession_female"
+msgid "Bionic Patient"
+msgstr "Bioniczny pacjent"
+
+#. Profession description
+msgctxt "profession_male"
+msgid "A hospital fitted you with an experimental healing system before the power went out.  The nanites still work, as long as you eat."
+msgstr "Szpital wszczepił ci eksperymentalny system leczący, zanim zgasło światło.  Nanity wciąż działają, dopóki jesz."
+
+#. Profession description
+msgctxt "profession_female"
+msgid "A hospital fitted you with an experimental healing system before the power went out.  The nanites still work, as long as you eat."
+msgstr "Szpital wszczepił ci eksperymentalny system leczący, zanim zgasło światło.  Nanity wciąż działają, dopóki jesz."
+
+#. Profession name
+msgctxt "profession_male"
+msgid "Lab Test Subject"
+msgstr "Obiekt testów laboratoryjnych"
+
+#. Profession name
+msgctxt "profession_female"
+msgid "Lab Test Subject"
+msgstr "Obiekt testów laboratoryjnych"
+
+#. Profession description
+msgctxt "profession_male"
+msgid "You volunteered for a drug trial in a basement lab.  Whatever was in it, it changed you: tough, glowing-eyed skin, and always hungry."
+msgstr "Zgłosiłeś się na testy leku w piwnicznym laboratorium.  Cokolwiek w nim było, zmieniło cię: twarda skóra, świecące oczy i ciągły głód."
+
+#. Profession description
+msgctxt "profession_female"
+msgid "You volunteered for a drug trial in a basement lab.  Whatever was in it, it changed you: tough, glowing-eyed skin, and always hungry."
+msgstr "Zgłosiłeś się na testy leku w piwnicznym laboratorium.  Cokolwiek w nim było, zmieniło cię: twarda skóra, świecące oczy i ciągły głód."
+
+#. Trait name
+msgid "Stronger"
+msgstr "Silniejszy"
+
+#. Trait description
+msgid "The muscles have thickened and hardened."
+msgstr "Mięśnie zgrubiały i stwardniały."
+
+#. Trait name
+msgid "Much Stronger"
+msgstr "Dużo silniejszy"
+
+#. Trait description
+msgid "Dense, corded muscle all over, far beyond what any training gives."
+msgstr "Gęste, żylaste mięśnie na całym ciele, daleko ponad to, co daje trening."
+
+#. Trait name
+msgid "Nimble"
+msgstr "Zwinny"
+
+#. Trait description
+msgid "Hands and feet move with a new, easy precision."
+msgstr "Dłonie i stopy poruszają się z nową, swobodną precyzją."
+
+#. Trait name
+msgid "Sharper Mind"
+msgstr "Bystrzejszy umysł"
+
+#. Trait description
+msgid "Thoughts come quicker and clearer than they used to."
+msgstr "Myśli przychodzą szybciej i jaśniej niż kiedyś."
+
+#. Trait name
+msgid "Keen Senses"
+msgstr "Wyostrzone zmysły"
+
+#. Trait description
+msgid "Everything is a little sharper: sounds, smells, the edge of the eye."
+msgstr "Wszystko jest trochę ostrzejsze: dźwięki, zapachy, kąt oka."
+
+#. Trait name
+msgid "Tough Hide"
+msgstr "Twarda skóra"
+
+#. Trait description
+msgid "The skin has thickened into something like leather.  Blows and cuts do a little less harm."
+msgstr "Skóra zgrubiała w coś na kształt rzemienia.  Ciosy i cięcia robią trochę mniej szkody."
+
+#. Trait name
+msgid "Glowing Eyes"
+msgstr "Świecące oczy"
+
+#. Trait description
+msgid "The eyes catch the faintest light and shine with it in the dark."
+msgstr "Oczy chwytają najsłabsze światło i świecą nim w ciemności."
+
+#. Trait name
+msgid "Rapid Healing"
+msgstr "Szybkie gojenie"
+
+#. Trait description
+msgid "Wounds close in hours, bruises in minutes."
+msgstr "Rany zamykają się w godziny, siniaki w minuty."
+
+#. Trait name
+msgid "Light Step"
+msgstr "Lekki krok"
+
+#. Trait description
+msgid "Soft, careful footfalls: zombies notice them later."
+msgstr "Miękkie, ostrożne kroki: zombie zauważają później."
+
+#. Trait name
+msgid "Quick Reflexes"
+msgstr "Szybki refleks"
+
+#. Trait description
+msgid "Twitchy, instant reactions: easier to get out of the way of a blow."
+msgstr "Nerwowe, natychmiastowe reakcje: łatwiej uniknąć ciosu."
+
+#. Trait name
+msgid "Quick"
+msgstr "Szybki"
+
+#. Trait description
+msgid "Everything they do, they do a little faster."
+msgstr "Wszystko, co robi, robi trochę szybciej."
+
+#. Trait name
+msgid "Sharp Ears"
+msgstr "Czujne uszy"
+
+#. Trait description
+msgid "Faint sounds carry to them from much farther off."
+msgstr "Ciche dźwięki docierają z dużo większej odległości."
+
+#. Trait name
+msgid "Resilient"
+msgstr "Wytrzymały"
+
+#. Trait description
+msgid "A body that shrugs off what would put others down."
+msgstr "Ciało, które zbywa to, co innych by powaliło."
+
+#. Trait name
+msgid "Big"
+msgstr "Duży"
+
+#. Trait description
+msgid "Bigger in every direction: stronger and harder to put down, and hungrier."
+msgstr "Większy pod każdym względem: silniejszy, trudniejszy do powalenia i bardziej głodny."
+
+#. Trait name
+msgid "Stable Genes"
+msgstr "Stabilne geny"
+
+#. Trait description
+msgid "The body settles into its changes: when mutagen would bring a bad one, it brings a good one instead."
+msgstr "Ciało oswaja się ze zmianami: gdy mutagen miałby przynieść złą, przynosi dobrą."
+
+#. Trait name
+msgid "Metabolic Healing"
+msgstr "Gojenie metaboliczne"
+
+#. Trait description
+msgid "Can burn food to close wounds.  Switched on, it heals while they have something in their stomach, and makes them very hungry."
+msgstr "Potrafi spalać jedzenie, by zamykać rany.  Włączone leczy, dopóki jest coś w żołądku, i wywołuje silny głód."
+
+#. Trait name
+msgid "Glowing Skin"
+msgstr "Świecąca skóra"
+
+#. Trait description
+msgid "Patches of skin that can glow a soft blue-green on command: light in the dark, paid for with a little hunger."
+msgstr "Płaty skóry, które na życzenie świecą miękkim niebieskozielonym światłem: światło w ciemności za odrobinę głodu."
+
+#. Trait name
+msgid "Rooting Feet"
+msgstr "Ukorzenione stopy"
+
+#. Trait description
+msgid "Fine roots grow from the soles of their feet.  Standing still on bare earth, barefoot, they draw a little food and water from the soil."
+msgstr "Z podeszew stóp wyrastają drobne korzenie.  Stojąc nieruchomo boso na gołej ziemi, czerpie z gleby trochę pożywienia i wody."
+
+#. Trait name
+msgid "Green Skin"
+msgstr "Zielona skóra"
+
+#. Trait description
+msgid "Their skin has taken on a green tinge and makes food from sunlight, a little at a time."
+msgstr "Skóra nabrała zielonego odcienia i po trochu wytwarza pożywienie ze światła słonecznego."
+
+#. Trait name
+msgid "Adrenal Surge"
+msgstr "Przypływ adrenaliny"
+
+#. Trait description
+msgid "They can flood their body with adrenaline on command: faster and stronger while it lasts, and very hungry after."
+msgstr "Potrafi na zawołanie zalać organizm adrenaliną: póki trwa, jest szybszy i silniejszy, a potem bardzo głodny."
+
+#. Trait name
+msgid "Hardening Skin"
+msgstr "Twardniejąca skóra"
+
+#. Trait description
+msgid "Their skin can stiffen into a hard crust on command: blows glance off it, but they move stiffly while it lasts."
+msgstr "Skóra potrafi na zawołanie stwardnieć w twardą skorupę: ciosy się od niej ześlizgują, ale póki trwa, ruchy są sztywne."
+
+#. Trait name
+msgid "Thin Skin"
+msgstr "Cienka skóra"
+
+#. Trait description
+msgid "The skin has gone thin and papery: every scrape draws blood."
+msgstr "Skóra stała się cienka jak papier: każde zadrapanie krwawi."
+
+#. Trait name
+msgid "Always Thirsty"
+msgstr "Ciągłe pragnienie"
+
+#. Trait description
+msgid "The body loses water fast and asks for it constantly."
+msgstr "Ciało szybko traci wodę i ciągle się jej domaga."
+
+#. Trait name
+msgid "Clumsy"
+msgstr "Niezdarny"
+
+#. Trait description
+msgid "Clumsy, noisy feet: zombies notice them sooner."
+msgstr "Niezdarne, głośne kroki: zombie zauważają wcześniej."
+
+#. Trait name
+msgid "Slow Feet"
+msgstr "Powolne nogi"
+
+#. Trait description
+msgid "Something in the legs has gone stiff and slow."
+msgstr "Coś w nogach zesztywniało i zwolniło."
+
+#. Trait name
+msgid "Sleepy"
+msgstr "Senny"
+
+#. Trait description
+msgid "Always tired, however long the sleep."
+msgstr "Zawsze zmęczony, niezależnie od długości snu."
+
+#. Trait name
+msgid "Queasy"
+msgstr "Mdłości"
+
+#. Trait description
+msgid "A stomach that turns at nothing: now and then they throw up what they ate."
+msgstr "Żołądek, który przewraca się od byle czego: od czasu do czasu wymiotuje tym, co zjadł."
+
+#. Trait name
+msgid "Dull Ears"
+msgstr "Przytępiony słuch"
+
+#. Trait description
+msgid "Sounds come muffled, as if through a wall."
+msgstr "Dźwięki docierają stłumione, jak przez ścianę."
+
+#. Trait name
+msgid "Brittle"
+msgstr "Kruchy"
+
+#. Trait description
+msgid "Bones gone light and brittle: a bad hit does a lot more harm."
+msgstr "Kości lekkie i kruche: mocny cios robi dużo więcej szkody."
+
+#. Trait name
+msgid "Ponderous"
+msgstr "Ociężały"
+
+#. Trait description
+msgid "Heavy, deliberate movements: a little slower at everything."
+msgstr "Ciężkie, rozważne ruchy: wszystko trochę wolniej."
+
+#. Trait name
+msgid "Head Bumps"
+msgstr "Guzy na głowie"
+
+#. Trait description
+msgid "A few hard bumps have come up on the scalp."
+msgstr "Na skórze głowy wyrosło kilka twardych guzów."
+
+#. Trait name
+msgid "Blotchy Skin"
+msgstr "Plamista skóra"
+
+#. Trait description
+msgid "Dark blotches have spread over the skin."
+msgstr "Ciemne plamy rozlały się po skórze."
+
+#. Trait name
+msgid "Rough Skin"
+msgstr "Szorstka skóra"
+
+#. Trait description
+msgid "The skin has gone coarse and grainy, like sandpaper."
+msgstr "Skóra stała się szorstka i ziarnista jak papier ścierny."
+
+#. Trait name
+msgid "Bulging Eyes"
+msgstr "Wyłupiaste oczy"
+
+#. Trait description
+msgid "The eyes have grown and bulge out of their sockets."
+msgstr "Oczy urosły i wychodzą z oczodołów."
 
 #. Trait name
 msgid "Quick Study"
@@ -16096,6 +17391,10 @@ msgid "Handling weapons in general."
 msgstr "Ogólne posługiwanie się bronią."
 
 #. Tool quality name
+msgid "anesthesia"
+msgstr "znieczulenie"
+
+#. Tool quality name
 msgid "cutting"
 msgstr "cięcie"
 
@@ -16216,8 +17515,20 @@ msgid "fire starting"
 msgstr "rozpalanie ognia"
 
 #. Tool quality name
+msgid "siphoning"
+msgstr "przelewanie paliwa"
+
+#. Tool quality name
 msgid "mining"
 msgstr "górnictwo"
+
+#. Construction name
+msgid "Set Up Autodoc"
+msgstr "Ustaw Autodoka"
+
+#. Construction name
+msgid "Set Up Autodoc Couch"
+msgstr "Ustaw leżankę Autodoka"
 
 #. Construction name
 msgid "Board Up Window"
@@ -16408,6 +17719,10 @@ msgid "Install Storage Battery"
 msgstr "Zamontuj akumulator"
 
 #. Construction name
+msgid "Build Jumper Cable Connector"
+msgstr "Zbuduj gniazdo kabla rozruchowego"
+
+#. Construction name
 msgid "Install Solar Panel"
 msgstr "Zamontuj panel słoneczny"
 
@@ -16426,6 +17741,22 @@ msgstr "Zbuduj dół z palami"
 #. Construction name
 msgid "Build Metal Wall"
 msgstr "Zbuduj metalową ścianę"
+
+#. Construction name
+msgid "Build Punching Bag"
+msgstr "Zbuduj worek treningowy"
+
+#. Construction name
+msgid "Build Training Dummy"
+msgstr "Zbuduj manekin treningowy"
+
+#. Construction name
+msgid "Build Dartboard"
+msgstr "Zbuduj tarczę do rzutek"
+
+#. Construction name
+msgid "Build Pool Table"
+msgstr "Zbuduj stół bilardowy"
 
 #. Vehicle part description
 msgid "A steel frame. Everything else on a vehicle is bolted to one."
@@ -17393,6 +18724,94 @@ msgstr "Włóczęga"
 msgid "I keep moving."
 msgstr "Ciągle jestem w drodze."
 
+#. Bionic description
+msgid "A capacitor bank in the chest that stores bionic power: 100 kJ.  Every powered bionic draws on it, and more than one can be installed."
+msgstr "Bank kondensatorów w klatce piersiowej, przechowujący energię bioniczną: 100 kJ.  Korzysta z niego każda zasilana bionika; można zainstalować więcej niż jeden."
+
+#. Bionic description
+msgid "Burns the body's stored calories for bionic power while it is switched on: power for food."
+msgstr "Spala zapasy kalorii na energię bioniczną, gdy jest włączony: energia za jedzenie."
+
+#. Bionic description
+msgid "A port under the ribs that drains battery cells into bionic power.  The survivor charges it from charged battery cells in storage when the power runs low, or when you tell them to."
+msgstr "Port pod żebrami, który przelewa ogniwa w energię bioniczną.  Ocalały ładuje go z naładowanych ogniw w magazynie, gdy kończy się energia albo gdy mu każesz."
+
+#. Bionic description
+msgid "Photovoltaic patches grown into the skin of the back and arms: a trickle of bionic power while outdoors in daylight."
+msgstr "Płaty fotowoltaiczne wrośnięte w skórę pleców i ramion: odrobina energii bionicznej na zewnątrz za dnia."
+
+#. Bionic description
+msgid "A small furnace in the gut burns wood, sticks, paper and the like for bionic power while it is switched on.  It is filled from the stores like a stove."
+msgstr "Mały piec w brzuchu spala drewno, patyki, papier i tym podobne, wytwarzając energię bioniczną, gdy jest włączony.  Napełnia się go z magazynu jak piecyk."
+
+#. Bionic description
+msgid "Turns gasoline into bionic power while it is switched on.  It is filled from the stores."
+msgstr "Zamienia benzynę w energię bioniczną, gdy jest włączone.  Napełnia się je z magazynu."
+
+#. Bionic description
+msgid "A cable in the wrist charges bionic power while it is switched on: from the outpost's power grid, or from a vehicle's batteries close by."
+msgstr "Kabel w nadgarstku ładuje energię bioniczną, gdy jest włączony: z sieci energetycznej posterunku albo z akumulatorów pobliskiego pojazdu."
+
+#. Bionic description
+msgid "A mesh of armoured plates under the skin of the whole body.  Blows, cuts and bullets are blunted wherever they land."
+msgstr "Siatka pancernych płytek pod skórą całego ciała.  Ciosy, cięcia i kule słabną, gdziekolwiek trafią."
+
+#. Bionic description
+msgid "Synthetic fibres woven through the major muscles: permanently stronger."
+msgstr "Syntetyczne włókna wplecione w główne mięśnie: na stałe silniejszy."
+
+#. Bionic description
+msgid "Fast signal lines laid along the nerves: permanently quicker and more agile."
+msgstr "Szybkie linie sygnałowe wzdłuż nerwów: na stałe szybszy i zwinniejszy."
+
+#. Bionic description
+msgid "Struts bonded to the spine and the long bones: carries 20 kg more without slowing down."
+msgstr "Rozpórki zespolone z kręgosłupem i kośćmi długimi: nosi 20 kg więcej bez zwalniania."
+
+#. Bionic description
+msgid "A small, bright lamp behind one eye.  Lights the way in the dark while it is on."
+msgstr "Mała, jasna lampka za jednym okiem.  Oświetla drogę w ciemności, gdy jest włączona."
+
+#. Bionic description
+msgid "Light-amplifying implants in the eyes: sees in the dark while they are on.  The eyes glow faintly green."
+msgstr "Wzmacniające światło implanty w oczach: widzi w ciemności, gdy są włączone.  Oczy świecą lekko na zielono."
+
+#. Bionic description
+msgid "A web of heating and cooling lines under the skin: comfortable in any heat or cold while it is on."
+msgstr "Sieć przewodów grzewczych i chłodzących pod skórą: komfort w każdym upale i mrozie, gdy jest włączona."
+
+#. Bionic description
+msgid "Blades that slide out from under the knuckles for a fight.  They cut deep, but nothing else can be held while they are out."
+msgstr "Ostrza wysuwane spod kłykci na czas walki.  Tną głęboko, ale gdy są wysunięte, nie da się nic trzymać."
+
+#. Bionic description
+msgid "A laser emitter in the forearm, fired through the palm.  Each shot burns a good deal of bionic power."
+msgstr "Emiter lasera w przedramieniu, strzelający przez dłoń.  Każdy strzał pochłania sporo energii bionicznej."
+
+#. Bionic description
+msgid "Machines in the blood that close wounds while they are on, at a cost of power and a few calories."
+msgstr "Maszyny we krwi, które zamykają rany, gdy są włączone, kosztem energii i kilku kalorii."
+
+#. Bionic description
+msgid "A hammer, screwdriver, wrench, saw and pry bar that fold out of the hands whenever a job needs them."
+msgstr "Młotek, śrubokręt, klucz, piła i łom wysuwane z dłoni, gdy tylko praca ich wymaga."
+
+#. Bionic name
+msgid "Itchy Bionic Remnant"
+msgstr "Swędząca pozostałość bioniki"
+
+#. Bionic description
+msgid "Something left inside after a botched operation.  It itches, all the time."
+msgstr "Coś, co zostało w środku po nieudanej operacji.  Swędzi, cały czas."
+
+#. Bionic name
+msgid "Screeching Bionic Remnant"
+msgstr "Piszcząca pozostałość bioniki"
+
+#. Bionic description
+msgid "A part that never seated properly: now and then it lets out a loud screech."
+msgstr "Część, która nigdy dobrze się nie osadziła: co jakiś czas wydaje głośny pisk."
+
 #. Recipe category
 msgid "Bashing"
 msgstr "Obuchowa"
@@ -17450,20 +18869,8 @@ msgid "Parts"
 msgstr "Części"
 
 #. Trait effect
-msgid "+10% speed."
-msgstr "+10% szybkości."
-
-#. Trait effect
 msgid "Learns skills 50% faster."
 msgstr "Uczy się umiejętności o 50% szybciej."
-
-#. Trait effect
-msgid "+15% speed on foot."
-msgstr "+15% szybkości pieszo."
-
-#. Trait effect
-msgid "Climbs over obstacles twice as fast; a third less damage from falls."
-msgstr "Pokonuje przeszkody dwa razy szybciej; o jedną trzecią mniejsze obrażenia od upadków."
 
 #. Trait effect
 msgid "Tires 20% slower while working or walking."
@@ -17478,10 +18885,6 @@ msgid "Heals 50% faster asleep, 20% faster awake."
 msgstr "Goi się o 50% szybciej we śnie i o 20% szybciej na jawie."
 
 #. Trait effect
-msgid "Being hurt costs a third less morale."
-msgstr "Obrażenia odbierają o jedną trzecią mniej morale."
-
-#. Trait effect
 msgid "Sees in dimmer light."
 msgstr "Widzi przy słabszym świetle."
 
@@ -17490,12 +18893,444 @@ msgid "+20% HP."
 msgstr "+20% PŻ."
 
 #. Trait effect
-msgid "+40% carrying volume."
-msgstr "+40% pojemności ekwipunku."
-
-#. Trait effect
 msgid "+35% carrying weight."
 msgstr "+35% udźwigu."
+
+#. Trait effect
+msgid "Needs a third less food."
+msgstr "Potrzebuje o jedną trzecią mniej jedzenia."
+
+#. Trait effect
+msgid "Needs 15% less sleep."
+msgstr "Potrzebuje o 15% mniej snu."
+
+#. Trait effect
+msgid "Sees 10 tiles further."
+msgstr "Widzi o 10 pól dalej."
+
+#. Trait effect
+msgid "Sees only 12 tiles without glasses (starts with a pair)."
+msgstr "Bez okularów widzi tylko na 12 pól (zaczyna z parą okularów)."
+
+#. Trait effect
+msgid "Heals at 75% of the usual rate."
+msgstr "Goi się w tempie 75% zwykłego."
+
+#. Trait effect
+msgid "-6 morale."
+msgstr "-6 do morale."
+
+#. Trait effect
+msgid "Sleep rests them 25% less."
+msgstr "Sen daje o 25% mniej wypoczynku."
+
+#. Trait effect
+msgid "-35% carrying weight."
+msgstr "-35% udźwigu."
+
+#. Trait effect
+msgid "Learns skills a third slower."
+msgstr "Uczy się umiejętności o jedną trzecią wolniej."
+
+#. Trait effect
+msgid "Needs 50% more food; feels 3 °C warmer."
+msgstr "Potrzebuje o 50% więcej jedzenia; odczuwa temperaturę o 3 °C wyższą."
+
+#. Trait effect
+msgid "-25% HP."
+msgstr "-25% PŻ."
+
+#. Trait effect
+msgid "Some food and water from the soil while standing still on bare earth, feet bare."
+msgstr "Trochę pożywienia i wody z gleby, gdy stoi nieruchomo boso na gołej ziemi."
+
+#. Trait effect
+msgid "Some food from sunlight outdoors."
+msgstr "Trochę pożywienia ze światła słonecznego na zewnątrz."
+
+#. Trait effect
+msgid "Switched on: +15 speed, +2 Strength; costs hunger."
+msgstr "Po włączeniu: +15 szybkości, +2 siły; kosztuje głód."
+
+#. Trait effect
+msgid "Switched on: 4 less damage from every hit, -15 speed; costs hunger."
+msgstr "Po włączeniu: o 4 mniej obrażeń od każdego trafienia, -15 szybkości; kosztuje głód."
+
+#. Recreation status: f_blackjack_table
+msgid "Playing blackjack"
+msgstr "Gra w blackjacka"
+
+#. Recreation log line: f_blackjack_table
+msgid "%s won at blackjack."
+msgstr "%s wygrywa w blackjacka."
+
+#. Recreation log line: f_blackjack_table
+msgid "%s lost at blackjack."
+msgstr "%s przegrywa w blackjacka."
+
+#. Bionic effects: bio_leukocyte
+msgid "heals faster while on"
+msgstr "szybciej się goi, gdy włączona"
+
+#. Bionic effects: bio_painkiller
+msgid "no pain while on"
+msgstr "brak bólu, gdy włączona"
+
+#. Bionic effects: bio_alarm
+msgid "wakes them when something comes near"
+msgstr "budzi, gdy coś się zbliża"
+
+#. Bionic effects: bio_ears
+msgid "hears twice as far while on"
+msgstr "słyszy dwa razy dalej, gdy włączona"
+
+#. Bionic effects: bio_eye_optic
+msgid "sees 10 tiles farther"
+msgstr "widzi 10 pól dalej"
+
+#. Bionic effects: bio_ads
+msgid "halves bullet damage while on"
+msgstr "o połowę mniejsze obrażenia od kul, gdy włączona"
+
+#. Bionic effects: bio_ods
+msgid "shocks whoever hits them while on"
+msgstr "razi prądem każdego, kto uderzy, gdy włączona"
+
+#. Bionic effects: bio_shock
+msgid "shocks what they hit bare-handed while on"
+msgstr "razi prądem to, co uderza gołymi rękami, gdy włączona"
+
+#. Bionic effects: bio_shock_absorber
+msgid "less hurt by blows while on"
+msgstr "mniej ran od ciosów, gdy włączona"
+
+#. Bionic effects: bio_uncanny_dodge
+msgid "dodges much better while on"
+msgstr "znacznie lepiej unika, gdy włączona"
+
+#. Bionic effects: bio_cloak
+msgid "hard to notice while on"
+msgstr "trudny do zauważenia, gdy włączona"
+
+#. Bionic effects: bio_scent_mask
+msgid "zombies notice them later while on"
+msgstr "zombie zauważają później, gdy włączona"
+
+#. Bionic effects: bio_jointservo
+msgid "faster while on"
+msgstr "szybszy, gdy włączona"
+
+#. Bionic effects: bio_climate
+msgid "keeps them comfortable in heat and cold while on"
+msgstr "zapewnia komfort w upale i chłodzie, gdy włączona"
+
+#. Bionic effects: bio_heatsink
+msgid "keeps them cool while on"
+msgstr "chłodzi, gdy włączona"
+
+#. Bionic effects: bio_evap
+msgid "water from the air while on"
+msgstr "woda z powietrza, gdy włączona"
+
+#. Bionic effects: bio_synaptic_regen
+msgid "needs less sleep while on"
+msgstr "potrzebuje mniej snu, gdy włączona"
+
+#. Bionic effects: afs_bio_dopamine_stimulators
+msgid "a good mood while on"
+msgstr "dobry nastrój, gdy włączona"
+
+#. Bionic effects: bio_recycler
+msgid "needs less food and water"
+msgstr "potrzebuje mniej jedzenia i wody"
+
+#. Bionic effects: bio_digestion
+msgid "no food poisoning"
+msgstr "brak zatruć pokarmowych"
+
+#. Bionic effects: bio_adrenaline
+msgid "a burst of adrenaline"
+msgstr "zastrzyk adrenaliny"
+
+#. Bionic effects: bio_blood_filter
+msgid "cleans drugs and poisons from the blood"
+msgstr "oczyszcza krew z narkotyków i trucizn"
+
+#. Bionic effects: bio_blood_anal
+msgid "tells what's in their blood"
+msgstr "pokazuje, co jest we krwi"
+
+#. Bionic effects: bio_flashbang
+msgid "stuns everything around them (used when surrounded)"
+msgstr "ogłusza wszystko wokół (gdy otoczony)"
+
+#. Bionic effects: bio_shockwave
+msgid "throws back and hurts everything around them (used when surrounded)"
+msgstr "odrzuca i rani wszystko wokół (gdy otoczony)"
+
+#. Bionic effects: bio_resonator
+msgid "a sonic blast around them (used when surrounded)"
+msgstr "fala dźwiękowa wokół (gdy otoczony)"
+
+#. Bionic effects: bio_razors
+msgid "cutting tools at the fingertips"
+msgstr "narzędzia tnące na czubkach palców"
+
+#. Bionic effects: bio_surgical_razor
+msgid "fine cutting tools at the fingertips"
+msgstr "precyzyjne narzędzia tnące na czubkach palców"
+
+#. Bionic effects: bio_lockpick
+msgid "picks locks"
+msgstr "otwiera zamki wytrychem"
+
+#. Bionic effects: bio_tools
+msgid "hammer, screwdriver, wrench and saw built in"
+msgstr "wbudowany młotek, śrubokręt, klucz i piła"
+
+#. Bionic effects: bio_hydraulics
+msgid "much stronger while on"
+msgstr "dużo silniejszy, gdy włączona"
+
+#. Bionic not working: bio_wings
+msgid "there's no flying in Outpost 6"
+msgstr "w Outpost 6 nie ma latania"
+
+#. Bionic not working: bio_ups
+msgid "tools run on their own batteries here"
+msgstr "narzędzia działają tu na własnych bateriach"
+
+#. Bionic not working: bio_blindfold
+msgid "nothing to shut out yet"
+msgstr "na razie nie ma czego odciąć"
+
+#. Bionic not working: bio_cqb
+msgid "there are no martial arts in Outpost 6"
+msgstr "w Outpost 6 nie ma sztuk walki"
+
+#. Bionic not working: bio_fingerhack
+msgid "there are no computers to hack"
+msgstr "nie ma komputerów do włamywania się"
+
+#. Bionic not working: bio_geiger
+msgid "there's no radiation in Outpost 6 yet"
+msgstr "w Outpost 6 na razie nie ma promieniowania"
+
+#. Bionic not working: bio_ground_sonar
+msgid "not in Outpost 6 yet"
+msgstr "na razie nie ma tego w Outpost 6"
+
+#. Bionic not working: bio_infolink
+msgid "nothing it does is in Outpost 6"
+msgstr "nic z tego, co robi, nie ma w Outpost 6"
+
+#. Bionic not working: bio_minirose
+msgid "just a toy"
+msgstr "to tylko zabawka"
+
+#. Bionic not working: bio_memory
+msgid "skills don't fade in Outpost 6"
+msgstr "w Outpost 6 umiejętności nie zanikają"
+
+#. Bionic not working: bio_power_armor_interface
+msgid "power armour needs no interface here"
+msgstr "pancerz wspomagany nie wymaga tu interfejsu"
+
+#. Bionic not working: bio_remote
+msgid "there are no remote-controlled toys"
+msgstr "nie ma zdalnie sterowanych zabawek"
+
+#. Bionic not working: bio_gills
+msgid "nothing to breathe through yet"
+msgstr "na razie nie ma przez co oddychać"
+
+#. Bionic not working: bio_purifier
+msgid "no gas harms survivors yet"
+msgstr "na razie żaden gaz nie szkodzi ocalałym"
+
+#. Bionic not working: bio_portal_tap
+msgid "not in Outpost 6"
+msgstr "nie ma tego w Outpost 6"
+
+#. Bionic not working: bio_perpetual_test
+msgid "a test item"
+msgstr "przedmiot testowy"
+
+#. Bionic not working: bio_lighter
+msgid "fires are lit with a lighter or matches here"
+msgstr "ogień rozpala się tu zapalniczką lub zapałkami"
+
+#. Bionic not working: bio_sunglasses
+msgid "nothing glares here yet"
+msgstr "na razie nic tu nie oślepia"
+
+#. Bionic not working: bio_emp
+msgid "there are no robots or electronics for it to knock out yet"
+msgstr "na razie nie ma robotów ani elektroniki do wyłączania"
+
+#. Bionic not working: bio_infrared
+msgid "infrared sight isn't in Outpost 6 yet"
+msgstr "widzenia w podczerwieni na razie nie ma w Outpost 6"
+
+#. Bionic not working: bio_meteorologist
+msgid "an obsolete bionic"
+msgstr "przestarzała bionika"
+
+#. Bionic not working: bio_scent_vision
+msgid "nothing tracks scent in Outpost 6"
+msgstr "w Outpost 6 nic nie tropi zapachu"
+
+#. Bionic not working: bio_underwater_propellers
+msgid "there's no swimming in Outpost 6"
+msgstr "w Outpost 6 nie ma pływania"
+
+#. Faulty bionic log line: bio_ankles
+msgid "%s's ankles squeak."
+msgstr "%s: kostki skrzypią."
+
+#. Faulty bionic log line: bio_dis_acid
+msgid "%s's faulty bionic leaks acid."
+msgstr "%s: z wadliwej bioniki cieknie kwas."
+
+#. Faulty bionic log line: bio_dis_shock
+msgid "%s gets a shock from a faulty bionic."
+msgstr "%s dostaje wstrząs od wadliwej bioniki."
+
+#. Faulty bionic log line: bio_leaky
+msgid "%s's faulty bionic leaks."
+msgstr "%s: wadliwa bionika przecieka."
+
+#. Faulty bionic log line: bio_noise
+msgid "%s's noisemaker lets out a screech."
+msgstr "%s: hałaśnik wydaje pisk."
+
+#. Faulty bionic log line: bio_shakes
+msgid "%s shakes uncontrollably for a moment."
+msgstr "%s przez chwilę trzęsie się niekontrolowanie."
+
+#. Faulty bionic log line: bio_spasm
+msgid "%s's muscles spasm."
+msgstr "%s: mięśnie łapią skurcz."
+
+#. Morale
+msgid "Won at gambling"
+msgstr "Wygrana w hazard"
+
+#. Morale
+msgid "Lost at gambling"
+msgstr "Przegrana w hazard"
+
+#. Mutation not working: SEESLEEP
+msgid "nothing to switch here"
+msgstr "nie ma tu czego przełączać"
+
+#. Recreation status: battleship
+msgid "Playing Battleship"
+msgstr "Gra w statki"
+
+#. Recreation status: cards_magic
+msgid "Playing a card game"
+msgstr "Gra w karcianą grę"
+
+#. Recreation status: g_warhammer
+msgid "Playing a wargame"
+msgstr "Gra w grę bitewną"
+
+#. Recreation status: monopoly
+msgid "Playing Monopoly"
+msgstr "Gra w Monopoly"
+
+#. Recreation status: catan
+msgid "Playing a board game"
+msgstr "Gra w planszówkę"
+
+#. Recreation status: dnd
+msgid "Playing a role-playing game"
+msgstr "Gra w grę fabularną"
+
+#. Recreation status: clue
+msgid "Playing a murder mystery game"
+msgstr "Gra w kryminalną zagadkę"
+
+#. Recreation status: pictionary
+msgid "Playing a drawing game"
+msgstr "Gra w kalambury rysunkowe"
+
+#. Recreation status: portable_game
+msgid "Playing on the handheld"
+msgstr "Gra na konsolce"
+
+#. Recreation status: f_exercise
+msgid "Working out on the exercise machine"
+msgstr "Trenuje na atlasie"
+
+#. Recreation status: f_treadmill
+msgid "Running on the treadmill"
+msgstr "Biega na bieżni"
+
+#. Recreation status: f_ergometer
+msgid "Rowing on the ergometer"
+msgstr "Wiosłuje na ergometrze"
+
+#. Recreation status: f_ball_mach
+msgid "Dodging balls from the ball machine"
+msgstr "Robi uniki przed piłkami z maszyny"
+
+#. Recreation status: f_bigmirror
+msgid "Practising speeches at the mirror"
+msgstr "Ćwiczy przemowy przed lustrem"
+
+#. Recreation status: f_mannequin
+msgid "Practising small talk on the mannequin"
+msgstr "Ćwiczy pogawędki z manekinem"
+
+#. Recreation status: f_piano
+msgid "Playing the piano"
+msgstr "Gra na pianinie"
+
+#. Recreation status: f_organ
+msgid "Playing the organ"
+msgstr "Gra na organach"
+
+#. Recreation status: f_roulette_table
+msgid "Playing roulette"
+msgstr "Gra w ruletkę"
+
+#. Recreation log line: f_roulette_table
+msgid "%s won at roulette."
+msgstr "%s wygrywa w ruletkę."
+
+#. Recreation log line: f_roulette_table
+msgid "%s lost at roulette."
+msgstr "%s przegrywa w ruletkę."
+
+#. Recreation status: t_slot_machine
+msgid "Playing the slot machine"
+msgstr "Gra na automacie"
+
+#. Recreation log line: t_slot_machine
+msgid "%s won on the slot machine."
+msgstr "%s wygrywa na automacie."
+
+#. Trait effect
+msgid "+10% speed."
+msgstr "+10% szybkości."
+
+#. Trait effect
+msgid "+15% speed on foot."
+msgstr "+15% szybkości pieszo."
+
+#. Trait effect
+msgid "Climbs over obstacles twice as fast; a third less damage from falls."
+msgstr "Pokonuje przeszkody dwa razy szybciej; o jedną trzecią mniejsze obrażenia od upadków."
+
+#. Trait effect
+msgid "Being hurt costs a third less morale."
+msgstr "Obrażenia odbierają o jedną trzecią mniej morale."
+
+#. Trait effect
+msgid "+40% carrying volume."
+msgstr "+40% pojemności ekwipunku."
 
 #. Trait effect
 msgid "Melee attacks 10% faster."
@@ -17520,10 +19355,6 @@ msgstr "+3 do uników."
 #. Trait effect
 msgid "Hears unseen zombies 50% further away."
 msgstr "Słyszy niewidocznych zombie o 50% dalej."
-
-#. Trait effect
-msgid "Needs a third less food."
-msgstr "Potrzebuje o jedną trzecią mniej jedzenia."
 
 #. Trait effect
 msgid "Sleep rests them 20% more."
@@ -17570,20 +19401,12 @@ msgid "Badly hurt in a fight: an adrenaline rush (faster, stronger) once every f
 msgstr "Ciężko ranny w walce: przypływ adrenaliny (szybszy, silniejszy) raz na kilka godzin."
 
 #. Trait effect
-msgid "Needs 15% less sleep."
-msgstr "Potrzebuje o 15% mniej snu."
-
-#. Trait effect
 msgid "Being hurt gives a little morale instead of costing it."
 msgstr "Obrażenia dają trochę morale, zamiast go odbierać."
 
 #. Trait effect
 msgid "Zombies notice them close by from 2 tiles instead of 4."
 msgstr "Zombie zauważają go z bliska z odległości 2 pól zamiast 4."
-
-#. Trait effect
-msgid "Sees 10 tiles further."
-msgstr "Widzi o 10 pól dalej."
 
 #. Trait effect
 msgid "+10% chance to talk a stranger into joining."
@@ -17604,10 +19427,6 @@ msgstr "Rany nigdy się nie zakażają."
 #. Trait effect
 msgid "Feels 2 °C warmer."
 msgstr "Odczuwa temperaturę o 2 °C wyższą."
-
-#. Trait effect
-msgid "Sees only 12 tiles without glasses (starts with a pair)."
-msgstr "Bez okularów widzi tylko na 12 pól (zaczyna z parą okularów)."
 
 #. Trait effect
 msgid "Without reading glasses: reads at half speed and crafts 25% slower (starts with a pair)."
@@ -17662,6 +19481,82 @@ msgid "Outdoors in daylight without much covering: sunburn (a little damage) and
 msgstr "Na zewnątrz za dnia bez okrycia: oparzenia słoneczne (trochę obrażeń) i zły humor."
 
 #. Trait effect
+msgid "Outdoors in daylight without much covering: bad burns and a very bad mood."
+msgstr "Na zewnątrz w świetle dnia bez okrycia: poważne oparzenia i bardzo zły nastrój."
+
+#. Trait effect
+msgid "-1 to all stats outdoors when the sun is out."
+msgstr "-1 do wszystkich cech na zewnątrz, gdy świeci słońce."
+
+#. Trait effect
+msgid "-1 to all stats outdoors by day, -2 when the sun is out."
+msgstr "-1 do wszystkich cech na zewnątrz za dnia, -2 gdy świeci słońce."
+
+#. Trait effect
+msgid "-3 to all stats outdoors by day, -4 when the sun is out."
+msgstr "-3 do wszystkich cech na zewnątrz za dnia, -4 gdy świeci słońce."
+
+#. Trait effect
+msgid "5% slower out of the sun, 10% in the dark."
+msgstr "5% wolniej z dala od słońca, 10% w ciemności."
+
+#. Trait effect
+msgid "A little food and water from the soil while standing still on bare earth, feet bare."
+msgstr "Odrobina pożywienia i wody z gleby, gdy stoi nieruchomo boso na gołej ziemi."
+
+#. Trait effect
+msgid "Plenty of food and water from the soil while standing still on bare earth, feet bare."
+msgstr "Dużo pożywienia i wody z gleby, gdy stoi nieruchomo boso na gołej ziemi."
+
+#. Trait effect
+msgid "A little food from sunlight outdoors."
+msgstr "Odrobina pożywienia ze światła słonecznego na zewnątrz."
+
+#. Trait effect
+msgid "Plenty of food from sunlight outdoors."
+msgstr "Dużo pożywienia ze światła słonecznego na zewnątrz."
+
+#. Trait effect
+msgid "Shouts now and then, drawing zombies."
+msgstr "Co jakiś czas krzyczy, przyciągając zombie."
+
+#. Trait effect
+msgid "Shouts loudly now and then, drawing zombies."
+msgstr "Co jakiś czas głośno krzyczy, przyciągając zombie."
+
+#. Trait effect
+msgid "Roars now and then, drawing zombies from far away."
+msgstr "Co jakiś czas ryczy, przyciągając zombie z daleka."
+
+#. Trait effect
+msgid "Eats only meat, eggs and dairy: no vegetables, fruit, grain or nuts."
+msgstr "Je tylko mięso, jajka i nabiał: żadnych warzyw, owoców, zbóż ani orzechów."
+
+#. Trait effect
+msgid "Cannot eat meat or eggs."
+msgstr "Nie może jeść mięsa ani jajek."
+
+#. Trait effect
+msgid "Eats rotten food without getting sick."
+msgstr "Je zepsute jedzenie i nie choruje."
+
+#. Trait effect
+msgid "With no food about, eats the shrubs and underbrush nearby."
+msgstr "Gdy brak jedzenia, zjada pobliskie krzewy i poszycie."
+
+#. Trait effect
+msgid "With no food about, eats the grass, shrubs and underbrush nearby."
+msgstr "Gdy brak jedzenia, zjada pobliską trawę, krzewy i poszycie."
+
+#. Trait effect
+msgid "A big morale boost from junk food."
+msgstr "Duży przypływ morale po niezdrowym jedzeniu."
+
+#. Trait effect
+msgid "Enjoys mutagen instead of hating it (still feels ill after)."
+msgstr "Uwielbia mutagen zamiast go nienawidzić (choć potem i tak źle się czuje)."
+
+#. Trait effect
 msgid "Needs 50% more water."
 msgstr "Potrzebuje o 50% więcej wody."
 
@@ -17674,10 +19569,6 @@ msgid "Climbing over obstacles takes 25% longer."
 msgstr "Pokonywanie przeszkód trwa o 25% dłużej."
 
 #. Trait effect
-msgid "Heals at 75% of the usual rate."
-msgstr "Goi się w tempie 75% zwykłego."
-
-#. Trait effect
 msgid "Heals at a third of the usual rate."
 msgstr "Goi się w tempie jednej trzeciej zwykłego."
 
@@ -17688,14 +19579,6 @@ msgstr "Goi się w tempie jednej dziesiątej zwykłego."
 #. Trait effect
 msgid "Needs a third more sleep (but sleep also rests them a third faster)."
 msgstr "Potrzebuje o jedną trzecią więcej snu (ale sen daje też o jedną trzecią szybciej wypoczynek)."
-
-#. Trait effect
-msgid "-6 morale."
-msgstr "-6 do morale."
-
-#. Trait effect
-msgid "Sleep rests them 25% less."
-msgstr "Sen daje o 25% mniej wypoczynku."
 
 #. Trait effect
 msgid "Meat upsets them (morale)."
@@ -17734,16 +19617,8 @@ msgid "Fighting can bring on an asthma attack (weaker, slower) unless they carry
 msgstr "Walka może wywołać atak astmy (słabszy, wolniejszy), chyba że ma przy sobie inhalator (zaczyna z jednym)."
 
 #. Trait effect
-msgid "-35% carrying weight."
-msgstr "-35% udźwigu."
-
-#. Trait effect
 msgid "-40% carrying volume."
 msgstr "-40% pojemności ekwipunku."
-
-#. Trait effect
-msgid "Learns skills a third slower."
-msgstr "Uczy się umiejętności o jedną trzecią wolniej."
 
 #. Trait effect
 msgid "In the dark: a bad mood and shaky (-2 dexterity and perception)."
@@ -17760,10 +19635,6 @@ msgstr "Głodny: drżące ręce (-4 do zręczności)."
 #. Trait effect
 msgid "-15% speed on foot."
 msgstr "-15% szybkości pieszo."
-
-#. Trait effect
-msgid "Needs 50% more food; feels 3 °C warmer."
-msgstr "Potrzebuje o 50% więcej jedzenia; odczuwa temperaturę o 3 °C wyższą."
 
 #. Trait effect
 msgid "Tires 25% faster while working or walking."
@@ -17802,10 +19673,6 @@ msgid "Now and then sees and hears things that aren't there (and gets shaken by 
 msgstr "Od czasu do czasu widzi i słyszy rzeczy, których nie ma (i jest tym wstrząśnięty)."
 
 #. Trait effect
-msgid "-25% HP."
-msgstr "-25% PŻ."
-
-#. Trait effect
 msgid "-50% HP."
 msgstr "-50% PŻ."
 
@@ -17816,3 +19683,83 @@ msgstr "-75% PŻ."
 #. Trait effect
 msgid "Won't use guns, bows or crossbows."
 msgstr "Nie używa broni palnej, łuków ani kusz."
+
+#. Bionic effects: bio_nanobots
+msgid "heals wounds while on (1 HP each 30 s, 3 kJ)"
+msgstr "leczy rany, gdy włączone (1 PŻ co 30 s, 3 kJ)"
+
+#. Bionic effects: bio_noise
+msgid "screeches now and then (zombies hear it)"
+msgstr "co jakiś czas piszczy (zombie to słyszą)"
+
+#. Bionic effects: bio_itchy
+msgid "itches: a bad mood"
+msgstr "swędzi: zły nastrój"
+
+#. Bionic effects: bio_furnace
+msgid "burns firewood, sticks or paper from the stores for power while on"
+msgstr "gdy włączony, spala drewno, patyki lub papier z magazynu dla energii"
+
+#. Bionic effects: bio_cable
+msgid "charges while on: from the power grid at the outpost, or a vehicle's batteries next to them"
+msgstr "gdy włączony, ładuje: z sieci energetycznej posterunku albo z akumulatorów stojącego obok pojazdu"
+
+#. Bionic effects: bio_cable_mkII
+msgid "charges fast while on: from the power grid at the outpost, or a vehicle's batteries next to them"
+msgstr "gdy włączony, szybko ładuje: z sieci energetycznej posterunku albo z akumulatorów stojącego obok pojazdu"
+
+#. Mutation effects: LIGHTSTEP
+msgid "zombies notice them later"
+msgstr "zombie zauważają później"
+
+#. Mutation effects: CLUMSY
+msgid "zombies notice them sooner"
+msgstr "zombie zauważają wcześniej"
+
+#. Mutation effects: ROBUST
+msgid "mutagen's bad changes become good ones"
+msgstr "złe zmiany od mutagenu stają się dobrymi"
+
+#. Mutation effects: NAUSEA
+msgid "throws up now and then"
+msgstr "od czasu do czasu wymiotuje"
+
+#. Mutation effects: VOMITOUS
+msgid "throws up often"
+msgstr "często wymiotuje"
+
+#. Mutation effects: EATHEALTH
+msgid "switched on: heals from food, and very hungry while healing"
+msgstr "włączone: leczy z jedzenia, przy tym silny głód"
+
+#. Mutation effects: BIOLUM1
+msgid "switched on: glows (light in the dark), a little hunger"
+msgstr "włączone: świeci (światło w ciemności), odrobina głodu"
+
+#. Recreation status: deck_of_cards
+msgid "Playing cards"
+msgstr "Gra w karty"
+
+#. Recreation status: chess
+msgid "Playing chess"
+msgstr "Gra w szachy"
+
+#. Recreation status: checkers
+msgid "Playing checkers"
+msgstr "Gra w warcaby"
+
+#. Recreation status: f_pool_table
+msgid "Playing pool"
+msgstr "Gra w bilard"
+
+#. Recreation status: f_punching_bag
+msgid "Hitting the punching bag"
+msgstr "Okłada worek treningowy"
+
+#. Recreation status: f_training_dummy
+msgid "Sparring with the training dummy"
+msgstr "Ćwiczy z manekinem treningowym"
+
+#. Recreation status: f_dartboard
+msgid "Throwing darts"
+msgstr "Rzuca rzutkami"

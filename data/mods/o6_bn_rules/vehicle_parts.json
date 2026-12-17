@@ -1,0 +1,393 @@
+[
+  {
+    "//": "Bright Nights' rams come in one shape; these add the shapes Outpost 6's tilesets draw (a row along the front, the back or a side, and its ends), picked in the vehicle designer.",
+    "type": "vehicle_part",
+    "id": "ram_steel",
+    "copy-from": "ram_steel",
+    "shapes": [
+      {
+        "direction": "horizontal_front",
+        "symbol": "X"
+      },
+      {
+        "direction": "nw",
+        "symbol": "X"
+      },
+      {
+        "direction": "ne",
+        "symbol": "X"
+      },
+      {
+        "direction": "horizontal_rear",
+        "symbol": "X"
+      },
+      {
+        "direction": "sw",
+        "symbol": "X"
+      },
+      {
+        "direction": "se",
+        "symbol": "X"
+      },
+      {
+        "direction": "vertical_left",
+        "symbol": "X"
+      },
+      {
+        "direction": "vertical_right",
+        "symbol": "X"
+      }
+    ]
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ram_alloy",
+    "copy-from": "ram_alloy",
+    "shapes": [
+      {
+        "direction": "horizontal_front",
+        "symbol": "X"
+      },
+      {
+        "direction": "nw",
+        "symbol": "X"
+      },
+      {
+        "direction": "ne",
+        "symbol": "X"
+      },
+      {
+        "direction": "horizontal_rear",
+        "symbol": "X"
+      },
+      {
+        "direction": "sw",
+        "symbol": "X"
+      },
+      {
+        "direction": "se",
+        "symbol": "X"
+      },
+      {
+        "direction": "vertical_left",
+        "symbol": "X"
+      },
+      {
+        "direction": "vertical_right",
+        "symbol": "X"
+      }
+    ]
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ram_hardsteel",
+    "copy-from": "ram_hardsteel",
+    "shapes": [
+      {
+        "direction": "horizontal_front",
+        "symbol": "X"
+      },
+      {
+        "direction": "nw",
+        "symbol": "X"
+      },
+      {
+        "direction": "ne",
+        "symbol": "X"
+      },
+      {
+        "direction": "horizontal_rear",
+        "symbol": "X"
+      },
+      {
+        "direction": "sw",
+        "symbol": "X"
+      },
+      {
+        "direction": "se",
+        "symbol": "X"
+      },
+      {
+        "direction": "vertical_left",
+        "symbol": "X"
+      },
+      {
+        "direction": "vertical_right",
+        "symbol": "X"
+      }
+    ]
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ram_military_horizontal",
+    "copy-from": "ram_military_horizontal",
+    "shapes": [
+      {
+        "direction": "horizontal_front",
+        "symbol": "X"
+      },
+      {
+        "direction": "nw",
+        "symbol": "X"
+      },
+      {
+        "direction": "ne",
+        "symbol": "X"
+      },
+      {
+        "direction": "horizontal_rear",
+        "symbol": "X"
+      },
+      {
+        "direction": "sw",
+        "symbol": "X"
+      },
+      {
+        "direction": "se",
+        "symbol": "X"
+      },
+      {
+        "direction": "vertical_left",
+        "symbol": "X"
+      },
+      {
+        "direction": "vertical_right",
+        "symbol": "X"
+      }
+    ]
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ram_spiked",
+    "copy-from": "ram_spiked",
+    "shapes": [
+      {
+        "direction": "horizontal_front",
+        "symbol": "X"
+      },
+      {
+        "direction": "nw",
+        "symbol": "X"
+      },
+      {
+        "direction": "ne",
+        "symbol": "X"
+      },
+      {
+        "direction": "horizontal_rear",
+        "symbol": "X"
+      },
+      {
+        "direction": "sw",
+        "symbol": "X"
+      },
+      {
+        "direction": "se",
+        "symbol": "X"
+      },
+      {
+        "direction": "vertical_left",
+        "symbol": "X"
+      },
+      {
+        "direction": "vertical_right",
+        "symbol": "X"
+      }
+    ]
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ram_wood",
+    "copy-from": "ram_wood",
+    "shapes": [
+      {
+        "direction": "horizontal_front",
+        "symbol": "X"
+      },
+      {
+        "direction": "nw",
+        "symbol": "X"
+      },
+      {
+        "direction": "ne",
+        "symbol": "X"
+      },
+      {
+        "direction": "horizontal_rear",
+        "symbol": "X"
+      },
+      {
+        "direction": "sw",
+        "symbol": "X"
+      },
+      {
+        "direction": "se",
+        "symbol": "X"
+      },
+      {
+        "direction": "vertical_left",
+        "symbol": "X"
+      },
+      {
+        "direction": "vertical_right",
+        "symbol": "X"
+      }
+    ]
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ram_chitin",
+    "copy-from": "ram_chitin",
+    "shapes": [
+      {
+        "direction": "horizontal_front",
+        "symbol": "X"
+      },
+      {
+        "direction": "nw",
+        "symbol": "X"
+      },
+      {
+        "direction": "ne",
+        "symbol": "X"
+      },
+      {
+        "direction": "horizontal_rear",
+        "symbol": "X"
+      },
+      {
+        "direction": "sw",
+        "symbol": "X"
+      },
+      {
+        "direction": "se",
+        "symbol": "X"
+      },
+      {
+        "direction": "vertical_left",
+        "symbol": "X"
+      },
+      {
+        "direction": "vertical_right",
+        "symbol": "X"
+      }
+    ]
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ram_bone",
+    "copy-from": "ram_bone",
+    "shapes": [
+      {
+        "direction": "horizontal_front",
+        "symbol": "X"
+      },
+      {
+        "direction": "nw",
+        "symbol": "X"
+      },
+      {
+        "direction": "ne",
+        "symbol": "X"
+      },
+      {
+        "direction": "horizontal_rear",
+        "symbol": "X"
+      },
+      {
+        "direction": "sw",
+        "symbol": "X"
+      },
+      {
+        "direction": "se",
+        "symbol": "X"
+      },
+      {
+        "direction": "vertical_left",
+        "symbol": "X"
+      },
+      {
+        "direction": "vertical_right",
+        "symbol": "X"
+      }
+    ]
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ram_acidchitin",
+    "copy-from": "ram_acidchitin",
+    "shapes": [
+      {
+        "direction": "horizontal_front",
+        "symbol": "X"
+      },
+      {
+        "direction": "nw",
+        "symbol": "X"
+      },
+      {
+        "direction": "ne",
+        "symbol": "X"
+      },
+      {
+        "direction": "horizontal_rear",
+        "symbol": "X"
+      },
+      {
+        "direction": "sw",
+        "symbol": "X"
+      },
+      {
+        "direction": "se",
+        "symbol": "X"
+      },
+      {
+        "direction": "vertical_left",
+        "symbol": "X"
+      },
+      {
+        "direction": "vertical_right",
+        "symbol": "X"
+      }
+    ]
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ram_mattress",
+    "copy-from": "ram_mattress",
+    "shapes": [
+      {
+        "direction": "horizontal_front",
+        "symbol": "X"
+      },
+      {
+        "direction": "nw",
+        "symbol": "X"
+      },
+      {
+        "direction": "ne",
+        "symbol": "X"
+      },
+      {
+        "direction": "horizontal_rear",
+        "symbol": "X"
+      },
+      {
+        "direction": "sw",
+        "symbol": "X"
+      },
+      {
+        "direction": "se",
+        "symbol": "X"
+      },
+      {
+        "direction": "vertical_left",
+        "symbol": "X"
+      },
+      {
+        "direction": "vertical_right",
+        "symbol": "X"
+      }
+    ]
+  }
+]

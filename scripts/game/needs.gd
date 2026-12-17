@@ -84,13 +84,21 @@ static func on_wounded(s, dmg: float, kind: String) -> void:
 			Game.alert("hurt", Lang.t("%s has a deep bite. Disinfect it within %d hours to prevent infection.") % [s.sname, int(c("bite_to_infection_hours", 6))], Color(1, 0.65, 0.45), s.cell())
 
 
-static func add_morale(s, id: String, value: float, hours: float, arg: String = "") -> void:
+static func add_morale(s, id: String, value: float, hours: float, arg: String = "", by_arg := false) -> void:
 	for e in s.morale_events:
-		if e.id == id:
+		if e.id == id and (not by_arg or str(e.get("arg", "")) == arg):
 			e.value = value if abs(value) > abs(e.value) else e.value
 			e.t = max(float(e.t), hours * 3600.0)
 			return
 	s.morale_events.append({"id": id, "arg": arg, "value": value, "t": hours * 3600.0})
+
+
+## Has this mood now (of this thing, if `arg` isn't "": enjoyed the pool table).
+static func has_morale(s, id: String, arg: String = "") -> bool:
+	for e in s.morale_events:
+		if e.id == id and (arg == "" or str(e.get("arg", "")) == arg) and float(e.get("t", 0.0)) > 0.0:
+			return true
+	return false
 
 
 # ------------------------------------------------------------ simulation
@@ -160,6 +168,14 @@ static func tick(s, gdt: float) -> void:
 	if asleep and s.bed.x >= 0:
 		feels += world.bed_warmth(s.bed) / float(c("bed_warmth_divisor", 300))
 	feels += Traits.warmth(s)
+	# climate control and heat sinks (bionics), CLIMATE_CONTROL enchantments
+	s.set_meta("feels_raw", feels)   # (before climate control: whether it's needed)
+	if s.get("bionics") != null and not s.bionics.is_empty():
+		var B = load("res://scripts/game/bionics.gd")
+		if B.is_on(s, "bio_climate") or load("res://scripts/game/enchant.gd").add(s, "CLIMATE_CONTROL") > 0.0:
+			feels = clampf(feels, 12.0, 26.0)
+		elif B.is_on(s, "bio_heatsink"):
+			feels = minf(feels, 26.0)
 	s.feels_like = feels
 	var cold := 0
 	if feels < float(c("freezing", -2)):
@@ -333,6 +349,10 @@ static func _update_stats(s) -> void:
 		add.call("per", -2, "exhausted")
 	if s.effects.has("o6_flu"):
 		add.call("str", -1, "flu")
+	var sunp: int = Traits.sun_penalty(s)
+	if sunp > 0:
+		for k in ["str", "dex", "int", "per"]:
+			add.call(k, -sunp, Lang.t("sunlight"))
 	add.call("per", -max(0, intensity(s, "hypovitA") - 1), Lang.t("vitamin A deficiency"))
 	add.call("str", -max(0, intensity(s, "anemia") - 1), "anemia")
 	add.call("dex", -max(0, intensity(s, "scurvy") - 1), "scurvy")
@@ -350,6 +370,23 @@ static func _update_stats(s) -> void:
 		var sp: float = Medicine._mod(et, "speed_mod", ei)
 		if sp != 0.0:
 			why.speed.append([Content.effect_name(id, ei), "%+d" % int(sp)])
+	# bionics (Muscle Augmentation...), mutations (passive_mods) and what
+	# their enchantments add
+	if s.get("bionics") != null:
+		for b in s.bionics:
+			for sb in Content.as_array(Content.bionics.get(str(b.id), {}).get("stat_bonus", [])):
+				if typeof(sb) == TYPE_ARRAY and sb.size() >= 2:
+					add.call({"STR": "str", "DEX": "dex", "INT": "int", "PER": "per"}.get(str(sb[0]), "str"), int(sb[1]), Content.tr_name(Content.bionics[str(b.id)].get("name", b.id)))
+		for t in s.traits:
+			var pm = Traits.data(str(t)).get("passive_mods", {})
+			if typeof(pm) == TYPE_DICTIONARY:
+				for k2 in pm:
+					var stk: String = {"str_mod": "str", "dex_mod": "dex", "int_mod": "int", "per_mod": "per"}.get(str(k2), "")
+					if stk != "":
+						add.call(stk, int(pm[k2]), Traits.name_of(str(t)))
+		var E = load("res://scripts/game/enchant.gd")
+		for pair in [["str", "STRENGTH"], ["dex", "DEXTERITY"], ["int", "INTELLIGENCE"], ["per", "PERCEPTION"]]:
+			add.call(pair[0], int(round(E.add(s, pair[1]))), Lang.t("bionics and mutations"))
 	s.st = max(1, s.base_stats.str + d.str)
 	s.dx = max(1, s.base_stats.dex + d.dex)
 	s.iq = max(1, s.base_stats.int + d.int)
@@ -368,6 +405,7 @@ static func _update_stats(s) -> void:
 		mul.call(0.85, "freezing")
 	if inf >= 2:
 		mul.call(0.85, "infection")
+	mul.call(Traits.sun_speed(s), Lang.t("out of the sun"))
 	# leg and foot encumbrance slow you down; so does carrying too much
 	mul.call(1.0 - clamp((s.enc("Legs") + s.enc("Feet") * 0.5) / 200.0, 0.0, 0.4), Lang.t("leg and foot encumbrance"))
 	var over: float = s.carried_weight_g() / max(1.0, s.carry_capacity_g())
@@ -377,9 +415,21 @@ static func _update_stats(s) -> void:
 		var o: Dictionary = Traits.data(t)
 		if o.has("speed_modifier") or o.has("movecost_flatground_modifier"):
 			mul.call(float(o.get("speed_modifier", 1.0)) / float(o.get("movecost_flatground_modifier", 1.0)), Traits.name_of(t))
+	var ench_speed := 0.0
+	if s.get("bionics") != null:
+		for t in s.traits:
+			var mc = Traits.data(str(t)).get("movecost_modifier", null)
+			if mc != null and float(mc) > 0.0:
+				mul.call(1.0 / float(mc), Traits.name_of(str(t)))
+		var E2 = load("res://scripts/game/enchant.gd")
+		mul.call(E2.mult(s, "SPEED"), Lang.t("bionics and mutations"))
+		mul.call(1.0 / maxf(0.2, E2.mult(s, "MOVE_COST")), Lang.t("bionics and mutations"))
+		ench_speed = E2.add(s, "SPEED")
+		if load("res://scripts/game/bionics.gd").is_on(s, "bio_jointservo"):
+			mul.call(1.1, Lang.t("joint servo"))
 	if s.dx != 8:
 		why.speed.push_front([Lang.t("dexterity %d") % s.dx, "%+d" % ((s.dx - 8) * 2)])
-	s.speed = max(20.0, (100.0 + (s.dx - 8) * 2.0 + em.speed) * float(acc.m))
+	s.speed = max(20.0, (100.0 + (s.dx - 8) * 2.0 + em.speed + ench_speed) * float(acc.m))
 	s.stat_why = why
 
 

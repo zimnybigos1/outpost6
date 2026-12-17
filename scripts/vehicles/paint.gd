@@ -5,10 +5,12 @@
 ## when the can turns up. Painting a vehicle colours each part you see on a
 ## tile (and the roof over it, if you paint the roof) for one charge a part;
 ## a paint chipper strips paint for nothing; the Prototype CMHP-9000 sprays
-## any colour off a battery. The tiles renderer then tints the part's
-## sprite with CBN's "tint" blend (hue from the paint, saturation and
-## brightness half the sprite's own), so it works with any tileset: no
-## tileset ships coloured vehicle sprites, Undead People included.
+## any colour off a battery. The renderer then paints the part's sprite
+## with a shader (Vehicle.TINT_SHADER): the sprite's own light and shade
+## become shades of the paint, its outline, glass and lamps are left as
+## they are, so it works with any tileset: no tileset ships coloured
+## vehicle sprites, Undead People included. The base game has a few of
+## CBN's named colours of its own (base/named_colors.json).
 ##
 ## Here a part's paint is part["tint"] (a Color); "Paint…" on the Vehicles
 ## screen paints the outside of the vehicle (glass, wheels and seats are
@@ -46,7 +48,8 @@ static func color_name(c) -> String:
 	var col: Color = c
 	if col.a == 0.0:
 		return "unpainted"
-	named()
+	if named().is_empty():
+		return Lang.t("grey")
 	var h := col.to_html(false)
 	if _by_html.has(h):
 		return _by_html[h]
@@ -83,8 +86,9 @@ static func can_color(it: Dictionary) -> Color:
 	var id := str(it.get("id", ""))
 	if id == CHIPPER:
 		return STRIP
-	if not it.has("paint"):
-		var nl := named()
+	var nl := named()
+	if not it.has("paint") or (str(it.paint) == "808080" and not nl.is_empty()):
+		# (grey: from a game without any named colours loaded)
 		it["paint"] = (nl[randi() % nl.size()][1] as Color).to_html(false) if not nl.is_empty() else "808080"
 	return Color.html(str(it.paint))
 

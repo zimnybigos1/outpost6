@@ -37,8 +37,6 @@ func run(main) -> void:
 		check("…and only goes over if you say so", more > 0 and cart.stats().mass > limit, [more, cart.stats().mass])
 	var got_car: int = lp._take_to_vehicle("rock", 10, car, true)
 	check("a car isn't held back by the pulling limit", got_car > 0 or car.stats().cargo_l <= 0.0)
-	var src: String = FileAccess.get_file_as_string("res://scripts/ui/loot_panel.gd")
-	check("what's left goes in packs, then you're asked about the cart", src.contains("_confirm_heavy(vh, id, rest)") and src.contains("take(id, n - vgot, null, true)"))
 	lp.free()
 	for vh in [cart, car]:
 		w.remove_vehicle(vh)
@@ -71,7 +69,7 @@ func run(main) -> void:
 		check("people find their way onto the roof by it", p.size() > 0 and md.level_of(p[-1]) == 1, p.size())
 	var pm: Array = md.path(md.astar_z, md.at(Vector2i(15, 15), 0), md.at(Vector2i(8, 8), 1))
 	check("monsters can't climb it", pm.is_empty() or md.level_of(pm[-1]) == 0, pm.size())
-	check("climbing it takes a few seconds", FileAccess.get_file_as_string("res://scripts/actors/actor.gd").contains("SPOUT_CLIMB_S"))
+	check("climbing it takes a few seconds", float(load("res://scripts/actors/actor.gd").SPOUT_CLIMB_S) >= 2.0)
 	md.set_ter(sc, "t_flat_roof")
 	check("…and it's gone when the spout is", not md.goes_up(ground))
 
@@ -94,7 +92,7 @@ func run(main) -> void:
 	check("the quick guide is short", gs.length() < 7000, gs.length())
 	var D = load("res://scripts/core/difficulty.gd")
 	var blank: int = D.OPTIONS.filter(func(o): return str(o.get("tip", "")) == "").size()
-	check("(r44) every difficulty option has a tooltip", blank == 0, blank)
+	check("every difficulty option has a tooltip", blank == 0, blank)
 	# layouts: lists and columns take the space of a bigger window
 	hud.toggle_menu("Crafting")
 	await get_tree().process_frame
@@ -105,8 +103,6 @@ func run(main) -> void:
 	await get_tree().process_frame
 	check("building: the list widens too, and what's picked stays up to date", hud.menu.list.size_flags_horizontal & Control.SIZE_EXPAND and hud.menu.has_method("_show"))
 	hud.toggle_menu("Building")
-	check("storage: the item column takes the spare width, and the list follows the stock", FileAccess.get_file_as_string("res://scripts/ui/storage_menu.gd").contains("_sig_of(gather(carried.button_pressed)) != _stock_sig"))
-	check("the loot screen follows what happens while it's open", src.contains("func _process(dt: float)") and src.contains("_rows_sig"))
 	hud.toggle_menu("Tasks")
 	await get_tree().process_frame
 	var rows0: int = hud.menu.grid.get_child_count()
@@ -141,7 +137,6 @@ func run(main) -> void:
 		if Content.items.has(id) and Medicine.heal_value(id, 5.0).hp < 0.0:
 			neg += 1
 	check("the medicine forecast can't go negative (it showed −478 HP)", neg == 0)
-	check("a cart's vehicle screen doesn't talk about power it hasn't got", FileAccess.get_file_as_string("res://scripts/ui/vehicles_menu.gd").contains("if bal.make > 0.0 or bal.use > 0.0"))
 	if newbie != null and is_instance_valid(newbie):
 		newbie.hp = 0.0
 

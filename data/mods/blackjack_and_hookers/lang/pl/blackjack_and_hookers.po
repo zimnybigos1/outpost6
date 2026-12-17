@@ -1,0 +1,53 @@
+# Blackjack and hookers: Polish.
+msgid ""
+msgstr ""
+"Language: pl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#. Mod description
+msgid "Build your own outpost with blackjack and hookers."
+msgstr "Zbuduj własną placówkę z blackjackiem i lafiryndami."
+
+#. Furniture name
+msgid "blackjack table"
+msgstr "stół do blackjacka"
+
+#. Furniture description
+msgid "A half-round card table with a felt top and a dealer's shoe full of cards cut from cardboard.  Up to four can play on their breaks, and each walks away having either won or lost.  The house usually wins; here there is no house."
+msgstr "Półokrągły stół karciany z suknem i sabotem pełnym kart wyciętych z tektury.  W przerwach może grać do czterech osób, a każda odchodzi albo wygrana, albo przegrana.  Zwykle wygrywa kasyno; tu kasyna nie ma."
+
+#. Construction group
+msgid "Build Blackjack Table"
+msgstr "Zbuduj stół do blackjacka"
+
+#. Morale
+msgid "Won at blackjack"
+msgstr "Wygrana w blackjacka"
+
+#. Morale
+msgid "Lost at blackjack"
+msgstr "Przegrana w blackjacka"
+
+#. Recreation status
+msgid "Playing blackjack"
+msgstr "Gra w blackjacka"
+
+#. Recreation log line
+msgid "%s won at blackjack."
+msgstr "%s wygrywa w blackjacka."
+
+#. Recreation log line
+msgid "%s lost at blackjack."
+msgstr "%s przegrywa w blackjacka."
+
+#. Monster name
+msgid "zombie hooker"
+msgid_plural "zombie hookers"
+msgstr[0] "zombie lafirynda"
+msgstr[1] "zombie lafiryndy"
+msgstr[2] "zombie lafirynd"
+
+#. Monster description
+msgid "Smeared lipstick, a torn red dress, one heel snapped off and still walking the same street it walked before the end.  It's no longer interested in your money."
+msgstr "Rozmazana szminka, podarta czerwona sukienka, jeden złamany obcas, a wciąż chodzi tą samą ulicą co przed końcem świata.  Twoje pieniądze już jej nie interesują."

@@ -694,28 +694,28 @@
     "x": 3,
     "y": -1,
     "parts": [
-     "ram_steel"
+     "ram_steel_nw"
     ]
    },
    {
     "x": 3,
     "y": 0,
     "parts": [
-     "ram_steel"
+     "ram_steel_horizontal_front"
     ]
    },
    {
     "x": 3,
     "y": 1,
     "parts": [
-     "ram_steel"
+     "ram_steel_horizontal_front"
     ]
    },
    {
     "x": 3,
     "y": 2,
     "parts": [
-     "ram_steel"
+     "ram_steel_ne"
     ]
    },
    {
@@ -1282,7 +1282,7 @@
     "y": -1,
     "parts": [
      "frame_vertical",
-     "halfboard_vertical_left",
+     "windshield_vertical_left",
      {
       "part": "tank",
       "fuel": "gasoline"
@@ -1294,7 +1294,7 @@
     "y": 2,
     "parts": [
      "frame_vertical",
-     "halfboard_vertical_right"
+     "windshield_vertical_right"
     ]
    },
    {
@@ -1649,6 +1649,14 @@
    {
     "item": "spray_can",
     "prob": 2
+   },
+   {
+    "item": "jumper_cable",
+    "prob": 6
+   },
+   {
+    "item": "hose",
+    "prob": 4
    }
   ]
  }

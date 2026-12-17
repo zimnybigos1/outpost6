@@ -23,6 +23,9 @@ const Farming = preload("res://scripts/game/farming.gd")
 const VParts = preload("res://scripts/vehicles/vehicles.gd")
 const VSys = preload("res://scripts/vehicles/vehicle_systems.gd")
 const Butchery = preload("res://scripts/game/butchery.gd")
+const Recreation = preload("res://scripts/game/recreation.gd")
+const Surgery = preload("res://scripts/game/surgery.gd")
+const Bionics = preload("res://scripts/game/bionics.gd")
 const Power = preload("res://scripts/game/power.gd")
 
 const RUNNING := 0
@@ -253,7 +256,7 @@ class VehicleTask extends Blueprint:
 					return tr("not damaged")
 		return ""
 
-	func status(map) -> String:
+	func status(_map) -> String:
 		var w := why_not()
 		if w != "":
 			return tr("waiting: ") + w
@@ -689,7 +692,7 @@ class UseItemJob extends Job:
 
 	func step(s, dt: float) -> int:
 		var UA = load("res://scripts/game/use_actions.gd")
-		if not (s.inventory.any(func(x): return is_same(x, item)) or s.worn.any(func(x): return is_same(x, item))):
+		if not (s.inventory.any(func(x): return is_same(x, item)) or s.worn.any(func(x): return is_same(x, item)) or s.carrying.any(func(x): return is_same(x, item))):
 			return FAILED
 		if phase == 0:
 			var why: String = UA.activity_why_not(s, item, idx)
@@ -722,10 +725,57 @@ class UseItemJob extends Job:
 	func finish(s, result: int) -> void:
 		s.working = false
 		# cranked or played part of the way: that part counts
-		if result != DONE and phase == 1 and work >= 60.0 and (s.inventory.any(func(x): return is_same(x, item)) or s.worn.any(func(x): return is_same(x, item))):
+		if result != DONE and phase == 1 and work >= 60.0 and (s.inventory.any(func(x): return is_same(x, item)) or s.worn.any(func(x): return is_same(x, item)) or s.carrying.any(func(x): return is_same(x, item))):
 			var msg: String = load("res://scripts/game/use_actions.gd").activity_done(s, item, idx, work)
 			if msg != "":
 				Game.note("other", msg, Color(0.75, 0.9, 0.7), s.cell())
+
+
+## Playing an instrument that's lying somewhere (the context menu's "Play"):
+## pick it up, then play it as from the inventory (UseItemJob).
+class PlayFromJob extends Job:
+	var src := Vector2i.ZERO
+	var item_id := ""
+	var inner = null
+
+	func _init(c: Vector2i, id: String) -> void:
+		src = c
+		item_id = id
+		kind = "order"
+		label = tr("Fetching the %s") % Content.item_name(id)
+
+	static func instrument_idx(id: String) -> int:
+		var uas: Array = load("res://scripts/game/use_actions.gd")._uas(id)
+		for i in uas.size():
+			if str(uas[i].get("type", "")) == "musical_instrument":
+				return i
+		return -1
+
+	func step(s, dt: float) -> int:
+		if inner != null:
+			var r2: int = inner.step(s, dt)
+			label = inner.label
+			return r2
+		var map = s.world.map
+		var stand: Vector2i = src if map.passable_s(src) and map.move_cost(src) > 0 else map.adjacent_standable(src, s.cell())
+		var r: int = s.go_to(stand, dt)
+		if r == FAILED:
+			return FAILED
+		if r == ARRIVED:
+			var got: Array = map.take(src, item_id, 1)
+			if got.is_empty():
+				return FAILED
+			for it in got:
+				it["using"] = true   # (in their hands, not packed: put down after)
+			s.carrying.append_array(got)
+			inner = UseItemJob.new(got[0], instrument_idx(item_id))
+			inner.kind = "order"
+		return RUNNING
+
+	func finish(s, result: int) -> void:
+		if inner != null:
+			inner.finish(s, result)
+		s.drop_carrying()
 
 
 ## Butchering one corpse: get a butchering tool (and a rope for a tree),
@@ -1196,7 +1246,7 @@ class CraftJob extends Job:
 				else:
 					for i in n:
 						out.append(ItemGroups.make(str(bp[0]), 1))
-		var drop := bench if not world.map.ti(bench).noitem and not world.map.fi(bench).noitem else stand
+		var drop := drop_cell(world)
 		if recipe.has("_results"):
 			drop = s.cell()   # taken apart: the parts go down at the survivor's feet
 		# containers that came with liquid ingredients go down first, so a
@@ -1218,6 +1268,27 @@ class CraftJob extends Job:
 			Game.note("other", tr("%s crafted %s.") % [s.sname, Content.item_name(rid, mult)], Color(0.75, 0.9, 0.7))
 			Sfx.event("crafted")
 
+	## Where what's made (and what's left) goes down: on the bench, or next
+	## to it when it can't hold things or it's a fire (a fire burns what's put
+	## in it: a pot of boiled water would go up with the firewood), where
+	## the crafter stands or the nearest free tile round it.
+	func drop_cell(world) -> Vector2i:
+		var map = world.map
+		var bad := func(c: Vector2i) -> bool:
+			return not map.in_bounds(c) or map.ti(c).noitem or map.fi(c).noitem or Fire.burning(world, c) or Fire.is_hearth(map, c)
+		if bench.x >= 0 and not bad.call(bench):
+			return bench
+		if stand.x >= 0 and not bad.call(stand):
+			return stand
+		var at: Vector2i = bench if bench.x >= 0 else stand
+		for r in [1, 2]:
+			for dy in range(-r, r + 1):
+				for dx in range(-r, r + 1):
+					var c: Vector2i = at + Vector2i(dx, dy)
+					if maxi(absi(dx), absi(dy)) == r and map.passable_s(c) and not bad.call(c):
+						return c
+		return stand if stand.x >= 0 else at
+
 	func finish(s, result: int) -> void:
 		release(s)
 		s.working = false
@@ -1226,9 +1297,10 @@ class CraftJob extends Job:
 		# (into the containers it came in)
 		var keys: Array = staged.keys()
 		keys.sort_custom(func(a, b): return int(Supplies.is_liquid(a)) < int(Supplies.is_liquid(b)))
+		var dc: Vector2i = drop_cell(s.world) if bench.x >= 0 else s.cell()
 		for id in keys:
 			if staged[id] > 0:
-				s.world.map.add_item(bench if bench.x >= 0 else s.cell(), ItemGroups.make(id, 1, staged[id]) if Content.is_charged(id) and not Supplies.is_liquid(id) else {"id": id, "n": staged[id]})
+				s.world.map.add_item(dc, ItemGroups.make(id, 1, staged[id]) if Content.is_charged(id) and not Supplies.is_liquid(id) else {"id": id, "n": staged[id]})
 		staged.clear()
 		if batch.worker == s:
 			batch.worker = null
@@ -1323,7 +1395,7 @@ class ReturnToolJob extends Job:
 		inst.erase("auto_tool")
 		inst.erase("from")
 		map.add_item(dst, inst)
-		if s.wield < 0:
+		if s.wield == -1:
 			s._auto_wield()
 		return DONE
 
@@ -2332,7 +2404,7 @@ class ConsumeJob extends Job:
 			if src.has("inv"):
 				phase = 2
 			else:
-				var c: Vector2i = src.get("cell", src.get("water", Vector2i.ZERO))
+				var c: Vector2i = src.get("cell", src.get("water", src.get("graze", Vector2i.ZERO)))
 				stand = c if map.passable_s(c) and not map.is_hazard(c) and not src.has("water") else map.adjacent_standable(c, s.cell())
 				if map.passable_s(c) and map.move_cost(c) > 0 and not map.is_hazard(c):
 					stand = c
@@ -2401,6 +2473,12 @@ class ConsumeJob extends Job:
 			work = 0.0
 			if mode != "treat":
 				Sfx.activity(s.position, "drink" if mode == "drink" or src.has("water") else "eat")
+			if src.has("graze"):
+				# (a Ruminant or Grazer eats the plants where they grow; they grow back)
+				var gk: float = float(Content.balance().get("needs", {}).get("graze_kcal", 250.0))
+				s.kcal_deficit = maxf(-200.0, s.kcal_deficit - gk)
+				portions += 1
+				return DONE if s.kcal_deficit < 150.0 or portions >= 4 else RUNNING
 			if src.has("water"):
 				s.thirst = max(-50.0, s.thirst - 150.0)
 				if portions == 0:
@@ -2615,6 +2693,10 @@ class VehicleUseJob extends Job:
 		# at the seat (or as near as they can get to it, if the way in is shut)
 		if close <= s.T() * (0.6 if not walk_fail else 1.5) or (walk_fail and _near_vehicle(s) <= s.T() * 1.5):
 			s.moving = false
+			var Sys = load("res://scripts/vehicles/vehicle_systems.gd")
+			if close > s.T() * 0.6 and veh.locked and veh.parts.any(func(p): return Sys.door_locked(veh, p) and not veh.broken(p)):
+				Game.note("other", tr("The %s is locked.") % veh.vname)
+				return FAILED
 			var at_wheel: bool = veh.parts_at(veh.parts[si].mount).any(func(o): return V.has_flag(o.id, "CONTROLS") and not veh.broken(o))
 			var drive: bool = (how == "drive" or (how == "seat" and at_wheel)) and veh.driver == null and at_wheel
 			veh.board(s, si, drive)
@@ -3198,6 +3280,425 @@ class RelaxJob extends Job:
 		return DONE if wait <= 0.0 else RUNNING
 
 
+## On a break at recreation furniture: practising a skill (a punching bag)
+## or having fun (a pool table). See recreation.gd.
+class RecreationJob extends Job:
+	var rec_target := Vector2i.ZERO   # the furniture (others count who's at it)
+	var rec_kind := "f"
+	var rec_id := ""
+	var act := {}
+	var stand := Vector2i(-1, -1)
+	var played := 0.0
+	var session := 3600.0
+	var idle_read := false   # a break taken for want of work: dropped as soon as there's work
+
+	func _init(pick: Dictionary) -> void:
+		rec_target = pick.cell
+		rec_kind = pick.kind
+		rec_id = pick.id
+		act = pick.act
+		kind = "relax"
+		var hrs: Array = Content.as_array(Recreation.cfg().get("session_hours", [0.75, 1.5]))
+		session = randf_range(float(hrs[0]), float(hrs[-1])) * 3600.0
+		label = Recreation.label(rec_kind, rec_id, act)
+
+	func step(s, dt: float) -> int:
+		var world = s.world
+		var map = world.map
+		match phase:
+			0:
+				# (on it if it's something to stand on - a treadmill - else
+				# beside it, at a side no one else playing has taken)
+				if map.passable_s(rec_target) and map.move_cost(rec_target) > 0 and int(act.get("players", 1)) <= 1:
+					stand = rec_target
+				else:
+					var taken := {}
+					for o in world.survivors:
+						if o != s and o.job is RecreationJob and o.job.rec_target == rec_target:
+							taken[o.job.stand] = true
+					var bd := INF
+					for d in [Vector2i(0, 1), Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, -1), Vector2i(1, 1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(-1, -1)]:
+						var n: Vector2i = rec_target + d
+						if not map.in_bounds(n) or taken.has(n) or not map.passable_s(n) or map.hazard.has(map.idx(n)) or not map.reachable(s.cell(), n):
+							continue
+						var dd: float = Vector2(n - s.cell()).length()
+						if dd < bd:
+							bd = dd
+							stand = n
+				if stand.x < 0:
+					return FAILED
+				phase = 1
+			1:
+				var r: int = s.go_to(stand, dt)
+				if r == FAILED:
+					s.mark_unreach(rec_target, 900.0)
+					return FAILED
+				if r == ARRIVED:
+					if Recreation.why_not(world, s, rec_target, act) != "":
+						return FAILED   # (someone else got there first, the power's gone...)
+					phase = 2
+			2:
+				if stand != rec_target:
+					s.face_toward(map.center(rec_target))
+				var g: float = dt * Game.clock_scale
+				played += g
+				s.doing = true
+				label = Recreation.label(rec_kind, rec_id, act)
+				if not Recreation.tick(world, s, act, g):
+					return DONE
+				if played >= session:
+					return DONE
+		return RUNNING
+
+	func finish(s, _result: int) -> void:
+		Recreation.done(s.world, s, rec_kind, rec_id, rec_target, act, played)
+		played = 0.0
+
+
+## On a break with a game from the stores (cards, chess, a handheld): take
+## it out, sit down somewhere and play; others on a break can join in
+## (JoinGameJob). See recreation.gd.
+class GameJob extends Job:
+	var src := Vector2i.ZERO
+	var game_id := ""
+	var seat := Vector2i(-1, -1)
+	var played := 0.0
+	var session := 3600.0
+	var joiners: Array = []
+	var idle_read := false   # a break taken for want of work: dropped as soon as there's work
+
+	func _init(pick: Dictionary) -> void:
+		src = pick.cell
+		game_id = pick.id
+		kind = "relax"
+		var hrs: Array = Content.as_array(Recreation.cfg().get("session_hours", [0.75, 1.5]))
+		session = randf_range(float(hrs[0]), float(hrs[-1])) * 3600.0
+		label = tr("Fetching the %s") % Content.item_name(game_id)
+
+	func _game(s) -> Dictionary:
+		for it in s.carrying:
+			if str(it.id) == game_id:
+				return it
+		return {}
+
+	func step(s, dt: float) -> int:
+		var world = s.world
+		var map = world.map
+		match phase:
+			0:
+				var stand: Vector2i = src if map.passable_s(src) and map.move_cost(src) > 0 else map.adjacent_standable(src, s.cell())
+				var r: int = s.go_to(stand, dt)
+				if r == FAILED:
+					s.mark_unreach(src, 900.0)
+					return FAILED
+				if r == ARRIVED:
+					unreserve_one(map, src, game_id)
+					var got: Array = map.take(src, game_id, 1)
+					if got.is_empty():
+						return FAILED
+					for it in got:
+						it["using"] = true
+					s.carrying.append_array(got)
+					seat = world.needs.break_spot(s)
+					if seat.x < 0:
+						seat = s.cell()
+					phase = 1
+			1:
+				var r: int = s.go_to(seat, dt)
+				if r == FAILED or r == ARRIVED:
+					phase = 2
+			2:
+				var it: Dictionary = _game(s)
+				if it.is_empty():
+					return FAILED
+				var g: float = dt * Game.clock_scale
+				played += g
+				s.doing = true
+				if Recreation.game_kind(game_id) == "PORTABLE_GAME":
+					it["_drain"] = float(it.get("_drain", 0.0)) + g / 360.0   # (a charge every 6 minutes)
+					if float(it._drain) >= 1.0:
+						it["loaded"] = maxi(0, Power.charge(it) - int(it._drain))
+						it["_drain"] = fmod(float(it._drain), 1.0)
+					if Power.charge(it) <= 0:
+						Game.note("other", tr("%s's %s has run out of power.") % [s.sname, Content.item_name(game_id)], Color(1, 0.8, 0.5), s.cell())
+						return DONE
+				joiners = joiners.filter(func(o): return is_instance_valid(o) and o.alive and o.job is JoinGameJob and o.job.host == s)
+				var at_table: Array = _at_table(s)   # (the ones still on their way aren't playing yet)
+				label = (tr("%s with %s") % [Recreation.game_label(game_id), ", ".join(at_table.map(func(o): return o.sname.get_slice(" ", 0)))]) if not at_table.is_empty() else Recreation.game_label(game_id)
+				if played >= session:
+					return DONE
+		return RUNNING
+
+	func _at_table(s) -> Array:
+		return joiners.filter(func(o): return o != null and is_instance_valid(o) and o.job is JoinGameJob and o.job.host == s and o.job.played > 0.0)
+
+	func finish(s, _result: int) -> void:
+		release(s)
+		Recreation.game_done(s, game_id, played, _at_table(s).size())
+		played = 0.0
+		s.drop_carrying()
+
+
+## Joining someone's game on a break: sit by them and play until they stop.
+class JoinGameJob extends Job:
+	var host
+	var game_id := ""
+	var stand := Vector2i(-1, -1)
+	var played := 0.0
+	var idle_read := false
+
+	func _init(h) -> void:
+		host = h
+		game_id = str(h.job.game_id)
+		kind = "relax"
+		label = tr("Joining %s's game") % h.sname.get_slice(" ", 0)
+		h.job.joiners.append(null)   # (a place kept at the table until they sit down)
+
+	func _hosting() -> bool:
+		return is_instance_valid(host) and host.alive and host.job is GameJob and host.job.game_id == game_id
+
+	func step(s, dt: float) -> int:
+		var map = s.world.map
+		if not _hosting():
+			return DONE if played > 0.0 else FAILED
+		match phase:
+			0:
+				var taken := {}
+				for o in host.job.joiners:
+					if o != null and is_instance_valid(o) and o != s and o.job is JoinGameJob:
+						taken[o.job.stand] = true
+				var bd := INF
+				for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1), Vector2i(1, 1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(-1, -1)]:
+					var n: Vector2i = host.job.seat + d
+					if map.in_bounds(n) and not taken.has(n) and map.passable_s(n) and map.reachable(s.cell(), n) and Vector2(n - s.cell()).length() < bd:
+						bd = Vector2(n - s.cell()).length()
+						stand = n
+				if stand.x < 0:
+					return FAILED
+				var i: int = host.job.joiners.find(null)
+				if i >= 0:
+					host.job.joiners[i] = s
+				else:
+					host.job.joiners.append(s)
+				phase = 1
+			1:
+				var r: int = s.go_to(stand, dt)
+				if r == FAILED:
+					return FAILED
+				if r == ARRIVED:
+					phase = 2
+			2:
+				if host.job.phase < 2:
+					return RUNNING   # (waiting for them to sit down)
+				s.face_toward(host.position)
+				played += dt * Game.clock_scale
+				s.doing = true
+				label = tr("%s with %s") % [Recreation.game_label(game_id), host.sname.get_slice(" ", 0)]
+		return RUNNING
+
+	func finish(s, _result: int) -> void:
+		if is_instance_valid(host) and host.job is GameJob:
+			host.job.joiners.erase(s)
+			host.job.joiners.erase(null)
+		Recreation.game_done(s, game_id, played, 1)
+		played = 0.0
+
+
+## Having a bionic installed (the patient's job, an order): fetch the CBM,
+## take the anesthetic from a kit, lie on the Autodoc couch, wait for the
+## operator, and go under for the operation (surgery.gd).
+class SurgeryJob extends Job:
+	var src := Vector2i.ZERO
+	var item_id := ""
+	var chance_pct := 0
+	var operator = null
+	var doc := Vector2i.ZERO
+	var couch := Vector2i.ZERO
+	var under := 0.0
+	var need_s := 0.0
+	var done_ok := false
+	var remove := ""   # (taking a bionic out: its id; no CBM to fetch)
+
+	func _init(from: Vector2i, id: String, plan: Dictionary, ad: Dictionary, removing := "") -> void:
+		src = from
+		item_id = id
+		remove = removing
+		chance_pct = int(plan.chance)
+		operator = plan.operator
+		doc = ad.doc
+		couch = ad.couch
+		need_s = (Surgery.removal_minutes(removing) if removing != "" else Surgery.minutes(id)) * 60.0
+		kind = "order"
+		label = tr("Fetching the %s") % Content.item_name(id) if removing == "" else tr("Going to the Autodoc")
+		if removing != "":
+			phase = 1
+
+	func _has_cbm(s) -> bool:
+		return s.carrying.any(func(it): return str(it.id) == item_id)
+
+	func step(s, dt: float) -> int:
+		var map = s.world.map
+		match phase:
+			0:
+				var stand: Vector2i = src if map.passable_s(src) and map.move_cost(src) > 0 else map.adjacent_standable(src, s.cell())
+				var r: int = s.go_to(stand, dt)
+				if r == FAILED:
+					return FAILED
+				if r == ARRIVED:
+					var got: Array = map.take(src, item_id, 1)
+					if got.is_empty():
+						return FAILED
+					for it in got:
+						it["using"] = true
+					s.carrying.append_array(got)
+					phase = 1
+			1:
+				# the anesthetic
+				if bool(Surgery.cfg().get("no_anesthetic_needed", false)):
+					phase = 2
+					return RUNNING
+				var need: int = Surgery.anesthetic_for(Surgery.removal_minutes(remove)) if remove != "" else Surgery.anesthetic_needed(item_id)
+				var kit: Dictionary = Surgery.find_anesthetic(s.world, need)
+				if kit.is_empty():
+					Game.note("other", tr("%s: no anesthesia kit with enough left for the operation.") % s.sname, Color(1, 0.75, 0.5))
+					return FAILED
+				label = tr("Fetching anesthetic")
+				var stand2: Vector2i = kit.cell if map.passable_s(kit.cell) and map.move_cost(kit.cell) > 0 else map.adjacent_standable(kit.cell, s.cell())
+				var r2: int = s.go_to(stand2, dt)
+				if r2 == FAILED:
+					return FAILED
+				if r2 == ARRIVED:
+					kit.it["loaded"] = int(kit.it.get("loaded", 0)) - need
+					phase = 2
+			2:
+				label = tr("Going to the Autodoc")
+				var lie: Vector2i = couch if map.passable_s(couch) else map.adjacent_standable(couch, s.cell())
+				var r3: int = s.go_to(lie, dt)
+				if r3 == FAILED:
+					return FAILED
+				if r3 == ARRIVED:
+					phase = 3
+					if operator != null and is_instance_valid(operator) and operator != s and operator.alive:
+						operator.give_order(AutodocJob.new(s, doc))
+			3:
+				# waiting for whoever runs it
+				label = tr("Waiting for the operator")
+				if operator == null or not is_instance_valid(operator) or operator == s or not operator.alive:
+					operator = s
+					phase = 4
+				elif operator.job is AutodocJob and operator.job.patient == s and operator.job.phase == 1:
+					phase = 4
+				elif not (operator.job is AutodocJob):
+					operator.give_order(AutodocJob.new(s, doc))
+			4:
+				label = tr("Under the Autodoc (%d%%)") % int(100.0 * under / maxf(1.0, need_s))
+				s.sleeping = true   # (under anesthetic)
+				s.moving = false
+				under += dt * Game.clock_scale
+				if operator != s and (operator == null or not is_instance_valid(operator) or not (operator.job is AutodocJob)):
+					s.sleeping = false
+					Game.note("other", tr("The operation on %s stops: no one is running the Autodoc.") % s.sname, Color(1, 0.75, 0.5))
+					return FAILED
+				if under >= need_s:
+					s.sleeping = false
+					for i in s.carrying.size():
+						if str(s.carrying[i].id) == item_id:
+							s.carrying.remove_at(i)
+							break
+					done_ok = true
+					if remove != "":
+						Game.alert("other", Surgery.finish_removal(s.world, s, remove, chance_pct, operator), Color(0.8, 0.9, 1.0), s.cell())
+					else:
+						Game.alert("other", Surgery.finish(s.world, s, item_id, chance_pct, operator), Color(0.8, 0.9, 1.0), s.cell())
+					return DONE
+		return RUNNING
+
+	func finish(s, _result: int) -> void:
+		if s.sleeping and not done_ok:
+			s.sleeping = false
+		s.drop_carrying()
+
+
+## Fuelling a bionic power source (a fuel cell, a reactor, batteries) from
+## the stores: fetch the fuel and put it in.
+class BionicFuelJob extends Job:
+	var bid := ""
+	var fuel := ""
+	var src := Vector2i.ZERO
+	var cell_item = null   # (batteries: the battery cell whose charge goes in)
+	var limit := 0         # (at most this many: a furnace takes what it needs)
+
+	func _init(b: String, f: String, c: Vector2i) -> void:
+		bid = b
+		fuel = f
+		src = c
+		kind = "need"
+		label = tr("Fuelling the %s") % Bionics.name_of(b)
+
+	func step(s, dt: float) -> int:
+		var map = s.world.map
+		var carried: bool = cell_item != null and s.inventory.has(cell_item)
+		if not carried:
+			var stand: Vector2i = src if map.passable_s(src) and map.move_cost(src) > 0 else map.adjacent_standable(src, s.cell())
+			var r: int = s.go_to(stand, dt)
+			if r == FAILED:
+				s.mark_unreach(src, 900.0)
+				return FAILED
+			if r != ARRIVED:
+				return RUNNING
+		var room: float = Bionics.fuel_room(s, bid) / maxf(1.0, float(Bionics.data(bid).get("fuel_multiplier", 1)))
+		if cell_item != null:
+			# a battery cell: its charge goes in, the cell stays where it was
+			if not carried and not (map.items.get(map.idx(src), []) as Array).has(cell_item):
+				return FAILED
+			var k: int = mini(int(room), int(cell_item.get("loaded", 0)))
+			if k <= 0:
+				return FAILED
+			cell_item["loaded"] = int(cell_item.get("loaded", 0)) - k
+			Bionics.add_fuel(s, bid, "battery", k)
+			Game.note("other", tr("%s charges their %s from a %s (%d charges).") % [s.sname, Bionics.name_of(bid), Content.item_name(str(cell_item.id)), k], Color(0.7, 0.85, 1.0), s.cell())
+			return DONE
+		var got: Array = map.take(src, fuel, maxi(1, mini(int(room), limit) if limit > 0 else int(room)), false)
+		var n := 0
+		for it in got:
+			n += int(it.get("n", 1))
+		if n <= 0:
+			return FAILED
+		Bionics.add_fuel(s, bid, fuel, n)
+		Game.note("other", tr("%s puts %d %s into their %s.") % [s.sname, n, Content.item_name(fuel), Bionics.name_of(bid)], Color(0.7, 0.85, 1.0), s.cell())
+		return DONE
+
+
+## Running the Autodoc for someone's operation: stand at it until it's done.
+class AutodocJob extends Job:
+	var patient
+	var doc := Vector2i.ZERO
+
+	func _init(p, d: Vector2i) -> void:
+		patient = p
+		doc = d
+		kind = "order"
+		label = tr("Running the Autodoc for %s") % p.sname.get_slice(" ", 0)
+
+	func step(s, dt: float) -> int:
+		if not is_instance_valid(patient) or not patient.alive or not (patient.job is SurgeryJob):
+			return DONE
+		if phase == 0:
+			var r: int = s.go_to(s.world.map.adjacent_standable(doc, s.cell()), dt)
+			if r == FAILED:
+				return FAILED
+			if r == ARRIVED:
+				phase = 1
+			return RUNNING
+		s.face_toward(s.world.map.center(doc))
+		s.doing = true
+		s.working = true
+		return RUNNING
+
+	func finish(s, _result: int) -> void:
+		s.working = false
+
+
 ## Picks need-driven jobs: urgent needs first, then the survivor's schedule.
 class NeedsManager extends RefCounted:
 	var world
@@ -3215,7 +3716,7 @@ class NeedsManager extends RefCounted:
 		return false
 
 	func should_wake(s, rest_only: bool) -> bool:
-		if threat_near(s, 7.0):
+		if threat_near(s, 7.0 if not Bionics.is_on(s, "bio_alarm") else 14.0):
 			return true
 		if world.horde_active and s.priorities.get("combat", 0) > 0:
 			return true
@@ -3256,6 +3757,10 @@ class NeedsManager extends RefCounted:
 			var src := find_food(s)
 			if not src.is_empty():
 				return _consume("eat", src, s)
+		if not s.bionics.is_empty() and world.mode == "base":
+			var fj = bionic_fuel_job(s)
+			if fj != null:
+				return fj
 		if Needs.fatigue_level(s) >= 3 or (sl == "S" and s.fatigue > 20.0):
 			return SleepJob.new(world.claim_bed(s), false)
 		if s.hp < s.max_hp * 0.4 and not world.horde_active:
@@ -3267,10 +3772,46 @@ class NeedsManager extends RefCounted:
 	## Free time: read something, else sit down somewhere (a free seat
 	## near the middle of the base) or stand about near the middle.
 	func break_job(s, read := true):
-		if read:
-			var rj = reading_job(s)
-			if rj != null:
-				return rj
+		# everything there is to do, picked at random so that over a few
+		# breaks all of it gets used: a book, each kind of recreation
+		# furniture, each game in the stores, someone's game to join, or
+		# just sitting down (what they've just enjoyed is out until the
+		# mood wears off: recreation.gd)
+		var opts: Array = []   # [weight, kind, what]
+		if read and world.mode == "base" and not world.horde_active and not world.emergency:
+			var bp: Dictionary = Books.pick(world, s)
+			if not bp.is_empty():
+				opts.append([1.0, "read", bp])
+		for r in Recreation.options(world, s):
+			opts.append([1.0, "furn", r])
+		for g in Recreation.game_options(world, s):
+			opts.append([1.0, "game", g])
+		for h in Recreation.join_options(world, s):
+			opts.append([1.5, "join", h])
+		opts.append([float(Recreation.cfg().get("sit_weight", 0.6)), "sit", null])
+		var tot := 0.0
+		for o in opts:
+			tot += float(o[0])
+		var r := randf() * tot
+		var pick: Array = opts[-1]
+		for o in opts:
+			r -= float(o[0])
+			if r <= 0.0:
+				pick = o
+				break
+		match str(pick[1]):
+			"read":
+				var j := ReadJob.new(pick[2].cell, pick[2].id)
+				j.reserve(world.map, pick[2].cell, pick[2].id, 1)
+				return j
+			"furn":
+				return RecreationJob.new(pick[2])
+			"game":
+				var g := GameJob.new(pick[2])
+				g.reserve(world.map, pick[2].cell, pick[2].id, 1)
+				return g
+			"join":
+				return JoinGameJob.new(pick[2])
 		var c := break_spot(s)
 		if c.x >= 0:
 			return RelaxJob.new(c)
@@ -3316,6 +3857,76 @@ class NeedsManager extends RefCounted:
 		var j := ReadJob.new(pick.cell, pick.id)
 		j.reserve(world.map, pick.cell, pick.id, 1)
 		return j
+
+	## Their power running low and a fuel-burning bionic with room: fuel from
+	## the stores, if there's any.
+	## Fuelling a bionic power source when the power runs low (or now, when
+	## `now`: ordered from the Bionics window): its fuel from the stores, or
+	## for batteries the charge of a battery cell.
+	func bionic_fuel_job(s, now := false, only := ""):
+		var cap: float = Bionics.max_power(s)
+		if cap <= 0.0 or (not now and s.bio_power > cap * 0.6):
+			return null
+		if not now and Game.time < float(s.bio_cd.get("fuel_look", -1.0)):
+			return null   # (nothing to put in it a little while ago: not looked for every moment)
+		for b in s.bionics:
+			var bid := str(b.id)
+			if only != "" and bid != only:
+				continue
+			var fi: Array = Bionics.fuel_items(bid)
+			var room: float = Bionics.fuel_room(s, bid)
+			var burner: bool = not Bionics.burner(bid).is_empty()
+			if fi.is_empty() or room < 1.0 or (not now and not burner and room < Bionics.fuel_capacity(bid) * 0.3):
+				continue
+			var limit := 0
+			if burner:
+				# (a furnace: the small stuff first, and only what fills the power up)
+				if Bionics.fuel_room(s, bid) < Bionics.fuel_capacity(bid) and not now:
+					continue   # (still something in it)
+				fi = fi.duplicate()
+				fi.sort_custom(func(a, b): return Content.item_weight_g(str(a)) < Content.item_weight_g(str(b)))
+			for f in fi:
+				if burner:
+					var unit_j: float = Content.item_weight_g(str(f)) * float(Bionics.burner(bid).get("kj_per_g", 15.0)) * 1000.0 * float(Bionics.burner(bid).get("efficiency", 0.4))
+					limit = clampi(int(ceil((cap - s.bio_power) / maxf(1.0, unit_j))), 1, int(room))
+				if str(f) == "battery":
+					var cell := battery_cell_source(s)
+					if not cell.is_empty():
+						var j := BionicFuelJob.new(bid, "battery", cell.get("cell", s.cell()))
+						j.cell_item = cell.it
+						if now:
+							j.kind = "order"
+						return j
+					continue
+				var src := _nearest(s, func(x): return x == str(f))
+				if not src.is_empty() and src.has("cell"):
+					var j2 := BionicFuelJob.new(bid, str(f), src.cell)
+					j2.limit = limit
+					if now:
+						j2.kind = "order"
+					return j2
+		s.bio_cd["fuel_look"] = Game.time + 600.0
+		return null
+
+	## A charged battery cell: carried ({inv, it}) or in the stores ({cell, it}).
+	func battery_cell_source(s) -> Dictionary:
+		for it in s.inventory:
+			if Power.is_cell(str(it.id)) and int(it.get("loaded", 0)) > 0:
+				return {"inv": true, "it": it}
+		var best := {}
+		var bd := INF
+		var map = world.map
+		for i in map.items:
+			if map.restricted.has(i):
+				continue
+			var c: Vector2i = map.cell_of_idx(i)
+			for it in map.items[i]:
+				if Power.is_cell(str(it.id)) and int(it.get("loaded", 0)) > 0 and not it.get("using", false):
+					var d := Vector2(c - s.cell()).length()
+					if d < bd and s.can_reach(c):
+						bd = d
+						best = {"cell": c, "it": it}
+		return best
 
 	func _consume(mode: String, src: Dictionary, _s) -> Job:
 		var j := ConsumeJob.new(mode, src)
@@ -3366,8 +3977,9 @@ class NeedsManager extends RefCounted:
 	func find_food(s) -> Dictionary:
 		var best := {}
 		var bs := INF
+		var Tr = load("res://scripts/game/traits.gd")
 		for it in Supplies.flat(s.inventory):
-			if Needs.is_food(it.id) and not Needs.is_drug(it.id) and not Supplies.is_rotten(it):
+			if Needs.is_food(it.id) and not Needs.is_drug(it.id) and Tr.diet_ok(s, it.id, Supplies.is_rotten(it)):
 				var sc: float = -FUN_TILES * float(Needs.food_value(it.id).fun) - spoil_bonus(it)
 				if sc < bs:
 					bs = sc
@@ -3379,7 +3991,7 @@ class NeedsManager extends RefCounted:
 			var c: Vector2i = map.cell_of_idx(i)
 			var d := -1.0
 			for it in Supplies.flat(map.items[i]):   # (soup in a jar counts)
-				if not Needs.is_food(it.id) or Needs.is_drug(it.id) or map.free_at(c, it.id) <= 0 or Supplies.is_rotten(it):
+				if not Needs.is_food(it.id) or Needs.is_drug(it.id) or map.free_at(c, it.id) <= 0 or not Tr.diet_ok(s, it.id, Supplies.is_rotten(it)):
 					continue
 				if d < 0.0:
 					if not s.can_reach(c):
@@ -3391,6 +4003,31 @@ class NeedsManager extends RefCounted:
 					best = {"cell": c, "id": it.id}
 		if best.is_empty():
 			best = _nearest(s, func(id): return Needs.is_food_package(id))
+		# (Ruminant, Grazer: the shrubs and grass round about, if there's nothing else)
+		if best.is_empty() and (Tr.has(s, "RUMINANT") or Tr.has(s, "GRAZER")):
+			var gc := _graze_spot(s)
+			if gc.x >= 0:
+				best = {"graze": gc}
+		return best
+
+	func _graze_spot(s) -> Vector2i:
+		var map = world.map
+		var o: Vector2i = s.cell()
+		var bd := INF
+		var best := Vector2i(-1, -1)
+		var Tr = load("res://scripts/game/traits.gd")
+		for dy in range(-12, 13):
+			for dx in range(-12, 13):
+				var c := o + Vector2i(dx, dy)
+				if not map.in_bounds(c) or not map.same_level(c, o) or map.restricted.has(map.idx(c)):
+					continue
+				var what: String = map.furn_id(c) if map.has_furn(c) else map.ter_id(c)
+				if not Tr.can_graze_on(s, what):
+					continue
+				var d := Vector2(dx, dy).length()
+				if d < bd and s.can_reach(c):
+					bd = d
+					best = c
 		return best
 
 	func find_drink(s) -> Dictionary:
@@ -4479,6 +5116,7 @@ class ReadJob extends Job:
 		return RUNNING
 
 	func finish(s, _result: int) -> void:
+		release(s)   # (a book it was on its way to: free for others again)
 		if read_s > 600.0:
 			Books.finish_session(s.world, s, book, read_s)
 		s.drop_carrying()

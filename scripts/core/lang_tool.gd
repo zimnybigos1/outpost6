@@ -36,7 +36,8 @@ const CONTENT_TABLES := [["items", "Item"], ["monsters", "Monster"], ["terrain",
 	["construction_groups", "Construction"], ["vehicle_parts", "Vehicle part"], ["vehicle_protos", "Vehicle"],
 	["overmap_terrain", "Location"], ["map_extras", "Location"], ["traps", "Trap"], ["field_types", "Field"],
 	["materials", "Material"], ["ammo_types", "Ammo type"], ["weather_types", "Weather"], ["body_parts", "Body part"],
-	["vitamins", "Vitamin"], ["species", "Species"], ["npc_classes", "Stranger class"], ["recipe_categories", "Recipe category"]]
+	["vitamins", "Vitamin"], ["species", "Species"], ["npc_classes", "Stranger class"], ["recipe_categories", "Recipe category"],
+	["bionics", "Bionic"], ["mutation_categories", "Mutation line"]]
 
 static var _lit := RegEx.create_from_string("(?<![\\w$&^])\"((?:[^\"\\\\\\n]|\\\\.)*)\"")
 static var _call := RegEx.create_from_string("(?<![\\w.])(?:tr|Lang\\.t|Lang\\.c)\\(\\s*\"((?:[^\"\\\\\\n]|\\\\.)*)\"")
@@ -230,6 +231,61 @@ static func content_strings() -> Array:
 	for t in Content.o6.get("o6_traits", {}).values():
 		for k in t.get("effects", {}):
 			_add_text(out, seen, t.effects[k], "Trait effect")
+	# (and the ones the game's other mods add, loaded or not: the CBN patch's
+	# for Cataclysm's traits)
+	for m in DirAccess.get_directories_at("res://data/mods"):
+		for f in _json_files("res://data/mods".path_join(m)):
+			var data = JSON.parse_string(FileAccess.get_file_as_string(f))
+			for o in (data if typeof(data) == TYPE_ARRAY else []):
+				if typeof(o) == TYPE_DICTIONARY and o.get("type") == "o6_traits":
+					var eff = o.get("effects", o.get("extend", {}).get("effects", {}))
+					for k in eff:
+						_add_text(out, seen, eff[k], "Trait effect")
+				# (moods a mod not loaded now adds: the CBN patch's gambling ones)
+				if typeof(o) == TYPE_DICTIONARY and o.get("type") == "morale_type" and m == "o6_bn_rules":
+					_add_name(out, seen, o.get("text"), "Morale", false)
+				# bionics and mutations: what they do here, what doesn't work (with why)
+				if typeof(o) == TYPE_DICTIONARY and o.get("type") in ["o6_bionics", "o6_mutations"]:
+					var src: Dictionary = o.get("extend", o)
+					for key in ["effects", "not_working"]:
+						var tbl = src.get(key, {})
+						if typeof(tbl) == TYPE_DICTIONARY:
+							for k in tbl:
+								if typeof(tbl[k]) == TYPE_STRING and str(tbl[k]) != "":
+									_add(out, seen, "", str(tbl[k]), "", ("Bionic" if o.type == "o6_bionics" else "Mutation") + " " + key.replace("_", " ") + ": " + str(k))
+					var fx = src.get("faulty", {})
+					if typeof(fx) == TYPE_DICTIONARY:
+						for k in fx:
+							if typeof(fx[k]) == TYPE_DICTIONARY and str(fx[k].get("note", "")) != "":
+								_add(out, seen, "", str(fx[k].note), "", "Faulty bionic log line: " + str(k))
+				# recreation furniture: what survivors are doing at it, and the
+				# log lines when they're done (won at cards...)
+				if typeof(o) == TYPE_DICTIONARY and o.get("type") == "o6_recreation":
+					var gs = o.get("games", o.get("extend", {}).get("games", {}))
+					for k in gs:
+						if typeof(gs[k]) == TYPE_DICTIONARY and str(gs[k].get("label", "")) != "":
+							_add(out, seen, "", str(gs[k].label), "", "Recreation status: " + str(k))
+					var fs = o.get("furniture", o.get("extend", {}).get("furniture", {}))
+					for k in fs:
+						var e = fs[k]
+						if typeof(e) != TYPE_DICTIONARY:
+							continue
+						for key in ["label", "note"]:
+							if str(e.get(key, "")) != "":
+								_add(out, seen, "", str(e[key]), "", "Recreation " + ("status" if key == "label" else "log line") + ": " + str(k))
+						for oc in Content.as_array(e.get("outcomes", [])):
+							if typeof(oc) == TYPE_DICTIONARY and str(oc.get("note", "")) != "":
+								_add(out, seen, "", str(oc.note), "", "Recreation log line: " + str(k))
+	return out
+
+
+static func _json_files(dir: String) -> Array:
+	var out: Array = []
+	for f in DirAccess.get_files_at(dir):
+		if f.ends_with(".json"):
+			out.append(dir.path_join(f))
+	for d in DirAccess.get_directories_at(dir):
+		out.append_array(_json_files(dir.path_join(d)))
 	return out
 
 
